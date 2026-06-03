@@ -179,6 +179,7 @@ export default function MapaCirculacion() {
   const [sel, setSel]           = useState<EntidadCultural | null>(null)
   const [geoData, setGeoData]   = useState<any>(null)
   const [panMode, setPanMode]   = useState(false)
+  const [sidebarTab, setSidebarTab] = useState<'capas' | 'territorio'>('capas')
 
   const deptsSinDatos = useMemo(
     () => new Set(entidades.map(e => e.departamento)),
@@ -287,7 +288,10 @@ export default function MapaCirculacion() {
   return (
     <div className="mcirc">
 
-      {/* ══ TABS DE CATEGORÍA ══════════════════════════════════════ */}
+      {/* ══ TÍTULO + INDICADORES ═══════════════════════════════════ */}
+      <div className="mcirc__header-top">
+        <h2 className="mcirc__main-title">Mapa de circulación cultural</h2>
+      </div>
       <div className="mcirc__tabs">
         {CAPAS.map(c => {
           const cnt = c.id === 'general'
@@ -299,22 +303,14 @@ export default function MapaCirculacion() {
               className={`mcirc__tab${capa === c.id ? ' mcirc__tab--active' : ''}`}
               onClick={() => { setCapa(c.id); setSel(null) }}
             >
-              <span className="mcirc__tab-label">{c.label.toUpperCase()}</span>
               <span className="mcirc__tab-count">{cnt}</span>
-              <span className="mcirc__tab-reg">REGISTROS</span>
+              <span className="mcirc__tab-label">{c.label.toUpperCase()}</span>
             </button>
           )
         })}
+
       </div>
 
-      {/* ══ ENCABEZADO DE SECCIÓN ══════════════════════════════════ */}
-      <div className="mcirc__section-hdr">
-        <div>
-          <span className="mcirc__section-eyebrow">MÓDULO 1 — SISTEMA DE INFORMACIÓN CULTURAL</span>
-          <h1 className="mcirc__section-title">Circulación Cultural</h1>
-        </div>
-        <span className="mcirc__section-badge">Mapa de circulación cultural</span>
-      </div>
 
       {/* ══ CUERPO PRINCIPAL ═══════════════════════════════════════ */}
       <div className="mcirc__body">
@@ -332,63 +328,87 @@ export default function MapaCirculacion() {
             </p>
           </div>
 
-          {/* Card 2: Blanca — Lectura activa + Capa activa */}
-          <div className="mcirc__card mcirc__card--white">
-            <div className="mcirc__lectura-activa">
-              <span className="mcirc__sec-label">LECTURA ACTIVA</span>
-              <span className="mcirc__lectura-nombre">
-                {dept === 'Todos' ? 'TERRITORIO Y FILTRO' : dept.toUpperCase()}
-              </span>
-            </div>
-            <div className="mcirc__vista-bloque">
-              <span className="mcirc__vista-right">Vista</span>
-              <span className="mcirc__vista-nombre">
-                {capa === 'general' ? 'GENERAL' : CAPAS.find(c => c.id === capa)?.label.toUpperCase()}
-              </span>
-            </div>
-            <span className="mcirc__sec-label" style={{ marginTop: '6px' }}>CAPA ACTIVA</span>
-            <div className="mcirc__capa-pills">
-              {CAPAS.map(c => (
-                <button
-                  key={c.id}
-                  className={`mcirc__capa-pill${capa === c.id ? ' mcirc__capa-pill--active' : ''}`}
-                  onClick={() => setCapa(c.id)}
-                >
-                  {c.id === 'general' ? 'GENERAL' : c.label.split(' ')[0].toUpperCase()}
-                </button>
-              ))}
-            </div>
-            <label className="mcirc__filtro mcirc__filtro--rutas">
-              <input type="checkbox" className="mcirc__filtro-check" checked={rutasOn} onChange={() => setRutasOn(v => !v)} />
-              <span className="mcirc__filtro-dot mcirc__filtro-dot--line"><span /></span>
-              <span className="mcirc__filtro-txt">Rutas de circulación</span>
-              <span className="mcirc__filtro-cnt">{rutas.length}</span>
-            </label>
+          {/* Pestañas de filtros */}
+          <div className="mcirc__sidebar-tabs" role="tablist" aria-label="Filtros del mapa">
+            <button
+              role="tab"
+              aria-selected={sidebarTab === 'capas'}
+              className={`mcirc__sidebar-tab${sidebarTab === 'capas' ? ' mcirc__sidebar-tab--active' : ''}`}
+              onClick={() => setSidebarTab('capas')}
+            >
+              Capas
+            </button>
+            <button
+              role="tab"
+              aria-selected={sidebarTab === 'territorio'}
+              className={`mcirc__sidebar-tab${sidebarTab === 'territorio' ? ' mcirc__sidebar-tab--active' : ''}`}
+              onClick={() => setSidebarTab('territorio')}
+            >
+              Territorio
+            </button>
           </div>
 
-          {/* Card 3: Morada — Territorio + Vacíos */}
-          <div className="mcirc__card mcirc__card--purple">
-            <span className="mcirc__sec-label">TERRITORIO</span>
-            <select
-              className="mcirc__dept-select"
-              value={dept}
-              onChange={e => { setDept(e.target.value); setSel(null) }}
-            >
-              <option value="Todos">NACIONAL</option>
-              {[...new Set(entidades.map(e => e.departamento))].sort().map(d =>
-                <option key={d} value={d}>{d.toUpperCase()}</option>
-              )}
-            </select>
-            <span className="mcirc__sec-label" style={{ marginTop: '8px' }}>VACÍOS DE COBERTURA</span>
-            <div className="mcirc__vacios-tags">
-              {vaciosDepts.slice(0, 8).map(d => (
-                <span key={d} className="mcirc__vacio-tag">{d}</span>
-              ))}
-              {vaciosDepts.length > 8 && (
-                <span className="mcirc__vacio-tag mcirc__vacio-tag--more">+{vaciosDepts.length - 8} más</span>
-              )}
+          {/* Tab Capas */}
+          {sidebarTab === 'capas' && (
+            <div className="mcirc__card mcirc__card--white">
+              <div className="mcirc__lectura-activa">
+                <span className="mcirc__sec-label">LECTURA ACTIVA</span>
+                <span className="mcirc__lectura-nombre">
+                  {dept === 'Todos' ? 'TERRITORIO Y FILTRO' : dept.toUpperCase()}
+                </span>
+              </div>
+              <div className="mcirc__vista-bloque">
+                <span className="mcirc__vista-right">Vista</span>
+                <span className="mcirc__vista-nombre">
+                  {capa === 'general' ? 'GENERAL' : CAPAS.find(c => c.id === capa)?.label.toUpperCase()}
+                </span>
+              </div>
+              <span className="mcirc__sec-label" style={{ marginTop: '6px' }}>CAPA ACTIVA</span>
+              <div className="mcirc__capa-pills">
+                {CAPAS.map(c => (
+                  <button
+                    key={c.id}
+                    className={`mcirc__capa-pill${capa === c.id ? ' mcirc__capa-pill--active' : ''}`}
+                    onClick={() => setCapa(c.id)}
+                  >
+                    {c.id === 'general' ? 'GENERAL' : c.label.split(' ')[0].toUpperCase()}
+                  </button>
+                ))}
+              </div>
+              <label className="mcirc__filtro mcirc__filtro--rutas">
+                <input type="checkbox" className="mcirc__filtro-check" checked={rutasOn} onChange={() => setRutasOn(v => !v)} />
+                <span className="mcirc__filtro-dot mcirc__filtro-dot--line"><span /></span>
+                <span className="mcirc__filtro-txt">Rutas de circulación</span>
+                <span className="mcirc__filtro-cnt">{rutas.length}</span>
+              </label>
             </div>
-          </div>
+          )}
+
+          {/* Tab Territorio */}
+          {sidebarTab === 'territorio' && (
+            <div className="mcirc__card mcirc__card--purple">
+              <span className="mcirc__sec-label">TERRITORIO</span>
+              <select
+                className="mcirc__dept-select"
+                value={dept}
+                onChange={e => { setDept(e.target.value); setSel(null) }}
+              >
+                <option value="Todos">NACIONAL</option>
+                {[...new Set(entidades.map(e => e.departamento))].sort().map(d =>
+                  <option key={d} value={d}>{d.toUpperCase()}</option>
+                )}
+              </select>
+              <span className="mcirc__sec-label" style={{ marginTop: '8px' }}>VACÍOS DE COBERTURA</span>
+              <div className="mcirc__vacios-tags">
+                {vaciosDepts.slice(0, 8).map(d => (
+                  <span key={d} className="mcirc__vacio-tag">{d}</span>
+                ))}
+                {vaciosDepts.length > 8 && (
+                  <span className="mcirc__vacio-tag mcirc__vacio-tag--more">+{vaciosDepts.length - 8} más</span>
+                )}
+              </div>
+            </div>
+          )}
 
           {/* Card: Blanca — Detalle punto seleccionado */}
           {sel && (
@@ -402,22 +422,6 @@ export default function MapaCirculacion() {
               <p className="mcirc__detalle-desc">{sel.descripcion}</p>
             </div>
           )}
-
-          {/* Card 4: Blanca — Ranking departamentos */}
-          <div className="mcirc__card mcirc__card--white">
-            <span className="mcirc__sec-label">DEPARTAMENTOS CON MÁS COBERTURA</span>
-            {rankingDepts.slice(0, 5).map((item, idx) => (
-              <button
-                key={item.dept}
-                className={`mcirc__rank-item${dept === item.dept ? ' mcirc__rank-item--active' : ''}`}
-                onClick={() => setDept(d => d === item.dept ? 'Todos' : item.dept)}
-              >
-                <span className="mcirc__rank-num">{idx + 1}</span>
-                <span className="mcirc__rank-dept">{item.dept}</span>
-                <span className="mcirc__rank-cnt">{item.count}</span>
-              </button>
-            ))}
-          </div>
 
         </aside>
 

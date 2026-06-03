@@ -1,8 +1,6 @@
 import { useState } from 'react'
-
-interface Props {
-  onNavClick: (id: string) => void
-}
+import MapaCirculacion from '@/pages/MapaCirculacion'
+import Ecosistema from '@/components/ecosistema'
 
 const MARCO_ITEMS = [
   {
@@ -76,7 +74,11 @@ const EQUIPO = [
   },
 ]
 
-export default function HomeLanding({ onNavClick: _onNavClick }: Props) {
+interface Props {
+  onOpenInternacional: () => void
+}
+
+export default function HomeLanding({ onOpenInternacional }: Props) {
   const [activeMarco, setActiveMarco] = useState(0)
   const [expandedEq, setExpandedEq] = useState<number | null>(null)
 
@@ -89,7 +91,7 @@ export default function HomeLanding({ onNavClick: _onNavClick }: Props) {
     <div className="home-landing">
 
       {/* ══ PRESENTACIÓN ═══════════════════════════════════════════ */}
-      <section className="home-pres">
+      <section className="home-pres" id="inicio">
         <span className="home-watermark home-pres__watermark" aria-hidden="true">CIRCULATURAS</span>
         <div className="home-pres__inner">
 
@@ -130,8 +132,34 @@ export default function HomeLanding({ onNavClick: _onNavClick }: Props) {
         </div>
       </section>
 
+      {/* ══ VENTANA INTERNACIONAL ══════════════════════════════════ */}
+      <section className="vi-section">
+        <button className="mcirc__vi" onClick={onOpenInternacional} aria-label="Abrir la Ventana Internacional">
+          <svg className="mcirc__vi-globe-bg" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" stroke="rgba(196,181,253,0.18)" strokeWidth="1.2"/>
+            <ellipse cx="60" cy="60" rx="52" ry="22" stroke="rgba(196,181,253,0.14)" strokeWidth="1"/>
+            <ellipse cx="60" cy="60" rx="26" ry="52" stroke="rgba(196,181,253,0.14)" strokeWidth="1"/>
+            <line x1="8" y1="60" x2="112" y2="60" stroke="rgba(196,181,253,0.14)" strokeWidth="1"/>
+            <line x1="60" y1="8" x2="60" y2="112" stroke="rgba(196,181,253,0.14)" strokeWidth="1"/>
+            <ellipse cx="60" cy="60" rx="52" ry="38" stroke="rgba(196,181,253,0.10)" strokeWidth="0.8"/>
+          </svg>
+          <span className="mcirc__vi-txt">Ventana Internacional</span>
+          <svg className="mcirc__vi-arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+      </section>
+
+      {/* ══ MAPA INTERACTIVO ═══════════════════════════════════════ */}
+      <section className="lp-mapa" id="mapa" aria-label="Mapa interactivo de circulación">
+        <MapaCirculacion />
+      </section>
+
+      {/* ══ ECOSISTEMA DE CIRCULACIÓN ══════════════════════════════ */}
+      <Ecosistema />
+
       {/* ══ MARCO NORMATIVO ════════════════════════════════════════ */}
-      <section className="home-marco">
+      <section className="home-marco" id="marco">
         <span className="home-watermark home-marco__watermark" aria-hidden="true">NORMATIVO</span>
 
         <div className="home-marco__top">
@@ -173,7 +201,7 @@ export default function HomeLanding({ onNavClick: _onNavClick }: Props) {
       </section>
 
       {/* ══ EQUIPO ═════════════════════════════════════════════════ */}
-      <section className="home-equipo">
+      <section className="home-equipo" id="equipo">
         <div className="home-equipo__inner">
           <div className="home-equipo__hdr">
             <div>

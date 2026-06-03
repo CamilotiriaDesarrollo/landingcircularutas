@@ -1,7 +1,5 @@
-import { useState } from 'react'
 import govCoArribaSrc from '@/assets/logos/gov-co-arriba.svg'
 import minCulturaSrc   from '@/assets/logos/min-cultura.svg'
-import { modulos } from '@/data/modulos'
 
 const socialLinks = [
   { id: 'youtube',    label: 'YouTube',     d: 'M21.8 8a2.8 2.8 0 0 0-2-2C18 5.5 12 5.5 12 5.5S6 5.5 4.2 6a2.8 2.8 0 0 0-2 2C1.8 9.8 1.8 12 1.8 12s0 2.2.4 4a2.8 2.8 0 0 0 2 2c1.8.5 7.8.5 7.8.5s6 0 7.8-.5a2.8 2.8 0 0 0 2-2c.4-1.8.4-4 .4-4s0-2.2-.4-4zM9.8 14.8V9.2l5.2 2.8-5.2 2.8z' },
@@ -12,17 +10,9 @@ const socialLinks = [
   { id: 'tiktok',     label: 'TikTok',      d: 'M19.6 0h-3.3v13.4a2.7 2.7 0 0 1-2.7 2.7 2.7 2.7 0 0 1-2.7-2.7 2.7 2.7 0 0 1 2.7-2.7c.3 0 .5 0 .8.1V7.4a6 6 0 0 0-.8-.1 6 6 0 0 0-6 6 6 6 0 0 0 6 6 6 6 0 0 0 6-6V7.6a7.8 7.8 0 0 0 4.6 1.5V5.7A4.5 4.5 0 0 1 19.6 0z' },
 ]
 
-interface Props {
-  moduloActivo: string
-  onNavClick: (id: string) => void
-}
-
-export default function HeaderMincultura({ moduloActivo, onNavClick }: Props) {
-  const [menuOpen, setMenuOpen] = useState(false)
-
-  function handleNav(id: string) {
-    onNavClick(id)
-    setMenuOpen(false)
+export default function HeaderMincultura() {
+  function irAlInicio() {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
@@ -30,7 +20,7 @@ export default function HeaderMincultura({ moduloActivo, onNavClick }: Props) {
       {/* ── Barra GOV.CO ─────────────────────────────────────────── */}
       <div className="hdr-govbar">
         <div className="hdr-govbar__inner">
-          <a href="https://www.gov.co" className="hdr-govbar__govco" target="_blank" rel="noreferrer">
+          <a href="https://www.gov.co" className="hdr-govbar__govco" target="_blank" rel="noopener noreferrer">
             <img src={govCoArribaSrc} alt="GOV.CO" className="hdr-govbar__govco-logo" />
           </a>
         </div>
@@ -41,7 +31,7 @@ export default function HeaderMincultura({ moduloActivo, onNavClick }: Props) {
         <div className="hdr-main__inner">
           <button
             className="hdr-main__logo"
-            onClick={() => handleNav('home')}
+            onClick={irAlInicio}
             aria-label="Ir al inicio de Circulaturas"
           >
             <img src={minCulturaSrc} alt="Ministerio de las Culturas" className="hdr-main__min-logo" />
@@ -68,53 +58,8 @@ export default function HeaderMincultura({ moduloActivo, onNavClick }: Props) {
             </div>
             <a href="#" className="hdr-main__mapa">Mapa<br />del<br />Sitio</a>
           </div>
-
-          <button
-            className={`hdr-main__burger${menuOpen ? ' hdr-main__burger--open' : ''}`}
-            onClick={() => setMenuOpen(o => !o)}
-            aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
-            aria-expanded={menuOpen}
-          >
-            <span /><span /><span />
-          </button>
         </div>
       </div>
-
-      {/* ── Navegación de módulos ─────────────────────────────────── */}
-      <nav className={`hdr-nav${menuOpen ? ' hdr-nav--open' : ''}`} aria-label="Módulos de Circulaturas">
-        <div className="hdr-nav__inner">
-          <button
-            onClick={() => handleNav('home')}
-            className={[
-              'hdr-nav__link',
-              'hdr-nav__link--home',
-              moduloActivo === 'home' ? 'hdr-nav__link--active' : '',
-            ].filter(Boolean).join(' ')}
-            aria-label="Inicio"
-            title="Inicio"
-          >
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="hdr-nav__home-icon">
-              <path d="M10.55 2.532a2 2 0 0 1 2.9 0l7 7.502A2 2 0 0 1 21 11.502V20a2 2 0 0 1-2 2h-4v-5h-2v5H9a2 2 0 0 1-2-2v-8.498a2 2 0 0 1 .55-1.386z" />
-            </svg>
-            <span>Inicio</span>
-          </button>
-
-          <span className="hdr-nav__divider" aria-hidden="true" />
-
-          {modulos.map(m => (
-            <button
-              key={m.id}
-              onClick={() => handleNav(m.id)}
-              className={[
-                'hdr-nav__link',
-                moduloActivo === m.id ? 'hdr-nav__link--active' : '',
-              ].filter(Boolean).join(' ')}
-            >
-              {m.labelNav}
-            </button>
-          ))}
-        </div>
-      </nav>
     </header>
   )
 }
