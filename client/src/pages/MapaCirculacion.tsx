@@ -1,7 +1,17 @@
 import { useState, useMemo, useEffect, useCallback, useRef } from 'react'
-import { MapContainer, TileLayer, CircleMarker, Marker, Polyline, Tooltip, GeoJSON, useMap } from 'react-leaflet'
+import {
+  MapContainer,
+  TileLayer,
+  CircleMarker,
+  Marker,
+  Polyline,
+  Tooltip,
+  GeoJSON,
+  useMap,
+} from 'react-leaflet'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
+import type { Feature, FeatureCollection } from 'geojson'
 import {
   entidades,
   rutas,
@@ -12,19 +22,19 @@ import {
 } from '@/data/nodosCulturales'
 
 // Bounds de Colombia para el centrado automático
-const COLOMBIA_BOUNDS: [[number, number], [number, number]] = [[1.5, -79.0], [14.2, -66.8]]
+const COLOMBIA_BOUNDS: [[number, number], [number, number]] = [
+  [1.5, -79.0],
+  [14.2, -66.8],
+]
 
 // Normaliza nombre de departamento para comparación
 function normDept(s: string) {
-  return s.toLowerCase()
-    .normalize('NFD').replace(/[̀-ͯ]/g, '')
-    .replace(/\./g, '')
-    .trim()
+  return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\./g, '').trim()
 }
 
 // Nombres del GeoJSON → nuestros nombres (casos especiales)
 const DEPT_MAP: Record<string, string> = {
-  'bogota': 'Cundinamarca',
+  bogota: 'Cundinamarca',
   'bogota dc': 'Cundinamarca',
   'distrito capital': 'Cundinamarca',
   'archipielago de san andres': 'San Andrés y Providencia',
@@ -42,31 +52,57 @@ type CapaActiva = TipoEntidad | 'general'
 type VistaActiva = 'mapa' | 'grafico' | 'tabla'
 
 const CAPAS: { id: CapaActiva; label: string }[] = [
-  { id: 'general',              label: 'General' },
-  { id: 'nodo',                 label: 'Nodos culturales' },
-  { id: 'infraestructura',      label: 'Infraestructura' },
-  { id: 'evento',               label: 'Eventos activos' },
-  { id: 'espacio_comunitario',  label: 'Espacios comunitarios' },
+  { id: 'general', label: 'General' },
+  { id: 'nodo', label: 'Nodos culturales' },
+  { id: 'infraestructura', label: 'Infraestructura' },
+  { id: 'evento', label: 'Eventos activos' },
+  { id: 'espacio_comunitario', label: 'Espacios comunitarios' },
 ]
 
 // ── Iconos SVG para los botones de vista ─────────────────────────
 const IconMapa = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
     <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
-    <line x1="9" y1="3" x2="9" y2="18" /><line x1="15" y1="6" x2="15" y2="21" />
+    <line x1="9" y1="3" x2="9" y2="18" />
+    <line x1="15" y1="6" x2="15" y2="21" />
   </svg>
 )
 const IconGrafico = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" />
-    <line x1="6" y1="20" x2="6" y2="14" /><line x1="2" y1="20" x2="22" y2="20" />
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <line x1="18" y1="20" x2="18" y2="10" />
+    <line x1="12" y1="20" x2="12" y2="4" />
+    <line x1="6" y1="20" x2="6" y2="14" />
+    <line x1="2" y1="20" x2="22" y2="20" />
   </svg>
 )
 const IconTabla = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
     <rect x="3" y="3" width="18" height="18" rx="2" />
-    <line x1="3" y1="9" x2="21" y2="9" /><line x1="3" y1="15" x2="21" y2="15" />
-    <line x1="9" y1="9" x2="9" y2="21" /><line x1="15" y1="9" x2="15" y2="21" />
+    <line x1="3" y1="9" x2="21" y2="9" />
+    <line x1="3" y1="15" x2="21" y2="15" />
+    <line x1="9" y1="9" x2="9" y2="21" />
+    <line x1="15" y1="9" x2="15" y2="21" />
   </svg>
 )
 
@@ -88,7 +124,7 @@ function MapController({ dept }: { dept: string }) {
     const lngs = pts.map(e => e.lng)
     const bounds = L.latLngBounds(
       [Math.min(...lats), Math.min(...lngs)],
-      [Math.max(...lats), Math.max(...lngs)],
+      [Math.max(...lats), Math.max(...lngs)]
     )
     map.fitBounds(bounds, { padding: [55, 55], maxZoom: 10, animate: true, duration: 0.8 })
   }, [dept, map])
@@ -111,10 +147,14 @@ function PanButton({ panMode, onToggle }: { panMode: boolean; onToggle: () => vo
   const map = useMap()
   const btnRef = useRef<HTMLButtonElement | null>(null)
   const onToggleRef = useRef(onToggle)
-  onToggleRef.current = onToggle
+  useEffect(() => {
+    onToggleRef.current = onToggle
+  }, [onToggle])
 
   useEffect(() => {
-    const control = (L as unknown as { control: (o: object) => L.Control }).control({ position: 'topleft' })
+    const control = (L as unknown as { control: (o: object) => L.Control }).control({
+      position: 'topleft',
+    })
     control.onAdd = (): HTMLElement => {
       const wrap = L.DomUtil.create('div')
       const btn = L.DomUtil.create('button', 'mcirc__pan-ctrl-btn', wrap) as HTMLButtonElement
@@ -122,14 +162,16 @@ function PanButton({ panMode, onToggle }: { panMode: boolean; onToggle: () => vo
       btn.title = 'Activar movimiento libre'
       btn.innerHTML = PAN_SVG
       btnRef.current = btn
-      L.DomEvent.on(btn, 'click', (e) => {
+      L.DomEvent.on(btn, 'click', e => {
         L.DomEvent.stopPropagation(e)
         onToggleRef.current()
       })
       return wrap
     }
     control.addTo(map)
-    return () => { control.remove() }
+    return () => {
+      control.remove()
+    }
   }, [map])
 
   useEffect(() => {
@@ -150,10 +192,10 @@ function seedFromId(id: string): number {
 function radioForEntity(e: EntidadCultural): number {
   const seed = seedFromId(e.id)
   const ranges: Record<TipoEntidad, [number, number]> = {
-    nodo:               [10, 14],
-    infraestructura:    [2,  5],
-    evento:             [3,  6],
-    espacio_comunitario:[2,  4],
+    nodo: [10, 14],
+    infraestructura: [2, 5],
+    evento: [3, 6],
+    espacio_comunitario: [2, 4],
   }
   const [min, max] = ranges[e.tipo]
   return min + (seed % (max - min + 1))
@@ -165,92 +207,97 @@ function createNodoIcon(e: EntidadCultural): L.DivIcon {
   return L.divIcon({
     html: `<svg viewBox="0 0 16 16" width="${sz}" height="${sz}" xmlns="http://www.w3.org/2000/svg"><polygon points="8,0.5 15.5,8 8,15.5 0.5,8" fill="#7C3AED" stroke="white" stroke-width="1.5"/></svg>`,
     className: 'mcirc__nodo-icon',
-    iconSize:   [sz, sz],
+    iconSize: [sz, sz],
     iconAnchor: [sz / 2, sz / 2],
     tooltipAnchor: [0, -sz / 2],
   })
 }
 
 export default function MapaCirculacion() {
-  const [capa, setCapa]         = useState<CapaActiva>('general')
-  const [vista, setVista]       = useState<VistaActiva>('mapa')
-  const [dept, setDept]         = useState('Todos')
-  const [rutasOn, setRutasOn]   = useState(true)
-  const [sel, setSel]           = useState<EntidadCultural | null>(null)
-  const [geoData, setGeoData]   = useState<any>(null)
-  const [panMode, setPanMode]   = useState(false)
+  const [capa, setCapa] = useState<CapaActiva>('general')
+  const [vista, setVista] = useState<VistaActiva>('mapa')
+  const [dept, setDept] = useState('Todos')
+  const [rutasOn, setRutasOn] = useState(true)
+  const [sel, setSel] = useState<EntidadCultural | null>(null)
+  const [geoData, setGeoData] = useState<FeatureCollection | null>(null)
+  const [panMode, setPanMode] = useState(false)
   const [sidebarTab, setSidebarTab] = useState<'capas' | 'territorio'>('capas')
 
-  const deptsSinDatos = useMemo(
-    () => new Set(entidades.map(e => e.departamento)),
-    []
-  )
+  const deptsSinDatos = useMemo(() => new Set(entidades.map(e => e.departamento)), [])
 
   useEffect(() => {
     fetch(
       'https://gist.githubusercontent.com/john-guerra/43c7656821069d00dcbc/raw/' +
-      'be6a6e239cd5b5b803c6e7c2ec405b793a9064dd/colombia.geo.json'
+        'be6a6e239cd5b5b803c6e7c2ec405b793a9064dd/colombia.geo.json'
     )
       .then(r => r.json())
       .then(data => setGeoData(data))
       .catch(() => {})
   }, [])
 
-  const deptGeoStyle = useCallback((feature: any): L.PathOptions => {
-    const rawName: string = feature?.properties?.NOMBRE_DPT
-      || feature?.properties?.name
-      || ''
-    const match = resolverDept(rawName, deptsSinDatos)
-    const isActive = dept !== 'Todos' && !!match && normDept(match) === normDept(dept)
-    return {
-      color:       isActive ? '#512DA8' : '#c8bee8',
-      weight:      isActive ? 2.5       : 0.7,
-      fillColor:   isActive ? '#512DA8' : 'transparent',
-      fillOpacity: isActive ? 0.07      : 0,
-      opacity:     isActive ? 1         : 0.55,
-    }
-  }, [dept, deptsSinDatos])
+  const deptGeoStyle = useCallback(
+    (feature?: Feature): L.PathOptions => {
+      const rawName: string = feature?.properties?.NOMBRE_DPT || feature?.properties?.name || ''
+      const match = resolverDept(rawName, deptsSinDatos)
+      const isActive = dept !== 'Todos' && !!match && normDept(match) === normDept(dept)
+      return {
+        color: isActive ? '#512DA8' : '#c8bee8',
+        weight: isActive ? 2.5 : 0.7,
+        fillColor: isActive ? '#512DA8' : 'transparent',
+        fillOpacity: isActive ? 0.07 : 0,
+        opacity: isActive ? 1 : 0.55,
+      }
+    },
+    [dept, deptsSinDatos]
+  )
 
-  const onEachFeature = useCallback((feature: any, layer: L.Layer) => {
-    const rawName: string = feature?.properties?.NOMBRE_DPT
-      || feature?.properties?.name
-      || ''
-    const labelName = rawName.charAt(0).toUpperCase() + rawName.slice(1).toLowerCase()
-    const match = resolverDept(rawName, deptsSinDatos)
+  const onEachFeature = useCallback(
+    (feature: Feature, layer: L.Layer) => {
+      const rawName: string = feature?.properties?.NOMBRE_DPT || feature?.properties?.name || ''
+      const labelName = rawName.charAt(0).toUpperCase() + rawName.slice(1).toLowerCase()
+      const match = resolverDept(rawName, deptsSinDatos)
 
-    layer.bindTooltip(labelName, { sticky: true, className: 'mcirc-dept-tip' });
-
-    (layer as L.Path).on({
-      click: () => {
-        if (match) {
-          setDept(prev => normDept(prev) === normDept(match) ? 'Todos' : match)
-          setSel(null)
-        }
-      },
-      mouseover: () => (layer as L.Path).setStyle({ weight: 2, opacity: 1 }),
-      mouseout:  () => (layer as L.Path).setStyle(deptGeoStyle(feature)),
-    })
-  }, [dept, deptsSinDatos, deptGeoStyle])
+      layer.bindTooltip(labelName, { sticky: true, className: 'mcirc-dept-tip' })
+      ;(layer as L.Path).on({
+        click: () => {
+          if (match) {
+            setDept(prev => (normDept(prev) === normDept(match) ? 'Todos' : match))
+            setSel(null)
+          }
+        },
+        mouseover: () => (layer as L.Path).setStyle({ weight: 2, opacity: 1 }),
+        mouseout: () => (layer as L.Path).setStyle(deptGeoStyle(feature)),
+      })
+    },
+    [dept, deptsSinDatos, deptGeoStyle]
+  )
 
   // ── Conteos por categoría ──────────────────────────────────────
   const conteos = useMemo(() => {
     const acc: Record<TipoEntidad, number> = {
-      nodo: 0, infraestructura: 0, evento: 0, espacio_comunitario: 0,
+      nodo: 0,
+      infraestructura: 0,
+      evento: 0,
+      espacio_comunitario: 0,
     }
     entidades.forEach(e => acc[e.tipo]++)
     return acc
   }, [])
 
   // ── Entidades filtradas por capa + departamento ────────────────
-  const entidadesFiltradas = useMemo(() =>
-    entidades.filter(e =>
-      (capa === 'general' || e.tipo === capa) &&
-      (dept === 'Todos' || e.departamento === dept)
-    ), [capa, dept])
+  const entidadesFiltradas = useMemo(
+    () =>
+      entidades.filter(
+        e =>
+          (capa === 'general' || e.tipo === capa) && (dept === 'Todos' || e.departamento === dept)
+      ),
+    [capa, dept]
+  )
 
-  const rutasFiltradas = useMemo(() =>
-    rutasOn ? rutas.filter(r => dept === 'Todos' || r.departamentos.includes(dept)) : [],
-    [rutasOn, dept])
+  const rutasFiltradas = useMemo(
+    () => (rutasOn ? rutas.filter(r => dept === 'Todos' || r.departamentos.includes(dept)) : []),
+    [rutasOn, dept]
+  )
 
   // ── Ranking por departamento ───────────────────────────────────
   const rankingDepts = useMemo(() => {
@@ -274,11 +321,16 @@ export default function MapaCirculacion() {
   const tablaDatos = useMemo(() => {
     const rows: Record<string, Record<TipoEntidad, number>> = {}
     entidades.forEach(e => {
-      if (!rows[e.departamento]) rows[e.departamento] = { nodo: 0, infraestructura: 0, evento: 0, espacio_comunitario: 0 }
+      if (!rows[e.departamento])
+        rows[e.departamento] = { nodo: 0, infraestructura: 0, evento: 0, espacio_comunitario: 0 }
       rows[e.departamento][e.tipo]++
     })
     return Object.entries(rows)
-      .map(([d, tipos]) => ({ dept: d, ...tipos, total: Object.values(tipos).reduce((a, b) => a + b, 0) }))
+      .map(([d, tipos]) => ({
+        dept: d,
+        ...tipos,
+        total: Object.values(tipos).reduce((a, b) => a + b, 0),
+      }))
       .sort((a, b) => b.total - a.total)
   }, [])
 
@@ -287,44 +339,40 @@ export default function MapaCirculacion() {
 
   return (
     <div className="mcirc">
-
       {/* ══ TÍTULO + INDICADORES ═══════════════════════════════════ */}
       <div className="mcirc__header-top">
         <h2 className="mcirc__main-title">Mapa de circulación cultural</h2>
       </div>
       <div className="mcirc__tabs">
         {CAPAS.map(c => {
-          const cnt = c.id === 'general'
-            ? entidades.length
-            : conteos[c.id as TipoEntidad]
+          const cnt = c.id === 'general' ? entidades.length : conteos[c.id as TipoEntidad]
           return (
             <button
               key={c.id}
               className={`mcirc__tab${capa === c.id ? ' mcirc__tab--active' : ''}`}
-              onClick={() => { setCapa(c.id); setSel(null) }}
+              onClick={() => {
+                setCapa(c.id)
+                setSel(null)
+              }}
             >
               <span className="mcirc__tab-count">{cnt}</span>
               <span className="mcirc__tab-label">{c.label.toUpperCase()}</span>
             </button>
           )
         })}
-
       </div>
-
 
       {/* ══ CUERPO PRINCIPAL ═══════════════════════════════════════ */}
       <div className="mcirc__body">
-
         {/* ── SIDEBAR ──────────────────────────────────────────── */}
         <aside className="mcirc__sidebar">
-
           {/* Card 1: Morada — Mapa ecosistémico */}
           <div className="mcirc__card mcirc__card--purple">
             <span className="mcirc__mod-tag">MAPA ECOSISTÉMICO</span>
             <h2 className="mcirc__sidebar-title">Circulación Cultural</h2>
             <p className="mcirc__sidebar-desc">
-              Lectura territorial de la circulación cultural en Colombia:
-              rutas, nodos, infraestructuras y eventos activos.
+              Lectura territorial de la circulación cultural en Colombia: rutas, nodos,
+              infraestructuras y eventos activos.
             </p>
           </div>
 
@@ -360,10 +408,14 @@ export default function MapaCirculacion() {
               <div className="mcirc__vista-bloque">
                 <span className="mcirc__vista-right">Vista</span>
                 <span className="mcirc__vista-nombre">
-                  {capa === 'general' ? 'GENERAL' : CAPAS.find(c => c.id === capa)?.label.toUpperCase()}
+                  {capa === 'general'
+                    ? 'GENERAL'
+                    : CAPAS.find(c => c.id === capa)?.label.toUpperCase()}
                 </span>
               </div>
-              <span className="mcirc__sec-label" style={{ marginTop: '6px' }}>CAPA ACTIVA</span>
+              <span className="mcirc__sec-label" style={{ marginTop: '6px' }}>
+                CAPA ACTIVA
+              </span>
               <div className="mcirc__capa-pills">
                 {CAPAS.map(c => (
                   <button
@@ -376,8 +428,15 @@ export default function MapaCirculacion() {
                 ))}
               </div>
               <label className="mcirc__filtro mcirc__filtro--rutas">
-                <input type="checkbox" className="mcirc__filtro-check" checked={rutasOn} onChange={() => setRutasOn(v => !v)} />
-                <span className="mcirc__filtro-dot mcirc__filtro-dot--line"><span /></span>
+                <input
+                  type="checkbox"
+                  className="mcirc__filtro-check"
+                  checked={rutasOn}
+                  onChange={() => setRutasOn(v => !v)}
+                />
+                <span className="mcirc__filtro-dot mcirc__filtro-dot--line">
+                  <span />
+                </span>
                 <span className="mcirc__filtro-txt">Rutas de circulación</span>
                 <span className="mcirc__filtro-cnt">{rutas.length}</span>
               </label>
@@ -391,20 +450,31 @@ export default function MapaCirculacion() {
               <select
                 className="mcirc__dept-select"
                 value={dept}
-                onChange={e => { setDept(e.target.value); setSel(null) }}
+                onChange={e => {
+                  setDept(e.target.value)
+                  setSel(null)
+                }}
               >
                 <option value="Todos">NACIONAL</option>
-                {[...new Set(entidades.map(e => e.departamento))].sort().map(d =>
-                  <option key={d} value={d}>{d.toUpperCase()}</option>
-                )}
+                {[...new Set(entidades.map(e => e.departamento))].sort().map(d => (
+                  <option key={d} value={d}>
+                    {d.toUpperCase()}
+                  </option>
+                ))}
               </select>
-              <span className="mcirc__sec-label" style={{ marginTop: '8px' }}>VACÍOS DE COBERTURA</span>
+              <span className="mcirc__sec-label" style={{ marginTop: '8px' }}>
+                VACÍOS DE COBERTURA
+              </span>
               <div className="mcirc__vacios-tags">
                 {vaciosDepts.slice(0, 8).map(d => (
-                  <span key={d} className="mcirc__vacio-tag">{d}</span>
+                  <span key={d} className="mcirc__vacio-tag">
+                    {d}
+                  </span>
                 ))}
                 {vaciosDepts.length > 8 && (
-                  <span className="mcirc__vacio-tag mcirc__vacio-tag--more">+{vaciosDepts.length - 8} más</span>
+                  <span className="mcirc__vacio-tag mcirc__vacio-tag--more">
+                    +{vaciosDepts.length - 8} más
+                  </span>
                 )}
               </div>
             </div>
@@ -413,21 +483,26 @@ export default function MapaCirculacion() {
           {/* Card: Blanca — Detalle punto seleccionado */}
           {sel && (
             <div className="mcirc__card mcirc__card--white mcirc__detalle">
-              <button className="mcirc__detalle-close" onClick={() => setSel(null)}>✕</button>
-              <span className="mcirc__detalle-tipo" style={{ background: TIPO_CONFIG[sel.tipo].color }}>
+              <button className="mcirc__detalle-close" onClick={() => setSel(null)}>
+                ✕
+              </button>
+              <span
+                className="mcirc__detalle-tipo"
+                style={{ background: TIPO_CONFIG[sel.tipo].color }}
+              >
                 {TIPO_CONFIG[sel.tipo].label}
               </span>
               <p className="mcirc__detalle-nombre">{sel.nombre}</p>
-              <p className="mcirc__detalle-lugar">{sel.municipio} · {sel.departamento}</p>
+              <p className="mcirc__detalle-lugar">
+                {sel.municipio} · {sel.departamento}
+              </p>
               <p className="mcirc__detalle-desc">{sel.descripcion}</p>
             </div>
           )}
-
         </aside>
 
         {/* ── CONTENIDO PRINCIPAL ──────────────────────────────── */}
         <div className="mcirc__main">
-
           <div className="mcirc__main-header">
             <div>
               <h2 className="mcirc__main-title">
@@ -440,9 +515,27 @@ export default function MapaCirculacion() {
               </p>
             </div>
             <div className="mcirc__view-btns">
-              <button className={`mcirc__view-btn${vista === 'mapa'    ? ' mcirc__view-btn--active' : ''}`} onClick={() => setVista('mapa')}    title="Vista mapa"><IconMapa /></button>
-              <button className={`mcirc__view-btn${vista === 'grafico' ? ' mcirc__view-btn--active' : ''}`} onClick={() => setVista('grafico')} title="Vista gráfico"><IconGrafico /></button>
-              <button className={`mcirc__view-btn${vista === 'tabla'   ? ' mcirc__view-btn--active' : ''}`} onClick={() => setVista('tabla')}   title="Vista tabla"><IconTabla /></button>
+              <button
+                className={`mcirc__view-btn${vista === 'mapa' ? ' mcirc__view-btn--active' : ''}`}
+                onClick={() => setVista('mapa')}
+                title="Vista mapa"
+              >
+                <IconMapa />
+              </button>
+              <button
+                className={`mcirc__view-btn${vista === 'grafico' ? ' mcirc__view-btn--active' : ''}`}
+                onClick={() => setVista('grafico')}
+                title="Vista gráfico"
+              >
+                <IconGrafico />
+              </button>
+              <button
+                className={`mcirc__view-btn${vista === 'tabla' ? ' mcirc__view-btn--active' : ''}`}
+                onClick={() => setVista('tabla')}
+                title="Vista tabla"
+              >
+                <IconTabla />
+              </button>
             </div>
           </div>
 
@@ -477,37 +570,56 @@ export default function MapaCirculacion() {
                 )}
 
                 {rutasFiltradas.map(r => (
-                  <Polyline key={r.id} positions={r.puntos} pathOptions={{ color: r.color, weight: 1.5, opacity: 0.55, dashArray: '8 5' }}>
-                    <Tooltip sticky><strong>{r.nombre}</strong></Tooltip>
+                  <Polyline
+                    key={r.id}
+                    positions={r.puntos}
+                    pathOptions={{ color: r.color, weight: 1.5, opacity: 0.55, dashArray: '8 5' }}
+                  >
+                    <Tooltip sticky>
+                      <strong>{r.nombre}</strong>
+                    </Tooltip>
                   </Polyline>
                 ))}
 
-                {entidadesFiltradas.filter(e => e.tipo !== 'nodo').map(e => (
-                  <CircleMarker
-                    key={e.id}
-                    center={[e.lat, e.lng]}
-                    radius={radioForEntity(e)}
-                    pathOptions={{ fillColor: TIPO_CONFIG[e.tipo].color, color: '#fff', weight: 0.6, fillOpacity: 0.82 }}
-                    eventHandlers={{ click: () => setSel(e) }}
-                  >
-                    <Tooltip direction="top" offset={[0, -4]}>
-                      <strong>{e.nombre}</strong><br />{e.municipio} · {e.departamento}
-                    </Tooltip>
-                  </CircleMarker>
-                ))}
+                {entidadesFiltradas
+                  .filter(e => e.tipo !== 'nodo')
+                  .map(e => (
+                    <CircleMarker
+                      key={e.id}
+                      center={[e.lat, e.lng]}
+                      radius={radioForEntity(e)}
+                      pathOptions={{
+                        fillColor: TIPO_CONFIG[e.tipo].color,
+                        color: '#fff',
+                        weight: 0.6,
+                        fillOpacity: 0.82,
+                      }}
+                      eventHandlers={{ click: () => setSel(e) }}
+                    >
+                      <Tooltip direction="top" offset={[0, -4]}>
+                        <strong>{e.nombre}</strong>
+                        <br />
+                        {e.municipio} · {e.departamento}
+                      </Tooltip>
+                    </CircleMarker>
+                  ))}
 
-                {entidadesFiltradas.filter(e => e.tipo === 'nodo').map(e => (
-                  <Marker
-                    key={e.id}
-                    position={[e.lat, e.lng]}
-                    icon={createNodoIcon(e)}
-                    eventHandlers={{ click: () => setSel(e) }}
-                  >
-                    <Tooltip direction="top" offset={[0, -4]}>
-                      <strong>{e.nombre}</strong><br />{e.municipio} · {e.departamento}
-                    </Tooltip>
-                  </Marker>
-                ))}
+                {entidadesFiltradas
+                  .filter(e => e.tipo === 'nodo')
+                  .map(e => (
+                    <Marker
+                      key={e.id}
+                      position={[e.lat, e.lng]}
+                      icon={createNodoIcon(e)}
+                      eventHandlers={{ click: () => setSel(e) }}
+                    >
+                      <Tooltip direction="top" offset={[0, -4]}>
+                        <strong>{e.nombre}</strong>
+                        <br />
+                        {e.municipio} · {e.departamento}
+                      </Tooltip>
+                    </Marker>
+                  ))}
               </MapContainer>
 
               <div className="mcirc__leyenda">
@@ -515,11 +627,19 @@ export default function MapaCirculacion() {
                 {(Object.keys(TIPO_CONFIG) as TipoEntidad[]).map(t => (
                   <span key={t} className="mcirc__leyenda-item">
                     {t === 'nodo' ? (
-                      <svg viewBox="0 0 12 12" width="10" height="10" className="mcirc__leyenda-diamond">
+                      <svg
+                        viewBox="0 0 12 12"
+                        width="10"
+                        height="10"
+                        className="mcirc__leyenda-diamond"
+                      >
                         <polygon points="6,0.5 11.5,6 6,11.5 0.5,6" fill={TIPO_CONFIG[t].color} />
                       </svg>
                     ) : (
-                      <span className="mcirc__leyenda-dot" style={{ background: TIPO_CONFIG[t].color }} />
+                      <span
+                        className="mcirc__leyenda-dot"
+                        style={{ background: TIPO_CONFIG[t].color }}
+                      />
                     )}
                     {TIPO_CONFIG[t].label}
                   </span>
@@ -548,7 +668,9 @@ export default function MapaCirculacion() {
                     <div className="mcirc__chart-info">
                       <div className="mcirc__chart-top">
                         <span className="mcirc__chart-dept">{item.dept}</span>
-                        <span className="mcirc__chart-cnt">{item.count} <small>registros</small></span>
+                        <span className="mcirc__chart-cnt">
+                          {item.count} <small>registros</small>
+                        </span>
                       </div>
                       <div className="mcirc__chart-bar">
                         <div
@@ -587,7 +709,12 @@ export default function MapaCirculacion() {
                   </thead>
                   <tbody>
                     {tablaDatos.map(row => (
-                      <tr key={row.dept} className={dept === row.dept ? 'mcirc__tabla-row--active' : ''} onClick={() => setDept(d => d === row.dept ? 'Todos' : row.dept)} style={{ cursor: 'pointer' }}>
+                      <tr
+                        key={row.dept}
+                        className={dept === row.dept ? 'mcirc__tabla-row--active' : ''}
+                        onClick={() => setDept(d => (d === row.dept ? 'Todos' : row.dept))}
+                        style={{ cursor: 'pointer' }}
+                      >
                         <td className="mcirc__tabla-dept">{row.dept}</td>
                         <td>{row.nodo || '—'}</td>
                         <td>{row.infraestructura || '—'}</td>
@@ -601,7 +728,6 @@ export default function MapaCirculacion() {
               </div>
             </div>
           )}
-
         </div>
 
         {/* ── PANEL LECTURA RÁPIDA ──────────────────────────────── */}
@@ -618,14 +744,17 @@ export default function MapaCirculacion() {
               <div className="mcirc__lr-bar">
                 <div className="mcirc__lr-bar-fill" style={{ width: `${cobertura}%` }} />
               </div>
-              <span className="mcirc__lr-sub">{deptsCon.size} de {TODOS_DEPARTAMENTOS.length} departamentos</span>
+              <span className="mcirc__lr-sub">
+                {deptsCon.size} de {TODOS_DEPARTAMENTOS.length} departamentos
+              </span>
             </div>
           </div>
 
           {(Object.keys(TIPO_CONFIG) as TipoEntidad[]).map(t => {
-            const cnt = dept === 'Todos'
-              ? conteos[t]
-              : entidades.filter(e => e.tipo === t && e.departamento === dept).length
+            const cnt =
+              dept === 'Todos'
+                ? conteos[t]
+                : entidades.filter(e => e.tipo === t && e.departamento === dept).length
             return (
               <div key={t} className="mcirc__stat-card">
                 <span className="mcirc__stat-num">{cnt}</span>
@@ -651,11 +780,11 @@ export default function MapaCirculacion() {
           </div>
 
           <div className="mcirc__stat-footer">
-            Territorio: <strong>{dept === 'Todos' ? 'Nacional' : dept}</strong><br />
+            Territorio: <strong>{dept === 'Todos' ? 'Nacional' : dept}</strong>
+            <br />
             Capa: <strong>{CAPAS.find(c => c.id === capa)?.label}</strong>
           </div>
         </aside>
-
       </div>
     </div>
   )
