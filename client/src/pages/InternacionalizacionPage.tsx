@@ -135,7 +135,7 @@ const EventoCard = forwardRef<
     if (selected && ref && typeof ref === 'object' && ref.current) {
       ref.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
     }
-  }, [selected])
+  }, [selected, ref])
 
   return (
     <article

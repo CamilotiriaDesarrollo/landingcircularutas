@@ -50,8 +50,8 @@ export default function TirillaF({
   const handleMouseEnter = useCallback(() => setIsInside(true), [])
   const handleMouseLeave = useCallback(() => {
     setIsInside(false)
-    setScales(sistemasFixed.map(() => 1))
-  }, [sistemasFixed.length])
+    setScales(prev => prev.map(() => 1))
+  }, [])
 
   const maxScale = Math.max(...scales)
   const activeIdx = isInside && maxScale > 1.05 ? scales.indexOf(maxScale) : -1

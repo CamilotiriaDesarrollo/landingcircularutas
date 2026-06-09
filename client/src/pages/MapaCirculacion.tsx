@@ -269,7 +269,7 @@ export default function MapaCirculacion() {
         mouseout: () => (layer as L.Path).setStyle(deptGeoStyle(feature)),
       })
     },
-    [dept, deptsSinDatos, deptGeoStyle]
+    [deptsSinDatos, deptGeoStyle]
   )
 
   // ── Conteos por categoría ──────────────────────────────────────
