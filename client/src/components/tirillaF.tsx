@@ -150,6 +150,7 @@ export default function TirillaF({
               const isActive = activeIdx === i
               const ac = isActive ? '--active' : ''
               return (
+                // eslint-disable-next-line jsx-a11y/anchor-is-valid -- TODO: enlazar a cada sistema cuando exista su URL
                 <a key={s.id} href="#" className="tirilla-f__item" title={s.descripcion}>
                   <div
                     className="tirilla-f__logo-wrap"
@@ -189,6 +190,7 @@ export default function TirillaF({
             </button>
             <div className="tirilla-f__carousel" ref={carouselRef}>
               {carouselItems.map((s, idx) => (
+                // eslint-disable-next-line jsx-a11y/anchor-is-valid -- TODO: enlazar a cada plataforma aliada cuando exista su URL
                 <a
                   key={`${s.id}-${idx}`}
                   href="#"

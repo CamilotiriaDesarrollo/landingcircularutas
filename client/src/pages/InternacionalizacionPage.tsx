@@ -138,6 +138,7 @@ const EventoCard = forwardRef<
   }, [selected, ref])
 
   return (
+    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- TODO: rediseñar la interacción de la card para que sea accesible por teclado (contiene enlaces anidados, no puede ser un button)
     <article
       ref={ref as React.RefObject<HTMLElement>}
       className={`int-card${selected ? ' int-card--selected' : ''}`}

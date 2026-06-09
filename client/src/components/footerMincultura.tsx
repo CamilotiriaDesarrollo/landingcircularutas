@@ -46,6 +46,7 @@ export default function FooterMincultura() {
           </div>
           <div className="footer-min__social">
             {socialLinks.map(s => (
+              // eslint-disable-next-line jsx-a11y/anchor-is-valid -- TODO: enlazar a las redes sociales reales del Ministerio
               <a key={s.id} href="#" aria-label={s.label} className="footer-min__social-link">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d={s.d} />
@@ -108,6 +109,7 @@ export default function FooterMincultura() {
         {/* ── Columna 4: Servicios y Acerca del sitio ────────── */}
         <div className="footer-min__col footer-min__col--services">
           <h4>Servicios a la Ciudadanía</h4>
+          {/* eslint-disable jsx-a11y/anchor-is-valid -- TODO: cablear enlaces institucionales (PQRSD, políticas, mapa del sitio, etc.) cuando existan las URLs reales */}
           <a href="#">PQRSD</a>
           <a href="#">Preguntas Frecuentes</a>
           <a href="#">Glosario</a>
@@ -119,6 +121,7 @@ export default function FooterMincultura() {
           <a href="#">Mapa del sitio</a>
           <a href="#">Términos y condiciones</a>
           <a href="#">Accesibilidad</a>
+          {/* eslint-enable jsx-a11y/anchor-is-valid */}
 
           <p className="footer-min__copyright">Copyright © 2026</p>
         </div>

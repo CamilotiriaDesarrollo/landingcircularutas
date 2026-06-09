@@ -82,6 +82,7 @@ export default function HeaderMincultura() {
           <div className="hdr-main__right">
             <div className="hdr-main__social">
               {socialLinks.map(s => (
+                // eslint-disable-next-line jsx-a11y/anchor-is-valid -- TODO: enlazar a las redes sociales reales del Ministerio
                 <a key={s.id} href="#" aria-label={s.label} className="hdr-main__social-link">
                   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d={s.d} />
@@ -89,6 +90,7 @@ export default function HeaderMincultura() {
                 </a>
               ))}
             </div>
+            {/* eslint-disable-next-line jsx-a11y/anchor-is-valid -- TODO: enlazar al mapa del sitio cuando exista la URL */}
             <a href="#" className="hdr-main__mapa">
               Mapa
               <br />
