@@ -106,7 +106,8 @@ export const eventosInternacionales: EventoInternacional[] = [
     organizador: 'Fundación Teatro a Mil y Ministerio de las Culturas de Chile',
     modalidad: 'Presencial',
     web: 'https://www.teatroamil.cl/static/2024/docs/BASES-DE-POSTULACION-2026.pdf',
-    inscripcion: 'https://docs.google.com/forms/d/e/1FAIpQLSfS5LdgrkzUul6NT0I3OaCEzMYXSOahBcqa6eqlmPztkxCiVA/viewform',
+    inscripcion:
+      'https://docs.google.com/forms/d/e/1FAIpQLSfS5LdgrkzUul6NT0I3OaCEzMYXSOahBcqa6eqlmPztkxCiVA/viewform',
     lat: -33.46,
     lng: -70.65,
   },
@@ -173,7 +174,7 @@ export const eventosInternacionales: EventoInternacional[] = [
     modalidad: 'Presencial',
     web: 'https://congreso2025.ricyt.org/',
     inscripcion: 'https://congreso2025.ricyt.org/index.php/llamado-a-ponencias/',
-    lat: -34.90,
+    lat: -34.9,
     lng: -56.19,
   },
   {
@@ -240,7 +241,7 @@ export const eventosInternacionales: EventoInternacional[] = [
     web: 'https://taiarts.com/grupo-de-investigacion/iv-congreso-aie/',
     inscripcion: 'https://taiarts.com/grupo-de-investigacion/iv-congreso-aie/',
     lat: 40.42,
-    lng: -3.70,
+    lng: -3.7,
   },
   {
     id: 'ei-011',
@@ -458,7 +459,8 @@ export const eventosInternacionales: EventoInternacional[] = [
     organizador: 'Centro de Investigación en Arte, Materia y Cultura — UNTREF',
     modalidad: 'Presencial',
     web: 'https://www.iaa.fadu.uba.ar/?p=18485',
-    inscripcion: 'https://www.iaa.fadu.uba.ar/wp-content/uploads/2025/03/Convocatoria_De_reinos_y_naturalezas.pdf',
+    inscripcion:
+      'https://www.iaa.fadu.uba.ar/wp-content/uploads/2025/03/Convocatoria_De_reinos_y_naturalezas.pdf',
     lat: -34.61,
     lng: -58.38,
   },
@@ -525,7 +527,7 @@ export const eventosInternacionales: EventoInternacional[] = [
     modalidad: 'Presencial',
     web: 'https://congresocosides.org/',
     inscripcion: 'https://congresocosides.org/',
-    lat: 40.40,
+    lat: 40.4,
     lng: -3.72,
   },
   {
@@ -548,7 +550,7 @@ export const eventosInternacionales: EventoInternacional[] = [
     web: 'https://assitej-international.org/2024/12/12/international-forum-of-researchers-and-critics-of-performing-arts-for-children-youth/',
     inscripcion: 'infoatina@gmail.com',
     lat: -27.37,
-    lng: -55.90,
+    lng: -55.9,
   },
   {
     id: 'ei-025',
@@ -568,7 +570,8 @@ export const eventosInternacionales: EventoInternacional[] = [
     organizador: 'UNAD',
     modalidad: 'Presencial',
     web: 'https://eventos.unad.edu.co/congreso-internacional-de-investigacion-en-ciencias-de-la-educacion',
-    inscripcion: 'https://docs.google.com/forms/d/e/1FAIpQLSfvGGKvhLZTaq2iVpKNuJ0GHncsV2_K2mI1UQJAPn19Qw8HBw/viewform',
+    inscripcion:
+      'https://docs.google.com/forms/d/e/1FAIpQLSfvGGKvhLZTaq2iVpKNuJ0GHncsV2_K2mI1UQJAPn19Qw8HBw/viewform',
     lat: 1.21,
     lng: -77.28,
   },
@@ -612,8 +615,9 @@ export const eventosInternacionales: EventoInternacional[] = [
     organizador: 'Ayuntamiento de Barcelona / UNESCO-MONDIACULT',
     modalidad: 'Presencial',
     web: 'https://agoracivica.cat',
-    inscripcion: 'https://culturayciudadania.cultura.gob.es/encuentro-cultura-ciudadania/2025-redirige/convocatoria-proyectos.html',
-    lat: 41.40,
+    inscripcion:
+      'https://culturayciudadania.cultura.gob.es/encuentro-cultura-ciudadania/2025-redirige/convocatoria-proyectos.html',
+    lat: 41.4,
     lng: 2.14,
   },
   {
@@ -636,7 +640,7 @@ export const eventosInternacionales: EventoInternacional[] = [
     web: 'https://caramiatheatre.org/2025-latinidades-festival/',
     inscripcion: 'https://docs.google.com/document/d/14TTwr7GKXAXkpItWc5yDiyd8kbs1mLKC/edit',
     lat: 32.78,
-    lng: -96.80,
+    lng: -96.8,
   },
   {
     id: 'ei-029',
@@ -679,7 +683,7 @@ export const eventosInternacionales: EventoInternacional[] = [
     modalidad: 'Presencial',
     web: 'https://www.itsliquid.com/itsliquidartspace-rome.html',
     inscripcion: 'https://www.itsliquid.com/call-romeartfair-15.html',
-    lat: 41.90,
+    lat: 41.9,
     lng: 12.49,
   },
   {
@@ -767,7 +771,7 @@ export const eventosInternacionales: EventoInternacional[] = [
     modalidad: 'Presencial',
     web: 'https://worldconedu.org/',
     inscripcion: 'https://worldconedu.org/paper-submission/',
-    lat: 52.20,
+    lat: 52.2,
     lng: 0.12,
   },
   {
@@ -790,7 +794,7 @@ export const eventosInternacionales: EventoInternacional[] = [
     web: 'https://tangoba.org/',
     inscripcion: 'https://tangoba.org/',
     lat: -34.62,
-    lng: -58.40,
+    lng: -58.4,
   },
   {
     id: 'ei-036',
@@ -832,7 +836,8 @@ export const eventosInternacionales: EventoInternacional[] = [
     organizador: 'Gobernación de Boyacá',
     modalidad: 'Presencial',
     web: 'https://www.boyaca.gov.co/secretariaculturapatrimonio/festival-internacional-de-la-cultura-campesina-2025/',
-    inscripcion: 'https://www.boyaca.gov.co/secretariaculturapatrimonio/festival-internacional-de-la-cultura-campesina-2025/',
+    inscripcion:
+      'https://www.boyaca.gov.co/secretariaculturapatrimonio/festival-internacional-de-la-cultura-campesina-2025/',
     lat: 5.45,
     lng: -73.36,
   },
@@ -854,7 +859,8 @@ export const eventosInternacionales: EventoInternacional[] = [
     organizador: 'Chapada dos Guimarães (MT)',
     modalidad: 'Presencial',
     web: 'https://www.festivaldeinvernochapada.com.br/',
-    inscripcion: 'https://docs.google.com/forms/d/e/1FAIpQLSdSaWrOqA6kbZ4f5Fs1qrA4s_-4cawDmLdtvSebXODZE8ha9Q/closedform',
+    inscripcion:
+      'https://docs.google.com/forms/d/e/1FAIpQLSdSaWrOqA6kbZ4f5Fs1qrA4s_-4cawDmLdtvSebXODZE8ha9Q/closedform',
     lat: -15.46,
     lng: -55.75,
   },
@@ -1009,7 +1015,7 @@ export const eventosInternacionales: EventoInternacional[] = [
     modalidad: 'Presencial',
     web: 'https://www.instagram.com/festivalamazonasdeopera/?hl=es',
     inscripcion: '',
-    lat: -3.10,
+    lat: -3.1,
     lng: -60.02,
   },
   {
@@ -1030,8 +1036,9 @@ export const eventosInternacionales: EventoInternacional[] = [
     organizador: 'PROMUSICAE y UFI',
     modalidad: 'Presencial',
     web: 'https://bime.org/bime-bogota-2025-enfrentando-los-desafios-de-la-industria-musical-en-iberoamerica/',
-    inscripcion: 'https://bime.org/bime-live-convocatoria-dirigida-a-artistas-de-colombia-para-actuar-en-bime-bogota-2025/',
-    lat: 4.70,
+    inscripcion:
+      'https://bime.org/bime-live-convocatoria-dirigida-a-artistas-de-colombia-para-actuar-en-bime-bogota-2025/',
+    lat: 4.7,
     lng: -74.06,
   },
   {
@@ -1076,7 +1083,7 @@ export const eventosInternacionales: EventoInternacional[] = [
     web: 'https://artphotobcn.com/convocatoria/visionados/',
     inscripcion: 'https://artphotobcn.com/convocatoria/visionados/',
     lat: 41.42,
-    lng: 2.20,
+    lng: 2.2,
   },
   {
     id: 'ei-049',
@@ -1141,7 +1148,7 @@ export const eventosInternacionales: EventoInternacional[] = [
     modalidad: 'Presencial',
     web: 'https://belfastinternationalartsfestival.com/',
     inscripcion: '',
-    lat: 54.60,
+    lat: 54.6,
     lng: -5.93,
   },
   {
@@ -1317,7 +1324,7 @@ export const eventosInternacionales: EventoInternacional[] = [
     modalidad: 'Presencial',
     web: 'https://www.swiff.org.au/',
     inscripcion: '',
-    lat: -33.90,
+    lat: -33.9,
     lng: 151.23,
   },
   {
@@ -1339,8 +1346,8 @@ export const eventosInternacionales: EventoInternacional[] = [
     modalidad: 'Presencial',
     web: 'https://www.instagram.com/p/DMsq4F7McsN/',
     inscripcion: '',
-    lat: 18.70,
-    lng: -99.80,
+    lat: 18.7,
+    lng: -99.8,
   },
   {
     id: 'ei-061',
@@ -1362,7 +1369,7 @@ export const eventosInternacionales: EventoInternacional[] = [
     web: 'http://www.thailandbiennale.org/',
     inscripcion: '',
     lat: 7.88,
-    lng: 98.40,
+    lng: 98.4,
   },
   {
     id: 'ei-062',
@@ -1498,9 +1505,28 @@ export const eventosInternacionales: EventoInternacional[] = [
   },
 ]
 
-export const REGIONES = ['Europa', 'América del Sur', 'América del Norte', 'América Central', 'Asia', 'África', 'Oceanía']
+export const REGIONES = [
+  'Europa',
+  'América del Sur',
+  'América del Norte',
+  'América Central',
+  'Asia',
+  'África',
+  'Oceanía',
+]
 
-export const TIPOS_EVENTO = ['Festival', 'Congreso', 'Conferencia', 'Feria', 'Encuentro', 'Foro', 'Mercado', 'Exposición', 'Concurso', 'Taller']
+export const TIPOS_EVENTO = [
+  'Festival',
+  'Congreso',
+  'Conferencia',
+  'Feria',
+  'Encuentro',
+  'Foro',
+  'Mercado',
+  'Exposición',
+  'Concurso',
+  'Taller',
+]
 
 export const SECTORES = [
   'Artes escénicas',
@@ -1522,35 +1548,35 @@ export const SECTORES = [
 export const MODALIDADES = ['Presencial', 'Virtual', 'Híbrido', 'Semipresencial']
 
 export const REGION_COLORS: Record<string, string> = {
-  'Europa': '#7C3AED',
+  Europa: '#7C3AED',
   'América del Sur': '#10B981',
   'América del Norte': '#F59E0B',
   'América Central': '#EF4444',
-  'Asia': '#0EA5E9',
-  'África': '#EC4899',
-  'Oceanía': '#06B6D4',
+  Asia: '#0EA5E9',
+  África: '#EC4899',
+  Oceanía: '#06B6D4',
 }
 
 export const COUNTRY_CENTERS: Record<string, [number, number]> = {
-  'Suecia': [59.33, 18.07],
+  Suecia: [59.33, 18.07],
   'Estados Unidos': [37.09, -95.71],
-  'España': [40.42, -3.70],
-  'Chile': [-33.46, -70.65],
-  'Cuba': [22.00, -79.97],
-  'Uruguay': [-32.52, -55.77],
-  'Japón': [36.20, 138.25],
-  'Colombia': [4.71, -74.07],
-  'Argentina': [-38.42, -63.62],
-  'México': [23.63, -102.55],
-  'Italia': [41.87, 12.57],
-  'Francia': [46.23, 2.21],
-  'Senegal': [14.50, -14.45],
+  España: [40.42, -3.7],
+  Chile: [-33.46, -70.65],
+  Cuba: [22.0, -79.97],
+  Uruguay: [-32.52, -55.77],
+  Japón: [36.2, 138.25],
+  Colombia: [4.71, -74.07],
+  Argentina: [-38.42, -63.62],
+  México: [23.63, -102.55],
+  Italia: [41.87, 12.57],
+  Francia: [46.23, 2.21],
+  Senegal: [14.5, -14.45],
   'Reino Unido': [55.38, -3.44],
-  'Brasil': [-14.24, -51.93],
-  'Austria': [47.52, 14.55],
-  'Australia': [-25.27, 133.78],
-  'Irlanda del Norte': [54.60, -5.93],
-  'Polonia': [51.92, 19.14],
-  'Suiza': [46.82, 8.23],
-  'Tailandia': [15.87, 100.99],
+  Brasil: [-14.24, -51.93],
+  Austria: [47.52, 14.55],
+  Australia: [-25.27, 133.78],
+  'Irlanda del Norte': [54.6, -5.93],
+  Polonia: [51.92, 19.14],
+  Suiza: [46.82, 8.23],
+  Tailandia: [15.87, 100.99],
 }

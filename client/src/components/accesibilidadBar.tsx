@@ -55,7 +55,7 @@ export default function AccesibilidadBar() {
         aria-label="Restablecer tamaño de texto"
       >
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 3C7 3 3 7 3 12s4 9 9 9 9-4 9-9-4-9-9-9zm1 14h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+          <path d="M12 3C7 3 3 7 3 12s4 9 9 9 9-4 9-9-4-9-9-9zm1 14h-2v-2h2v2zm0-4h-2V7h2v6z" />
         </svg>
       </button>
 
@@ -65,7 +65,7 @@ export default function AccesibilidadBar() {
         aria-label="Modo accesible para discapacidad visual"
       >
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 4.5C7 4.5 2.7 7.6 1 12c1.7 4.4 6 7.5 11 7.5s9.3-3.1 11-7.5C21.3 7.6 17 4.5 12 4.5zm0 12.5a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>
+          <path d="M12 4.5C7 4.5 2.7 7.6 1 12c1.7 4.4 6 7.5 11 7.5s9.3-3.1 11-7.5C21.3 7.6 17 4.5 12 4.5zm0 12.5a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />
         </svg>
       </button>
     </div>
