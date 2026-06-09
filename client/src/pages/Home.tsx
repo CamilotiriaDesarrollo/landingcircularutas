@@ -1,11 +1,14 @@
-import { useState } from 'react'
+import { useState, lazy, Suspense } from 'react'
 import HeaderMincultura from '@/components/headerMincultura'
 import TirillaF from '@/components/tirillaF'
 import FooterMincultura from '@/components/footerMincultura'
 import AccesibilidadBar from '@/components/accesibilidadBar'
 import HomeLanding from '@/pages/HomeLanding'
-import InternacionalizacionPage from '@/pages/InternacionalizacionPage'
 import { sistemasDemo } from '@/data/sistemasDemo'
+
+// La ventana internacional solo se carga cuando el usuario la abre:
+// difiere su código y el dataset de eventos del bundle inicial.
+const InternacionalizacionPage = lazy(() => import('@/pages/InternacionalizacionPage'))
 
 type Vista = 'landing' | 'internacional'
 
@@ -52,7 +55,15 @@ export default function Home() {
               </button>
               <span className="internacional-view__crumb">Ventana Internacional</span>
             </div>
-            <InternacionalizacionPage />
+            <Suspense
+              fallback={
+                <div style={{ padding: '80px 24px', textAlign: 'center', color: '#7a6faa' }}>
+                  Cargando ventana internacional…
+                </div>
+              }
+            >
+              <InternacionalizacionPage />
+            </Suspense>
           </div>
         )}
       </main>
