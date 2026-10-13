@@ -107,6 +107,9 @@
   width: 100%;
   height: 100%;
 }
+.int-leaflet .leaflet-tile-pane {
+  filter: grayscale(1) contrast(0.95) brightness(1.05);
+}
 
 /* Leaflet popup custom */
 .int-popup-wrap .leaflet-popup-content-wrapper {

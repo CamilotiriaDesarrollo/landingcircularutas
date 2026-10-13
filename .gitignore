@@ -32,3 +32,6 @@ desktop.ini
 .vscode/settings.json
 .idea/
 
+# Claude Code (estado local de la herramienta, no del proyecto)
+.claude/
+

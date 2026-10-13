@@ -37,6 +37,13 @@ body {
   overflow-x: hidden;
 }
 
+/* ─── Banners institucionales (copia literal de producción) ─── */
+.cc-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 /* ─── Layout ──────────────────────────────────────────────── */
 .page-layout {
   min-height: 100vh;

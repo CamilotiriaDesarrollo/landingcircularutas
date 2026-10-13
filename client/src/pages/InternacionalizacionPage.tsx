@@ -328,9 +328,16 @@ export default function InternacionalizacionPage() {
           zoomControl={true}
           minZoom={2}
         >
+          {/* Esri Light Gray (base + etiquetas aparte): sin límites marítimos
+              confusos en el mar, igual que en el mapa de Circulación Cultural. */}
           <TileLayer
-            url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+            url="https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+            attribution="Tiles &copy; Esri"
+            maxNativeZoom={16}
+          />
+          <TileLayer
+            url="https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}"
+            maxNativeZoom={16}
           />
           <DisableScrollZoom />
           <MapViewController region={expandedRegion} pais={filtroPais} evento={selectedEvento} />

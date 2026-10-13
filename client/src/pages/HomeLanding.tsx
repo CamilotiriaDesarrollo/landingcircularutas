@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import MapaCirculacion from '@/pages/MapaCirculacion'
 import Ecosistema from '@/components/ecosistema'
+import bannerPrincipal from '@/assets/images/circulaturas/principal_circulaturas.png'
+import bannerSistemaNacional from '@/assets/images/circulaturas/sistema_nacional_circulaturas.png'
+import bannerTransito from '@/assets/images/circulaturas/transito_circulacion.png'
 
 const MARCO_ITEMS = [
   {
@@ -102,6 +105,11 @@ export default function HomeLanding({ onOpenInternacional }: Props) {
   return (
     <div className="home-landing">
       {/* ══ PRESENTACIÓN ═══════════════════════════════════════════ */}
+      <img
+        src={bannerPrincipal}
+        alt="Circulaturas — Sistema Nacional de Circulación de las Culturas, las Artes y los Saberes (SNC)"
+        className="cc-banner"
+      />
       <section className="home-pres" id="inicio">
         <span className="home-watermark home-pres__watermark" aria-hidden="true">
           CIRCULATURAS
@@ -216,6 +224,11 @@ export default function HomeLanding({ onOpenInternacional }: Props) {
       </section>
 
       {/* ══ MAPA INTERACTIVO ═══════════════════════════════════════ */}
+      <img
+        src={bannerSistemaNacional}
+        alt="Sistema Nacional de Circulación de las Culturas, las Artes y los Saberes"
+        className="cc-banner"
+      />
       <section className="lp-mapa" id="mapa" aria-label="Mapa interactivo de circulación">
         <MapaCirculacion />
       </section>
@@ -224,6 +237,11 @@ export default function HomeLanding({ onOpenInternacional }: Props) {
       <Ecosistema />
 
       {/* ══ MARCO NORMATIVO ════════════════════════════════════════ */}
+      <img
+        src={bannerTransito}
+        alt="Tránsito de la Circulación de las Culturas, las Artes y los Saberes"
+        className="cc-banner"
+      />
       <section className="home-marco" id="marco">
         <span className="home-watermark home-marco__watermark" aria-hidden="true">
           NORMATIVO

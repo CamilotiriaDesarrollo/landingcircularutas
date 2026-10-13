@@ -20,5 +20,5 @@ app.get('/api/health', (_req, res) => {
 })
 
 app.listen(PORT, () => {
-  console.log(`Servidor ISI corriendo en http://localhost:${PORT}`)
+  console.log(`Servidor Circulaturas corriendo en http://localhost:${PORT}`)
 })
