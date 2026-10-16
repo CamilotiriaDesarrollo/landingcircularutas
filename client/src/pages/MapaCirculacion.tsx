@@ -281,12 +281,21 @@ const CIRCUITO_PROPUESTO_COLOR = CIRCUITO_CONFIG['Circuito Libro'].color
 
 // Nodo principal: punto con anillo alrededor (como un "centro" en el mapa).
 // Paradas: insignia circular con un libro adentro (circuitos de lectura/libro).
-// El nodo principal lleva un tono de azul más oscuro y propio -- con tantas
-// cosas ancladas en ese mismo punto (ícono, su propia tarjeta, a veces su
-// biblioteca), necesita distinguirse a simple vista del resto.
-const NODO_PRINCIPAL_COLOR = '#0369A1'
-function construirIconoNodo(principal: boolean): L.DivIcon {
-  const color = principal ? NODO_PRINCIPAL_COLOR : CIRCUITO_PROPUESTO_COLOR
+// El nodo principal lleva un tono más oscuro del mismo color de la familia --
+// con tantas cosas ancladas en ese mismo punto (ícono, su propia tarjeta, a
+// veces su biblioteca), necesita distinguirse a simple vista del resto, pero
+// sigue siendo reconocible como de la paleta de su tipo de circuito, no un
+// azul fijo ajeno a Patrimonio/Sonoro/Escénico/Mercados/BICN.
+function oscurecer(hex: string, cantidad: number): string {
+  const n = parseInt(hex.slice(1), 16)
+  const canal = (despl: number) =>
+    Math.round(((n >> despl) & 255) * (1 - cantidad))
+      .toString(16)
+      .padStart(2, '0')
+  return `#${canal(16)}${canal(8)}${canal(0)}`
+}
+function construirIconoNodo(principal: boolean, colorBase: string): L.DivIcon {
+  const color = principal ? oscurecer(colorBase, 0.32) : colorBase
   const html = principal
     ? `<svg viewBox="0 0 24 24" width="42" height="42" xmlns="http://www.w3.org/2000/svg">
         <circle cx="12" cy="12" r="9.5" fill="none" stroke="${color}" stroke-width="2.5"/>
@@ -308,8 +317,18 @@ function construirIconoNodo(principal: boolean): L.DivIcon {
     tooltipAnchor: [0, -size / 2],
   })
 }
-const ICONO_NODO_PRINCIPAL = construirIconoNodo(true)
-const ICONO_NODO_SECUNDARIO = construirIconoNodo(false)
+// Un par de íconos (principal/secundario) por cada familia de circuito, para no
+// reconstruir el SVG en cada render -- mismo criterio que CIRCUITO_PATH_OPTIONS.
+const ICONOS_NODO_POR_TIPO: Record<string, { principal: L.DivIcon; secundario: L.DivIcon }> =
+  Object.fromEntries(
+    Object.entries(CIRCUITO_CONFIG).map(([key, cfg]) => [
+      key,
+      {
+        principal: construirIconoNodo(true, cfg.color),
+        secundario: construirIconoNodo(false, cfg.color),
+      },
+    ])
+  )
 
 // Los datos vienen en MAYÚSCULAS ("BIBLIOTECA PÚBLICA MUNICIPAL DE SAN PELAYO"):
 // pasa a "Título" como se escribe un nombre propio en español -- conectores
@@ -1229,6 +1248,11 @@ const CircuitoPropuestoLayer = memo(function CircuitoPropuestoLayer({
   puntosFondo: [number, number][]
 }) {
   const map = useMap()
+  // Color de la familia de este circuito (Patrimonio/Libro/Sonoro/Escénico/
+  // Mercados/BICN): tiñe el polígono de municipio, la ruta y el nodo -- nada
+  // de esto debe quedar en un azul fijo ajeno al tipo de circuito activo.
+  const colorFamilia = CIRCUITO_CONFIG[circuito.tipoCircuito]?.color ?? CIRCUITO_PROPUESTO_COLOR
+  const iconosNodo = ICONOS_NODO_POR_TIPO[circuito.tipoCircuito] ?? ICONOS_NODO_POR_TIPO['Circuito Libro']
   // Zoom actual -- decide si ya toca mostrar las tarjetas de biblioteca
   // (ver ZOOM_TARJETAS_BIBLIOTECA).
   const [zoom, setZoom] = useState(() => map.getZoom())
@@ -1390,12 +1414,12 @@ const CircuitoPropuestoLayer = memo(function CircuitoPropuestoLayer({
           {...({ renderer: svgRenderer } as Record<string, unknown>)}
           data={featuresFiltradas as FeatureCollection}
           style={{
-            color: CIRCUITO_PROPUESTO_COLOR,
+            color: colorFamilia,
             weight: 2,
             opacity: 0.6,
             lineCap: 'round',
             lineJoin: 'round',
-            fillColor: CIRCUITO_PROPUESTO_COLOR,
+            fillColor: colorFamilia,
             fillOpacity: 0.07,
           }}
           onEachFeature={(feature, layer) => {
@@ -1420,16 +1444,15 @@ const CircuitoPropuestoLayer = memo(function CircuitoPropuestoLayer({
           }}
         />
       )}
-      {/* Ruta real del circuito (OSRM) -- mismo color que el nodo principal
-          (NODO_PRINCIPAL_COLOR), fina y punteada, de un solo tono: es la
-          línea de fondo, no el protagonista. El tramo elegido (abajo) es
-          el que se nota. */}
+      {/* Ruta real del circuito (OSRM) -- color de la familia activa, fina y
+          punteada, de un solo tono: es la línea de fondo, no el protagonista.
+          El tramo elegido (abajo) es el que se nota. */}
       {mostrarRuta && rutaReal && rutaReal.puntos.length > 1 && (
         <Polyline
           ref={rutaRef}
           positions={rutaReal.puntos}
           pathOptions={{
-            color: NODO_PRINCIPAL_COLOR,
+            color: colorFamilia,
             weight: 2.6,
             opacity: 0.95,
             dashArray: '8 6',
@@ -1464,7 +1487,7 @@ const CircuitoPropuestoLayer = memo(function CircuitoPropuestoLayer({
             key={`nodo-${m.divipola}`}
             position={[m.lat, m.lng]}
             title={`Acercar a ${m.nombre}`}
-            icon={esPrincipal ? ICONO_NODO_PRINCIPAL : ICONO_NODO_SECUNDARIO}
+            icon={esPrincipal ? iconosNodo.principal : iconosNodo.secundario}
             eventHandlers={{
               click: () => {
                 // Un segundo click sobre el MISMO nodo ya acercado vuelve a sacar la
@@ -2041,20 +2064,25 @@ function iconoEtiquetaRuta(lineas: string[], lado: LadoEtiquetaRuta, aire: numbe
 }
 
 // Departamentos de la región elegida: sombreado suave y contorno, como los municipios
-// de un circuito abierto.
-const ESTILO_REGION_MARCADA: L.PathOptions = {
-  color: CIRCUITO_PROPUESTO_COLOR,
-  weight: 2,
-  opacity: 0.7,
-  lineJoin: 'round',
-  fillColor: CIRCUITO_PROPUESTO_COLOR,
-  fillOpacity: 0.1,
+// de un circuito abierto. Todos los circuitos de una región comparten el tipo activo
+// (circuitosPropuestosFiltrados ya filtra por tipoCircuitoActivo antes de agrupar por
+// región), así que un solo color de familia alcanza para toda la capa.
+function estiloRegionMarcada(color: string): L.PathOptions {
+  return {
+    color,
+    weight: 2,
+    opacity: 0.7,
+    lineJoin: 'round',
+    fillColor: color,
+    fillOpacity: 0.1,
+  }
 }
 
 const RegionLayer = memo(function RegionLayer({
   circuitos,
   rutas,
   departamentos,
+  color,
   onElegirCircuito,
 }: {
   circuitos: CircuitoPropuesto[]
@@ -2062,6 +2090,9 @@ const RegionLayer = memo(function RegionLayer({
   rutas: Map<string, RutaLinea>
   // Departamentos de la región (polígonos), o null si aún no cargan
   departamentos: FeatureCollection | null
+  // Color de la familia de circuito activa (Patrimonio/Libro/Sonoro/...): tiñe
+  // el sombreado de departamentos y las rutas de esta vista.
+  color: string
   onElegirCircuito: (c: CircuitoPropuesto) => void
 }) {
   const map = useMap()
@@ -2111,10 +2142,11 @@ const RegionLayer = memo(function RegionLayer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [map, conRuta, vista])
 
+  const estiloDept = useMemo(() => estiloRegionMarcada(color), [color])
   return (
     <>
       {departamentos && departamentos.features.length > 0 && (
-        <GeoJSON data={departamentos} interactive={false} style={ESTILO_REGION_MARCADA} />
+        <GeoJSON data={departamentos} interactive={false} style={estiloDept} />
       )}
       {conRuta.map(({ circuito, ruta, totales }) => (
         <Fragment key={circuito.id}>
@@ -2122,7 +2154,7 @@ const RegionLayer = memo(function RegionLayer({
           <Polyline
             positions={ruta.puntos}
             pathOptions={{
-              color: NODO_PRINCIPAL_COLOR,
+              color,
               weight: resaltado === circuito.id ? 4 : 2.6,
               opacity: resaltado === circuito.id ? 1 : 0.85,
               dashArray: '8 6',
@@ -2134,7 +2166,7 @@ const RegionLayer = memo(function RegionLayer({
           {/* Zona sensible, invisible y más ancha: una línea de 2-3 px es difícil de tocar. */}
           <Polyline
             positions={ruta.puntos}
-            pathOptions={{ color: NODO_PRINCIPAL_COLOR, weight: 16, opacity: 0 }}
+            pathOptions={{ color, weight: 16, opacity: 0 }}
             eventHandlers={{
               mouseover: () => setResaltado(circuito.id),
               mouseout: () => setResaltado(null),
@@ -2906,6 +2938,7 @@ export default function MapaCirculacion() {
                     circuitos={circuitosRegion}
                     rutas={rutasDeRegion}
                     departamentos={departamentosRegion}
+                    color={temaCircuitoActivo?.color ?? CIRCUITO_PROPUESTO_COLOR}
                     onElegirCircuito={elegirCircuito}
                   />
                 )}

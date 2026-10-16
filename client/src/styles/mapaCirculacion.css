@@ -480,15 +480,19 @@
   color: #fff;
   letter-spacing: -0.3px;
 }
-/* Pestañas de tipo de circuito (Patrimonio/Libro/Sonoro) -- cada una lleva
-   su propio color via --tipo-color inline, no el tema del circuito activo:
-   las tres conviven a la vez como opciones. */
+/* Pestañas de tipo de circuito (Patrimonio/Libro/Sonoro/Escénico/Mercados/
+   BICN...) -- cada una lleva su propio color via --tipo-color inline, no el
+   tema del circuito activo: todas conviven a la vez como opciones. Con 6
+   familias (y alguna más que se sume después) ya no caben en una sola fila:
+   envuelven en varias en vez de desbordar o recortarse. */
 .mcirc__tipo-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 5px;
 }
 .mcirc__tipo-tab {
-  flex: 1;
+  flex: 1 1 calc(33.333% - 4px);
+  min-width: 72px;
   font-family: inherit;
   font-size: 10px;
   font-weight: 700;
@@ -925,11 +929,11 @@
 }
 
 /* Etiqueta del nodo principal: pegada al marcador (no alejada con colita
-   como las bibliotecas), chiquita, en negativo -- fondo del mismo azul del
-   ícono, texto blanco -- a diferencia del resto de tarjetas, que son
-   blancas. Sin ícono, solo texto. */
+   como las bibliotecas), chiquita, en negativo -- fondo del color de la
+   familia activa (--circuito-color, puesto en .mcirc__body), texto blanco --
+   a diferencia del resto de tarjetas, que son blancas. Sin ícono, solo texto. */
 .mcirc__etiqueta-nodo {
-  background: #0369a1;
+  background: var(--circuito-color, #0369a1);
   color: #fff;
   border: none;
   border-radius: 4px;
@@ -939,25 +943,25 @@
   line-height: 1.3;
   text-align: center;
   font-family: 'Segoe UI', system-ui, sans-serif;
-  box-shadow: 0 2px 5px rgba(3, 105, 161, 0.35);
+  box-shadow: 0 2px 5px color-mix(in srgb, var(--circuito-color, #0369a1) 35%, transparent);
 }
 /* La flechita sigue al lado donde queda la etiqueta (ver
    elegirDireccionEtiquetaNodo): arriba por defecto, o abajo/derecha/izquierda
    cuando arriba taparía otro marcador del circuito. */
 .mcirc__etiqueta-nodo::before {
-  border-top-color: #0369a1;
+  border-top-color: var(--circuito-color, #0369a1);
 }
 .mcirc__etiqueta-nodo.leaflet-tooltip-bottom::before {
   border-top-color: transparent;
-  border-bottom-color: #0369a1;
+  border-bottom-color: var(--circuito-color, #0369a1);
 }
 .mcirc__etiqueta-nodo.leaflet-tooltip-left::before {
   border-top-color: transparent;
-  border-left-color: #0369a1;
+  border-left-color: var(--circuito-color, #0369a1);
 }
 .mcirc__etiqueta-nodo.leaflet-tooltip-right::before {
   border-top-color: transparent;
-  border-right-color: #0369a1;
+  border-right-color: var(--circuito-color, #0369a1);
 }
 .mcirc__etiqueta-nodo-eyebrow {
   display: block;
