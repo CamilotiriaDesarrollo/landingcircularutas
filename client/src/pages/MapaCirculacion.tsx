@@ -1729,6 +1729,107 @@ function FichaDesplegable({
   )
 }
 
+const IconFlechaChica = ({ hacia }: { hacia: 'izq' | 'der' }) => (
+  <svg
+    viewBox="0 0 24 24"
+    width="13"
+    height="13"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="3"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <polyline points={hacia === 'izq' ? '15 18 9 12 15 6' : '9 18 15 12 9 6'} />
+  </svg>
+)
+
+// Carrusel de una sola fila para las pestañas de "tipo de circuito": con 6
+// familias (y alguna más que se sume después) no caben todas a la vez en el
+// panel angosto -- en vez de apilarlas en varias filas (ocupa espacio
+// vertical) o recortarlas, se desplazan en horizontal. Los botones </> avanzan
+// por bloques; también se puede arrastrar/hacer scroll directamente.
+function TipoTabsCarrusel({
+  activo,
+  onElegir,
+}: {
+  activo: string | null
+  onElegir: (key: string) => void
+}) {
+  const scrollRef = useRef<HTMLDivElement>(null)
+  const [puedeIzq, setPuedeIzq] = useState(false)
+  const [puedeDer, setPuedeDer] = useState(false)
+
+  const actualizarLimites = useCallback(() => {
+    const el = scrollRef.current
+    if (!el) return
+    setPuedeIzq(el.scrollLeft > 2)
+    setPuedeDer(el.scrollLeft + el.clientWidth < el.scrollWidth - 2)
+  }, [])
+
+  useEffect(() => {
+    const el = scrollRef.current
+    if (!el) return
+    actualizarLimites()
+    el.addEventListener('scroll', actualizarLimites, { passive: true })
+    const ro = new ResizeObserver(actualizarLimites)
+    ro.observe(el)
+    return () => {
+      el.removeEventListener('scroll', actualizarLimites)
+      ro.disconnect()
+    }
+  }, [actualizarLimites])
+
+  const desplazar = (signo: 1 | -1) => {
+    scrollRef.current?.scrollBy({ left: signo * scrollRef.current.clientWidth * 0.7, behavior: 'smooth' })
+  }
+
+  return (
+    <div className="mcirc__tipo-carrusel">
+      <button
+        type="button"
+        className="mcirc__tipo-nav mcirc__tipo-nav--prev"
+        onClick={() => desplazar(-1)}
+        disabled={!puedeIzq}
+        aria-label="Tipos de circuito anteriores"
+        tabIndex={puedeIzq ? 0 : -1}
+      >
+        <IconFlechaChica hacia="izq" />
+      </button>
+      <div
+        className="mcirc__tipo-tabs"
+        role="group"
+        aria-label="Tipo de circuito"
+        ref={scrollRef}
+      >
+        {Object.entries(CIRCUITO_CONFIG).map(([key, cfg]) => (
+          <button
+            key={key}
+            type="button"
+            aria-pressed={activo === key}
+            className={`mcirc__tipo-tab${activo === key ? ' mcirc__tipo-tab--active' : ''}`}
+            style={{ '--tipo-color': cfg.color } as React.CSSProperties}
+            onClick={() => onElegir(key)}
+          >
+            {cfg.label}
+          </button>
+        ))}
+      </div>
+      <button
+        type="button"
+        className="mcirc__tipo-nav mcirc__tipo-nav--next"
+        onClick={() => desplazar(1)}
+        disabled={!puedeDer}
+        aria-label="Más tipos de circuito"
+        tabIndex={puedeDer ? 0 : -1}
+      >
+        <IconFlechaChica hacia="der" />
+      </button>
+    </div>
+  )
+}
+
 function MapController({ dept }: { dept: string }) {
   const map = useMap()
 
@@ -2749,20 +2850,10 @@ export default function MapaCirculacion() {
           {mostrarCircuitos && (
             <div className="mcirc__card mcirc__card--white mcirc__circuitos-propuestos">
               <span className="mcirc__sec-label">TIPO DE CIRCUITO</span>
-              <div className="mcirc__tipo-tabs" role="group" aria-label="Tipo de circuito">
-                {Object.entries(CIRCUITO_CONFIG).map(([key, cfg]) => (
-                  <button
-                    key={key}
-                    type="button"
-                    aria-pressed={tipoCircuitoActivo === key}
-                    className={`mcirc__tipo-tab${tipoCircuitoActivo === key ? ' mcirc__tipo-tab--active' : ''}`}
-                    style={{ '--tipo-color': cfg.color } as React.CSSProperties}
-                    onClick={() => setTipoCircuitoActivo(t => (t === key ? null : key))}
-                  >
-                    {cfg.label}
-                  </button>
-                ))}
-              </div>
+              <TipoTabsCarrusel
+                activo={tipoCircuitoActivo}
+                onElegir={key => setTipoCircuitoActivo(t => (t === key ? null : key))}
+              />
               <span className="mcirc__sec-label" style={{ marginTop: '10px' }}>
                 CIRCUITOS PROPUESTOS
               </span>

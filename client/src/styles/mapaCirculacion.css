@@ -483,16 +483,55 @@
 /* Pestañas de tipo de circuito (Patrimonio/Libro/Sonoro/Escénico/Mercados/
    BICN...) -- cada una lleva su propio color via --tipo-color inline, no el
    tema del circuito activo: todas conviven a la vez como opciones. Con 6
-   familias (y alguna más que se sume después) ya no caben en una sola fila:
-   envuelven en varias en vez de desbordar o recortarse. */
+   familias (y alguna más que se sume después) no caben a la vez en el panel
+   angosto: en vez de apilarlas en varias filas, es un carrusel de una sola
+   fila que se desplaza en horizontal (botones </> y arrastre/scroll táctil).
+*/
+.mcirc__tipo-carrusel {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.mcirc__tipo-nav {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #f1edf9;
+  color: #512da8;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    opacity 0.15s;
+}
+.mcirc__tipo-nav:hover:not(:disabled) {
+  background: #e4dbf5;
+}
+.mcirc__tipo-nav:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
 .mcirc__tipo-tabs {
   display: flex;
-  flex-wrap: wrap;
   gap: 5px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.mcirc__tipo-tabs::-webkit-scrollbar {
+  display: none;
 }
 .mcirc__tipo-tab {
-  flex: 1 1 calc(33.333% - 4px);
-  min-width: 72px;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  white-space: nowrap;
   font-family: inherit;
   font-size: 10px;
   font-weight: 700;
@@ -502,7 +541,7 @@
   background: #fff;
   border: 1.5px solid var(--tipo-color, #512da8);
   border-radius: 7px;
-  padding: 7px 6px;
+  padding: 7px 10px;
   cursor: pointer;
   transition:
     background 0.15s,
