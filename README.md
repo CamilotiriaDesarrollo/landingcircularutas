@@ -28,7 +28,7 @@ Portal de entrada (landing) a los sistemas de información del **Ministerio de l
 
 - **TirillaF** — barra institucional de logos con efecto *dock magnético* (escalado por proximidad del cursor, estilo macOS) y *carrusel infinito* animado por `requestAnimationFrame`, sin librerías de animación externas. Variantes clara/oscura y responsive de 320 px a 4K.
 - **Landing principal** (`HomeLanding`) — hero institucional, accesos a los sistemas y secciones de contenido.
-- **Mapa de circulación** (`MapaCirculacion`) — mapa interactivo de Colombia con **Leaflet / react-leaflet** y capas GeoJSON por departamento.
+- **Mapa de circulación** (`MapaCirculacion`) — mapa interactivo de Colombia con **Leaflet / react-leaflet** y capas GeoJSON por departamento; 88 circuitos repartidos en 6 familias (Libro, Sonoro, Patrimonio, Escénico, Nodos Mercados, Nodos BICN), cada una con su color y su pestaña de "tipo de circuito".
 - **Ecosistema de circulación** — carrusel paginado de iniciativas/nodos culturales.
 - **Ventana internacional** (`InternacionalizacionPage`) — sección de eventos internacionales **cargada bajo demanda** (`React.lazy` + `Suspense`) para aligerar el bundle inicial.
 - **Accesibilidad** — barra de accesibilidad flotante y semántica orientada a grado AA (NTC 5854).
@@ -90,7 +90,7 @@ cp .env.example .env        # En Windows PowerShell: Copy-Item .env.example .env
 npm run dev
 ```
 
-El cliente proxea automáticamente las llamadas a `/api` hacia `http://localhost:3000` (configurado en `client/vite.config.ts`), por lo que no hay que tocar URLs en el frontend.
+El cliente proxea automáticamente las llamadas a `/api` hacia `http://localhost:3000` (configurado en `client/vite.config.ts`), por lo que no hay que tocar URLs en el frontend. Si el puerto 3000 está ocupado, levanta el backend en otro (variable `PORT` de `server/.env`) y apunta el proxy creando `client/.env.local` con `API_PROXY_TARGET=http://localhost:4001` (ese archivo está ignorado por Git).
 
 ---
 
@@ -134,6 +134,7 @@ landingcircularutas/
 │   ├── vite.config.ts               # Proxy /api → :3000, alias @ → src, chunks react/leaflet
 │   ├── tsconfig.json
 │   ├── eslint.config.js             # ESLint 9 flat config (jsx-a11y, react-hooks)
+│   ├── public/data/                 # GeoJSON del mapa: circuitos.geojson (espacios), rutas_lineas.geojson, municipios_circuitos.geojson (polígonos DANE)
 │   └── src/
 │       ├── assets/
 │       │   ├── images/              # bailarines.jpg (fondo)
@@ -149,6 +150,7 @@ landingcircularutas/
 │       │   ├── sistemasDemo.ts      # Sistemas + logos SVG inline
 │       │   ├── eventosInternacionales.ts
 │       │   ├── iniciativas.ts
+│       │   ├── circuitosPropuestos.ts  # Circuitos del mapa (88, en 6 familias): municipio → espacio cultural real
 │       │   └── nodosCulturales.ts
 │       ├── pages/
 │       │   ├── Home.tsx             # Compone la landing y conmuta vistas
@@ -194,6 +196,8 @@ landingcircularutas/
 - **Logos SVG inline.** Los logos se importan como texto crudo (`?raw`) y se inyectan en el DOM, heredando color vía `currentColor`. Ver `data/sistemasDemo.ts`.
 - **Estilos.** `index.css` solo orquesta, vía `@import`, los parciales de `src/styles/` divididos por sección; el CSS compilado es equivalente al monolito previo.
 - **Code-splitting.** En `vite.config.ts`, `manualChunks` separa `react`/`react-router` y `leaflet`/`react-leaflet` en chunks propios para mejorar el cacheo.
+- **Circuitos del mapa.** `data/circuitosPropuestos.ts` define cada circuito (recorrido, nodo principal y sus municipios) — 88 circuitos en 6 familias: Circuito Libro (40), Circuito Sonoro (13), Circuito Patrimonio (9), Circuito Escénico (9), Nodos Mercados populares (7) y Nodos BICN (10). Cada familia es una entrada de `CIRCUITO_CONFIG` en `MapaCirculacion.tsx` (color, etiqueta de la pestaña «tipo de circuito»); sumar una familia nueva no pide más cambio de código que esa entrada, siempre que sus circuitos sigan el mismo modelo Región → Subregión → Circuito → Nodo → Recorrido. Cada municipio se ancla a **un** espacio cultural real de `public/data/circuitos.geojson` mediante `espacioId` (biblioteca, casa de la cultura, teatro...), y de ese mismo espacio salen el marcador, la parada de la ruta, la tarjeta y la lista «Puntos del circuito»: primero se busca un espacio del tipo propio de la familia en ese municipio; si no hay, el mejor espacio real de cualquier tipo que exista en ese mismo municipio; nunca se usa un espacio de otro municipio. Para los municipios sin ningún espacio cultural en el dataset (8 casos: Barranquilla, Bucaramanga, Medellín, Plato, Chiquinquirá, Orocué, Cravo Norte, Fonseca), el ancla es un punto sintético en el centroide real de su polígono municipal del DANE, con `circuito: 'Centroide municipal'` y una `fuente` que lo deja explícito — nunca se inventa un edificio. Las rutas (`rutas_lineas.geojson`) usan geometría de carretera calculada con OSRM sobre OpenStreetMap, enlazadas por el texto del recorrido (donde no hay vía real, la geometría es una línea recta entre paradas, sin distancia/tiempo inventados — `geometria_fuente: 'recta (sin ruta vial)'`); los polígonos de municipio (`municipios_circuitos.geojson`, 171 en total) son del DANE (MGN 2021). Un circuito puede tener de 1 a 4 paradas (los de un solo nodo, como Vaupés o Medellín-Escénico, no tienen ruta que dibujar). En desarrollo, `verificarAnclas()` avisa por consola si algún `espacioId` dejó de coincidir con su espacio (p. ej. al regenerar `circuitos.geojson`).
+- **Selección de región y de tipo.** En «Circuitos propuestos» cada región se elige tocando su cabecera: el mapa se acerca a ella, marca sus departamentos y muestra **solo** las rutas de sus circuitos, cada una con el nombre del circuito (al tocar una ruta o su nombre se abre ese circuito); sin región elegida se ve el mapa completo. Las pestañas «Tipo de circuito» (una por familia de `CIRCUITO_CONFIG`) filtran además por familia. Para sumar una región nueva, además de sus circuitos en `circuitosPropuestos.ts`, agrega sus departamentos (`DEPARTAMENTOS_REGION`, códigos DANE de 2 dígitos) y, si quieres un encuadre propio, `LIMITES_REGION` (si no, el mapa se ajusta solo a los municipios de sus circuitos). Una misma región de la app puede listar más de un departamento ya usado por otra región (p. ej. Casanare aparece en Orinoquia y en Llanos) cuando el Word clasifica esa misma geografía en familias de circuito distintas — es intencional, está comentado en el código donde ocurre.
 
 ---
 
@@ -260,3 +264,4 @@ Para infraestructura propia del Ministerio (IIS / Nginx / Apache), basta servir 
 
 - [Documentación técnica del componente TirillaF](client/src/components/TIRILLA_F_README.md)
 - [Contexto institucional y lineamientos del Ministerio](docs/CONTEXTO-INSTITUCIONAL.md)
+- `CIRCUITOS OCT. 8.docx` (raíz del repo) — el documento fuente de los circuitos, con comentarios de Word anotando qué se construyó en el mapa por sección, los casos límite verificados (nombres oficiales, departamentos, tramos sin vía) y por qué algunas secciones (Circuito Museológico, Nodos arqueológicos, Festivales) no se convirtieron en circuitos del mapa.

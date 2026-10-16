@@ -1,8 +1,14 @@
-/* ── Una sola pantalla en desktop: el módulo del mapa = 100vh ───── */
-@media (min-width: 1024px) {
+/* ── Una sola pantalla en desktop: el módulo del mapa = 100svh ────
+   Los paneles laterales administran su propio scroll; el mapa nunca alarga
+   la sección más allá del viewport. ─────────────────────────────── */
+@media (min-width: 1180px) {
   .mcirc {
+    display: flex;
+    flex-direction: column;
     height: 100vh;
+    height: 100svh;
     max-height: 100vh;
+    max-height: 100svh;
     overflow: hidden;
   }
   .mcirc__body {
@@ -32,8 +38,8 @@
   .mcirc__main {
     min-height: 0;
   }
-  .mcirc__main-header {
-    padding: 12px 24px 10px;
+  .mcirc__map-card {
+    min-height: 0;
   }
   .mcirc__leaflet {
     flex: 1 1 0;
@@ -47,11 +53,15 @@
   }
 }
 
-/* -- Tabs de categoria ------------------------------------------- */
-/* Título grande encima de los indicadores */
+.mcirc {
+  background: #f5f3fc;
+}
+
+/* Título grande, solo eso -- la vista (mapa/gráfico/tabla) vive en la fila
+   de abajo (.mcirc__tabs--vista), no aquí. */
 .mcirc__header-top {
   background: #f5f3fc;
-  padding: 20px 32px 0;
+  padding: 20px 32px;
   text-align: center;
 }
 .mcirc__main-title {
@@ -60,26 +70,6 @@
   color: #16103a;
   letter-spacing: -0.5px;
   line-height: 1;
-}
-
-.mcirc__circuitos-toggle {
-  margin: 10px 4px 0;
-  background: #fff;
-  border: 1px solid #ddd8f4;
-  border-radius: 99px;
-  color: #512da8;
-  font-size: 12px;
-  font-weight: 700;
-  padding: 6px 16px;
-  cursor: pointer;
-}
-.mcirc__circuitos-toggle:hover {
-  background: #f0edf8;
-}
-.mcirc__circuitos-toggle--active {
-  background: #512da8;
-  border-color: #512da8;
-  color: #fff;
 }
 
 .mcirc__tabs {
@@ -91,71 +81,11 @@
   scrollbar-width: none;
   flex-shrink: 0;
   padding: 12px 32px 14px;
-  gap: 0;
+  gap: 8px;
   border-bottom: 1px solid #e8e4f4;
 }
 .mcirc__tabs::-webkit-scrollbar {
   display: none;
-}
-
-/* Indicadores: solo número + etiqueta, sin caja */
-.mcirc__tab {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 6px 20px;
-  border: none;
-  border-right: 1px solid #e0d8f4;
-  background: none;
-  cursor: pointer;
-  font-family: inherit;
-  flex-shrink: 0;
-  gap: 3px;
-  transition: color 0.15s;
-}
-.mcirc__tab:first-child {
-  padding-left: 0;
-}
-.mcirc__tab:last-of-type {
-  border-right: none;
-}
-.mcirc__tab:hover .mcirc__tab-count {
-  color: #7c3aed;
-}
-.mcirc__tab-count {
-  font-size: 28px;
-  font-weight: 900;
-  color: #b0a8cc;
-  line-height: 1;
-  transition: color 0.15s;
-}
-.mcirc__tab--active .mcirc__tab-count {
-  color: #16103a;
-}
-.mcirc__tab-label {
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  color: #b0a8cc;
-  transition: color 0.15s;
-}
-.mcirc__tab--active .mcirc__tab-label {
-  color: #7c3aed;
-}
-/* Línea inferior de acento en el tab activo */
-.mcirc__tab--active {
-  position: relative;
-}
-.mcirc__tab--active::after {
-  content: '';
-  position: absolute;
-  bottom: -14px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 28px;
-  height: 3px;
-  background: #7c3aed;
-  border-radius: 2px;
 }
 
 /* Ventana Internacional — card rectangular, tono "Objetivo general" */
@@ -359,21 +289,41 @@
 
 /* -- Body (sidebar + main + stats) ------------------------------- */
 .mcirc__body {
-  display: flex;
+  display: grid;
+  grid-template-areas: 'filters map details';
+  grid-template-columns: minmax(300px, 21.5vw) minmax(0, 1fr) minmax(320px, 22vw);
+  gap: 16px;
   align-items: stretch;
-  min-height: 540px;
+  min-height: 680px;
+  padding: 16px 84px 24px 8px;
   background: #f5f3fc;
+}
+
+.mcirc__panel {
+  min-width: 0;
+  border: 1px solid #e4def1;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(49, 27, 146, 0.08);
+  overflow: hidden;
+}
+.mcirc__panel--filters {
+  grid-area: filters;
+}
+.mcirc__panel--map {
+  grid-area: map;
+}
+.mcirc__panel--details {
+  grid-area: details;
 }
 
 /* -- Sidebar ----------------------------------------------------- */
 .mcirc__sidebar {
-  width: 440px;
-  flex-shrink: 0;
+  width: auto;
   background: #ede8f8;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 10px 14px 20px;
+  padding: 12px 14px 20px;
   overflow-y: auto;
 }
 
@@ -388,7 +338,10 @@
   flex-shrink: 0;
 }
 .mcirc__card--purple {
-  background: var(--circuito-color-oscuro, #16103a);
+  /* Variación pequeña de tono hacia el color del circuito activo -- el
+     morado base domina (82%), el acento solo tiñe, nunca lo reemplaza. */
+  background: #16103a;
+  background: color-mix(in srgb, #16103a 82%, var(--circuito-color, #16103a) 18%);
   color: #fff;
 }
 .mcirc__card--white {
@@ -396,7 +349,15 @@
   color: #16103a;
 }
 
-/* Circuitos propuestos (selector del sidebar) */
+/* Circuitos propuestos (selector del sidebar) -- una región por
+   .mcirc__ficha-desplegable (mismo componente que "Puntos del circuito" /
+   "Ruta y tramos" en la ficha derecha), cada una con sus circuitos adentro. */
+.mcirc__region-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
 .mcirc__circuito-lista {
   list-style: none;
   margin: 6px 0 0;
@@ -420,7 +381,8 @@
 .mcirc__circuito-item:hover {
   background: #ede8f8;
 }
-.mcirc__circuito-item--active {
+.mcirc__circuito-item--active,
+.mcirc__circuito-item--active:hover {
   background: var(--circuito-color, #512da8);
   border-color: var(--circuito-color, #512da8);
 }
@@ -443,9 +405,11 @@
   color: #fff;
 }
 
-/* White card context overrides */
+/* White card context overrides -- el morado translúcido original se perdía
+   contra el blanco; negro (el mismo tono oscuro de los títulos) para que
+   realmente se lea. */
 .mcirc__card--white .mcirc__sec-label {
-  color: rgba(81, 45, 168, 0.45);
+  color: #16103a;
 }
 .mcirc__card--white .mcirc__lectura-nombre {
   color: #16103a;
@@ -458,20 +422,6 @@
 }
 .mcirc__card--white .mcirc__vista-nombre {
   color: #16103a;
-}
-.mcirc__card--white .mcirc__capa-pill {
-  background: #f0edf8;
-  border-color: #ddd8f4;
-  color: #512da8;
-}
-.mcirc__card--white .mcirc__capa-pill:hover {
-  background: #e8e2f8;
-  color: #311b92;
-}
-.mcirc__card--white .mcirc__capa-pill--active {
-  background: var(--circuito-color, #512da8);
-  border-color: var(--circuito-color, #512da8);
-  color: #fff;
 }
 .mcirc__card--white .mcirc__filtro--rutas {
   color: #666;
@@ -530,12 +480,6 @@
   color: #fff;
   letter-spacing: -0.3px;
 }
-.mcirc__sidebar-desc {
-  font-size: 12px;
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.58);
-}
-
 /* Pestañas de tipo de circuito (Patrimonio/Libro/Sonoro) -- cada una lleva
    su propio color via --tipo-color inline, no el tema del circuito activo:
    las tres conviven a la vez como opciones. */
@@ -561,9 +505,11 @@
     color 0.15s;
 }
 .mcirc__tipo-tab:hover {
+  background: #efeaf8;
   background: color-mix(in srgb, var(--tipo-color, #512da8) 12%, #fff);
 }
-.mcirc__tipo-tab--active {
+.mcirc__tipo-tab--active,
+.mcirc__tipo-tab--active:hover {
   background: var(--tipo-color, #512da8);
   color: #fff;
 }
@@ -575,179 +521,11 @@
   margin: 2px 0 0;
 }
 
-.mcirc__sidebar-sec {
-  padding: 0;
-  border-bottom: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.mcirc__sidebar-sec--vacios {
-  gap: 10px;
-}
-
 .mcirc__sec-label {
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 2px;
   color: rgba(180, 160, 255, 0.55);
-}
-
-/* Bloque lectura activa */
-.mcirc__lectura-activa {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-.mcirc__lectura-nombre {
-  font-size: 14px;
-  font-weight: 800;
-  color: #fff;
-  letter-spacing: 0.3px;
-}
-.mcirc__vista-bloque {
-  background: var(--min-morado-oscuro);
-  border-radius: 8px;
-  padding: 10px 14px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 4px;
-}
-.mcirc__vista-right {
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.6);
-}
-.mcirc__vista-nombre {
-  font-size: 13px;
-  font-weight: 800;
-  color: #fff;
-  letter-spacing: 0.5px;
-}
-
-/* Pills de capa */
-.mcirc__capa-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.mcirc__capa-pill {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 99px;
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.8px;
-  padding: 5px 12px;
-  cursor: pointer;
-  font-family: inherit;
-  transition:
-    background 0.15s,
-    color 0.15s,
-    border-color 0.15s;
-}
-.mcirc__capa-pill:hover {
-  background: rgba(255, 255, 255, 0.14);
-  color: #fff;
-}
-.mcirc__capa-pill--active {
-  background: #fff;
-  border-color: #fff;
-  color: #16103a;
-}
-
-/* Filtro rutas */
-.mcirc__filtro--rutas {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  cursor: pointer;
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.75);
-  user-select: none;
-  transition: color 0.15s;
-}
-.mcirc__filtro--rutas:hover {
-  color: #fff;
-}
-.mcirc__filtro-check {
-  appearance: none;
-  width: 14px;
-  height: 14px;
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
-  border-radius: 3px;
-  flex-shrink: 0;
-  cursor: pointer;
-  position: relative;
-  transition:
-    background 0.15s,
-    border-color 0.15s;
-}
-.mcirc__filtro-check:checked {
-  background: var(--min-morado);
-  border-color: var(--min-morado);
-}
-.mcirc__filtro-check:checked::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 12 10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 5l3 4L11 1' stroke='white' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
-    center/10px no-repeat;
-}
-.mcirc__filtro-dot--line {
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #94a3b8;
-  flex-shrink: 0;
-}
-.mcirc__filtro-dot--line span {
-  display: block;
-  width: 10px;
-  height: 2px;
-  background: rgba(255, 255, 255, 0.7);
-  border-radius: 1px;
-}
-.mcirc__filtro-txt {
-  flex: 1;
-}
-.mcirc__filtro-cnt {
-  font-size: 11px;
-  font-weight: 700;
-  color: rgba(180, 160, 255, 0.7);
-}
-
-/* Select territorio */
-.mcirc__dept-select {
-  width: 100%;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 6px;
-  color: rgba(255, 255, 255, 0.88);
-  padding: 9px 32px 9px 12px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  font-family: inherit;
-  cursor: pointer;
-  outline: none;
-  transition: border-color 0.15s;
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 10 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0l5 6 5-6z' fill='rgba(255,255,255,0.5)'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 10px center;
-  background-size: 8px;
-}
-.mcirc__dept-select:focus {
-  border-color: rgba(180, 160, 255, 0.6);
-}
-.mcirc__dept-select option {
-  background: #1e1548;
-  color: #fff;
 }
 
 /* Detalle punto seleccionado */
@@ -801,28 +579,6 @@
   line-height: 1.6;
 }
 
-/* Vacíos de cobertura */
-.mcirc__vacios-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.mcirc__vacio-tag {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 4px;
-  font-size: 9.5px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.55);
-  padding: 3px 8px;
-  letter-spacing: 0.3px;
-}
-.mcirc__vacio-tag--more {
-  background: rgba(180, 160, 255, 0.12);
-  color: rgba(180, 160, 255, 0.8);
-  border-color: rgba(180, 160, 255, 0.2);
-}
-
 /* Ranking departamentos */
 .mcirc__rank-item {
   display: flex;
@@ -867,70 +623,47 @@
 
 /* -- Contenido principal ----------------------------------------- */
 .mcirc__main {
-  flex: 1;
+  grid-area: map;
   min-width: 0;
   min-height: 0;
   display: flex;
   flex-direction: column;
+  background: #ebe8f3;
 }
 
-.mcirc__main-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  padding: 20px 24px 16px;
-  border-bottom: 1px solid #f0edf8;
-  flex-shrink: 0;
-  gap: 16px;
-}
-.mcirc__main-title {
-  font-size: 18px;
-  font-weight: 800;
-  color: #16103a;
-  letter-spacing: -0.3px;
-  line-height: 1.25;
-}
-.mcirc__main-desc {
-  font-size: 12px;
-  color: #888;
-  line-height: 1.6;
-  margin-top: 4px;
-}
-
-.mcirc__view-btns {
-  display: flex;
-  gap: 4px;
-  flex-shrink: 0;
-  background: #f4f0fa;
-  border-radius: 8px;
-  padding: 4px;
-}
+/* Fila de ventanas (mapa/gráfico/tabla) -- ocupa el lugar donde antes
+   iban los indicadores de capa (general/biblioteca/museo...), que ya no
+   aplican con circuitos siempre activos. */
 .mcirc__view-btn {
-  width: 34px;
-  height: 34px;
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 7px;
   background: none;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
+  padding: 8px 18px;
   cursor: pointer;
   color: #9585c8;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
   transition:
     background 0.15s,
     color 0.15s;
 }
 .mcirc__view-btn svg {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
 }
 .mcirc__view-btn:hover {
-  background: rgba(255, 255, 255, 0.7);
-  color: var(--min-morado);
+  background: #ede8f8;
+  color: #512da8;
 }
 .mcirc__view-btn--active {
-  background: #fff;
-  color: var(--min-morado);
+  background: var(--min-morado, #512da8);
+  color: #fff;
 }
 .mcirc__view-btn--pan-active {
   background: var(--min-morado);
@@ -954,7 +687,7 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 16px 20px 0;
+  padding: 12px 12px 0;
   gap: 0;
   min-height: 0;
   position: relative;
@@ -1095,34 +828,66 @@
   border-top: 1px solid #e4e0f2;
 }
 
-/* Variante de la tabla de tramos dentro de la ficha del panel derecho:
-   más alta (hay más espacio) y la última columna (tipo de vía) puede
-   envolver en vez de forzar scroll horizontal. */
-.mcirc__ruta-tramos--ficha {
-  max-height: 160px;
-  width: 100%;
-}
-.mcirc__ruta-tramos--ficha td:last-child {
-  white-space: normal;
-  color: #8b7fb0;
-  font-size: 10.5px;
-}
 .mcirc__ficha-tramos-ayuda {
   display: block;
-  font-size: 10px;
+  font-size: 11px;
   font-style: italic;
   color: #a8a0c2;
   margin-top: 4px;
 }
-.mcirc__ruta-tramos--ficha tr {
+
+/* Tramos del circuito, dentro de la ficha del panel derecho -- tarjetas
+   en vez de tabla: cada dato en su propia línea, sin truncar nada. El
+   verde es el mismo del segmento resaltado en el mapa (#16A34A), no el
+   color del circuito: significa "este tramo", no "este circuito". */
+.mcirc__tramo-lista {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.mcirc__tramo-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: #f8f7fd;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 6px 9px;
   cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
 }
-.mcirc__ruta-tramos--ficha tr:hover td {
-  background: #f5f3fc;
+.mcirc__tramo-item:hover {
+  background: #f0edf8;
 }
-.mcirc__ruta-tramos--ficha tr.mcirc__ruta-tramo--activo td {
-  background: #fef3c7;
-  color: #92400e;
+.mcirc__tramo-item--activo,
+.mcirc__tramo-item--activo:hover {
+  background: #dcfce7;
+  border-color: #4ade80;
+}
+.mcirc__tramo-ruta {
+  font-size: 13px;
+  font-weight: 700;
+  color: #16103a;
+  line-height: 1.35;
+}
+.mcirc__tramo-datos {
+  font-size: 10px;
+  color: #8b7fb0;
+  line-height: 1.4;
+}
+.mcirc__tramo-item--activo .mcirc__tramo-ruta,
+.mcirc__tramo-item--activo .mcirc__tramo-datos {
+  color: #166534;
 }
 
 /* Etiqueta permanente y discreta del nombre de municipio, centrada sobre
@@ -1148,6 +913,16 @@
 .mcirc__etiqueta-municipio::before {
   display: none;
 }
+/* Nombre largo en dos líneas, cuando en una sola no cabe sin tapar marcadores. */
+.mcirc__etiqueta-municipio--dos-lineas {
+  text-align: center;
+  line-height: 1.15;
+}
+/* Letra un punto más chica, solo cuando el polígono es tan pequeño que el nombre
+   normal no cabe sin pisar su contorno, la ruta o un marcador. */
+.mcirc__etiqueta-municipio--compacto {
+  font-size: 12px;
+}
 
 /* Etiqueta del nodo principal: pegada al marcador (no alejada con colita
    como las bibliotecas), chiquita, en negativo -- fondo del mismo azul del
@@ -1166,8 +941,23 @@
   font-family: 'Segoe UI', system-ui, sans-serif;
   box-shadow: 0 2px 5px rgba(3, 105, 161, 0.35);
 }
+/* La flechita sigue al lado donde queda la etiqueta (ver
+   elegirDireccionEtiquetaNodo): arriba por defecto, o abajo/derecha/izquierda
+   cuando arriba taparía otro marcador del circuito. */
 .mcirc__etiqueta-nodo::before {
   border-top-color: #0369a1;
+}
+.mcirc__etiqueta-nodo.leaflet-tooltip-bottom::before {
+  border-top-color: transparent;
+  border-bottom-color: #0369a1;
+}
+.mcirc__etiqueta-nodo.leaflet-tooltip-left::before {
+  border-top-color: transparent;
+  border-left-color: #0369a1;
+}
+.mcirc__etiqueta-nodo.leaflet-tooltip-right::before {
+  border-top-color: transparent;
+  border-right-color: #0369a1;
 }
 .mcirc__etiqueta-nodo-eyebrow {
   display: block;
@@ -1176,6 +966,94 @@
   letter-spacing: 0.4px;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.75);
+}
+
+/* Nombre de cada ruta en el mapa de la región elegida: una etiqueta pegada a la línea.
+   El ícono de Leaflet no tiene tamaño (es solo el punto de anclaje) y la etiqueta se
+   acomoda por CSS respecto de él, del lado que decide elegirLadosEtiquetasRuta. */
+.mcirc__etiqueta-ruta-ancla {
+  width: 0;
+  height: 0;
+  background: none;
+  border: none;
+}
+.mcirc__etiqueta-ruta {
+  position: absolute;
+  white-space: nowrap;
+  padding: 4px 10px;
+  border: 1.5px solid #0369a1;
+  border-radius: 14px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.94);
+  color: #0369a1;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 13px;
+  box-shadow: 0 1px 4px rgba(3, 105, 161, 0.25);
+  cursor: pointer;
+}
+.mcirc__etiqueta-ruta--right {
+  left: var(--aire, 8px);
+  top: 0;
+  transform: translateY(-50%);
+}
+.mcirc__etiqueta-ruta--left {
+  right: var(--aire, 8px);
+  top: 0;
+  transform: translateY(-50%);
+}
+.mcirc__etiqueta-ruta--top {
+  left: 0;
+  bottom: var(--aire, 8px);
+  transform: translateX(-50%);
+}
+.mcirc__etiqueta-ruta--bottom {
+  left: 0;
+  top: var(--aire, 8px);
+  transform: translateX(-50%);
+}
+/* Etiqueta alejada de su ruta: una línea guía une la etiqueta con el punto de la ruta. */
+.mcirc__etiqueta-ruta--lejos::before {
+  content: '';
+  position: absolute;
+  border: 0 solid #0369a1;
+}
+.mcirc__etiqueta-ruta--right.mcirc__etiqueta-ruta--lejos::before {
+  right: 100%;
+  top: 50%;
+  width: var(--aire);
+  border-top-width: 1.5px;
+}
+.mcirc__etiqueta-ruta--left.mcirc__etiqueta-ruta--lejos::before {
+  left: 100%;
+  top: 50%;
+  width: var(--aire);
+  border-top-width: 1.5px;
+}
+.mcirc__etiqueta-ruta--top.mcirc__etiqueta-ruta--lejos::before {
+  top: 100%;
+  left: 50%;
+  height: var(--aire);
+  border-left-width: 1.5px;
+}
+.mcirc__etiqueta-ruta--bottom.mcirc__etiqueta-ruta--lejos::before {
+  bottom: 100%;
+  left: 50%;
+  height: var(--aire);
+  border-left-width: 1.5px;
+}
+.mcirc__etiqueta-ruta-ancla:hover .mcirc__etiqueta-ruta,
+.mcirc__etiqueta-ruta-ancla:focus-visible .mcirc__etiqueta-ruta {
+  background: #0369a1;
+  color: #fff;
+}
+.mcirc__etiqueta-ruta-ancla:focus-visible {
+  outline: none;
+}
+.mcirc__etiqueta-ruta-ancla:focus-visible .mcirc__etiqueta-ruta {
+  outline: 2px solid #16103a;
+  outline-offset: 2px;
 }
 
 /* El wrapper de Leaflet queda transparente -- la tarjeta de abajo es la que
@@ -1206,7 +1084,7 @@
   top: 50%;
   margin-top: -5px;
   height: 10px;
-  background: #0ea5e9;
+  background: var(--circuito-color, #0ea5e9);
   opacity: 0.75;
   transform-origin: 0% 50%;
   /* triángulo muy alargado: punta angosta en el municipio, base ancha
@@ -1222,20 +1100,28 @@
   align-items: flex-start;
   gap: 8px;
   background: #fff;
-  border-top: 3px solid #0ea5e9;
+  border-top: 3px solid var(--circuito-color, #0ea5e9);
   border-radius: 8px;
   padding: 8px 10px;
   box-shadow: 0 3px 10px rgba(22, 16, 58, 0.2);
   font-family: 'Segoe UI', system-ui, sans-serif;
   max-width: 220px;
   white-space: normal;
+  transition: box-shadow 0.15s;
+}
+/* Marcado desde la lista de la ficha (no por zoom): anillo del color del
+   circuito, para que se note cuál fue la que el usuario eligió. */
+.mcirc__banderin-biblioteca--marcado .mcirc__banderin-card {
+  box-shadow:
+    0 0 0 3px var(--circuito-color, #0ea5e9),
+    0 3px 10px rgba(22, 16, 58, 0.2);
 }
 .mcirc__banderin-icono {
   flex-shrink: 0;
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: #0ea5e9;
+  background: var(--circuito-color, #0ea5e9);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1265,32 +1151,88 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 .mcirc__ficha-espacios-municipio {
-  font-size: 12px;
+  font-size: 13px;
 }
 .mcirc__ficha-espacios-municipio > strong {
   display: block;
   color: #16103a;
-  font-size: 12.5px;
+  font-size: 13px;
 }
-.mcirc__ficha-espacios-municipio ul {
+/* Lista seleccionable -- mismo lenguaje visual que el banderín del mapa
+   (icono circular + nombre + tipo), para ser consecuentes entre sí. */
+.mcirc__espacio-lista {
   list-style: none;
-  margin: 2px 0 0;
-  padding: 0 0 0 10px;
+  margin: 3px 0 0;
+  padding: 0 0 0 9px;
   border-left: 2px solid #ede8f8;
   display: flex;
   flex-direction: column;
+  gap: 3px;
+}
+.mcirc__espacio-item {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 5px 6px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.mcirc__espacio-item:hover {
+  background: #f0f9fe;
+  background: color-mix(in srgb, var(--circuito-color, #0ea5e9) 8%, #fff);
+}
+.mcirc__espacio-item--activo,
+.mcirc__espacio-item--activo:hover {
+  background: #e2f4fc;
+  background: color-mix(in srgb, var(--circuito-color, #0ea5e9) 12%, #fff);
+  border-color: var(--circuito-color, #0ea5e9);
+}
+.mcirc__espacio-icono {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--circuito-color, #0ea5e9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+.mcirc__espacio-icono svg {
+  width: 11px;
+  height: 11px;
+}
+.mcirc__espacio-texto {
+  display: flex;
+  flex-direction: column;
   gap: 2px;
+  min-width: 0;
 }
-.mcirc__ficha-espacios-municipio li {
-  color: #444;
-  line-height: 1.4;
+.mcirc__espacio-texto strong {
+  font-size: 12px;
+  color: #16103a;
+  line-height: 1.3;
 }
-.mcirc__ficha-espacios-municipio em {
+.mcirc__espacio-sub {
+  font-size: 10px;
   color: #8b7fb0;
-  font-style: normal;
+  line-height: 1.3;
+}
+.mcirc__espacio-dir {
+  font-size: 10px;
+  color: #999;
+  line-height: 1.3;
 }
 .mcirc__ficha-espacio-vacio {
   display: block;
@@ -1482,29 +1424,52 @@
 
 /* -- Panel Lectura Rapida ---------------------------------------- */
 .mcirc__stats {
-  width: 320px;
-  flex-shrink: 0;
-  background: #f5f3fc;
-  border-left: 1px solid #e8e4f4;
+  width: auto;
+  background: #fff;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 0 0 16px;
+  gap: 4px;
+  padding: 0 0 8px;
   overflow-y: auto;
 }
-
-/* Ficha de circuito (panel derecho, informativo) */
-.mcirc__ficha-circuito {
-  background: #fff;
-  border-bottom: 1px solid #e8e4f4;
-  padding: 18px 16px;
+/* Ficha de circuito (panel derecho, informativo) -- franja superior del
+   color del circuito activo, para que sea consecuente con el panel
+   izquierdo (mismo --circuito-color, ver .mcirc__card--purple).
+   Misma escala tipográfica del panel izquierdo, sin achicarla aparte (ver
+   .mcirc__sec-label 9px / .mcirc__circuito-item-nombre 13px /
+   .mcirc__circuito-item-region 10px / .mcirc__circuitos-vacio 11px):
+   texto principal 13px, secundario 10px, notas 11px -- un solo panel,
+   una sola escala. */
+/* Caja de identidad del circuito (nombre + región/nodo/recorrido) --
+   separada visualmente del resto de la ficha para que se note de un
+   vistazo que es "info general", distinta de las secciones plegables
+   de abajo. */
+.mcirc__ficha-info {
+  background: #f5f3fc;
+  background: color-mix(in srgb, var(--circuito-color, #7c3aed) 6%, #faf9fd);
+  border: 1px solid #e6e0f4;
+  border: 1px solid color-mix(in srgb, var(--circuito-color, #7c3aed) 18%, #ece7f7);
+  border-radius: 10px;
+  padding: 11px 13px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
+}
+.mcirc__ficha-circuito .mcirc__sec-label {
+  color: #16103a;
+}
+.mcirc__ficha-circuito {
+  background: #fff;
+  border-top: 3px solid var(--circuito-color, #7c3aed);
+  border-bottom: 1px solid #e8e4f4;
+  padding: 14px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
   margin-bottom: 4px;
 }
 .mcirc__ficha-nombre {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 800;
   color: #16103a;
   line-height: 1.3;
@@ -1514,7 +1479,7 @@
   display: flex;
   flex-direction: column;
   gap: 1px;
-  padding-top: 4px;
+  padding-top: 5px;
   border-top: 1px solid #ede8f8;
 }
 .mcirc__ficha-fila:first-of-type {
@@ -1529,7 +1494,7 @@
   color: #8b7fb0;
 }
 .mcirc__ficha-fila strong {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
   color: #16103a;
   line-height: 1.35;
@@ -1540,201 +1505,279 @@
   color: #a8324a;
   background: #fbeaee;
   border-radius: 6px;
-  padding: 6px 8px;
+  padding: 5px 8px;
   margin: 2px 0 0;
   line-height: 1.4;
 }
 
-.mcirc__ficha-ruta-toggle {
-  align-self: flex-start;
-  margin-top: 6px;
-  background: #fff;
-  border: 1px solid #7c3aed;
-  border-radius: 99px;
-  color: #7c3aed;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 5px 12px;
+/* Secciones plegables (bibliotecas, ruta) -- cabecera con pinta de botón
+   real (relleno del color del circuito, borde, sombra al pasar el mouse),
+   no un texto más: tiene que leerse de un vistazo como "esto se abre",
+   distinto de las filas de dato planas de arriba/abajo. */
+.mcirc__ficha-desplegable {
+  margin-top: 2px;
+}
+.mcirc__ficha-desplegable-cabecera {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #ddf2fc;
+  background: color-mix(in srgb, var(--circuito-color, #7c3aed) 14%, #fff);
+  border: 1.5px solid #93d7f5;
+  border: 1.5px solid color-mix(in srgb, var(--circuito-color, #7c3aed) 45%, #fff);
+  border-radius: 10px;
+  padding: 10px 13px;
   cursor: pointer;
-  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-family: inherit;
+  text-align: left;
+  transition:
+    background 0.15s,
+    box-shadow 0.15s;
 }
-.mcirc__ficha-ruta-toggle:hover {
-  background: #f3ecfd;
+.mcirc__ficha-desplegable-cabecera:hover {
+  background: #cdeafa;
+  background: color-mix(in srgb, var(--circuito-color, #7c3aed) 22%, #fff);
+  box-shadow: 0 2px 8px rgba(22, 16, 58, 0.12);
 }
-.mcirc__ficha-ruta-toggle--activo {
-  background: #7c3aed;
-  border-color: #7c3aed;
+.mcirc__ficha-desplegable-cabecera span:first-child {
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.1px;
+  color: var(--circuito-color, #7c3aed);
+}
+.mcirc__ficha-desplegable-chevron {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--circuito-color, #7c3aed);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s;
+}
+.mcirc__ficha-desplegable-chevron svg {
+  width: 13px;
+  height: 13px;
+}
+.mcirc__ficha-desplegable-chevron--abierto {
+  transform: rotate(180deg);
+}
+/* Región elegida (selector de "Circuitos propuestos"): su cabecera se pinta del color
+   del tipo, igual que el circuito abierto, para que se note cuál está marcada en el mapa. */
+.mcirc__ficha-desplegable--seleccionada > .mcirc__ficha-desplegable-cabecera {
+  background: #0ea5e9;
+  background: var(--circuito-color, #7c3aed);
+  border-color: #0ea5e9;
+  border-color: var(--circuito-color, #7c3aed);
+}
+.mcirc__ficha-desplegable--seleccionada > .mcirc__ficha-desplegable-cabecera:hover {
+  filter: brightness(0.94);
+}
+.mcirc__ficha-desplegable--seleccionada > .mcirc__ficha-desplegable-cabecera span:first-child {
   color: #fff;
 }
-
-.mcirc__lectura-rapida {
-  background: var(--min-morado-oscuro);
-  padding: 18px 16px;
+.mcirc__ficha-desplegable--seleccionada .mcirc__ficha-desplegable-chevron {
+  background: #fff;
+  color: #0ea5e9;
+  color: var(--circuito-color, #7c3aed);
+}
+.mcirc__ficha-desplegable-cuerpo {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  margin-bottom: 4px;
-}
-.mcirc__lectura-rapida .mcirc__sec-label {
-  color: rgba(180, 160, 255, 0.7);
-}
-.mcirc__lr-titulo {
-  font-size: 15px;
-  font-weight: 800;
-  color: #fff;
-  line-height: 1.3;
-  letter-spacing: -0.2px;
-}
-.mcirc__lr-cobertura {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: 4px;
-}
-.mcirc__lr-pct {
-  font-size: 36px;
-  font-weight: 900;
-  color: #fff;
-  line-height: 1;
-}
-.mcirc__lr-lbl {
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  color: rgba(255, 255, 255, 0.55);
-  text-transform: uppercase;
-}
-.mcirc__lr-bar {
-  height: 5px;
-  background: rgba(255, 255, 255, 0.15);
-  border-radius: 3px;
-  overflow: hidden;
-  margin: 4px 0 2px;
-}
-.mcirc__lr-bar-fill {
-  height: 100%;
-  background: #10b981;
-  border-radius: 3px;
-  transition: width 0.4s ease;
-}
-.mcirc__lr-sub {
-  font-size: 10px;
-  color: rgba(255, 255, 255, 0.55);
-  line-height: 1.4;
+  margin-top: 8px;
+  padding: 0 1px;
 }
 
-.mcirc__stat-card {
+/* Sin circuito activo: antes cuando faltaba un circuito propuesto se veía
+   el dashboard nacional viejo (museos/teatros por depto) -- no tenía nada
+   que ver con circuitos de lectura. Esto lo reemplaza, con la misma
+   estética de .mcirc__ficha-circuito (franja del color del tipo activo). */
+.mcirc__ficha-vacia {
   background: #fff;
-  border: 1px solid #ede8f8;
-  border-radius: 8px;
-  padding: 10px 14px;
+  border-top: 3px solid var(--circuito-color, #7c3aed);
+  padding: 32px 22px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin: 0 10px;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
 }
-.mcirc__stat-num {
-  font-size: 28px;
+.mcirc__ficha-vacia .mcirc__sec-label {
+  color: #16103a;
+}
+.mcirc__ficha-vacia-icono {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--circuito-color, #7c3aed);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+.mcirc__ficha-vacia-titulo {
+  font-size: 14px;
   font-weight: 800;
   color: #16103a;
-  line-height: 1;
+  line-height: 1.35;
+  max-width: 220px;
 }
-.mcirc__stat-meta {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.mcirc__stat-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-.mcirc__stat-label {
-  font-size: 10.5px;
-  color: #888;
-  line-height: 1.3;
-}
-.mcirc__stat-card--rutas {
-  border-color: #e2e8f0;
+.mcirc__ficha-vacia-desc {
+  font-size: 12px;
+  color: #8b7fb0;
+  line-height: 1.5;
+  max-width: 220px;
 }
 
-.mcirc__stat-total {
-  margin: 4px 10px 0;
-  padding: 12px;
-  background: var(--min-morado);
-  border-radius: 8px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-}
-.mcirc__stat-total-num {
-  font-size: 32px;
-  font-weight: 800;
-  color: #fff;
-  line-height: 1;
-}
-.mcirc__stat-total-lbl {
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  color: rgba(255, 255, 255, 0.7);
-  text-transform: uppercase;
+/* En portátiles conserva los tres paneles, pero cede más espacio al mapa. */
+@media (min-width: 1180px) and (max-width: 1399px) {
+  .mcirc__body {
+    grid-template-columns: 270px minmax(0, 1fr) 285px;
+    gap: 12px;
+    padding: 12px 72px 20px 12px;
+  }
 }
 
-.mcirc__stat-footer {
-  margin: 4px 10px 0;
-  font-size: 10.5px;
-  color: #999;
-  line-height: 1.7;
-  padding: 10px 12px;
-  background: #fff;
-  border: 1px solid #ede8f8;
-  border-radius: 8px;
-}
-.mcirc__stat-footer strong {
-  color: #444;
-}
-
-/* Panel derecho compacto en desktop (una sola pantalla) */
-@media (min-width: 1024px) {
+/* En tablet el detalle baja a una segunda fila completa. El mapa sigue
+   confinado a su panel y no queda comprimido entre dos columnas. */
+@media (min-width: 800px) and (max-width: 1179px) {
+  .mcirc__body {
+    grid-template-areas:
+      'filters map'
+      'details details';
+    grid-template-columns: minmax(260px, 300px) minmax(0, 1fr);
+    align-items: start;
+    min-height: 0;
+    gap: 14px;
+    padding: 14px 72px 22px 14px;
+  }
+  .mcirc__sidebar,
+  .mcirc__main {
+    height: 680px;
+  }
   .mcirc__stats {
-    gap: 4px;
+    max-height: 560px;
   }
-  .mcirc__lectura-rapida {
-    padding: 12px 16px;
-    gap: 3px;
-    margin-bottom: 2px;
+  .mcirc__leaflet {
+    min-height: 580px;
   }
-  .mcirc__lr-pct {
-    font-size: 26px;
+}
+
+/* En móvil los paneles se apilan sin perder sus límites ni sus fondos. */
+@media (max-width: 799px) {
+  .mcirc__header-top {
+    padding: 18px 68px 18px 16px;
+    text-align: left;
   }
-  .mcirc__stat-card {
-    padding: 6px 12px;
-    gap: 2px;
+  .mcirc__main-title {
+    max-width: 420px;
+    font-size: clamp(30px, 8vw, 40px);
+    line-height: 1.05;
   }
-  .mcirc__stat-num {
-    font-size: 21px;
+  .mcirc__body {
+    grid-template-areas:
+      'filters'
+      'map'
+      'details';
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    gap: 14px;
+    padding: 14px 64px 22px 12px;
   }
-  .mcirc__stat-label {
-    font-size: 9.5px;
+  .mcirc__panel {
+    border-radius: 14px;
   }
-  .mcirc__stat-total {
-    padding: 9px;
-    margin-top: 2px;
+  .mcirc__sidebar,
+  .mcirc__stats {
+    max-height: none;
+    overflow-y: visible;
   }
-  .mcirc__stat-total-num {
-    font-size: 24px;
+  .mcirc__main {
+    min-height: 600px;
   }
-  .mcirc__stat-footer {
-    padding: 8px 12px;
-    font-size: 10px;
-    line-height: 1.55;
-    margin-top: 2px;
+  .mcirc__leaflet {
+    min-height: 520px;
+  }
+}
+
+/* Esta regla va después de las dimensiones base para que la cuadrícula
+   complete exactamente la sección sin crecer por sus paneles laterales. */
+@media (min-width: 1180px) {
+  .mcirc__body {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+  }
+  .mcirc__sidebar,
+  .mcirc__stats {
+    min-height: 0;
+    height: auto;
+    align-self: stretch;
+    overflow-y: auto;
+  }
+  .mcirc__main,
+  .mcirc__map-card,
+  .mcirc__leaflet {
+    min-height: 0;
+  }
+}
+
+/* Pantallas de escritorio bajas (como 1280 x 639): cabecera y leyenda se
+   compactan para que el mapa termine dentro del mismo viewport. */
+@media (min-width: 1180px) and (max-height: 759px) {
+  .mcirc__header-top {
+    padding: 10px 24px;
+  }
+  .mcirc__main-title {
+    font-size: clamp(30px, 2.5vw, 36px);
+  }
+  .mcirc__tabs {
+    padding: 6px 32px 8px;
+    gap: 6px;
+  }
+  .mcirc__view-btn {
+    padding: 5px 12px;
+    font-size: 11px;
+  }
+  .mcirc__view-btn svg {
+    width: 15px;
+    height: 15px;
+  }
+  .mcirc__body {
+    padding-top: 8px;
+    padding-bottom: 10px;
+  }
+  .mcirc__map-card {
+    padding: 8px 8px 0;
+  }
+  .mcirc__leyenda {
+    gap: 12px;
+    padding: 6px 2px 8px;
+  }
+  .mcirc__leyenda-item {
+    font-size: 9px;
   }
 }
 
 /* =================================================================
    MÓDULO INTERNACIONALIZACIÓN
    ================================================================= */
+
+/* Aviso cuando algún archivo de datos del mapa no se pudo cargar. */
+.mcirc__ficha-nota--error {
+  color: #b91c1c;
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* Dato que la tabla de circuitos deja marcado como pendiente ("Verificar"). */
+.mcirc__ficha-pendiente {
+  color: #8b7fb0;
+  font-style: italic;
+  font-weight: 600;
+}

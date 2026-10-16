@@ -903,6 +903,7 @@ section[id] {
 /* ─── Envoltorio de la sección de mapa ──────────────────────────── */
 .lp-mapa {
   position: relative;
+  margin-bottom: 64px;
 }
 
 /* ════════════════════════════════════════════════════════════════
