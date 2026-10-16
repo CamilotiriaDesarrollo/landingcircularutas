@@ -1024,16 +1024,16 @@
   position: absolute;
   white-space: nowrap;
   padding: 4px 10px;
-  border: 1.5px solid #0369a1;
+  border: 1.5px solid var(--circuito-color, #0369a1);
   border-radius: 14px;
   text-align: center;
   background: rgba(255, 255, 255, 0.94);
-  color: #0369a1;
+  color: var(--circuito-color, #0369a1);
   font-family: 'Segoe UI', system-ui, sans-serif;
   font-size: 11px;
   font-weight: 700;
   line-height: 13px;
-  box-shadow: 0 1px 4px rgba(3, 105, 161, 0.25);
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--circuito-color, #0369a1) 25%, transparent);
   cursor: pointer;
 }
 .mcirc__etiqueta-ruta--right {
@@ -1060,7 +1060,7 @@
 .mcirc__etiqueta-ruta--lejos::before {
   content: '';
   position: absolute;
-  border: 0 solid #0369a1;
+  border: 0 solid var(--circuito-color, #0369a1);
 }
 .mcirc__etiqueta-ruta--right.mcirc__etiqueta-ruta--lejos::before {
   right: 100%;
@@ -1088,7 +1088,7 @@
 }
 .mcirc__etiqueta-ruta-ancla:hover .mcirc__etiqueta-ruta,
 .mcirc__etiqueta-ruta-ancla:focus-visible .mcirc__etiqueta-ruta {
-  background: #0369a1;
+  background: var(--circuito-color, #0369a1);
   color: #fff;
 }
 .mcirc__etiqueta-ruta-ancla:focus-visible {
