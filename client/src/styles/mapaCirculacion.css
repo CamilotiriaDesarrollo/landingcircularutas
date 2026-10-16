@@ -485,32 +485,42 @@
    tema del circuito activo: todas conviven a la vez como opciones. Con 6
    familias (y alguna más que se sume después) no caben a la vez en el panel
    angosto: en vez de apilarlas en varias filas, es un carrusel de una sola
-   fila que se desplaza en horizontal (botones </> y arrastre/scroll táctil).
-*/
+   fila que se desplaza en horizontal. Las flechas no son botones aparte que
+   le resten ancho a las pestañas -- flotan ENCIMA de los extremos de la
+   fila (position: absolute), que ocupa todo el panel; también se puede
+   arrastrar/hacer scroll directo sobre la fila. */
 .mcirc__tipo-carrusel {
-  display: flex;
-  align-items: center;
-  gap: 3px;
+  position: relative;
 }
 .mcirc__tipo-nav {
-  flex: 0 0 auto;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: #f1edf9;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 1px 4px rgba(22, 16, 58, 0.22);
   color: #512da8;
   cursor: pointer;
   transition:
     background 0.15s,
     opacity 0.15s;
 }
+.mcirc__tipo-nav--prev {
+  left: -3px;
+}
+.mcirc__tipo-nav--next {
+  right: -3px;
+}
 .mcirc__tipo-nav:hover:not(:disabled) {
-  background: #e4dbf5;
+  background: #fff;
 }
 .mcirc__tipo-nav:disabled {
   opacity: 0;
@@ -522,6 +532,8 @@
   overflow-x: auto;
   scroll-behavior: smooth;
   scroll-snap-type: x proximity;
+  scroll-padding-inline: 18px;
+  padding: 1px 16px;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
