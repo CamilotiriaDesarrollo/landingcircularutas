@@ -228,15 +228,7 @@ interface Sistema {
 
 ## Despliegue
 
-El frontend se despliega en **Vercel**. La configuración (`vercel.json`) instala y construye el cliente y publica `client/dist`:
-
-```json
-{
-  "installCommand": "cd client && npm install",
-  "buildCommand": "cd client && npm run build",
-  "outputDirectory": "client/dist"
-}
-```
+El frontend se despliega en **Vercel**, importando el repositorio con **Root Directory = `client`** (en "Import Project" → "Import single project" sobre la carpeta `client`, no sobre la raíz del monorepo ni el preset "Services"). Con eso, Vercel detecta Vite solo y usa el `build` de `client/package.json` (`tsc && vite build`) y su salida (`dist`) sin configuración adicional — no hace falta un `vercel.json`: si existe uno en la raíz con rutas tipo `cd client && ...`, choca con el Root Directory ya puesto en `client` (intenta entrar a `client/client`) y el build falla.
 
 Para infraestructura propia del Ministerio (IIS / Nginx / Apache), basta servir el contenido estático de `client/dist` tras `npm run build`, y desplegar el backend (`server/dist` con `npm run build && npm start`) detrás del servidor de aplicación correspondiente. Todo intercambio debe ir sobre SSL/TLS.
 
