@@ -35,3 +35,14 @@ desktop.ini
 # Claude Code (estado local de la herramienta, no del proyecto)
 .claude/
 
+# Scraper: se regeneran en cada corrida
+scraper/datos/
+scraper/salidas/
+__pycache__/
+*.pyc
+
+# Respaldos del Excel maestro (los crea `publicar` antes de escribir)
+Ventana internacional/respaldos/
+# Lock files de Excel: aparecen al abrir un .xlsx y no deben subirse
+~$*.xlsx
+
