@@ -3,12 +3,49 @@
   <app-header-mincultura />
 
   <main class="page-main">
-    <!-- Pendiente de portar: HomeLanding, Ecosistema, TirillaF,
-         InternacionalizacionPage y MapaCirculacion. -->
-    <div style="padding: 80px 24px; text-align: center; color: #7a6faa">
-      Migración a Angular en curso — el chrome institucional ya está portado.
-    </div>
+    @if (vista() === 'landing') {
+      <app-home-landing (abrirInternacional)="abrirInternacional()" />
+    } @else {
+      <div class="internacional-view">
+        <div class="internacional-view__bar">
+          <button class="internacional-view__back" (click)="volverALanding()">
+            <svg
+              viewBox="0 0 24 24"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="12 19 5 12 12 5" />
+            </svg>
+            Volver a la página principal
+          </button>
+          <span class="internacional-view__crumb">Ventana Internacional</span>
+        </div>
+        <!-- Equivale al React.lazy + Suspense del original: difiere el código
+             de la página y su dataset de eventos fuera del bundle inicial. -->
+        @defer {
+          <app-internacionalizacion-page />
+        } @placeholder {
+          <div style="padding: 80px 24px; text-align: center; color: #7a6faa">
+            Cargando ventana internacional…
+          </div>
+        }
+      </div>
+    }
   </main>
 
+  <!-- Fuera de <main>, igual que en Home.tsx: la tirilla tiene sus propios
+       bordes y .page-main no debe envolverla. -->
+  <app-tirilla-f
+    [sistemas]="sistemas"
+    labelFixed="Explora la cultura"
+    labelCarousel="Aliados — Otras plataformas"
+  />
   <app-footer-mincultura />
 </div>

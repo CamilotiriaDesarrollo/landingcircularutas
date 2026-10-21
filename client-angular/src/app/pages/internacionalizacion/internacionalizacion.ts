@@ -1,0 +1,369 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  computed,
+  effect,
+  signal,
+  viewChild,
+  type AfterViewInit,
+  type OnDestroy,
+} from '@angular/core'
+import * as L from 'leaflet'
+import {
+  COUNTRY_CENTERS,
+  REGION_COLORS,
+  REGIONES,
+  TIPOS_EVENTO,
+  eventosInternacionales,
+  type EventoInternacional,
+} from '@/data/eventosInternacionales'
+
+const WORLD_BOUNDS: L.LatLngBoundsLiteral = [
+  [-60, -170],
+  [75, 180],
+]
+
+const REGION_BOUNDS: Record<string, L.LatLngBoundsLiteral> = {
+  Europa: [
+    [34, -25],
+    [72, 42],
+  ],
+  'América del Sur': [
+    [-56, -82],
+    [13, -34],
+  ],
+  'América del Norte': [
+    [15, -170],
+    [72, -52],
+  ],
+  'América Central': [
+    [7, -92],
+    [23, -60],
+  ],
+  Asia: [
+    [1, 26],
+    [55, 148],
+  ],
+  África: [
+    [-35, -18],
+    [38, 52],
+  ],
+  Oceanía: [
+    [-47, 110],
+    [-8, 180],
+  ],
+}
+
+function jitter(val: number, idx: number, scale = 0.08): number {
+  return val + (((idx * 17 + 7) % 10) - 4.5) * scale
+}
+
+/** Agrupación de la lista filtrada por región, para el acordeón horizontal. */
+interface GrupoRegion {
+  region: string
+  color: string
+  evs: EventoInternacional[]
+}
+
+@Component({
+  selector: 'app-internacionalizacion-page',
+  templateUrl: './internacionalizacion.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class InternacionalizacionPage implements AfterViewInit, OnDestroy {
+  private readonly contenedorMapa = viewChild.required<ElementRef<HTMLDivElement>>('mapa')
+
+  /* ── Estado (useState en React) ── */
+  protected readonly selectedEvento = signal<EventoInternacional | null>(null)
+  protected readonly expandedRegion = signal<string | null>('Europa')
+  protected readonly filtroTipo = signal('')
+  protected readonly filtroEstado = signal('')
+  protected readonly filtroModalidad = signal('')
+  protected readonly filtroPais = signal('')
+
+  protected readonly tiposEvento = TIPOS_EVENTO
+
+  /** React: `useMemo(..., [])` — lista fija, con el `.sort()` por defecto. */
+  protected readonly paises = Array.from(new Set(eventosInternacionales.map(e => e.pais))).sort()
+
+  protected readonly eventosFiltrados = computed(() => {
+    const filtroTipo = this.filtroTipo()
+    const filtroEstado = this.filtroEstado()
+    const filtroModalidad = this.filtroModalidad()
+    const filtroPais = this.filtroPais()
+    return eventosInternacionales.filter(e => {
+      if (filtroTipo && e.tipo !== filtroTipo) return false
+      if (filtroEstado && e.estado !== filtroEstado) return false
+      if (filtroModalidad && e.modalidad !== filtroModalidad) return false
+      if (filtroPais && e.pais !== filtroPais) return false
+      return true
+    })
+  })
+
+  protected readonly numPaises = computed(
+    () => new Set(this.eventosFiltrados().map(e => e.pais)).size
+  )
+  protected readonly numRegiones = computed(
+    () => new Set(this.eventosFiltrados().map(e => e.region)).size
+  )
+  protected readonly numProximos = computed(
+    () => this.eventosFiltrados().filter(e => e.estado === 'Próximo').length
+  )
+
+  protected readonly hayFiltros = computed(
+    () =>
+      !!(this.filtroTipo() || this.filtroEstado() || this.filtroModalidad() || this.filtroPais())
+  )
+
+  /** `REGIONES.map(...)` del JSX, ya sin las regiones vacías. */
+  protected readonly gruposRegion = computed<GrupoRegion[]>(() => {
+    const eventos = this.eventosFiltrados()
+    const grupos: GrupoRegion[] = []
+    for (const region of REGIONES) {
+      const evs = eventos.filter(e => e.region === region)
+      if (evs.length === 0) continue
+      grupos.push({ region, color: REGION_COLORS[region] ?? '#7C3AED', evs })
+    }
+    return grupos
+  })
+
+  /* ── Mapa (react-leaflet → API imperativa de Leaflet) ── */
+  private map: L.Map | null = null
+  private readonly marcadores = new Map<string, L.CircleMarker>()
+
+  constructor() {
+    // <CircleMarker> declarativo de react-leaflet: se crean, actualizan y
+    // eliminan a mano según cambian la lista filtrada y la selección.
+    effect(() => {
+      const eventos = this.eventosFiltrados()
+      const seleccionado = this.selectedEvento()
+      if (!this.map) return
+      this.sincronizarMarcadores(eventos, seleccionado)
+    })
+
+    // <MapViewController>: encuadra el mapa al cambiar evento / región / país.
+    effect(() => {
+      const evento = this.selectedEvento()
+      const region = this.expandedRegion()
+      const pais = this.filtroPais()
+      if (!this.map) return
+      this.aplicarVista(evento, region, pais)
+    })
+
+    // Aquí NO va el scroll a la card seleccionada. En React ese efecto
+    // (InternacionalizacionPage.tsx:134-138) exige `typeof ref === 'object'`,
+    // pero el padre le pasa un callback ref inline (línea 487), así que la
+    // condición es siempre falsa y el scroll nunca ocurre: es código muerto.
+    // Replicarlo "funcionando" sería añadir comportamiento que el original
+    // no tiene.
+  }
+
+  ngAfterViewInit(): void {
+    // <MapContainer bounds={WORLD_BOUNDS} boundsOptions={{padding:[10,10]}}
+    //   scrollWheelZoom={false} zoomControl minZoom={2}>
+    const map = L.map(this.contenedorMapa().nativeElement, {
+      scrollWheelZoom: false,
+      zoomControl: true,
+      minZoom: 2,
+    })
+    map.fitBounds(WORLD_BOUNDS, { padding: [10, 10] })
+
+    // Esri Light Gray (base + etiquetas aparte): sin límites marítimos
+    // confusos en el mar, igual que en el mapa de Circulación Cultural.
+    L.tileLayer(
+      'https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+      { attribution: 'Tiles &copy; Esri', maxNativeZoom: 16 }
+    ).addTo(map)
+    L.tileLayer(
+      'https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
+      { maxNativeZoom: 16 }
+    ).addTo(map)
+
+    // <DisableScrollZoom />
+    map.scrollWheelZoom.disable()
+
+    this.map = map
+    this.sincronizarMarcadores(this.eventosFiltrados(), this.selectedEvento())
+    this.aplicarVista(this.selectedEvento(), this.expandedRegion(), this.filtroPais())
+  }
+
+  ngOnDestroy(): void {
+    this.marcadores.clear()
+    this.map?.remove()
+    this.map = null
+  }
+
+  /* ── Handlers ── */
+  protected limpiarFiltros(): void {
+    this.filtroTipo.set('')
+    this.filtroEstado.set('')
+    this.filtroModalidad.set('')
+    this.filtroPais.set('')
+  }
+
+  protected onFiltroPais(evento: Event): void {
+    this.filtroPais.set((evento.target as HTMLSelectElement).value)
+  }
+
+  protected onFiltroTipo(evento: Event): void {
+    this.filtroTipo.set((evento.target as HTMLSelectElement).value)
+  }
+
+  protected onFiltroEstado(evento: Event): void {
+    this.filtroEstado.set((evento.target as HTMLSelectElement).value)
+  }
+
+  protected onFiltroModalidad(evento: Event): void {
+    this.filtroModalidad.set((evento.target as HTMLSelectElement).value)
+  }
+
+  private onMarkerClick(ev: EventoInternacional): void {
+    this.selectedEvento.update(prev => (prev?.id === ev.id ? null : ev))
+    if (this.expandedRegion() !== ev.region) this.expandedRegion.set(ev.region)
+  }
+
+  protected onCardClick(ev: EventoInternacional): void {
+    this.selectedEvento.update(prev => (prev?.id === ev.id ? null : ev))
+  }
+
+  protected alternarRegion(region: string): void {
+    this.expandedRegion.update(prev => (prev === region ? null : region))
+  }
+
+  /* ── Helpers de plantilla ── */
+  protected estaAbierta(region: string): boolean {
+    return this.expandedRegion() === region
+  }
+
+  protected estaSeleccionado(ev: EventoInternacional): boolean {
+    return this.selectedEvento()?.id === ev.id
+  }
+
+  protected colorEvento(ev: EventoInternacional): string {
+    return REGION_COLORS[ev.region] ?? '#7C3AED'
+  }
+
+  /** `int-mod-badge--${ev.modalidad.toLowerCase().replace('í','i')}` del JSX. */
+  protected claseModalidad(ev: EventoInternacional): string {
+    return `int-mod-badge int-mod-badge--${ev.modalidad.toLowerCase().replace('í', 'i')}`
+  }
+
+  protected sufijoFecha(ev: EventoInternacional): string {
+    return ev.fechaFin && ev.fechaFin !== ev.fechaInicio ? ` → ${ev.fechaFin}` : ''
+  }
+
+  protected mostrarWeb(ev: EventoInternacional): boolean {
+    return !!ev.web?.startsWith('http')
+  }
+
+  protected mostrarInscripcion(ev: EventoInternacional): boolean {
+    return !!ev.inscripcion?.startsWith('http') && ev.inscripcion !== ev.web
+  }
+
+  /* ── Mapa: marcadores ── */
+  private sincronizarMarcadores(
+    eventos: readonly EventoInternacional[],
+    seleccionado: EventoInternacional | null
+  ): void {
+    const map = this.map
+    if (!map) return
+
+    const vigentes = new Set<string>()
+    eventos.forEach((ev, i) => {
+      vigentes.add(ev.id)
+      const color = REGION_COLORS[ev.region] ?? '#7C3AED'
+      const isSelected = seleccionado?.id === ev.id
+      const centro: L.LatLngTuple = [jitter(ev.lat, i), jitter(ev.lng, i + 1)]
+      const estilo: L.PathOptions = {
+        fillColor: color,
+        fillOpacity: isSelected ? 1 : 0.72,
+        color: isSelected ? '#fff' : color,
+        weight: isSelected ? 2 : 0.4,
+      }
+
+      const existente = this.marcadores.get(ev.id)
+      if (existente) {
+        existente.setLatLng(centro)
+        existente.setStyle(estilo)
+        existente.setRadius(isSelected ? 7 : 4)
+        return
+      }
+
+      const marcador = L.circleMarker(centro, { ...estilo, radius: isSelected ? 7 : 4 })
+      marcador.on('click', () => this.onMarkerClick(ev))
+      // <Tooltip direction="top" offset={[0,-5]} opacity={0.96}>: se construye
+      // como nodo DOM para que el texto se escape igual que en JSX.
+      marcador.bindTooltip(this.contenidoTooltip(ev), {
+        direction: 'top',
+        offset: [0, -5],
+        opacity: 0.96,
+      })
+      marcador.addTo(map)
+      this.marcadores.set(ev.id, marcador)
+    })
+
+    for (const [id, marcador] of this.marcadores) {
+      if (vigentes.has(id)) continue
+      marcador.remove()
+      this.marcadores.delete(id)
+    }
+  }
+
+  private contenidoTooltip(ev: EventoInternacional): HTMLElement {
+    const cont = document.createElement('div')
+    cont.className = 'int-tooltip'
+
+    const nombre = document.createElement('strong')
+    nombre.textContent = ev.nombre
+
+    const lugar = document.createElement('span')
+    lugar.textContent = `${ev.ciudad}, ${ev.pais}`
+
+    const detalle = document.createElement('span')
+    detalle.textContent = `${ev.tipo} · ${ev.fechaInicio}`
+
+    cont.append(nombre, lugar, detalle)
+    return cont
+  }
+
+  /* ── Mapa: encuadre (MapViewController) ── */
+  private aplicarVista(
+    evento: EventoInternacional | null,
+    region: string | null,
+    pais: string
+  ): void {
+    const map = this.map
+    if (!map) return
+
+    if (evento) {
+      map.setView([evento.lat, evento.lng], 8, { animate: true, duration: 0.7 })
+      map.closePopup()
+      L.popup({ className: 'int-popup-wrap', offset: [0, -6] })
+        .setLatLng([evento.lat, evento.lng])
+        .setContent(
+          `
+          <div class="int-map-popup">
+            <p class="imp-tipo">${evento.tipo}</p>
+            <strong class="imp-nombre">${evento.nombre}</strong>
+            <p class="imp-loc">${evento.ciudad}, ${evento.pais}</p>
+            ${evento.estado ? `<span class="imp-badge imp-badge--${evento.estado === 'Próximo' ? 'proximo' : 'fin'}">${evento.estado}</span>` : ''}
+          </div>
+        `
+        )
+        .openOn(map)
+      return
+    }
+
+    map.closePopup()
+    const limites = region ? REGION_BOUNDS[region] : undefined
+    const centro = pais ? COUNTRY_CENTERS[pais] : undefined
+    if (region && limites) {
+      map.fitBounds(limites, { padding: [24, 24], animate: true, duration: 0.9 })
+    } else if (pais && centro) {
+      map.setView(centro, 5, { animate: true, duration: 0.8 })
+    } else {
+      map.fitBounds(WORLD_BOUNDS, { padding: [10, 10], animate: true, duration: 0.8 })
+    }
+  }
+}

@@ -1,0 +1,290 @@
+<div class="int-page">
+  <!-- ── Header ── -->
+  <div class="int-header">
+    <span class="int-header__watermark" aria-hidden="true">INTERNACIONALIZACIÓN</span>
+    <div class="int-header__inner">
+      <div class="int-header__left">
+        <span class="home-sec-label">Ventana de</span>
+        <h1 class="int-header__title">Internacionalización</h1>
+        <p class="int-header__desc">
+          Festivales, ferias, congresos y oportunidades para la circulación de la cultura colombiana
+          en escenarios y mercados del mundo.
+        </p>
+      </div>
+      <div class="int-header__stats">
+        <div class="int-stat">
+          <span class="int-stat__num">{{ eventosFiltrados().length }}</span>
+          <span class="int-stat__label">Eventos</span>
+        </div>
+        <div class="int-stat__div" aria-hidden="true"></div>
+        <div class="int-stat">
+          <span class="int-stat__num">{{ numPaises() }}</span>
+          <span class="int-stat__label">Países</span>
+        </div>
+        <div class="int-stat__div" aria-hidden="true"></div>
+        <div class="int-stat">
+          <span class="int-stat__num">{{ numRegiones() }}</span>
+          <span class="int-stat__label">Regiones</span>
+        </div>
+        <div class="int-stat__div" aria-hidden="true"></div>
+        <div class="int-stat">
+          <span class="int-stat__num">{{ numProximos() }}</span>
+          <span class="int-stat__label">Próximos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Mapa ── -->
+  <!-- El <div> lo toma Leaflet en ngAfterViewInit; equivale al <MapContainer>
+       de react-leaflet, que también renderiza un div con esta clase. -->
+  <div class="int-map-wrap">
+    <div #mapa class="int-leaflet"></div>
+  </div>
+
+  <!-- ── Filtros ── -->
+  <div class="int-filtros">
+    <div class="int-filtros__inner">
+      <div class="int-filtros__selects">
+        <div class="int-filter-pill">
+          <select
+            class="int-select"
+            [class.int-select--active]="filtroPais()"
+            [value]="filtroPais()"
+            (change)="onFiltroPais($event)"
+          >
+            <option value="">País</option>
+            @for (p of paises; track p) {
+              <option [value]="p">{{ p }}</option>
+            }
+          </select>
+          <svg
+            viewBox="0 0 12 12"
+            width="11"
+            height="11"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="2 4 6 8 10 4" />
+          </svg>
+        </div>
+        <div class="int-filter-pill">
+          <select
+            class="int-select"
+            [class.int-select--active]="filtroTipo()"
+            [value]="filtroTipo()"
+            (change)="onFiltroTipo($event)"
+          >
+            <option value="">Tipo de evento</option>
+            @for (t of tiposEvento; track t) {
+              <option [value]="t">{{ t }}</option>
+            }
+          </select>
+          <svg
+            viewBox="0 0 12 12"
+            width="11"
+            height="11"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="2 4 6 8 10 4" />
+          </svg>
+        </div>
+        <div class="int-filter-pill">
+          <select
+            class="int-select"
+            [class.int-select--active]="filtroEstado()"
+            [value]="filtroEstado()"
+            (change)="onFiltroEstado($event)"
+          >
+            <option value="">Estado</option>
+            <option value="Próximo">Próximo</option>
+            <option value="Finalizado">Finalizado</option>
+          </select>
+          <svg
+            viewBox="0 0 12 12"
+            width="11"
+            height="11"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="2 4 6 8 10 4" />
+          </svg>
+        </div>
+        <div class="int-filter-pill">
+          <select
+            class="int-select"
+            [class.int-select--active]="filtroModalidad()"
+            [value]="filtroModalidad()"
+            (change)="onFiltroModalidad($event)"
+          >
+            <option value="">Modalidad</option>
+            <option value="Presencial">Presencial</option>
+            <option value="Virtual">Virtual</option>
+            <option value="Híbrido">Híbrido</option>
+            <option value="Semipresencial">Semipresencial</option>
+          </select>
+          <svg
+            viewBox="0 0 12 12"
+            width="11"
+            height="11"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="2 4 6 8 10 4" />
+          </svg>
+        </div>
+        @if (hayFiltros()) {
+          <button class="int-clear-btn" (click)="limpiarFiltros()">✕ Limpiar</button>
+        }
+      </div>
+      <div class="int-filtros__result">
+        <span class="int-filtros__result-num">{{ eventosFiltrados().length }}</span>
+        <span class="int-filtros__result-label"
+          >resultado{{ eventosFiltrados().length !== 1 ? 's' : '' }}</span
+        >
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Acordeón horizontal de regiones ── -->
+  <div class="int-hacc-outer">
+    <div class="int-hacc">
+      @if (eventosFiltrados().length === 0) {
+        <div class="int-hacc-empty">
+          <p>Sin eventos con estos filtros</p>
+          <button class="int-clear-btn" (click)="limpiarFiltros()">Ver todos</button>
+        </div>
+      } @else {
+        @for (g of gruposRegion(); track g.region) {
+          <div
+            class="int-hacc__item"
+            [class.int-hacc__item--open]="estaAbierta(g.region)"
+            [style.--reg-color]="g.color"
+          >
+            <!-- Cuerpo va ANTES del trigger → el panel se expande hacia la izquierda -->
+            <div class="int-hacc__body">
+              <div class="int-hacc__body-hdr">
+                <span class="int-hacc__body-title">{{ g.region }}</span>
+                <span class="int-hacc__body-count"
+                  >{{ g.evs.length }} evento{{ g.evs.length !== 1 ? 's' : '' }}</span
+                >
+              </div>
+              <div class="int-cards-grid">
+                @for (ev of g.evs; track ev.id) {
+                  <!-- TODO: rediseñar la interacción de la card para que sea accesible por
+                       teclado (contiene enlaces anidados, no puede ser un button) -->
+                  <article
+                    class="int-card"
+                    [class.int-card--selected]="estaSeleccionado(ev)"
+                    [style.--card-color]="colorEvento(ev)"
+                    (click)="onCardClick(ev)"
+                  >
+                    <div class="int-card__top">
+                      @if (ev.estado) {
+                        <span
+                          class="int-badge"
+                          [class.int-badge--proximo]="ev.estado === 'Próximo'"
+                          [class.int-badge--finalizado]="ev.estado !== 'Próximo'"
+                          >{{ ev.estado }}</span
+                        >
+                      }
+                      <span class="int-card__tipo">{{ ev.tipo }}</span>
+                    </div>
+                    <h3 class="int-card__title">{{ ev.nombre }}</h3>
+                    <div class="int-card__loc">
+                      <span class="int-card__loc-dot" [style.background]="colorEvento(ev)"></span>
+                      <span
+                        >{{ ev.ciudad }}, <strong>{{ ev.pais }}</strong></span
+                      >
+                      <span class="int-card__region">{{ ev.region }}</span>
+                    </div>
+                    @if (ev.fechaInicio || ev.fechaFin) {
+                      <div class="int-card__fecha">
+                        <svg
+                          viewBox="0 0 16 16"
+                          width="12"
+                          height="12"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.4"
+                        >
+                          <rect x="1" y="3" width="14" height="12" rx="2" />
+                          <path d="M5 1v4M11 1v4M1 7h14" /></svg
+                        >{{ ev.fechaInicio }}{{ sufijoFecha(ev) }}
+                      </div>
+                    }
+                    <div class="int-card__meta">
+                      <span class="int-card__sector">{{ ev.sector }}</span>
+                      @if (ev.modalidad) {
+                        <span [class]="claseModalidad(ev)">{{ ev.modalidad }}</span>
+                      }
+                    </div>
+                    @if (estaSeleccionado(ev)) {
+                      <div class="int-card__expanded">
+                        @if (ev.disciplina) {
+                          <p class="int-card__disciplina">{{ ev.disciplina }}</p>
+                        }
+                        @if (ev.organizador) {
+                          <p class="int-card__org"><em>Organiza:</em> {{ ev.organizador }}</p>
+                        }
+                        @if (ev.fechaLimite) {
+                          <p class="int-card__limite">
+                            <em>Fecha límite:</em> {{ ev.fechaLimite }}
+                          </p>
+                        }
+                        <div class="int-card__links">
+                          @if (mostrarWeb(ev)) {
+                            <a
+                              [href]="ev.web"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="int-card__link int-card__link--web"
+                              (click)="$event.stopPropagation()"
+                              >Sitio web →</a
+                            >
+                          }
+                          @if (mostrarInscripcion(ev)) {
+                            <a
+                              [href]="ev.inscripcion"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="int-card__link int-card__link--ins"
+                              (click)="$event.stopPropagation()"
+                              >Inscripción →</a
+                            >
+                          }
+                        </div>
+                      </div>
+                    }
+                  </article>
+                }
+              </div>
+            </div>
+
+            <button
+              class="int-hacc__trigger"
+              (click)="alternarRegion(g.region)"
+              [attr.aria-expanded]="estaAbierta(g.region)"
+            >
+              <span class="int-hacc__count">{{ g.evs.length }}</span>
+              <span class="int-hacc__label">{{ g.region }}</span>
+            </button>
+          </div>
+        }
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,219 @@
+<div class="home-landing">
+  <!-- ══ PRESENTACIÓN ═══════════════════════════════════════════ -->
+  <img
+    src="/images/circulaturas/principal_circulaturas.png"
+    alt="Circulaturas — Sistema Nacional de Circulación de las Culturas, las Artes y los Saberes (SNC)"
+    class="cc-banner"
+  />
+  <section class="home-pres" id="inicio">
+    <span class="home-watermark home-pres__watermark" aria-hidden="true">CIRCULATURAS</span>
+    <div class="home-pres__inner">
+      <div class="home-pres__left">
+        <span class="home-sec-label">Presentación</span>
+        <h2 class="home-sec-title">Plataforma Nacional<br />de Circulación Cultural</h2>
+        <p class="home-pres__p">
+          La cultura nos conecta y nos permite expresar quiénes somos. En Colombia, nuestra
+          diversidad cultural fortalece los vínculos comunitarios y refleja la riqueza de cada
+          región. Circulaturas es la plataforma del
+          <strong>Ministerio de las Culturas, las Artes y los Saberes</strong> para visibilizar,
+          gestionar y potenciar la circulación de bienes y expresiones culturales en el país.
+        </p>
+        <p class="home-pres__p">
+          Entendemos la cultura como un derecho y una herramienta fundamental para la equidad y la
+          construcción de paz. Esta plataforma nace de un proceso participativo que pone en el centro
+          a los agentes, territorios y comunidades que hacen posible la vida cultural de Colombia.
+        </p>
+      </div>
+
+      <div class="home-pres__obj-card">
+        <div class="home-pres__obj-icon" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            fill="none"
+            stroke="#c4b5fd"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="5" />
+            <circle cx="12" cy="12" r="1" fill="#c4b5fd" stroke="none" />
+          </svg>
+        </div>
+        <span class="home-pres__obj-label">Objetivo general</span>
+        <p class="home-pres__obj-text">
+          Consolidar la equidad de condiciones y oportunidades en el campo de la circulación
+          cultural, promoviendo la participación y el ejercicio pleno de los derechos culturales en
+          todos los territorios.
+        </p>
+        <div class="home-pres__obj-dots" aria-hidden="true">
+          <span class="home-pres__obj-dot home-pres__obj-dot--on"></span>
+          <span class="home-pres__obj-dot"></span>
+          <span class="home-pres__obj-dot"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ VENTANA INTERNACIONAL ══════════════════════════════════ -->
+  <section class="vi-section">
+    <button
+      class="mcirc__vi"
+      (click)="abrirInternacional.emit()"
+      aria-label="Abrir la Ventana Internacional"
+    >
+      <svg class="mcirc__vi-globe-bg" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <circle cx="60" cy="60" r="52" stroke="rgba(196,181,253,0.18)" stroke-width="1.2" />
+        <ellipse cx="60" cy="60" rx="52" ry="22" stroke="rgba(196,181,253,0.14)" stroke-width="1" />
+        <ellipse cx="60" cy="60" rx="26" ry="52" stroke="rgba(196,181,253,0.14)" stroke-width="1" />
+        <line x1="8" y1="60" x2="112" y2="60" stroke="rgba(196,181,253,0.14)" stroke-width="1" />
+        <line x1="60" y1="8" x2="60" y2="112" stroke="rgba(196,181,253,0.14)" stroke-width="1" />
+        <ellipse
+          cx="60"
+          cy="60"
+          rx="52"
+          ry="38"
+          stroke="rgba(196,181,253,0.10)"
+          stroke-width="0.8"
+        />
+      </svg>
+      <span class="mcirc__vi-txt">Ventana Internacional</span>
+      <svg
+        class="mcirc__vi-arrow"
+        viewBox="0 0 24 24"
+        width="15"
+        height="15"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <line x1="5" y1="12" x2="19" y2="12" />
+        <polyline points="12 5 19 12 12 19" />
+      </svg>
+    </button>
+  </section>
+
+  <!-- ══ MAPA INTERACTIVO ═══════════════════════════════════════ -->
+  <img
+    src="/images/circulaturas/sistema_nacional_circulaturas.png"
+    alt="Sistema Nacional de Circulación de las Culturas, las Artes y los Saberes"
+    class="cc-banner"
+  />
+  <section class="lp-mapa" id="mapa" aria-label="Mapa interactivo de circulación">
+    <app-mapa-circulacion />
+  </section>
+
+  <!-- ══ ECOSISTEMA DE CIRCULACIÓN ══════════════════════════════ -->
+  <app-ecosistema />
+
+  <!-- ══ MARCO NORMATIVO ════════════════════════════════════════ -->
+  <img
+    src="/images/circulaturas/transito_circulacion.png"
+    alt="Tránsito de la Circulación de las Culturas, las Artes y los Saberes"
+    class="cc-banner"
+  />
+  <section class="home-marco" id="marco">
+    <span class="home-watermark home-marco__watermark" aria-hidden="true">NORMATIVO</span>
+
+    <div class="home-marco__top">
+      <span class="home-sec-label">Evolución histórica</span>
+      <p class="home-marco__intro">
+        Este marco articula leyes, decretos, documentos de política y planes nacionales que orientan
+        la formación, la circulación, la participación y la gobernanza cultural en Colombia.
+      </p>
+    </div>
+
+    <!-- Horizontal accordion -->
+    <div class="home-marco__accord-wrap">
+      @for (item of marcoItems; track item.year; let i = $index) {
+        <div
+          class="home-marco__accord-item"
+          [class.home-marco__accord-item--active]="i === marcoActivo()"
+          (click)="irA(i)"
+          role="button"
+          [attr.aria-expanded]="i === marcoActivo()"
+          tabindex="0"
+          (keydown)="alPresionarTecla($event, i)"
+        >
+          <!-- Vertical year — visible when collapsed -->
+          <div class="home-marco__accord-yr-v" aria-hidden="true">
+            <span>{{ item.year }}</span>
+          </div>
+
+          <!-- Full content — visible when active -->
+          <div class="home-marco__accord-body">
+            <span class="home-marco__card-year">{{ item.year }}</span>
+            <p class="home-marco__card-sub">{{ item.subtitulo }}</p>
+            <h3 class="home-marco__card-title">{{ item.titulo }}</h3>
+            <p class="home-marco__card-desc">{{ item.descripcion }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- ══ EQUIPO ═════════════════════════════════════════════════ -->
+  <section class="home-equipo" id="equipo">
+    <div class="home-equipo__inner">
+      <div class="home-equipo__hdr">
+        <div>
+          <span class="home-sec-label">Equipo de trabajo</span>
+          <h2 class="home-sec-title">Quiénes somos</h2>
+        </div>
+        <p class="home-equipo__intro">
+          Circulaturas es construida por equipos interdisciplinares del Ministerio comprometidos con
+          la gestión de información cultural y el acceso equitativo a la cultura en todo el
+          territorio.
+        </p>
+      </div>
+      <div class="home-equipo__grid">
+        @for (eq of equipo; track eq.titulo; let i = $index) {
+          <div
+            class="home-equipo__card"
+            [class.home-equipo__card--open]="estaAbierto(i)"
+            [style.--eq-color]="eq.color"
+          >
+            <span class="home-equipo__bg-letra" aria-hidden="true">{{ eq.inicial }}</span>
+            <button
+              class="home-equipo__card-btn"
+              (click)="alternarEquipo(i)"
+              [attr.aria-expanded]="estaAbierto(i)"
+            >
+              <div class="home-equipo__card-top">
+                <div>
+                  <p class="home-equipo__subtitulo">{{ eq.subtitulo }}</p>
+                  <h3 class="home-equipo__titulo">{{ eq.titulo }}</h3>
+                </div>
+                <svg
+                  class="home-equipo__chevron"
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </div>
+              <p class="home-equipo__desc">{{ eq.descripcion }}</p>
+            </button>
+            <div class="home-equipo__extra">
+              <p class="home-equipo__detalle">{{ eq.detalle }}</p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CIERRE ═════════════════════════════════════════════════ -->
+  <div class="home-cierre"></div>
+</div>

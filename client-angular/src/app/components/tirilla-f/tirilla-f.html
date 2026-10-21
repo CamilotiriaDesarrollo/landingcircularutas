@@ -1,0 +1,82 @@
+<div [class]="claseRaiz()">
+  <!-- ── títulos (desktop / tablet) — ocultos en mobile ── -->
+  @if (labelFixed() || labelCarousel()) {
+    <div class="tirilla-f__titles">
+      <span class="tirilla-f__title-fixed">{{ labelFixed() }}</span>
+      <span class="tirilla-f__title-carousel">{{ labelCarousel() }}</span>
+    </div>
+  }
+
+  <div class="tirilla-f__inner">
+    <!-- ── sección fija + dock magnético ───────────────── -->
+    <div class="tirilla-f__fixed-wrap">
+      @if (labelFixed()) {
+        <span class="tirilla-f__mobile-label">{{ labelFixed() }}</span>
+      }
+      <div
+        class="tirilla-f__fixed"
+        #fijos
+        (mousemove)="alMoverMouse($event)"
+        (mouseenter)="alEntrarMouse()"
+        (mouseleave)="alSalirMouse()"
+      >
+        @for (s of sistemasFijos(); track s.id; let i = $index) {
+          <!-- TODO: enlazar a cada sistema cuando exista su URL -->
+          <a href="#" class="tirilla-f__item" [title]="s.descripcion">
+            <div
+              class="tirilla-f__logo-wrap"
+              [style.transform]="'scale(' + escalaEn(i) + ')'"
+              [style.zIndex]="zEn(i)"
+            >
+              @if (s.svg) {
+                <span
+                  class="tirilla-f__svg-logo tirilla-f__svg-logo{{ sufijoActivo(i) }}"
+                  [innerHTML]="s.svg"
+                ></span>
+              } @else {
+                <span class="tirilla-f__sigla tirilla-f__sigla{{ sufijoActivo(i) }}">{{
+                  s.sigla
+                }}</span>
+              }
+            </div>
+            <span class="tirilla-f__nombre tirilla-f__nombre{{ sufijoActivo(i) }}">{{
+              s.descripcion
+            }}</span>
+          </a>
+        }
+      </div>
+    </div>
+
+    <!-- ── divisor ─────────────────────────────────────── -->
+    <div class="tirilla-f__divider"></div>
+
+    <!-- ── sección carrusel ────────────────────────────── -->
+    <div class="tirilla-f__carousel-section">
+      @if (labelCarousel()) {
+        <span class="tirilla-f__mobile-label">{{ labelCarousel() }}</span>
+      }
+      <div class="tirilla-f__carousel-wrap">
+        <button class="tirilla-f__arrow" (click)="desplazar(-1)" aria-label="Anterior">‹</button>
+        <div class="tirilla-f__carousel" #carrusel>
+          @for (s of itemsCarrusel(); track $index) {
+            <!-- TODO: enlazar a cada plataforma aliada cuando exista su URL -->
+            <a href="#" class="tirilla-f__item tirilla-f__item--carousel" [title]="s.descripcion">
+              <div class="tirilla-f__logo-wrap tirilla-f__logo-wrap--carousel">
+                @if (s.svg) {
+                  <span
+                    class="tirilla-f__svg-logo tirilla-f__svg-logo--carousel"
+                    [innerHTML]="s.svg"
+                  ></span>
+                } @else {
+                  <span class="tirilla-f__sigla tirilla-f__sigla--carousel">{{ s.sigla }}</span>
+                }
+              </div>
+              <span class="tirilla-f__nombre tirilla-f__nombre--carousel">{{ s.descripcion }}</span>
+            </a>
+          }
+        </div>
+        <button class="tirilla-f__arrow" (click)="desplazar(1)" aria-label="Siguiente">›</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,12 +1,46 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core'
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core'
 import { AccesibilidadBar } from '@/components/accesibilidad-bar/accesibilidad-bar'
 import { HeaderMincultura } from '@/components/header-mincultura/header-mincultura'
 import { FooterMincultura } from '@/components/footer-mincultura/footer-mincultura'
+import { TirillaF } from '@/components/tirilla-f/tirilla-f'
+import { HomeLanding } from '@/pages/home-landing/home-landing'
+// Solo se usa dentro del bloque @defer de la plantilla: por eso Angular la
+// saca del bundle inicial, igual que hacía React.lazy.
+import { InternacionalizacionPage } from '@/pages/internacionalizacion/internacionalizacion'
+import { sistemasDemo } from '@/data/sistemasDemo'
 
+type Vista = 'landing' | 'internacional'
+
+/**
+ * Equivale a `Home.tsx`: el shell que conmuta entre la landing y la ventana
+ * internacional. No usa rutas a propósito — en React el cambio de vista es
+ * estado local y la URL no cambia; meterlo en el router alteraría el
+ * comportamiento del botón "atrás" del navegador.
+ */
 @Component({
   selector: 'app-root',
-  imports: [AccesibilidadBar, HeaderMincultura, FooterMincultura],
+  imports: [
+    AccesibilidadBar,
+    HeaderMincultura,
+    FooterMincultura,
+    TirillaF,
+    HomeLanding,
+    InternacionalizacionPage,
+  ],
   templateUrl: './app.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class App {}
+export class App {
+  protected readonly vista = signal<Vista>('landing')
+  protected readonly sistemas = sistemasDemo
+
+  protected abrirInternacional(): void {
+    this.vista.set('internacional')
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }
+
+  protected volverALanding(): void {
+    this.vista.set('landing')
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }
+}
