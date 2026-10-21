@@ -1,0 +1,92 @@
+<footer class="footer-min">
+  <div class="footer-min__inner">
+    <!-- ── Columna 1: Logos institucionales ───────────────── -->
+    <div class="footer-min__logos-col">
+      <div class="footer-min__logos-row">
+        <!-- Sí, el footer usa gov-co-arriba.svg: igual que en la versión
+             React (gov-co-footer.svg quedó sin uso). -->
+        <img src="/logos/gov-co-arriba.svg" alt="GOV.CO" class="footer-min__govco-img" />
+        <img src="/logos/logo-co-colombia.svg" alt="CO Colombia" class="footer-min__co-img" />
+      </div>
+      <div class="footer-min__social">
+        <!-- TODO: enlazar a las redes sociales reales del Ministerio -->
+        @for (s of redes; track s.id) {
+          <a href="#" [attr.aria-label]="s.label" class="footer-min__social-link">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path [attr.d]="s.d" />
+            </svg>
+          </a>
+        }
+      </div>
+    </div>
+
+    <!-- ── Columna 2: Datos del Ministerio ────────────────── -->
+    <div class="footer-min__col">
+      <p class="footer-min__nombre">
+        Ministerio de las Culturas,
+        <br />
+        las Artes y los Saberes
+      </p>
+      <p class="footer-min__dir">
+        Dirección: Calle 9 No. 8 - 31 Bogotá
+        <br />
+        Horario de atención: 8:00 a.m. a 5:00 p.m. jornada continua.
+        <br />
+        Teléfono: +57 (601) 3424100
+        <br />
+        Línea gratuita: 018000 938081
+      </p>
+    </div>
+
+    <!-- ── Columna 3: Contacto y Correspondencia ──────────── -->
+    <div class="footer-min__col">
+      <h4>Contacto Correspondencia:</h4>
+      <p>
+        Dirección: Calle 9 No. 8 - 31 Bogotá
+        <br />
+        Lunes a viernes de 8:00 a.m. a 4:00 p.m.
+        <br />
+        jornada continua
+      </p>
+      <p style="margin-top: 10px">
+        Correo:
+        <a href="mailto:servicioalciudadano@mincultura.gov.co">
+          servicioalciudadano&#64;mincultura.gov.co
+        </a>
+      </p>
+      <p style="margin-top: 6px">
+        (Los correos que se reciban después de las 5:00 p. m., se radicarán el siguiente día hábil)
+      </p>
+      <p style="margin-top: 10px">
+        <strong>Registro de denuncias de corrupción:</strong>
+        <br />
+        <a href="mailto:soytransparente@mincultura.gov.co">soytransparente&#64;mincultura.gov.co</a>
+      </p>
+      <p style="margin-top: 8px">
+        <strong>Notificaciones judiciales:</strong>
+        <br />
+        <a href="mailto:notificaciones@mincultura.gov.co">notificaciones&#64;mincultura.gov.co</a>
+      </p>
+    </div>
+
+    <!-- ── Columna 4: Servicios y Acerca del sitio ────────── -->
+    <div class="footer-min__col footer-min__col--services">
+      <h4>Servicios a la Ciudadanía</h4>
+      <!-- TODO: cablear enlaces institucionales (PQRSD, políticas, mapa del
+           sitio, etc.) cuando existan las URLs reales -->
+      <a href="#">PQRSD</a>
+      <a href="#">Preguntas Frecuentes</a>
+      <a href="#">Glosario</a>
+      <a href="#">Trámites y servicios</a>
+
+      <h4 style="margin-top: 20px">Acerca del sitio</h4>
+      <a href="#">Políticas</a>
+      <a href="#">Política de privacidad y protección de datos</a>
+      <a href="#">Mapa del sitio</a>
+      <a href="#">Términos y condiciones</a>
+      <a href="#">Accesibilidad</a>
+
+      <p class="footer-min__copyright">Copyright © 2026</p>
+    </div>
+  </div>
+</footer>

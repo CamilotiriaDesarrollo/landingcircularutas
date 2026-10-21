@@ -1,0 +1,119 @@
+/* ─── Footer Ministerio ───────────────────────────────────── */
+.footer-min {
+  background: var(--min-footer);
+  color: #fff;
+  padding: 40px 0 36px;
+}
+.footer-min__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: grid;
+  grid-template-columns: auto 1fr 1fr 1fr;
+  gap: 0;
+}
+
+/* col 1: logos */
+.footer-min__logos-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-right: 36px;
+  border-right: 1px solid rgba(255, 255, 255, 0.18);
+  flex-shrink: 0;
+}
+.footer-min__logos-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.footer-min__govco-img {
+  height: 38px;
+  width: auto;
+}
+.footer-min__co-img {
+  height: 62px;
+  width: auto;
+}
+.footer-min__social {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.footer-min__social-link {
+  color: rgba(255, 255, 255, 0.75);
+  display: flex;
+  align-items: center;
+  transition: color 0.15s;
+}
+.footer-min__social-link:hover {
+  color: #fff;
+}
+.footer-min__social-link svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* cols 2-4: contenido */
+.footer-min__col {
+  padding: 0 32px;
+  border-right: 1px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  flex-direction: column;
+}
+.footer-min__col--services {
+  border-right: none;
+}
+.footer-min__nombre {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.55;
+  margin-bottom: 12px;
+}
+.footer-min__dir {
+  font-size: 12.5px;
+  line-height: 1.9;
+  opacity: 0.82;
+}
+.footer-min__col h4 {
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #fff;
+}
+.footer-min__col p {
+  font-size: 12.5px;
+  line-height: 1.75;
+  opacity: 0.82;
+}
+.footer-min__col strong {
+  font-weight: 700;
+  opacity: 1;
+}
+.footer-min__col a {
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: underline;
+  font-size: 12.5px;
+  display: block;
+  line-height: 1.9;
+  transition: color 0.15s;
+}
+.footer-min__col a:hover {
+  color: #fff;
+}
+.footer-min__copyright {
+  margin-top: auto;
+  padding-top: 20px;
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   HOME LANDING — Circulaturas
+   ═══════════════════════════════════════════════════════════════ */
+
+.home-landing {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}

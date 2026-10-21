@@ -1,0 +1,54 @@
+<div class="acc-bar" role="complementary" aria-label="Herramientas de accesibilidad">
+  <button
+    class="acc-bar__btn"
+    [class.acc-bar__btn--active]="altoContraste()"
+    (click)="alternarContraste()"
+    title="Alto contraste"
+    [attr.aria-pressed]="altoContraste()"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 3a9 9 0 1 0 0 18A9 9 0 0 0 12 3zm0 16V5a7 7 0 0 1 0 14z" />
+    </svg>
+  </button>
+
+  <button
+    class="acc-bar__btn acc-bar__btn--text"
+    (click)="cambiarTexto(1)"
+    title="Aumentar texto"
+    aria-label="Aumentar tamaño de texto"
+  >
+    A<sup>+</sup>
+  </button>
+
+  <button
+    class="acc-bar__btn acc-bar__btn--text acc-bar__btn--sm"
+    (click)="cambiarTexto(-1)"
+    title="Reducir texto"
+    aria-label="Reducir tamaño de texto"
+  >
+    A<sup>−</sup>
+  </button>
+
+  <button
+    class="acc-bar__btn"
+    (click)="cambiarTexto(0)"
+    title="Restablecer texto"
+    aria-label="Restablecer tamaño de texto"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 3C7 3 3 7 3 12s4 9 9 9 9-4 9-9-4-9-9-9zm1 14h-2v-2h2v2zm0-4h-2V7h2v6z" />
+    </svg>
+  </button>
+
+  <button
+    class="acc-bar__btn"
+    title="Versión para discapacidad visual"
+    aria-label="Modo accesible para discapacidad visual"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M12 4.5C7 4.5 2.7 7.6 1 12c1.7 4.4 6 7.5 11 7.5s9.3-3.1 11-7.5C21.3 7.6 17 4.5 12 4.5zm0 12.5a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"
+      />
+    </svg>
+  </button>
+</div>

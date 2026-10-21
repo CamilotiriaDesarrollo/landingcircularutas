@@ -1,0 +1,17 @@
+/* Hoja de estilos del portal — dividida por secciones para mantenerla navegable.
+   IMPORTANTE: el orden de los @import respeta la cascada original. No reordenar:
+   los estilos posteriores dependen de que los anteriores ya estén declarados.
+
+   Van aquí, como estilos globales, y no en cada componente: las clases son
+   globales (.hdr-*, .mcirc__*, .int-*) y el encapsulamiento de Angular las
+   rompería. */
+@import './styles/base.css';
+@import './styles/tirillaF.css';
+@import './styles/footer.css';
+@import './styles/homeLanding.css';
+@import './styles/mapaCirculacion.css';
+@import './styles/internacionalizacion.css';
+
+/* El CSS de Leaflet se carga antes que este archivo, desde `styles` en
+   angular.json, para que los overrides de arriba (.mcirc__leaflet .leaflet-*,
+   .int-leaflet .leaflet-*) ganen por orden además de por especificidad. */
