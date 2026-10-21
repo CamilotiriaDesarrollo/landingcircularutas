@@ -46,9 +46,9 @@ Portal de entrada (landing) a los sistemas de información del **Ministerio de l
 | Mapas | Leaflet 1.9 + react-leaflet 4 |
 | HTTP | Axios |
 | Estilos | CSS puro modularizado por sección (sin frameworks de UI) |
-| Backend | Node.js + Express 4 + TypeScript |
-| Seguridad backend | Helmet + CORS |
-| Despliegue | Vercel (frontend) |
+| Backend | ASP.NET Core 10 (LTS) + C# |
+| Seguridad backend | Cabeceras de seguridad propias + CORS |
+| Despliegue | Vercel (frontend) · IIS / Azure App Service (backend) |
 
 Sin librerías de UI externas (sin Tailwind, Bootstrap ni Material UI): el sistema de diseño es propio.
 
@@ -56,7 +56,8 @@ Sin librerías de UI externas (sin Tailwind, Bootstrap ni Material UI): el siste
 
 ## Requisitos previos
 
-- **Node.js 18 o superior** (recomendado 20 LTS) y **npm 9+**.
+- **Node.js 18 o superior** (recomendado 20 LTS) y **npm 9+** — para el frontend.
+- **.NET SDK 10 (LTS)** — para el backend. `winget install Microsoft.DotNet.SDK.10`
 - Git.
 
 El frontend funciona de forma autónoma para ver la interfaz. El backend solo es necesario para consumir la API de sistemas.
@@ -85,43 +86,48 @@ Abrir en el navegador: <http://localhost:5173>
 
 ```bash
 cd server
-npm install
-cp .env.example .env        # En Windows PowerShell: Copy-Item .env.example .env
-npm run dev
+dotnet run
 ```
 
-El cliente proxea automáticamente las llamadas a `/api` hacia `http://localhost:3000` (configurado en `client/vite.config.ts`), por lo que no hay que tocar URLs en el frontend. Si el puerto 3000 está ocupado, levanta el backend en otro (variable `PORT` de `server/.env`) y apunta el proxy creando `client/.env.local` con `API_PROXY_TARGET=http://localhost:4001` (ese archivo está ignorado por Git).
+El cliente proxea automáticamente las llamadas a `/api` hacia `http://localhost:3000` (configurado en `client/vite.config.ts`), por lo que no hay que tocar URLs en el frontend. Si el puerto 3000 está ocupado, levanta el backend en otro (variable de entorno `PORT`, o `appsettings.Development.json`) y apunta el proxy creando `client/.env.local` con `API_PROXY_TARGET=http://localhost:4001` (ese archivo está ignorado por Git).
 
 ---
 
 ## Scripts disponibles
 
-Ambos paquetes (`client/` y `server/`) exponen los mismos comandos de calidad:
+Cliente (`client/`, npm):
 
-| Script | Cliente | Servidor |
-|--------|---------|----------|
-| `npm run dev` | Vite dev server con HMR | `ts-node-dev` con recarga |
-| `npm run build` | `tsc` + `vite build` → `client/dist/` | `tsc` → `server/dist/` |
-| `npm run preview` | Sirve el build de producción | — |
-| `npm start` | — | `node dist/index.js` |
-| `npm run lint` | ESLint | ESLint |
-| `npm run lint:fix` | ESLint con autofix | ESLint con autofix |
-| `npm run format` | Prettier (escribe) | Prettier (escribe) |
-| `npm run format:check` | Prettier (verifica) | Prettier (verifica) |
+| Script | Qué hace |
+|--------|----------|
+| `npm run dev` | Vite dev server con HMR |
+| `npm run build` | `tsc` + `vite build` → `client/dist/` |
+| `npm run preview` | Sirve el build de producción |
+| `npm run lint` / `lint:fix` | ESLint (con autofix) |
+| `npm run format` / `format:check` | Prettier (escribe / verifica) |
+
+Servidor (`server/`, .NET CLI):
+
+| Comando | Qué hace |
+|---------|----------|
+| `dotnet run` | Levanta la API con recarga de configuración |
+| `dotnet watch` | Levanta la API recompilando al guardar |
+| `dotnet build` | Compila a `server/bin/` |
+| `dotnet publish -c Release -o publish` | Genera el artefacto de despliegue |
+| `dotnet format` | Formatea el código C# |
 
 ---
 
 ## Variables de entorno
 
-Backend — copiar `server/.env.example` a `server/.env`:
+Backend — se leen de variables de entorno o de `appsettings.{Environment}.json` (las variables de entorno tienen prioridad):
 
 | Variable | Por defecto | Descripción |
 |----------|-------------|-------------|
-| `PORT` | `3000` | Puerto del servidor Express |
+| `PORT` | `3000` | Puerto en el que escucha Kestrel |
 | `CLIENT_URL` | `http://localhost:5173` | Origen permitido por CORS |
-| `NODE_ENV` | `development` | Entorno de ejecución |
+| `ASPNETCORE_ENVIRONMENT` | `Development` | Entorno de ejecución |
 
-Los archivos `.env` están ignorados por Git y **nunca** deben subirse al repositorio.
+En producción, los valores sensibles van por variables de entorno del servidor (IIS / App Service), **nunca** commiteados en `appsettings.json`.
 
 ---
 
@@ -169,20 +175,22 @@ landingcircularutas/
 │       ├── main.tsx                 # Punto de entrada
 │       └── index.css                # Orquesta los parciales de styles/ vía @import
 │
-├── server/                          # Backend (Express + TypeScript)
-│   ├── .env.example
-│   ├── tsconfig.json
-│   ├── eslint.config.mjs
-│   └── src/
-│       ├── config/sistemas.json     # Lista de sistemas servida por la API
-│       ├── controllers/sistemasController.ts
-│       ├── routes/sistemas.ts
-│       └── index.ts                 # Entry point — puerto 3000
+├── server/                          # Backend (ASP.NET Core 10 + C#)
+│   ├── Circulaturas.sln
+│   ├── Circulaturas.Api.csproj
+│   ├── Program.cs                   # Composición: CORS, cabeceras, controladores — puerto 3000
+│   ├── appsettings.json · appsettings.Development.json
+│   ├── Controllers/
+│   │   ├── SistemasController.cs    # GET /api/sistemas
+│   │   └── HealthController.cs      # GET /api/health
+│   ├── Services/SistemasService.cs  # Carga sistemas.json una vez al arrancar
+│   ├── Models/Sistema.cs
+│   ├── Middleware/SecurityHeadersMiddleware.cs
+│   └── Data/sistemas.json           # Lista de sistemas servida por la API
 │
 ├── docs/
 │   └── CONTEXTO-INSTITUCIONAL.md     # Infraestructura y lineamientos del Ministerio
 │
-├── vercel.json                      # Configuración de despliegue (build del cliente)
 ├── .editorconfig · .prettierrc.json · .gitattributes
 └── README.md
 ```
@@ -203,12 +211,14 @@ landingcircularutas/
 
 ## API del backend
 
-Servidor Express en `http://localhost:3000`. Endurecido con Helmet y CORS restringido a `CLIENT_URL`.
+API ASP.NET Core en `http://localhost:3000`. Cabeceras de seguridad en toda respuesta (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Content-Security-Policy`, políticas cross-origin) y CORS restringido a `CLIENT_URL`. HSTS se emite solo fuera de desarrollo, donde sí hay HTTPS.
 
 | Método | Ruta | Descripción | Respuesta |
 |--------|------|-------------|-----------|
 | `GET` | `/api/health` | Healthcheck | `{ "status": "ok", "timestamp": "<ISO>" }` |
-| `GET` | `/api/sistemas` | Lista de sistemas institucionales | Array de `Sistema` desde `config/sistemas.json` |
+| `GET` | `/api/sistemas` | Lista de sistemas institucionales | Array de `Sistema` desde `Data/sistemas.json` |
+
+El JSON sale en camelCase (convención web de `System.Text.Json`), igual que lo devolvía el backend anterior, así que el cliente no necesitó cambios.
 
 Tipo `Sistema` (`client/src/types/index.ts`):
 
@@ -230,7 +240,16 @@ interface Sistema {
 
 El frontend se despliega en **Vercel**, importando el repositorio con **Root Directory = `client`** (en "Import Project" → "Import single project" sobre la carpeta `client`, no sobre la raíz del monorepo ni el preset "Services"). Con eso, Vercel detecta Vite solo y usa el `build` de `client/package.json` (`tsc && vite build`) y su salida (`dist`) sin configuración adicional — no hace falta un `vercel.json`: si existe uno en la raíz con rutas tipo `cd client && ...`, choca con el Root Directory ya puesto en `client` (intenta entrar a `client/client`) y el build falla.
 
-Para infraestructura propia del Ministerio (IIS / Nginx / Apache), basta servir el contenido estático de `client/dist` tras `npm run build`, y desplegar el backend (`server/dist` con `npm run build && npm start`) detrás del servidor de aplicación correspondiente. Todo intercambio debe ir sobre SSL/TLS.
+**El backend .NET no corre en Vercel** (sus runtimes son Node, Python, Go y Ruby). Va en IIS con el ASP.NET Core Hosting Bundle, o en Azure App Service:
+
+```bash
+cd server
+dotnet publish -c Release -o publish
+```
+
+El contenido de `server/publish/` es lo que se copia al servidor. En IIS hay que tener instalado el **ASP.NET Core Hosting Bundle 10** en la máquina destino.
+
+Para infraestructura propia del Ministerio (IIS / Nginx / Apache), basta servir el contenido estático de `client/dist` tras `npm run build`, con el backend publicado detrás del servidor de aplicación correspondiente. Todo intercambio debe ir sobre SSL/TLS.
 
 ---
 
@@ -238,7 +257,7 @@ Para infraestructura propia del Ministerio (IIS / Nginx / Apache), basta servir 
 
 - **ESLint 9** (flat config) con `typescript-eslint`; en el cliente además `jsx-a11y` y `react-hooks`.
 - **Prettier** + **EditorConfig** + `.gitattributes` (finales de línea LF) para estilo consistente.
-- Antes de subir cambios: `npm run lint` y `npm run format:check` en el paquete tocado deben pasar en verde.
+- Antes de subir cambios: en `client/`, `npm run lint` y `npm run format:check` deben pasar en verde; en `server/`, `dotnet build` (sin advertencias, el proyecto las trata como errores) y `dotnet format --verify-no-changes`.
 
 ---
 

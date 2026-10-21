@@ -10,3 +10,8 @@ indent_size = 2
 
 [*.md]
 trim_trailing_whitespace = false
+
+# C#: 4 espacios es la convención del lenguaje y el valor por defecto de
+# Visual Studio — el indent_size = 2 de arriba es para el frontend TS/CSS.
+[*.cs]
+indent_size = 4
