@@ -364,7 +364,11 @@
 }
 .int-hacc {
   display: flex;
-  height: 340px;
+  /* El panel abierto scrollea por dentro, pero con 340px fijos se veia poco
+     mas de una fila de tarjetas y daba sensacion de recorte. Crece con la
+     ventana, con suelo para pantallas bajas y techo para que en monitores
+     altos no empuje el resto de la pagina fuera de vista. */
+  height: clamp(420px, 58vh, 680px);
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
@@ -478,6 +482,11 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   min-width: 0;
+  /* La ultima fila visible se corta a filo del contenedor y parece un error de
+     maquetacion en vez de "hay mas, sigue bajando". La mascara difumina ese
+     borde. Va sobre la caja pintada, no sobre el contenido desplazado, asi que
+     se queda abajo mientras se scrollea. */
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent);
 }
 .int-hacc__body::-webkit-scrollbar {
   width: 4px;
