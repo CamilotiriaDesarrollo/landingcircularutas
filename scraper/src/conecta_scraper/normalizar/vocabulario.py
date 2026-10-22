@@ -64,12 +64,104 @@ AMBITO_POR_PAIS = {
 
 # Palabras que delatan una convocatoria. Si ninguna aparece, no se reporta:
 # es la primera de las tres condiciones del criterio de novedad (§3 del plan).
-PALABRAS_CONVOCATORIA = (
-    "convocatoria", "open call", "call for", "postula", "inscripci", "apply",
-    "deadline", "beca", "residenc", "fellowship", "submission", "premio",
-    "concurso", "subvenci", "ayudas", "grant", "edital", "appel", "bourse",
-    "scholarship", "aplicaciones abiertas", "candidaturas",
+#
+# El criterio para que un término entre aquí: tiene que AFIRMAR QUE SE PUEDE
+# PARTICIPAR, no solo nombrar una cosa. Suena a matiz y no lo es. Medido sobre
+# los 368 descartes de la corrida 2026-10-22_1209: «festival» habría dejado
+# pasar 34 items y ninguno era un llamado —son titulares de ASSITEJ nombrando
+# festivales—; «biennale» 18, todos noticias de la Biennale; «participa» 8,
+# entre ellos «SOUNDS FROM SPAIN PARTICIPA DE NUEVO EN LA FERIA BIME». Por eso
+# los congresos, ferias y talleres entran por su forma de llamado («call for
+# papers», «inscripciones abiertas») y no por su nombre. Las 26 candidatas
+# medidas y descartadas habrían metido 96 items de ruido en la cola de revisión.
+#
+# Orden: por familia, no alfabético. Al añadir un término conviene medirlo
+# antes contra los descartes de la última corrida y mirar qué arrastra.
+# Prefijos: casan con la palabra y sus flexiones. «residenc» coge residencia,
+# residencias y residency; «inscripci» coge inscripción e inscripciones.
+PREFIJOS_CONVOCATORIA = (
+    # ── El llamado en sí ──────────────────────────────────────────────
+    "convocatoria", "convoca a", "llamado a", "llamamiento",
+    "open call", "call for", "calls for",
+    "chamada", "chamamento", "edital", "avviso pubblico",
+    "ausschreibung", "aufruf", "oproep", "konkurs",
+    "appel", "appels",
+    # ── Postularse ────────────────────────────────────────────────────
+    "postula", "postulaci", "aplicar a",
+    "inscripci", "inscric", "inscription", "iscrizion", "anmeldung",
+    "candidatur", "bewerbung", "bewerben",
+    "applications", "apply now", "how to apply", "accepting applications",
+    "now accepting", "submission", "submit your", "entries open",
+    "registration open", "registro abierto", "inscripciones abiertas",
+    "aplicaciones abiertas", "plazo de inscripcion", "abre el plazo",
+    "plazo abierto", "deadline",
+    # ── Becas, ayudas y fondos ────────────────────────────────────────
+    "becas", "bolsa de estudo", "bolsas de estudo",
+    "scholarship", "fellowship", "bourse", "stipendi", "stipendium",
+    "subvenci", "ayudas para", "ayuda para",
+    "grants for", "grant program", "funding opportunit",
+    "fondo concursable", "fondos concursables", "foerderung", "beihilfe",
+    # ── Residencias ───────────────────────────────────────────────────
+    "residenc", "residency", "artist in residence",
+    # ── Concursos ─────────────────────────────────────────────────────
+    "concurso", "wettbewerb", "competition for", "call for entries",
+    "prize for", "award for",
+    # ── Congresos y encuentros, por su forma de llamado ───────────────
+    "call for papers", "call for abstracts", "call for proposals",
+    "call for projects", "call for artists", "call for participants",
+    "convocatoria de ponencias", "envio de ponencias", "envio de resumenes",
 )
+
+# Palabra exacta: estas NO admiten sufijo porque la flexión cambia el sentido
+# o engancha otra palabra. Cada una lleva el caso real que la condena.
+PALABRAS_EXACTAS_CONVOCATORIA = (
+    "bando",    # como prefijo engancha «bandoneón»; como subcadena, «abandono»
+    "bandi",
+    "nabor",
+    "beca",     # «becas» está arriba; «beca» suelto no debe coger «becario»
+    "grant",    # como prefijo engancha «granted permission»
+    "grants",
+    "apply",    # «applying the policy» no es postularse
+)
+
+# «premio» y «premios» NO están, aunque parezca lo obvio. Medido sobre la
+# corrida 2026-10-22_1209: rescatan 0 convocatorias de los 60 aceptados y de
+# los 125 de control, y aparecen 6 veces, las 6 en crónicas de premiados
+# («recibe el Premio», «Al regista Luca Guadagnino il premio Cartier»). Un
+# premio con postulación abierta dice además «convocatoria», «concurso»,
+# «bases» o trae fecha límite, y eso sí está cubierto.
+
+# Una sola expresión compilada al importar el módulo: `palabra_convocatoria`
+# se llama una vez por candidato y hay cientos por corrida.
+#
+# `\b` delante de cada término es lo que arregla el fallo de fondo: la
+# comparación era por subcadena suelta, así que «residenc» hacía pasar
+# «PRESIDENCIA de la República» y «grant» hacía pasar «migrante». Verificado
+# que el cambio no pierde nada: sobre los 125 items que ya pasaban el filtro
+# en esa corrida, la subcadena acertaba 52 y la frontera acierta los mismos 52.
+#
+# Los términos van de más largo a más corto para que la alternancia devuelva
+# «call for papers» y no «call for»: lo que se devuelve se escribe en la
+# columna `nota_scraper` del Excel y el revisor lo lee.
+_RE_CONVOCATORIA = re.compile(
+    "|".join(
+        [
+            r"\b(?:" + "|".join(
+                re.escape(p)
+                for p in sorted(PREFIJOS_CONVOCATORIA, key=len, reverse=True)
+            ) + r")",
+            r"\b(?:" + "|".join(
+                re.escape(p)
+                for p in sorted(PALABRAS_EXACTAS_CONVOCATORIA, key=len, reverse=True)
+            ) + r")\b",
+        ]
+    )
+)
+
+# Se conserva el nombre antiguo: `listado.py` lo importa para decidir si una
+# página es un listado de convocatorias, y ahí la comparación por subcadena
+# sobre el texto entero de la página sigue siendo la adecuada.
+PALABRAS_CONVOCATORIA = PREFIJOS_CONVOCATORIA + PALABRAS_EXACTAS_CONVOCATORIA
 
 # Tipo de evento / de apoyo, hacia los valores que ya usa el maestro.
 _REGLAS_TIPO = (
@@ -128,11 +220,8 @@ def tipo_por_palabras(*textos: str) -> str:
 
 def palabra_convocatoria(*textos: str) -> str:
     """La palabra que disparó la detección, o '' si ninguna aparece."""
-    todo = clave(" ".join(t for t in textos if t))
-    for palabra in PALABRAS_CONVOCATORIA:
-        if palabra in todo:
-            return palabra
-    return ""
+    m = _RE_CONVOCATORIA.search(clave(" ".join(t for t in textos if t)))
+    return m.group(0) if m else ""
 
 
 # Las fuentes de mayor rendimiento están en inglés y dicen "Greece" donde el
