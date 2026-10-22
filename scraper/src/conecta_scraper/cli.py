@@ -3,6 +3,7 @@
     python -m conecta_scraper diagnostico       # entorno y lectura del maestro
     python -m conecta_scraper fuentes-init      # genera fuentes/vigilancia.yaml
     python -m conecta_scraper fuentes-init --sondear
+    python -m conecta_scraper fuentes-front     # genera el catálogo del frontal
     python -m conecta_scraper scrape            # corrida completa
     python -m conecta_scraper scrape --nivel A --solo res-artis
     python -m conecta_scraper publicar --entrada <xlsx> [--simulacro]
@@ -16,7 +17,10 @@ import time
 from collections import Counter
 from pathlib import Path
 
-from . import bloqueo, config, dedup, decisiones, estado as mod_estado, maestro, registro
+from . import (
+    bloqueo, config, dedup, decisiones, estado as mod_estado, fuentes_front,
+    maestro, registro,
+)
 from .modelo import Contexto
 from .normalizar import enlaces as mod_enlaces
 from .normalizar.texto import slug
@@ -167,7 +171,7 @@ def _elegir_fuentes(args: argparse.Namespace) -> list[registro.Fuente]:
 def _cmd_scrape(args: argparse.Namespace) -> int:
     from .extraccion import cascada
     from .red import Cliente
-    from .salida import excel, reporte
+    from .salida import cobertura, excel, reporte
 
     inicio = time.monotonic()
     hoy = config.hoy()
@@ -216,6 +220,11 @@ def _cmd_scrape(args: argparse.Namespace) -> int:
         for r in resultados
         for nombre, motivo in r.descartados
     ]
+    # El catálogo ENTERO, no `fuentes`: esa ya viene filtrada por `extraible`,
+    # y las que se quedaron fuera —72 de 210 en la corrida 2026-10-22_1209— son
+    # justo las que nadie estaba mirando.
+    filas_cobertura = cobertura.construir(registro.cargar_todas(), resultados, est)
+
     carpeta = config.DIR_SALIDAS / corrida
     ruta_excel = None
     if nuevos or not args.solo_si_hay:
@@ -223,12 +232,12 @@ def _cmd_scrape(args: argparse.Namespace) -> int:
             nuevos,
             carpeta / f"Convocatorias_nuevas_{corrida}.xlsx",
             corrida=corrida, hoy=hoy, ruta_maestro=ruta_maestro,
-            descartes=descartes,
+            descartes=descartes, cobertura=filas_cobertura,
         )
 
     ruta_md, _ = reporte.escribir(
         resultados, carpeta=carpeta, corrida=corrida, hoy=hoy,
-        estado_corrida=est, ruta_excel=ruta_excel,
+        estado_corrida=est, ruta_excel=ruta_excel, cobertura=filas_cobertura,
         duracion_s=time.monotonic() - inicio,
     )
 
@@ -278,6 +287,15 @@ def main(argv: list[str] | None = None) -> int:
         help="Sondear solo los primeros N dominios (para probar sin esperar)",
     )
 
+    p_front = sub.add_parser(
+        "fuentes-front",
+        help="Genera client/src/app/data/fuentes.ts para la grilla de fuentes",
+    )
+    p_front.add_argument(
+        "--salida", default="",
+        help="Escribir el .ts en otra ruta (para probar sin tocar el cliente)",
+    )
+
     p_scrape = sub.add_parser("scrape", help="Corrida completa: detecta y deja el Excel de cola")
     p_scrape.add_argument("--nivel", choices=["A", "B", "a", "b"], default="",
                           help="Solo Nivel A (descubrimiento) o solo Nivel B (vigilancia)")
@@ -323,6 +341,7 @@ def main(argv: list[str] | None = None) -> int:
     return {
         "diagnostico": _cmd_diagnostico,
         "fuentes-init": _cmd_fuentes_init,
+        "fuentes-front": fuentes_front.cmd_fuentes_front,
     }[args.comando](args)
 
 

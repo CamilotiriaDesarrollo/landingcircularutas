@@ -27,12 +27,26 @@ from openpyxl.worksheet.datavalidation import DataValidation
 from .. import config, maestro
 from ..modelo import Candidato
 from ..normalizar.texto import clave
+from . import cobertura as mod_cobertura
 from . import descartes as mod_descartes
 
-# La hoja del informe. Nunca es una hoja de cola: `publicar.leer_cola` solo
-# lee las dos hojas del maestro, así que nada de lo que se escriba aquí puede
+# Las hojas de informe. Ninguna es hoja de cola: `publicar.leer_cola` solo lee
+# las dos hojas del maestro, así que nada de lo que se escriba aquí puede
 # acabar insertado en la base.
 HOJA_DESCARTES = "Por qué se descartó"
+HOJA_COBERTURA = "Qué aportó cada fuente"
+
+# Color por estado de fuente. Sirve para recorrer la hoja de un vistazo: lo
+# rojo es trabajo pendiente, lo verde es lo que está funcionando.
+_COLOR_ESTADO = {
+    "error": "F8D7DA",
+    "sin resultados": "F8D7DA",
+    "no consultada": "FFF3CD",
+    "desactivada": "E9ECEF",
+    "sin novedad": "FFFFFF",
+    "sin cambios": "F1F3F5",
+    "aporta": "D4EDDA",
+}
 
 # Columnas de control que el scraper añade al final. El revisor solo escribe
 # en las tres primeras.
@@ -139,12 +153,17 @@ def escribir(
     hoy: date | None = None,
     ruta_maestro: Path | None = None,
     descartes: list[tuple[str, str, str]] | None = None,
+    cobertura: list | None = None,
 ) -> Path:
     """`descartes` son (fuente, nombre, motivo): van a su propia hoja de informe.
 
     El revisor abre este archivo y ve 60 filas de 843 items. Sin el desglose
     al lado no tiene forma de saber si las otras 783 se perdieron o se
     descartaron a conciencia, y es la primera pregunta que hace.
+
+    `cobertura` son las `FilaFuente` de `salida.cobertura.construir()`: qué
+    aportó cada fuente del catálogo. Contesta la segunda pregunta, que es de
+    dónde están saliendo las convocatorias y qué fuentes no sirven para nada.
     """
     hoy = hoy or config.hoy()
     destino.parent.mkdir(parents=True, exist_ok=True)
@@ -203,11 +222,95 @@ def escribir(
             ancho = 46 if clave(col) in ("nombre", "descripcion (100 a 150 palabras)") else 18
             ws.column_dimensions[get_column_letter(i)].width = ancho
 
+    _hoja_cobertura(libro, cobertura or [], corrida)
     _hoja_descartes(libro, descartes or [], corrida)
     _hoja_metadatos(libro, corrida, hoy, ruta_maestro)
 
     libro.save(destino)
     return destino
+
+
+def _hoja_cobertura(libro, filas: list, corrida: str) -> None:
+    """Una fila por fuente del catálogo, las no consultadas incluidas.
+
+    Van primero las que hay que mirar —error, sin resultados, no
+    consultada— y al final las que aportan: la hoja existe para encontrar lo
+    que está roto, no para celebrar lo que funciona.
+    """
+    ws = libro.create_sheet(HOJA_COBERTURA[:31])
+    titulo = Font(bold=True, size=12)
+    cabecera = Font(bold=True)
+
+    if not filas:
+        ws["A1"] = f"Corrida {corrida}: sin datos de cobertura."
+        ws["A1"].font = titulo
+        ws.column_dimensions["A"].width = 60
+        return
+
+    r = mod_cobertura.resumen(filas)
+    ws["A1"] = f"Qué aportó cada fuente · corrida {corrida}"
+    ws["A1"].font = titulo
+    ws["A2"] = (
+        f"{r['configuradas']} fuentes en el catálogo · {r['consultadas']} se "
+        f"consultaron · {r['trajeron_items']} devolvieron algo · "
+        f"{r['aportaron']} "
+        f"{'produjo' if r['aportaron'] == 1 else 'produjeron'} "
+        "convocatorias nuevas."
+    )
+    ws["A2"].alignment = Alignment(wrap_text=True, vertical="top")
+    ws.merge_cells("A2:E2")
+    ws["A3"] = (
+        "Ordenadas por lo que hay que atender: primero las que fallan, al "
+        "final las que funcionan. Una fuente con varias corridas sin aportar "
+        "suele tener el selector o la URL rotos."
+    )
+    ws["A3"].alignment = Alignment(wrap_text=True, vertical="top")
+    ws.merge_cells("A3:E3")
+    ws.row_dimensions[3].height = 30
+
+    ws.append([])
+    ws.append(["Estado", "Fuentes", "Qué significa"])
+    for celda in ws[ws.max_row]:
+        celda.font = cabecera
+        celda.fill = PatternFill("solid", fgColor="E8E3F5")
+    for estado in mod_cobertura.ORDEN:
+        if not r.get(estado):
+            continue
+        ws.append([estado, r[estado], mod_cobertura.SIGNIFICADO[estado]])
+        ws.cell(row=ws.max_row, column=1).fill = PatternFill(
+            "solid", fgColor=_COLOR_ESTADO[estado]
+        )
+        ws.cell(row=ws.max_row, column=3).alignment = Alignment(
+            wrap_text=True, vertical="top"
+        )
+
+    ws.append([])
+    fila_detalle = ws.max_row + 1
+    ws.append([
+        "Fuente", "Nivel", "Dominio", "Estado", "Detalle", "Items", "Nuevas",
+        "Descartadas", "Vía", "Corridas sin aportar", "URL que se consulta",
+    ])
+    for celda in ws[ws.max_row]:
+        celda.font = cabecera
+        celda.fill = PatternFill("solid", fgColor="E8E3F5")
+
+    for f in filas:
+        ws.append([
+            f.id, f.nivel, f.dominio, f.estado, f.detalle,
+            f.encontrados, f.nuevos, f.descartados, f.via,
+            f.corridas_sin_aportar, f.url_consultada,
+        ])
+        ws.cell(row=ws.max_row, column=4).fill = PatternFill(
+            "solid", fgColor=_COLOR_ESTADO.get(f.estado, "FFFFFF")
+        )
+
+    ws.freeze_panes = f"A{fila_detalle + 1}"
+    ws.auto_filter.ref = f"A{fila_detalle}:K{ws.max_row}"
+    for letra, ancho in (
+        ("A", 34), ("B", 7), ("C", 30), ("D", 16), ("E", 46), ("F", 8),
+        ("G", 8), ("H", 12), ("I", 10), ("J", 20), ("K", 60),
+    ):
+        ws.column_dimensions[letra].width = ancho
 
 
 def _hoja_descartes(libro, filas: list[tuple[str, str, str]], corrida: str) -> None:
@@ -252,7 +355,10 @@ def _hoja_descartes(libro, filas: list[tuple[str, str, str]], corrida: str) -> N
         ws.append([
             m["motivo"],
             m["cuantos"],
-            m["porcentaje"] / 100,
+            # Redondeado: el porcentaje viene ya con un decimal, y dividir
+            # entre 100 deja un 0.05400000000000001 que se ve en la barra de
+            # fórmulas aunque la celda muestre 5,4 %.
+            round(m["porcentaje"] / 100, 4),
             "no servía" if m["es_novedad"] else "ya se conocía",
             m["explicacion"],
         ])

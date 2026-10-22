@@ -13,6 +13,7 @@ from datetime import date
 from pathlib import Path
 
 from .. import config
+from . import cobertura as mod_cobertura
 from . import descartes as mod_descartes
 
 
@@ -33,6 +34,7 @@ def escribir(
     estado_corrida,
     ruta_excel: Path | None,
     duracion_s: float,
+    cobertura: list | None = None,
 ) -> tuple[Path, Path]:
     carpeta.mkdir(parents=True, exist_ok=True)
 
@@ -73,6 +75,9 @@ def escribir(
             "descartados_no_servian": total_descartados - sin_novedad,
         },
         "descartes_por_motivo": por_motivo,
+        # Cobertura del catálogo entero. `fuentes` de abajo solo lista las que
+        # se consultaron; esto dice cuántas quedaron fuera y por qué.
+        "cobertura": mod_cobertura.resumen(cobertura) if cobertura else None,
         "fuentes_para_revisar": para_revisar,
         "fuentes": [
             {
@@ -127,6 +132,45 @@ def escribir(
     if ruta_excel:
         md.append(f"- Excel de cola: `{ruta_excel.name}`")
     md.append("")
+
+    if cobertura:
+        c = mod_cobertura.resumen(cobertura)
+        md += [
+            "## Qué aportó cada fuente",
+            "",
+            f"De las {c['configuradas']} fuentes del catálogo se consultaron "
+            f"{c['consultadas']}, {c['trajeron_items']} devolvieron algo y "
+            f"**{c['aportaron']} "
+            f"{'produjo' if c['aportaron'] == 1 else 'produjeron'} "
+            "convocatorias nuevas**.",
+            "",
+        ]
+        md += _tabla(
+            [
+                [e, c[e], mod_cobertura.SIGNIFICADO[e]]
+                for e in mod_cobertura.ORDEN
+                if c.get(e)
+            ],
+            ["Estado", "Fuentes", "Qué significa"],
+        )
+        md.append("")
+        atender = [f for f in cobertura if f.estado in ("error", "sin resultados")]
+        if atender:
+            md += [
+                f"### Para atender ({len(atender)})",
+                "",
+                "Se consultaron y no devolvieron nada. Si llevan varias "
+                "corridas así, el selector o la URL del sitio cambiaron.",
+                "",
+            ]
+            md += _tabla(
+                [
+                    [f"`{f.id}`", f.estado, f.corridas_sin_aportar, f.detalle[:90]]
+                    for f in atender
+                ],
+                ["Fuente", "Estado", "Corridas sin aportar", "Detalle"],
+            )
+            md.append("")
 
     if por_motivo:
         md += [
