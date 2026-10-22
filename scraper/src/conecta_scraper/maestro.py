@@ -18,11 +18,25 @@ Los detalles de aquí no son cosmética — leerlo mal pierde datos en silencio:
 
 from __future__ import annotations
 
+import warnings
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from pathlib import Path
 
 import openpyxl
+
+# openpyxl avisa de que no entiende las validaciones extendidas (`x14`) del
+# maestro y que las va a descartar. Ya lo sabemos y no importa: el scraper no
+# escribe en el maestro durante la detección, y al publicar inserta filas sin
+# tocar las validaciones. Dejarlo sonar sería peor que silenciarlo: va a
+# stderr, y bajo el Programador de tareas de Windows un stderr no vacío hace
+# que PowerShell trate la corrida como fallida.
+warnings.filterwarnings(
+    "ignore",
+    message="Data Validation extension is not supported and will be removed",
+    category=UserWarning,
+    module="openpyxl",
+)
 
 from . import config
 from .normalizar import enlaces as mod_enlaces
@@ -153,6 +167,25 @@ def _leer_hoja(ws, hoja: str) -> list[Registro]:
         )
 
     return salida
+
+
+def encabezados(hoja: str, ruta: Path | None = None) -> list[str]:
+    """Encabezados literales de una hoja, en su orden original.
+
+    El Excel de cola usa estas mismas columnas y en este mismo orden, para que
+    aprobar una fila sea copiarla y pegarla sin reordenar nada.
+    """
+    ruta = ruta or config.MAESTRO
+    libro = openpyxl.load_workbook(ruta, data_only=True, read_only=True)
+    try:
+        ws = libro[hoja]
+        fila_enc = config.FILA_ENCABEZADO[hoja]
+        for i, fila in enumerate(ws.iter_rows(values_only=True), start=1):
+            if i == fila_enc:
+                return [str(c) for c in fila if c is not None]
+        return []
+    finally:
+        libro.close()
 
 
 def leer_vocabularios(ruta: Path | None = None) -> dict[str, list[str]]:

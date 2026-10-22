@@ -7,6 +7,7 @@ debe quedar en el pasado por un desfase de husos.
 
 from __future__ import annotations
 
+from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -15,6 +16,16 @@ RAIZ_SCRAPER = Path(__file__).resolve().parents[2]
 RAIZ_REPO = RAIZ_SCRAPER.parent
 
 ZONA = ZoneInfo("America/Bogota")
+
+
+def hoy() -> date:
+    """Hoy en Bogotá, no en la zona de la máquina que corra el cron."""
+    return datetime.now(ZONA).date()
+
+
+def sello_corrida() -> str:
+    """Identificador de corrida, también usado como nombre de carpeta."""
+    return datetime.now(ZONA).strftime("%Y-%m-%d_%H%M")
 
 # El Excel maestro lo mantiene el equipo a mano; el scraper NUNCA lo modifica
 # en la fase de detección (ver §2 del plan: tiene tablas con rangos
@@ -25,8 +36,39 @@ DIR_RESPALDOS = RAIZ_REPO / "Ventana internacional" / "respaldos"
 DIR_FUENTES = RAIZ_SCRAPER / "fuentes"
 DIR_DATOS = RAIZ_SCRAPER / "datos"
 DIR_SALIDAS = RAIZ_SCRAPER / "salidas"
+DIR_SNAPSHOTS = DIR_DATOS / "snapshots"
+
+# Caché desechable: ETag, Last-Modified, última corrida por fuente. Vive en
+# scraper/datos/, que el .gitignore excluye — perderlo no pierde información.
 ARCHIVO_ESTADO = DIR_DATOS / "estado.json"
 ARCHIVO_GEOCACHE = DIR_DATOS / "geocache.json"
+
+# Registro de decisiones: NO es caché, es la memoria de lo aprobado y lo
+# rechazado, y lo único que impide volver a proponer cada semana lo mismo.
+# Vive fuera de datos/ a propósito, para que git lo versione.
+ARCHIVO_DECISIONES = RAIZ_SCRAPER / "decisiones.jsonl"
+
+# El mismo dataset para los dos frontales. Se escribe en los dos a la vez a
+# propósito: publicar en uno y no en el otro es como se desincronizan.
+DATASETS_FRONT = (
+    RAIZ_REPO / "client" / "public" / "data" / "eventosInternacionales.json",
+    RAIZ_REPO / "client-angular" / "public" / "data" / "eventosInternacionales.json",
+)
+
+# Similitud de títulos para considerar duplicado, del MISMO año. Dos ediciones
+# de años distintos no son duplicados: son exactamente lo que buscamos.
+UMBRAL_SIMILITUD = 90
+# Dentro del mismo dominio se puede ser más laxo: 176 de los 190 dominios del
+# maestro aportan una sola convocatoria, así que dos títulos parecidos del
+# mismo sitio y año son casi siempre el mismo llamado con otra redacción.
+UMBRAL_SIMILITUD_MISMO_DOMINIO = 75
+
+# Tope por fuente y corrida: una fuente con el selector roto puede devolver
+# cientos de bloques basura, y eso no debe inundar la cola de revisión.
+MAX_CANDIDATOS_POR_FUENTE = 60
+
+# Dos corridas seguidas sin un solo resultado = fuente para revisar.
+FALLOS_PARA_REVISAR = 2
 
 # Identificable a propósito: si una fuente quiere que dejemos de consultarla,
 # tiene a quién escribir.

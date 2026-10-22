@@ -3,11 +3,20 @@ nivel: B
 fuentes:
 - id: 30diasenbici-com
   dominio: 30diasenbici.com
+  nombre: ''
+  nivel: B
   url: https://www.30diasenbici.com/convocatoria-del-i-concurso-de-relatos-cortos-huellas-y-rodadas/
+  url_listado: https://www.30diasenbici.com/feed/
   acceso: feed
   url_feed: https://www.30diasenbici.com/feed/
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
@@ -16,11 +25,20 @@ fuentes:
   activa: true
 - id: 911v6nzp0bv-typeform-com
   dominio: 911v6nzp0bv.typeform.com
+  nombre: ''
+  nivel: B
   url: https://911v6nzp0bv.typeform.com/to/IHg7CWFS?typeform-source=oei.int
+  url_listado: ''
   acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -29,11 +47,20 @@ fuentes:
   activa: true
 - id: a2imindieweek-org
   dominio: a2imindieweek.org
+  nombre: ''
+  nivel: B
   url: https://www.a2imindieweek.org
-  acceso: feed
-  url_feed: https://a2imindieweek.org/feed/
-  url_api: ''
+  url_listado: https://a2imindieweek.org/wp-json/wp/v2/pages?per_page=5
+  acceso: wpjson
+  url_feed: ''
+  url_api: https://a2imindieweek.org/wp-json/wp/v2/pages?per_page=5
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -42,24 +69,42 @@ fuentes:
   activa: true
 - id: abertay-ac-uk
   dominio: abertay.ac.uk
+  nombre: ''
+  nivel: B
   url: https://www.abertay.ac.uk/study-apply/money-fees-and-funding/scholarships/abertay-international-scholarship/
-  acceso: html
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Beca Internacional Abertay 2026
-  motivo: ''
+  motivo: sin página de listado (HTTP 404)
   activa: true
 - id: ace-iafor-org
   dominio: ace.iafor.org
+  nombre: ''
+  nivel: B
   url: http://ace.iafor.org/
+  url_listado: https://ace.iafor.org/feed/
   acceso: feed
   url_feed: https://ace.iafor.org/feed/
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
@@ -68,11 +113,20 @@ fuentes:
   activa: true
 - id: aerowaves-org
   dominio: aerowaves.org
+  nombre: ''
+  nivel: B
   url: https://aerowaves.org
+  url_listado: https://aerowaves.org/feed
   acceso: feed
   url_feed: https://aerowaves.org/feed
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -81,11 +135,20 @@ fuentes:
   activa: true
 - id: agoracivica-cat
   dominio: agoracivica.cat
+  nombre: ''
+  nivel: B
   url: https://agoracivica.cat
+  url_listado: ''
   acceso: desconocido
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
@@ -96,24 +159,42 @@ fuentes:
   activa: true
 - id: annecyfestival-com
   dominio: annecyfestival.com
+  nombre: ''
+  nivel: B
   url: https://www.annecyfestival.com
+  url_listado: ''
   acceso: sitemap
   url_feed: ''
-  url_api: https://annecyfestival.com/sitemap.xml
+  url_api: ''
+  url_sitemap: https://annecyfestival.com/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Annecy Festival
-  motivo: ''
+  motivo: sin página de listado (HTTP 404); solo sitemap
   activa: true
 - id: apap365-org
   dominio: apap365.org
+  nombre: ''
+  nivel: B
   url: https://www.apap365.org
+  url_listado: https://apap365.org/feed
   acceso: feed
   url_feed: https://apap365.org/feed
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -122,39 +203,66 @@ fuentes:
   activa: true
 - id: apax-org-au
   dominio: apax.org.au
+  nombre: ''
+  nivel: B
   url: https://www.apax.org.au
+  url_listado: ''
   acceso: desconocido
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - APAX 2026
   motivo: 'ConnectTimeout: HTTPSConnectionPool(host=''apax.org.au'', port=443): Max retries exceeded with
-    url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host=''apax.org.au'', port=443) at 0x15410566c30>,
+    url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host=''apax.org.au'', port=443) at 0x20f3c1ae330>,
     ''Connection to apax.org.au timed out. (connect timeout=20)''))'
   activa: true
 - id: aquaartmiami-com
   dominio: aquaartmiami.com
+  nombre: ''
+  nivel: B
   url: https://www.aquaartmiami.com/
-  acceso: html
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Aqua Art Miami
-  motivo: ''
+  motivo: sin página de listado (HTTP 404)
   activa: true
 - id: arte-asoc-es
   dominio: arte-asoc.es
+  nombre: ''
+  nivel: B
   url: https://arte-asoc.es/convocatoria-jornada-de-la-musica-fluvial-2025/
+  url_listado: https://arte-asoc.es/feed/
   acceso: feed
   url_feed: https://arte-asoc.es/feed/
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
@@ -163,11 +271,20 @@ fuentes:
   activa: true
 - id: artelagunaprize-com
   dominio: artelagunaprize.com
+  nombre: ''
+  nivel: B
   url: https://artelagunaprize.com/convocatoria-2025/
+  url_listado: https://artelagunaprize.com/feed/
   acceso: feed
   url_feed: https://artelagunaprize.com/feed/
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
@@ -176,37 +293,66 @@ fuentes:
   activa: true
 - id: artphotobcn-com
   dominio: artphotobcn.com
+  nombre: ''
+  nivel: B
   url: https://artphotobcn.com/convocatoria/visionados/
+  url_listado: ''
   acceso: desconocido
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
   - Festival de Imagen Barcelona
-  motivo: ''
+  motivo: 'ConnectTimeout: HTTPSConnectionPool(host=''artphotobcn.com'', port=443): Max retries exceeded
+    with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host=''artphotobcn.com'', port=443) at
+    0x20f3a2cf710>, ''Connection to artphotobcn.com timed out. (connect timeout=20)''))'
   activa: true
 - id: arts-britishcouncil-org
   dominio: arts.britishcouncil.org
+  nombre: ''
+  nivel: B
   url: https://arts.britishcouncil.org/projects/hay-festival#:~:text=El%20Hay%20Festival%20es%20una
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
   - 'Festival of Literature & The Arts: Festival del Hay'
-  motivo: ''
+  motivo: bloqueada_por_robots
   activa: true
 - id: assitej-international-org
   dominio: assitej-international.org
+  nombre: ''
+  nivel: B
   url: https://assitej-international.org/2024/12/12/international-forum-of-researchers-and-critics-of-performing-arts-for-children-youth/
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://assitej-international.org/feed/
+  acceso: feed
+  url_feed: https://assitej-international.org/feed/
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
@@ -215,11 +361,20 @@ fuentes:
   activa: true
 - id: ateliersolar-org
   dominio: ateliersolar.org
+  nombre: ''
+  nivel: B
   url: https://ateliersolar.org/asesoramiento-en-ayudas/
-  acceso: desconocido
+  url_listado: https://ateliersolar.org/wp-json/wp/v2/pages?per_page=5
+  acceso: wpjson
   url_feed: ''
-  url_api: ''
+  url_api: https://ateliersolar.org/wp-json/wp/v2/pages?per_page=5
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -228,37 +383,64 @@ fuentes:
   activa: true
 - id: aucegypt-edu
   dominio: aucegypt.edu
+  nombre: ''
+  nivel: B
   url: https://aucegypt.edu/publications/admissions/international-graduado-fellowships
-  acceso: desconocido
+  url_listado: https://aucegypt.edu/publications/
+  acceso: html
   url_feed: ''
   url_api: ''
+  url_sitemap: https://aucegypt.edu/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Becas Internacionales de Maestría en la Universidad Americana de El Cairo (AUC) 2025
-  motivo: ''
+  motivo: listado encontrado (12 enlaces hermanos)
   activa: true
 - id: baboro-ie
   dominio: baboro.ie
+  nombre: ''
+  nivel: B
   url: https://www.baboro.ie
-  acceso: desconocido
+  url_listado: ''
+  acceso: sitemap
   url_feed: ''
   url_api: ''
+  url_sitemap: https://baboro.ie/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Baboró International Arts Festival for Children 2026
-  motivo: ''
+  motivo: sin página de listado (HTTP 404); solo sitemap
   activa: true
 - id: balmoral-de
   dominio: balmoral.de
+  nombre: ''
+  nivel: B
   url: https://balmoral.de/en/fellowship/
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://balmoral.de/feed
+  acceso: feed
+  url_feed: https://balmoral.de/feed
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -267,24 +449,42 @@ fuentes:
   activa: true
 - id: banffcentre-ca
   dominio: banffcentre.ca
+  nombre: ''
+  nivel: B
   url: https://www.banffcentre.ca
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Banff Literary Arts Program
-  motivo: ''
+  motivo: sin página de listado (HTTP 404)
   activa: true
 - id: barcelona-amc-iafor-org
   dominio: barcelona-amc.iafor.org
+  nombre: ''
+  nivel: B
   url: https://barcelona-amc.iafor.org/
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://barcelona-amc.iafor.org/feed/
+  acceso: feed
+  url_feed: https://barcelona-amc.iafor.org/feed/
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
@@ -293,11 +493,20 @@ fuentes:
   activa: true
 - id: belfastinternationalartsfestival-com
   dominio: belfastinternationalartsfestival.com
+  nombre: ''
+  nivel: B
   url: https://www.belfastinternationalartsfestival.com
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://belfastinternationalartsfestival.com/feed
+  acceso: feed
+  url_feed: https://belfastinternationalartsfestival.com/feed
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   - Movilidad Internacional
@@ -308,37 +517,64 @@ fuentes:
   activa: true
 - id: bfny-org
   dominio: bfny.org
+  nombre: ''
+  nivel: B
   url: https://bfny.org
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Becas de la Fundación Bogliasco, Primavera 2026
-  motivo: ''
+  motivo: sin página de listado (HTTP 404)
   activa: true
 - id: bibu-se
   dominio: bibu.se
+  nombre: ''
+  nivel: B
   url: https://bibu.se/
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
   - Bibu – Bienal de Artes Escénicas para niños y jóvenes 2026 en Suecia
-  motivo: ''
+  motivo: sin página de listado (HTTP 404)
   activa: true
 - id: bienaldelchaco-org
   dominio: bienaldelchaco.org
+  nombre: ''
+  nivel: B
   url: https://bienaldelchaco.org/
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://bienaldelchaco.org/2026/feed/
+  acceso: feed
+  url_feed: https://bienaldelchaco.org/2026/feed/
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
@@ -347,11 +583,20 @@ fuentes:
   activa: true
 - id: bigci-org
   dominio: bigci.org
+  nombre: ''
+  nivel: B
   url: https://bigci.org/awards/
-  acceso: desconocido
+  url_listado: https://bigci.org/wp-json/wp/v2/pages?per_page=5
+  acceso: wpjson
   url_feed: ''
-  url_api: ''
+  url_api: https://bigci.org/wp-json/wp/v2/pages?per_page=5
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
@@ -360,24 +605,42 @@ fuentes:
   activa: true
 - id: bime-org
   dominio: bime.org
+  nombre: ''
+  nivel: B
   url: https://bime.org/bime-bogota-2025-enfrentando-los-desafios-de-la-industria-musical-en-iberoamerica/
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
   - BIME Bogotá 2025
-  motivo: ''
+  motivo: sin página de listado (sin fecha futura en la página)
   activa: true
 - id: bionicfestival-com
   dominio: bionicfestival.com
+  nombre: ''
+  nivel: B
   url: http://www.bionicfestival.com/
-  acceso: desconocido
+  url_listado: https://bionicfestival.com/wp-json/wp/v2/pages?per_page=5
+  acceso: wpjson
   url_feed: ''
-  url_api: ''
+  url_api: https://bionicfestival.com/wp-json/wp/v2/pages?per_page=5
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
@@ -386,102 +649,176 @@ fuentes:
   activa: true
 - id: bolognachildrensbookfair-com
   dominio: bolognachildrensbookfair.com
+  nombre: ''
+  nivel: B
   url: https://www.bolognachildrensbookfair.com
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Bologna Children's Book Fair 2026
-  motivo: ''
+  motivo: sin página de listado (HTTP 404)
   activa: true
 - id: boustany-foundation-org
   dominio: boustany-foundation.org
+  nombre: ''
+  nivel: B
   url: https://boustany-foundation.org/scholarship-programmes/mba-harvard/#:~:text=If%20shortlisted%2C%20you%20will%20be
-  acceso: desconocido
+  url_listado: ''
+  acceso: sitemap
   url_feed: ''
   url_api: ''
+  url_sitemap: https://boustany-foundation.org/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Beca Becas Boustany MBA en la Universidad de Harvard, 2026-2027
-  motivo: ''
+  motivo: sin página de listado (HTTP 404); solo sitemap
   activa: true
 - id: boyaca-gov-co
   dominio: boyaca.gov.co
+  nombre: ''
+  nivel: B
   url: https://www.boyaca.gov.co/secretariaculturapatrimonio/festival-internacional-de-la-cultura-campesina-2025/
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
   - Festival Internacional de la Cultura Campesina 2025
-  motivo: ''
+  motivo: sin página de listado (HTTP 403)
   activa: true
 - id: buchmesse-de
   dominio: buchmesse.de
+  nombre: ''
+  nivel: B
   url: https://www.buchmesse.de/en
-  acceso: desconocido
+  url_listado: ''
+  acceso: sitemap
   url_feed: ''
   url_api: ''
+  url_sitemap: https://buchmesse.de/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Frankfurt Book Fair – Independent Publishers Supports 2026
-  motivo: ''
+  motivo: sin página de listado (HTTP 404); solo sitemap
   activa: true
 - id: cairdefestival-com
   dominio: cairdefestival.com
+  nombre: ''
+  nivel: B
   url: https://www.cairdefestival.com
+  url_listado: ''
   acceso: desconocido
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Cairde Sligo Arts Festival and Earagail Arts Festival 2026
-  motivo: ''
+  motivo: 'SSLError: HTTPSConnectionPool(host=''cairdefestival.com'', port=443): Max retries exceeded
+    with url: / (Caused by SSLError(SSLCertVerificationError(1, "[SSL: CERTIFICATE_VERIFY_FAILED] certificate
+    verify failed: Hostname mismatch, certificate is not valid for ''cairdefestival.com''. (_ssl.c:1010)")))'
   activa: true
 - id: campuschina-org
   dominio: campuschina.org
+  nombre: ''
+  nivel: B
   url: https://www.campuschina.org/
-  acceso: desconocido
+  url_listado: ''
+  acceso: sitemap
   url_feed: ''
   url_api: ''
+  url_sitemap: https://campuschina.org/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Becas CSC de Northwest Normal University
-  motivo: ''
+  motivo: sin página de listado (HTTP 412); solo sitemap
   activa: true
 - id: campusfrance-org
   dominio: campusfrance.org
+  nombre: ''
+  nivel: B
   url: https://www.campusfrance.org/es/el-programa-de-becas-france-excellence-eiffel-0
-  acceso: desconocido
+  url_listado: https://www.campusfrance.org/es/
+  acceso: html
   url_feed: ''
   url_api: ''
+  url_sitemap: https://campusfrance.org/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - '"France Excellence Eiffel" 2025'
-  motivo: ''
+  motivo: listado encontrado (126 enlaces hermanos)
   activa: true
 - id: caramiatheatre-org
   dominio: caramiatheatre.org
+  nombre: ''
+  nivel: B
   url: https://caramiatheatre.org/2025-latinidades-festival/
-  acceso: desconocido
+  url_listado: https://caramiatheatre.org/wp-json/wp/v2/pages?per_page=5
+  acceso: wpjson
   url_feed: ''
-  url_api: ''
+  url_api: https://caramiatheatre.org/wp-json/wp/v2/pages?per_page=5
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
@@ -490,24 +827,42 @@ fuentes:
   activa: true
 - id: cartoon-media-eu
   dominio: cartoon-media.eu
+  nombre: ''
+  nivel: B
   url: https://www.cartoon-media.eu
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Cartoon Movie
-  motivo: ''
+  motivo: sin página de listado (HTTP 404)
   activa: true
 - id: chinesescholarshipcouncil-com
   dominio: chinesescholarshipcouncil.com
+  nombre: ''
+  nivel: B
   url: https://www.chinesescholarshipcouncil.com/es/universidad-normal-de-anshan.html
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://www.chinesescholarshipcouncil.com/feed
+  acceso: feed
+  url_feed: https://www.chinesescholarshipcouncil.com/feed
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -518,11 +873,20 @@ fuentes:
   activa: true
 - id: choicemusicprize-ie
   dominio: choicemusicprize.ie
+  nombre: ''
+  nivel: B
   url: https://www.choicemusicprize.ie
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://www.choicemusicprize.ie/feed/
+  acceso: feed
+  url_feed: https://www.choicemusicprize.ie/feed/
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -531,24 +895,44 @@ fuentes:
   activa: true
 - id: cinars-org
   dominio: cinars.org
+  nombre: ''
+  nivel: B
   url: https://www.cinars.org
-  acceso: desconocido
+  url_listado: ''
+  acceso: sitemap
   url_feed: ''
   url_api: ''
+  url_sitemap: https://cinars.org/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - CINARS Biennale
-  motivo: ''
+  motivo: 'sin página de listado (ConnectionError: HTTPSConnectionPool(host=''www.cinars.org'', port=443):
+    Max retries exceeded with url: /open-calls (Caused by NameResolutionError("HTTPSConnection(host=''www.cinars.org'',
+    port=443): Failed to resolve ''www.cinars.org'' ([Errno 11001] getaddrinfo failed)"))); solo sitemap'
   activa: true
 - id: classicalnext-com
   dominio: classicalnext.com
+  nombre: ''
+  nivel: B
   url: https://www.classicalnext.com
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://classicalnext.com/feed/
+  acceso: feed
+  url_feed: https://classicalnext.com/feed/
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -557,11 +941,20 @@ fuentes:
   activa: true
 - id: cmf-fmc-ca
   dominio: cmf-fmc.ca
+  nombre: ''
+  nivel: B
   url: https://cmf-fmc.ca/our-programs/how-to-apply/
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://cmf-fmc.ca/feed
+  acceso: feed
+  url_feed: https://cmf-fmc.ca/feed
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -570,37 +963,66 @@ fuentes:
   activa: true
 - id: colombia-emb-japan-go-jp
   dominio: colombia.emb-japan.go.jp
+  nombre: ''
+  nivel: B
   url: https://www.colombia.emb-japan.go.jp/itpr_es/pregrado.html
+  url_listado: ''
   acceso: desconocido
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Becas para pregrado en diferentes áreas con la Embajada de Japón
-  motivo: ''
+  motivo: 'ConnectionError: HTTPSConnectionPool(host=''colombia.emb-japan.go.jp'', port=443): Max retries
+    exceeded with url: / (Caused by NameResolutionError("HTTPSConnection(host=''colombia.emb-japan.go.jp'',
+    port=443): Failed to resolve ''colombia.emb-japan.go.jp'' ([Errno 11001] getaddrinfo failed)"))'
   activa: true
 - id: conference-cies-us
   dominio: conference.cies.us
+  nombre: ''
+  nivel: B
   url: https://conference.cies.us/
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
   - CIES 2026 Re-examining Education and Peace in a Divided World
-  motivo: ''
+  motivo: sin página de listado (HTTP 404)
   activa: true
 - id: congreso-redlgc-com
   dominio: congreso.redlgc.com
+  nombre: ''
+  nivel: B
   url: https://congreso.redlgc.com/convocatoria/
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://congreso.redlgc.com/feed/
+  acceso: feed
+  url_feed: https://congreso.redlgc.com/feed/
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
@@ -609,52 +1031,93 @@ fuentes:
   activa: true
 - id: congreso2025-ricyt-org
   dominio: congreso2025.ricyt.org
+  nombre: ''
+  nivel: B
   url: https://congreso2025.ricyt.org/
+  url_listado: ''
   acceso: desconocido
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
   - XII Congreso Iberoamericano de Indicadores de Ciencia y Tecnología “Midiendo el aporte de la ciencia
     para un mundo sostenible
-  motivo: ''
+  motivo: 'ConnectTimeout: HTTPSConnectionPool(host=''congreso2025.ricyt.org'', port=443): Max retries
+    exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host=''congreso2025.ricyt.org'',
+    port=443) at 0x20f3ccc47d0>, ''Connection to congreso2025.ricyt.org timed out. (connect timeout=20)''))'
   activa: true
 - id: congresocosides-org
   dominio: congresocosides.org
+  nombre: ''
+  nivel: B
   url: https://congresocosides.org/?utm_source=congresos.egregius.es&utm_medium=referral&utm_campaign=congresosweb
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
   - 'I CONGRESO INTERNACIONAL Corporalidades sociales, subjetividades y disidencias Cuerpos en encuentro:
     conflictos, intersecciones y disidencias'
-  motivo: ''
+  motivo: bloqueada_por_robots
   activa: true
 - id: congresoiberoamericanodecultura-org
   dominio: congresoiberoamericanodecultura.org
+  nombre: ''
+  nivel: B
   url: https://congresoiberoamericanodecultura.org/
+  url_listado: ''
   acceso: desconocido
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
   - IX Congreso Iberoamericano de Cultura
-  motivo: ''
+  motivo: 'ConnectTimeout: HTTPSConnectionPool(host=''congresoiberoamericanodecultura.org'', port=443):
+    Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host=''congresoiberoamericanodecultura.org'',
+    port=443) at 0x20f3cce5190>, ''Connection to congresoiberoamericanodecultura.org timed out. (connect
+    timeout=20)''))'
   activa: true
 - id: congresoip-uptc-com
   dominio: congresoip-uptc.com
+  nombre: ''
+  nivel: B
   url: https://congresoip-uptc.com/
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://congresoip-uptc.com/feed/
+  acceso: feed
+  url_feed: https://congresoip-uptc.com/feed/
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
@@ -663,50 +1126,91 @@ fuentes:
   activa: true
 - id: congresomundialinfancia-com
   dominio: congresomundialinfancia.com
+  nombre: ''
+  nivel: B
   url: https://www.congresomundialinfancia.com/
-  acceso: desconocido
+  url_listado: ''
+  acceso: sitemap
   url_feed: ''
   url_api: ''
+  url_sitemap: https://congresomundialinfancia.com/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
   - VII CONGRESO MUNDIAL CON INFANCIA Y ADOLESCENCIA Educar para la Paz
-  motivo: ''
+  motivo: sin página de listado (HTTP 404); solo sitemap
   activa: true
 - id: contextotipea-com-ar
   dominio: contextotipea.com.ar
+  nombre: ''
+  nivel: B
   url: https://www.contextotipea.com.ar/
+  url_listado: ''
   acceso: desconocido
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
   - IX Congreso Internacional de Teatro CON/TEXTO tipea “Intervenciones”
-  motivo: ''
+  motivo: 'SSLError: HTTPSConnectionPool(host=''contextotipea.com.ar'', port=443): Max retries exceeded
+    with url: / (Caused by SSLError(SSLCertVerificationError(1, ''[SSL: CERTIFICATE_VERIFY_FAILED] certificate
+    verify failed: certificate has expired (_ssl.c:1010)'')))'
   activa: true
 - id: convocatoria-fiesta-poncho-catamarca-gob-ar
   dominio: convocatoria-fiesta-poncho.catamarca.gob.ar
+  nombre: ''
+  nivel: B
   url: https://convocatoria-fiesta-poncho.catamarca.gob.ar/
+  url_listado: ''
   acceso: desconocido
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
   - Fiesta Nacional del Poncho
-  motivo: ''
+  motivo: 'ConnectionError: HTTPSConnectionPool(host=''convocatoria-fiesta-poncho.catamarca.gob.ar'',
+    port=443): Max retries exceeded with url: / (Caused by NameResolutionError("HTTPSConnection(host=''convocatoria-fiesta-poncho.catamarca.gob.ar'',
+    port=443): Failed to resolve ''convocatoria-fiesta-poncho.catamarca.gob.ar'' ([Errno 11001] getaddrinfo
+    failed)"))'
   activa: true
 - id: copperleg-rae-ee
   dominio: copperleg.rae.ee
+  nombre: ''
+  nivel: B
   url: https://copperleg.rae.ee/?fbclid=PAZXh0bgNhZW0CMTEAAadt1U7qWzU-qUhMTdQ0iIO_G3rESPdzG06XBUMbEyEoFnErNjaJq63LsxY4Pw_aem_Lj8tN6G2cM40Jvk803Ucag
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://copperleg.rae.ee/feed/
+  acceso: feed
+  url_feed: https://copperleg.rae.ee/feed/
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -715,11 +1219,20 @@ fuentes:
   activa: true
 - id: coquetelmolotov-com-br
   dominio: coquetelmolotov.com.br
+  nombre: ''
+  nivel: B
   url: https://coquetelmolotov.com.br
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://coquetelmolotov.com.br/novo/feed/
+  acceso: feed
+  url_feed: https://coquetelmolotov.com.br/novo/feed/
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -728,11 +1241,20 @@ fuentes:
   activa: true
 - id: corkfilmfest-org
   dominio: corkfilmfest.org
+  nombre: ''
+  nivel: B
   url: https://www.corkfilmfest.org
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://corkfilmfest.org/feed
+  acceso: feed
+  url_feed: https://corkfilmfest.org/feed
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -741,37 +1263,64 @@ fuentes:
   activa: true
 - id: corkmidsummer-com
   dominio: corkmidsummer.com
+  nombre: ''
+  nivel: B
   url: https://www.corkmidsummer.com
-  acceso: desconocido
+  url_listado: ''
+  acceso: sitemap
   url_feed: ''
   url_api: ''
+  url_sitemap: https://corkmidsummer.com/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Cork Midsummer Festival 2026
-  motivo: ''
+  motivo: sin página de listado (HTTP 404); solo sitemap
   activa: true
 - id: creativedebuts-co-uk
   dominio: creativedebuts.co.uk
+  nombre: ''
+  nivel: B
   url: https://www.creativedebuts.co.uk/bag?srsltid=AfmBOooGY0LrRWX73ZHm6_OmK7xj-poeViMD8ehec83FTYy8oAjIwGb2
-  acceso: desconocido
+  url_listado: ''
+  acceso: sitemap
   url_feed: ''
   url_api: ''
+  url_sitemap: https://creativedebuts.co.uk/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - The Black Artists Grant (BAG)
-  motivo: ''
+  motivo: sin página de listado (solo 0 enlaces hermanos); solo sitemap
   activa: true
 - id: cultura-comune-salerno-it
   dominio: cultura.comune.salerno.it
+  nombre: ''
+  nivel: B
   url: https://cultura.comune.salerno.it/it/evento/biennale-d-arte-contemporanea-di-salerno-6a-edizione
-  acceso: desconocido
+  url_listado: https://cultura.comune.salerno.it/wp-json/wp/v2/pages?per_page=5
+  acceso: wpjson
   url_feed: ''
-  url_api: ''
+  url_api: https://cultura.comune.salerno.it/wp-json/wp/v2/pages?per_page=5
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -780,37 +1329,64 @@ fuentes:
   activa: true
 - id: daad-co
   dominio: daad.co
+  nombre: ''
+  nivel: B
   url: https://www.daad.co/es/becas/
-  acceso: desconocido
+  url_listado: https://www.daad.co/es/
+  acceso: html
   url_feed: ''
   url_api: ''
+  url_sitemap: https://daad.co/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Becas anuales para estudiar en el extranjero 2025
-  motivo: ''
+  motivo: listado encontrado (36 enlaces hermanos)
   activa: true
 - id: diaphonique-org
   dominio: diaphonique.org
+  nombre: ''
+  nivel: B
   url: https://www.diaphonique.org
-  acceso: desconocido
+  url_listado: ''
+  acceso: sitemap
   url_feed: ''
   url_api: ''
+  url_sitemap: https://diaphonique.org/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Diaphonique 2026
-  motivo: ''
+  motivo: sin página de listado (HTTP 404); solo sitemap
   activa: true
 - id: diff-ie
   dominio: diff.ie
+  nombre: ''
+  nivel: B
   url: https://www.diff.ie
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://www.diff.ie/blog-feed.xml
+  acceso: feed
+  url_feed: https://www.diff.ie/blog-feed.xml
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -819,24 +1395,42 @@ fuentes:
   activa: true
 - id: docencia-com-es
   dominio: docencia.com.es
+  nombre: ''
+  nivel: B
   url: https://docencia.com.es/
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
   - Docencia innovadora, sostenible e inclusiva en la era de la Inteligencia Artificial
-  motivo: ''
+  motivo: bloqueada_por_robots
   activa: true
 - id: dublinbookfestival-com
   dominio: dublinbookfestival.com
+  nombre: ''
+  nivel: B
   url: https://www.dublinbookfestival.com
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://dublinbookfestival.com/feed
+  acceso: feed
+  url_feed: https://dublinbookfestival.com/feed
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -845,24 +1439,42 @@ fuentes:
   activa: true
 - id: dublindancefestival-ie
   dominio: dublindancefestival.ie
+  nombre: ''
+  nivel: B
   url: https://www.dublindancefestival.ie
-  acceso: desconocido
+  url_listado: https://www.dublindancefestival.ie/convocatorias
+  acceso: html
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Dublin Dance Festival 2026
-  motivo: ''
+  motivo: listado encontrado (4 enlaces hermanos)
   activa: true
 - id: dublingalleryweekend-ie
   dominio: dublingalleryweekend.ie
+  nombre: ''
+  nivel: B
   url: https://www.dublingalleryweekend.ie
-  acceso: desconocido
+  url_listado: https://dublingalleryweekend.ie/wp-json/wp/v2/pages?per_page=5
+  acceso: wpjson
   url_feed: ''
-  url_api: ''
+  url_api: https://dublingalleryweekend.ie/wp-json/wp/v2/pages?per_page=5
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -871,11 +1483,20 @@ fuentes:
   activa: true
 - id: dublintheatrefestival-ie
   dominio: dublintheatrefestival.ie
+  nombre: ''
+  nivel: B
   url: https://www.dublintheatrefestival.ie
-  acceso: desconocido
+  url_listado: https://dublintheatrefestival.ie/wp-json/wp/v2/pages?per_page=5
+  acceso: wpjson
   url_feed: ''
-  url_api: ''
+  url_api: https://dublintheatrefestival.ie/wp-json/wp/v2/pages?per_page=5
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -884,24 +1505,42 @@ fuentes:
   activa: true
 - id: edfringe-com
   dominio: edfringe.com
+  nombre: ''
+  nivel: B
   url: https://www.edfringe.com
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Culture Ireland Edinburgh Showcase 2026
-  motivo: ''
+  motivo: sin página de listado (HTTP 404)
   activa: true
 - id: esraro-com
   dominio: esraro.com
+  nombre: ''
+  nivel: B
   url: https://www.esraro.com/postular-bogota
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://www.esraro.com/blog-feed.xml
+  acceso: feed
+  url_feed: https://www.esraro.com/blog-feed.xml
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -910,51 +1549,89 @@ fuentes:
   activa: true
 - id: esrarobarcelona-com
   dominio: esrarobarcelona.com
+  nombre: ''
+  nivel: B
   url: https://www.esrarobarcelona.com/fallopencall
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Residencia de otoño 2026
   - BECA | Residencia Investigación y Producción
-  motivo: ''
+  motivo: sin página de listado (sin fecha futura en la página)
   activa: true
 - id: eventos-unad-edu-co
   dominio: eventos.unad.edu.co
+  nombre: ''
+  nivel: B
   url: https://eventos.unad.edu.co/congreso-internacional-de-investigacion-en-ciencias-de-la-educacion
+  url_listado: ''
   acceso: desconocido
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
   - Congreso Internacional de Investigación en Ciencias de la Educación
-  motivo: ''
+  motivo: 'SSLError: HTTPSConnectionPool(host=''eventos.unad.edu.co'', port=443): Max retries exceeded
+    with url: / (Caused by SSLError(SSLCertVerificationError(1, ''[SSL: CERTIFICATE_VERIFY_FAILED] certificate
+    verify failed: unable to get local issuer certificate (_ssl.c:1010)'')))'
   activa: true
 - id: faa-illinois-edu
   dominio: faa.illinois.edu
+  nombre: ''
+  nivel: B
   url: https://faa.illinois.edu/research/research-funding-resources/kate-neal-kinley-memorial-fellowship/
-  acceso: desconocido
+  url_listado: ''
+  acceso: sitemap
   url_feed: ''
   url_api: ''
+  url_sitemap: https://faa.illinois.edu/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Becas conmemorativas Kate Neal Kinley en la Universidad de Illinois Urbana-Champaign 2026
-  motivo: ''
+  motivo: sin página de listado (sin palabras de convocatoria); solo sitemap
   activa: true
 - id: facebook-com
   dominio: facebook.com
+  nombre: ''
+  nivel: B
   url: https://www.facebook.com/sentimientocimarron/videos/-ya-tenemos-cartel-oficial-de-la-fiesta-latina-2025-prep%C3%A1rate-para-una-tarde-lle/848090041058324/
+  url_listado: ''
   acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -963,24 +1640,42 @@ fuentes:
   activa: true
 - id: farmstudio-cz
   dominio: farmstudio.cz
+  nombre: ''
+  nivel: B
   url: https://www.farmstudio.cz/opencall-en/
-  acceso: desconocido
+  url_listado: ''
+  acceso: sitemap
   url_feed: ''
   url_api: ''
+  url_sitemap: https://farmstudio.cz/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Farmstudio Open Call
-  motivo: ''
+  motivo: sin página de listado (HTTP 404); solo sitemap
   activa: true
 - id: feiranacionaldeartesanato-com-br
   dominio: feiranacionaldeartesanato.com.br
+  nombre: ''
+  nivel: B
   url: https://feiranacionaldeartesanato.com.br/
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://feiranacionaldeartesanato.com.br/feed/
+  acceso: feed
+  url_feed: https://feiranacionaldeartesanato.com.br/feed/
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -989,11 +1684,20 @@ fuentes:
   activa: true
 - id: festicinehuelva-com
   dominio: festicinehuelva.com
+  nombre: ''
+  nivel: B
   url: http://www.festicinehuelva.com/
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://festicinehuelva.com/feed
+  acceso: feed
+  url_feed: https://festicinehuelva.com/feed
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
@@ -1002,26 +1706,44 @@ fuentes:
   activa: true
 - id: festivalcervantino-gob
   dominio: festivalcervantino.gob.mx
+  nombre: ''
+  nivel: B
   url: https://festivalcervantino.gob.mx/
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   - Movilidad Internacional
   ejemplos:
   - Festival Internacional Cervantino
   - Festival Internacional Cervantino
-  motivo: ''
+  motivo: sin página de listado (HTTP 404)
   activa: true
 - id: festivaldeinvernochapada-com-br
   dominio: festivaldeinvernochapada.com.br
+  nombre: ''
+  nivel: B
   url: https://www.festivaldeinvernochapada.com.br/
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://www.festivaldeinvernochapada.com.br/feed/
+  acceso: feed
+  url_feed: https://www.festivaldeinvernochapada.com.br/feed/
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
@@ -1030,11 +1752,20 @@ fuentes:
   activa: true
 - id: festivalpanoramic-cat
   dominio: festivalpanoramic.cat
+  nombre: ''
+  nivel: B
   url: https://festivalpanoramic.cat/es/
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://festivalpanoramic.cat/feed/
+  acceso: feed
+  url_feed: https://festivalpanoramic.cat/feed/
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
@@ -1043,11 +1774,20 @@ fuentes:
   activa: true
 - id: ficfusa-com
   dominio: ficfusa.com
+  nombre: ''
+  nivel: B
   url: https://ficfusa.com/convocatoria-2025/
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://ficfusa.com/feed/
+  acceso: feed
+  url_feed: https://ficfusa.com/feed/
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
@@ -1056,11 +1796,20 @@ fuentes:
   activa: true
 - id: ficmafest-org
   dominio: ficmafest.org
+  nombre: ''
+  nivel: B
   url: https://ficmafest.org/
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://ficmafest.org/rss.xml
+  acceso: feed
+  url_feed: https://ficmafest.org/rss.xml
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
@@ -1069,24 +1818,45 @@ fuentes:
   activa: true
 - id: fidba-com-ar
   dominio: fidba.com.ar
+  nombre: ''
+  nivel: B
   url: https://fidba.com.ar
-  acceso: desconocido
+  url_listado: ''
+  acceso: sitemap
   url_feed: ''
   url_api: ''
+  url_sitemap: https://fidba.com.ar/wp-sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - FIDBA
-  motivo: ''
+  motivo: 'sin página de listado (ConnectTimeout: HTTPSConnectionPool(host=''fidba.com.ar'', port=443):
+    Max retries exceeded with url: /open-calls (Caused by ConnectTimeoutError(<HTTPSConnection(host=''fidba.com.ar'',
+    port=443) at 0x20f3c7eeb10>, ''Connection to fidba.com.ar timed out. (connect timeout=20)''))); solo
+    sitemap'
   activa: true
 - id: fiestadelaartesania-tur-ar
   dominio: fiestadelaartesania.tur.ar
+  nombre: ''
+  nivel: B
   url: https://fiestadelaartesania.tur.ar/
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://fiestadelaartesania.tur.ar/feed/
+  acceso: feed
+  url_feed: https://fiestadelaartesania.tur.ar/feed/
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
@@ -1095,77 +1865,133 @@ fuentes:
   activa: true
 - id: figonlinefair-com
   dominio: figonlinefair.com
+  nombre: ''
+  nivel: B
   url: https://figonlinefair.com/
+  url_listado: ''
   acceso: desconocido
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
   - FIG Bilbao, Festival Internacional de Grabado y Arte sobre Papel de Bilbao
-  motivo: ''
+  motivo: 'ConnectionError: HTTPSConnectionPool(host=''figonlinefair.com'', port=443): Max retries exceeded
+    with url: / (Caused by NameResolutionError("HTTPSConnection(host=''figonlinefair.com'', port=443):
+    Failed to resolve ''figonlinefair.com'' ([Errno 11001] getaddrinfo failed)"))'
   activa: true
 - id: fil-com
   dominio: fil.com.mx
+  nombre: ''
+  nivel: B
   url: https://www.fil.com.mx/info/informacion.asp
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Feria Internacional del Libro de Guadalajara - FIL 2026
-  motivo: ''
+  motivo: sin página de listado (HTTP 404)
   activa: true
 - id: filmmakers-festhome-com
   dominio: filmmakers.festhome.com
+  nombre: ''
+  nivel: B
   url: https://filmmakers.festhome.com/es/festival/planet-on-festival-internacional-de-cine-ambiental
-  acceso: desconocido
+  url_listado: https://filmmakers.festhome.com/es/festival/
+  acceso: html
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
   - IX FESTIVAL INTERNACIONAL DE CINE AMBIENTAL PLANET ON
   - Arte Non Stop Festival,
-  motivo: ''
+  motivo: listado encontrado (58 enlaces hermanos)
   activa: true
 - id: firatarrega-cat
   dominio: firatarrega.cat
+  nombre: ''
+  nivel: B
   url: https://www.firatarrega.cat
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - FiraTàrrega 2026
-  motivo: ''
+  motivo: sin página de listado (HTTP 404)
   activa: true
 - id: folk-org
   dominio: folk.org
+  nombre: ''
+  nivel: B
   url: https://www.folk.org
-  acceso: desconocido
+  url_listado: ''
+  acceso: sitemap
   url_feed: ''
   url_api: ''
+  url_sitemap: https://folk.org/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Folk Alliance International 2026
-  motivo: ''
+  motivo: sin página de listado (HTTP 404); solo sitemap
   activa: true
 - id: fotofestiwal-com
   dominio: fotofestiwal.com
+  nombre: ''
+  nivel: B
   url: https://fotofestiwal.com/2025/en/open-call/
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://fotofestiwal.com/feed
+  acceso: feed
+  url_feed: https://fotofestiwal.com/feed
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
@@ -1174,11 +2000,20 @@ fuentes:
   activa: true
 - id: fringefest-com
   dominio: fringefest.com
+  nombre: ''
+  nivel: B
   url: https://www.fringefest.com
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://fringefest.com/rss.xml
+  acceso: feed
+  url_feed: https://fringefest.com/rss.xml
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -1187,11 +2022,20 @@ fuentes:
   activa: true
 - id: fulbrightscholars-org
   dominio: fulbrightscholars.org
+  nombre: ''
+  nivel: B
   url: https://fulbrightscholars.org/amazonia
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://fulbrightscholars.org/rss.xml
+  acceso: feed
+  url_feed: https://fulbrightscholars.org/rss.xml
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -1202,11 +2046,20 @@ fuentes:
   activa: true
 - id: fundacionbotin-org
   dominio: fundacionbotin.org
+  nombre: ''
+  nivel: B
   url: http://www.fundacionbotin.org/becas-convocatorias
-  acceso: desconocido
+  url_listado: https://fundacionbotin.org/wp-json/wp/v2/posts?per_page=5
+  acceso: wpjson
   url_feed: ''
-  url_api: ''
+  url_api: https://fundacionbotin.org/wp-json/wp/v2/posts?per_page=5
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -1215,11 +2068,20 @@ fuentes:
   activa: true
 - id: galwayfilmfleadh-com
   dominio: galwayfilmfleadh.com
+  nombre: ''
+  nivel: B
   url: https://www.galwayfilmfleadh.com
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://www.galwayfilmfleadh.com/feed/
+  acceso: feed
+  url_feed: https://www.galwayfilmfleadh.com/feed/
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -1228,24 +2090,42 @@ fuentes:
   activa: true
 - id: gijon-es
   dominio: gijon.es
+  nombre: ''
+  nivel: B
   url: https://www.gijon.es/es/eventos/feten
-  acceso: desconocido
+  url_listado: ''
+  acceso: sitemap
   url_feed: ''
   url_api: ''
+  url_sitemap: https://gijon.es/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
   - Convocatoria para FETEN 2026, Feria Internacional de Artes Escénicas para niños, niñas y familias
-  motivo: ''
+  motivo: sin página de listado (sin palabras de convocatoria); solo sitemap
   activa: true
 - id: globalfundforwomen-org
   dominio: globalfundforwomen.org
+  nombre: ''
+  nivel: B
   url: https://www.globalfundforwomen.org/what-we-do/how-we-fund/
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://www.globalfundforwomen.org/feed/
+  acceso: feed
+  url_feed: https://www.globalfundforwomen.org/feed/
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -1254,37 +2134,64 @@ fuentes:
   activa: true
 - id: gmsmediaconference-com
   dominio: gmsmediaconference.com
+  nombre: ''
+  nivel: B
   url: https://www.gmsmediaconference.com
-  acceso: desconocido
+  url_listado: ''
+  acceso: sitemap
   url_feed: ''
   url_api: ''
+  url_sitemap: https://gmsmediaconference.com/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Guild of Music Supervisors Conference 2026
-  motivo: ''
+  motivo: sin página de listado (HTTP 404); solo sitemap
   activa: true
 - id: goethe-de
   dominio: goethe.de
+  nombre: ''
+  nivel: B
   url: https://www.goethe.de/
-  acceso: desconocido
+  url_listado: ''
+  acceso: sitemap
   url_feed: ''
   url_api: ''
+  url_sitemap: https://goethe.de/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Becas del Goethe Institut para jóvenes profesionales del teatro - Programa de Observación.
-  motivo: ''
+  motivo: sin página de listado (HTTP 404); solo sitemap
   activa: true
 - id: graphichistorycompany-com
   dominio: graphichistorycompany.com
+  nombre: ''
+  nivel: B
   url: https://www.graphichistorycompany.com/futurewaves
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://www.graphichistorycompany.com/blog-feed.xml
+  acceso: feed
+  url_feed: https://www.graphichistorycompany.com/blog-feed.xml
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
@@ -1293,11 +2200,20 @@ fuentes:
   activa: true
 - id: greatescapefestival-com
   dominio: greatescapefestival.com
+  nombre: ''
+  nivel: B
   url: https://www.greatescapefestival.com
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://greatescapefestival.com/feed
+  acceso: feed
+  url_feed: https://greatescapefestival.com/feed
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -1306,24 +2222,44 @@ fuentes:
   activa: true
 - id: habanafilmfestival-com
   dominio: habanafilmfestival.com
+  nombre: ''
+  nivel: B
   url: https://www.habanafilmfestival.com/home
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
   - 46 Festival Internacional del Nuevo Cine Latinoamericano
-  motivo: ''
+  motivo: 'sin página de listado (SSLError: HTTPSConnectionPool(host=''www.habanafilmfestival.com'', port=443):
+    Max retries exceeded with url: /open-calls (Caused by SSLError(SSLError(1, ''[SSL: TLSV1_UNRECOGNIZED_NAME]
+    tlsv1 unrecognized name (_ssl.c:1010)''))))'
   activa: true
 - id: hcmf-co-uk
   dominio: hcmf.co.uk
+  nombre: ''
+  nivel: B
   url: https://www.hcmf.co.uk
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://hcmf.co.uk/feed/
+  acceso: feed
+  url_feed: https://hcmf.co.uk/feed/
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -1332,24 +2268,42 @@ fuentes:
   activa: true
 - id: horowitz-foundation-org
   dominio: horowitz-foundation.org
+  nombre: ''
+  nivel: B
   url: https://www.horowitz-foundation.org/grant-info
-  acceso: desconocido
+  url_listado: ''
+  acceso: sitemap
   url_feed: ''
   url_api: ''
+  url_sitemap: https://horowitz-foundation.org/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Subvenciones de la Fundación Horowitz 2025
-  motivo: ''
+  motivo: sin página de listado (HTTP 404); solo sitemap
   activa: true
 - id: iaa-fadu-uba-ar
   dominio: iaa.fadu.uba.ar
+  nombre: ''
+  nivel: B
   url: https://www.iaa.fadu.uba.ar/?p=18485
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://www.iaa.fadu.uba.ar/feed/
+  acceso: feed
+  url_feed: https://www.iaa.fadu.uba.ar/feed/
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
@@ -1359,24 +2313,44 @@ fuentes:
   activa: true
 - id: iaarresearch-com
   dominio: iaarresearch.com
+  nombre: ''
+  nivel: B
   url: https://iaarresearch.com/conf/index.php?id=3078503
+  url_listado: ''
   acceso: desconocido
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
   - International Conference on Arts Education and Creativity (ICOAEC - 25)
-  motivo: ''
+  motivo: 'ConnectionError: HTTPSConnectionPool(host=''iaarresearch.com'', port=443): Max retries exceeded
+    with url: / (Caused by NameResolutionError("HTTPSConnection(host=''iaarresearch.com'', port=443):
+    Failed to resolve ''iaarresearch.com'' ([Errno 11002] getaddrinfo failed)"))'
   activa: true
 - id: ibermusicas-org
   dominio: ibermusicas.org
+  nombre: ''
+  nivel: B
   url: https://www.ibermusicas.org/
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://ibermusicas.org/?feed=rss2
+  acceso: feed
+  url_feed: https://ibermusicas.org/?feed=rss2
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -1386,11 +2360,20 @@ fuentes:
   activa: true
 - id: icom-museum
   dominio: icom.museum
+  nombre: ''
+  nivel: B
   url: https://icom.museum/es/news/becas-icom-sarec-para-proyectos-especiales-y-proyectos-solidarios/
-  acceso: desconocido
+  url_listado: https://icom.museum/wp-json/wp/v2/pages?per_page=5
+  acceso: wpjson
   url_feed: ''
-  url_api: ''
+  url_api: https://icom.museum/wp-json/wp/v2/pages?per_page=5
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -1399,24 +2382,42 @@ fuentes:
   activa: true
 - id: ietm-org
   dominio: ietm.org
+  nombre: ''
+  nivel: B
   url: https://www.ietm.org
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - IETM Plenary Meetings
-  motivo: ''
+  motivo: sin página de listado (HTTP 404)
   activa: true
 - id: ifcolombie-fr
   dominio: ifcolombie.fr
+  nombre: ''
+  nivel: B
   url: https://www.ifcolombie.fr/convocatoria/resi-if-cite
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://www.ifcolombie.fr/feeds/posts/rss/?post_category_id=24
+  acceso: feed
+  url_feed: https://www.ifcolombie.fr/feeds/posts/rss/?post_category_id=24
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -1425,11 +2426,20 @@ fuentes:
   activa: true
 - id: iff-rocks
   dominio: iff.rocks
+  nombre: ''
+  nivel: B
   url: https://www.iff.rocks
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://iff.rocks/feed
+  acceso: feed
+  url_feed: https://iff.rocks/feed
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -1438,11 +2448,20 @@ fuentes:
   activa: true
 - id: instagram-com
   dominio: instagram.com
+  nombre: ''
+  nivel: B
   url: https://www.instagram.com/escenamovidaarica/
+  url_listado: ''
   acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
@@ -1453,11 +2472,20 @@ fuentes:
   activa: true
 - id: integrative-gmu-edu
   dominio: integrative.gmu.edu
+  nombre: ''
+  nivel: B
   url: https://integrative.gmu.edu/current-students/scholarships
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://integrative.gmu.edu/feed
+  acceso: feed
+  url_feed: https://integrative.gmu.edu/feed
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -1466,50 +2494,90 @@ fuentes:
   activa: true
 - id: irelandmusicweek-com
   dominio: irelandmusicweek.com
+  nombre: ''
+  nivel: B
   url: https://www.irelandmusicweek.com
-  acceso: desconocido
+  url_listado: ''
+  acceso: sitemap
   url_feed: ''
   url_api: ''
+  url_sitemap: https://irelandmusicweek.com/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Ireland Music Week 2026
-  motivo: ''
+  motivo: sin página de listado (HTTP 404); solo sitemap
   activa: true
 - id: irishaidfellowships-ie
   dominio: irishaidfellowships.ie
+  nombre: ''
+  nivel: B
   url: https://irishaidfellowships.ie/strands/ireland-fellows-programme-latin-america.html
+  url_listado: ''
   acceso: desconocido
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - 'Programa de Becas de Irlanda: Premio Roger Casement de Derechos Humanos 2026-2027'
-  motivo: ''
+  motivo: 'ConnectTimeout: HTTPSConnectionPool(host=''irishaidfellowships.ie'', port=443): Max retries
+    exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host=''irishaidfellowships.ie'',
+    port=443) at 0x20f3a1391f0>, ''Connection to irishaidfellowships.ie timed out. (connect timeout=20)''))'
   activa: true
 - id: ispa-org
   dominio: ispa.org
+  nombre: ''
+  nivel: B
   url: https://www.ispa.org
+  url_listado: ''
   acceso: desconocido
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - ISPA Congress
-  motivo: ''
+  motivo: 'SSLError: HTTPSConnectionPool(host=''ispa.org'', port=443): Max retries exceeded with url:
+    / (Caused by SSLError(SSLCertVerificationError(1, "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify
+    failed: Hostname mismatch, certificate is not valid for ''ispa.org''. (_ssl.c:1010)")))'
   activa: true
 - id: itsliquid-com
   dominio: itsliquid.com
+  nombre: ''
+  nivel: B
   url: https://www.itsliquid.com/itsliquidartspace-rome.html
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://www.itsliquid.com/feed
+  acceso: feed
+  url_feed: https://www.itsliquid.com/feed
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
@@ -1519,24 +2587,42 @@ fuentes:
   activa: true
 - id: iwp-uiowa-edu
   dominio: iwp.uiowa.edu
+  nombre: ''
+  nivel: B
   url: https://iwp.uiowa.edu
-  acceso: desconocido
+  url_listado: ''
+  acceso: sitemap
   url_feed: ''
   url_api: ''
+  url_sitemap: https://iwp.uiowa.edu/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - International Writing Program Iowa
-  motivo: ''
+  motivo: sin página de listado (HTTP 404); solo sitemap
   activa: true
 - id: jazzahead-de
   dominio: jazzahead.de
+  nombre: ''
+  nivel: B
   url: https://www.jazzahead.de
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://jazzahead.de/feed
+  acceso: feed
+  url_feed: https://jazzahead.de/feed
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -1545,11 +2631,20 @@ fuentes:
   activa: true
 - id: labiennale-org
   dominio: labiennale.org
+  nombre: ''
+  nivel: B
   url: https://www.labiennale.org
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://labiennale.org/rss.xml
+  acceso: feed
+  url_feed: https://labiennale.org/rss.xml
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -1558,24 +2653,42 @@ fuentes:
   activa: true
 - id: labiennaledelyon-com
   dominio: labiennaledelyon.com
+  nombre: ''
+  nivel: B
   url: https://www.labiennaledelyon.com/en
-  acceso: desconocido
+  url_listado: ''
+  acceso: sitemap
   url_feed: ''
   url_api: ''
+  url_sitemap: https://labiennaledelyon.com/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
   - Bienal de Danza de Lyon
-  motivo: ''
+  motivo: sin página de listado (HTTP 404); solo sitemap
   activa: true
 - id: latingrammyculturalfoundation-org
   dominio: latingrammyculturalfoundation.org
+  nombre: ''
+  nivel: B
   url: https://www.latingrammyculturalfoundation.org/que-hacemos/programa-de-becas
-  acceso: desconocido
+  url_listado: ''
+  acceso: sitemap
   url_feed: ''
   url_api: ''
+  url_sitemap: https://latingrammyculturalfoundation.org/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -1583,15 +2696,24 @@ fuentes:
   - 'Beca Emerging Artist: Otoño 2025'
   - 'Beca Artista Emergente - Beca Frost School of Music: Otoño 2025'
   - Becas de Asistencia para Matrícula Gibson Gives - Latin Grammy, 2025
-  motivo: ''
+  motivo: sin página de listado (HTTP 404); solo sitemap
   activa: true
 - id: latirfestival-org
   dominio: latirfestival.org
+  nombre: ''
+  nivel: B
   url: https://latirfestival.org/
-  acceso: desconocido
+  url_listado: https://latirfestival.org/wp-json/wp/v2/posts?per_page=5
+  acceso: wpjson
   url_feed: ''
-  url_api: ''
+  url_api: https://latirfestival.org/wp-json/wp/v2/posts?per_page=5
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -1600,11 +2722,20 @@ fuentes:
   activa: true
 - id: leakeyfoundation-org
   dominio: leakeyfoundation.org
+  nombre: ''
+  nivel: B
   url: https://leakeyfoundation.org/grant/research/
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://leakeyfoundation.org/feed
+  acceso: feed
+  url_feed: https://leakeyfoundation.org/feed
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -1614,37 +2745,64 @@ fuentes:
   activa: true
 - id: locarnofestival-ch
   dominio: locarnofestival.ch
+  nombre: ''
+  nivel: B
   url: https://www.locarnofestival.ch
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Locarno Pro
-  motivo: ''
+  motivo: bloqueada_por_robots
   activa: true
 - id: londonbookfair-co-uk
   dominio: londonbookfair.co.uk
+  nombre: ''
+  nivel: B
   url: https://www.londonbookfair.co.uk
-  acceso: desconocido
+  url_listado: ''
+  acceso: sitemap
   url_feed: ''
   url_api: ''
+  url_sitemap: https://londonbookfair.co.uk/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - London Book Fair – Independent Publishers Supports 2026
-  motivo: ''
+  motivo: sin página de listado (HTTP 404); solo sitemap
   activa: true
 - id: loop-barcelona-com
   dominio: loop-barcelona.com
+  nombre: ''
+  nivel: B
   url: https://loop-barcelona.com/
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://loop-barcelona.com/feed
+  acceso: feed
+  url_feed: https://loop-barcelona.com/feed
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
@@ -1653,76 +2811,132 @@ fuentes:
   activa: true
 - id: mailchi-mp
   dominio: mailchi.mp
+  nombre: ''
+  nivel: B
   url: https://mailchi.mp/f9242e5cee35/becasmokuhanga2025?fbclid=PAZXh0bgNhZW0CMTEAAaclziOUUHg0mLgAtG1N8Ep6m-NcgLrFioqANTOA6RJWy5rUaikIffVx0HB0rg_aem_aSKKMKmACOwO9_ol6YIlIw
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - La Ceiba Gráfica:Becas de Moku Hanga
-  motivo: ''
+  motivo: bloqueada_por_robots
   activa: true
 - id: micsur-cultura-gob
   dominio: micsur.cultura.gob.cl
+  nombre: ''
+  nivel: B
   url: https://www.micsur.cultura.gob.cl
+  url_listado: ''
   acceso: desconocido
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
   - MICSUR-Mercado de Industrias Culturales del Sur
-  motivo: ''
+  motivo: 'ConnectionError: HTTPSConnectionPool(host=''micsur.cultura.gob.cl'', port=443): Max retries
+    exceeded with url: / (Caused by NameResolutionError("HTTPSConnection(host=''micsur.cultura.gob.cl'',
+    port=443): Failed to resolve ''micsur.cultura.gob.cl'' ([Errno 11001] getaddrinfo failed)"))'
   activa: true
 - id: museonuriarengifo-org
   dominio: museonuriarengifo.org
+  nombre: ''
+  nivel: B
   url: https://www.museonuriarengifo.org/convocatoria-vigente
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Beca Violeta para voluntariado de investigación y creación artística en las Islas Galápagos
-  motivo: ''
+  motivo: sin página de listado (HTTP 404)
   activa: true
 - id: nationalcelticfestival-com
   dominio: nationalcelticfestival.com
+  nombre: ''
+  nivel: B
   url: https://www.nationalcelticfestival.com
-  acceso: desconocido
+  url_listado: ''
+  acceso: sitemap
   url_feed: ''
   url_api: ''
+  url_sitemap: https://nationalcelticfestival.com/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Australia Tour Initiative 2026
-  motivo: ''
+  motivo: sin página de listado (HTTP 404); solo sitemap
   activa: true
 - id: newmusicdublin-ie
   dominio: newmusicdublin.ie
+  nombre: ''
+  nivel: B
   url: https://www.newmusicdublin.ie
-  acceso: desconocido
+  url_listado: ''
+  acceso: sitemap
   url_feed: ''
   url_api: ''
+  url_sitemap: https://newmusicdublin.ie/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - NMDX @ New Music Dublin 2026
-  motivo: ''
+  motivo: sin página de listado (HTTP 404); solo sitemap
   activa: true
 - id: oas-org
   dominio: oas.org
+  nombre: ''
+  nivel: B
   url: https://www.oas.org/en/scholarships/PAEC/2025/2025%20OAS%20-%20CSU_Scholarship%20Announcement_Final.pdf
-  acceso: desconocido
+  url_listado: https://www.oas.org/en/scholarships/
+  acceso: html
   url_feed: ''
   url_api: ''
+  url_sitemap: https://oas.org/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -1732,15 +2946,24 @@ fuentes:
     States'
   - Convocatoria de descuentos académicos PAEC Universidad Europea - OEA
   - 2025 OAS-AGMU SCHOLARSHIP OPPORTUNITY
-  motivo: ''
+  motivo: listado encontrado (50 enlaces hermanos)
   activa: true
 - id: offf-barcelona
   dominio: offf.barcelona
+  nombre: ''
+  nivel: B
   url: https://www.offf.barcelona/
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://www.offf.barcelona/blog-feed.xml
+  acceso: feed
+  url_feed: https://www.offf.barcelona/blog-feed.xml
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
@@ -1749,11 +2972,20 @@ fuentes:
   activa: true
 - id: ojodepescado
   dominio: ojodepescado.cl
+  nombre: ''
+  nivel: B
   url: https://ojodepescado.cl
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://ojodepescado.cl/feed/
+  acceso: feed
+  url_feed: https://ojodepescado.cl/feed/
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -1762,24 +2994,42 @@ fuentes:
   activa: true
 - id: ovac-ok-org
   dominio: ovac-ok.org
+  nombre: ''
+  nivel: B
   url: https://ovac-ok.org/grantsforartists
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Oklahoma Visual Arts Coalition
-  motivo: ''
+  motivo: sin página de listado (HTTP 404)
   activa: true
 - id: panoramaducinemacolombien-com
   dominio: panoramaducinemacolombien.com
+  nombre: ''
+  nivel: B
   url: https://www.panoramaducinemacolombien.com/
-  acceso: desconocido
+  url_listado: https://panoramaducinemacolombien.com/wp-json/wp/v2/pages?per_page=5
+  acceso: wpjson
   url_feed: ''
-  url_api: ''
+  url_api: https://panoramaducinemacolombien.com/wp-json/wp/v2/pages?per_page=5
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -1788,24 +3038,45 @@ fuentes:
   activa: true
 - id: penumbrafoundation-org
   dominio: penumbrafoundation.org
+  nombre: ''
+  nivel: B
   url: https://www.penumbrafoundation.org/fujifilmpenumbra-foundation-internship-program
+  url_listado: ''
   acceso: desconocido
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Programa de Pasantías de la Fundación Fujifilm/Penumbra 2025
-  motivo: ''
+  motivo: 'ConnectionError: HTTPSConnectionPool(host=''penumbrafoundation.org'', port=443): Max retries
+    exceeded with url: / (Caused by NewConnectionError("HTTPSConnection(host=''penumbrafoundation.org'',
+    port=443): Failed to establish a new connection: [WinError 10061] No se puede establecer una conexión
+    ya que el equipo de destino denegó expresamente dicha conexión"))'
   activa: true
 - id: peointernational-org
   dominio: peointernational.org
+  nombre: ''
+  nivel: B
   url: https://www.peointernational.org
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://www.peointernational.org/feed/
+  acceso: feed
+  url_feed: https://www.peointernational.org/feed/
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -1814,11 +3085,20 @@ fuentes:
   activa: true
 - id: poetry-festival-co-uk
   dominio: poetry-festival.co.uk
+  nombre: ''
+  nivel: B
   url: https://www.poetry-festival.co.uk
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://ledburypoetry.org.uk/feed/
+  acceso: feed
+  url_feed: https://ledburypoetry.org.uk/feed/
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -1827,24 +3107,42 @@ fuentes:
   activa: true
 - id: poetryinternational-com
   dominio: poetryinternational.com
+  nombre: ''
+  nivel: B
   url: https://www.poetryinternational.com
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Poetry International Rotterdam
-  motivo: ''
+  motivo: sin página de listado (sin palabras de convocatoria)
   activa: true
 - id: pop-kultur-berlin
   dominio: pop-kultur.berlin
+  nombre: ''
+  nivel: B
   url: https://www.pop-kultur.berlin
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://www.pop-kultur.berlin/feed/
+  acceso: feed
+  url_feed: https://www.pop-kultur.berlin/feed/
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -1853,11 +3151,20 @@ fuentes:
   activa: true
 - id: primaverasound-com
   dominio: primaverasound.com
+  nombre: ''
+  nivel: B
   url: https://www.primaverasound.com/en/primavera-pro
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://www.primaverasound.com/en/feed
+  acceso: feed
+  url_feed: https://www.primaverasound.com/en/feed
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -1866,37 +3173,64 @@ fuentes:
   activa: true
 - id: publictheater-org
   dominio: publictheater.org
+  nombre: ''
+  nivel: B
   url: https://publictheater.org
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Under The Radar Festival
-  motivo: ''
+  motivo: sin página de listado (HTTP 403)
   activa: true
 - id: reeperbahnfestival-com
   dominio: reeperbahnfestival.com
+  nombre: ''
+  nivel: B
   url: https://www.reeperbahnfestival.com
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Reeperbahn Festival 2026
-  motivo: ''
+  motivo: sin página de listado (HTTP 404)
   activa: true
 - id: rezidence-idu-cz
   dominio: rezidence.idu.cz
+  nombre: ''
+  nivel: B
   url: https://rezidence.idu.cz/mnichov-2025/
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://rezidence.idu.cz/feed
+  acceso: feed
+  url_feed: https://rezidence.idu.cz/feed
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -1905,24 +3239,42 @@ fuentes:
   activa: true
 - id: ridm-ca
   dominio: ridm.ca
+  nombre: ''
+  nivel: B
   url: https://ridm.ca
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - RIDM
-  motivo: ''
+  motivo: sin página de listado (HTTP 404)
   activa: true
 - id: rmit-edu-au
   dominio: rmit.edu.au
+  nombre: ''
+  nivel: B
   url: https://www.rmit.edu.au/students/careers-opportunities/scholarships/research/bayesian-approaches-to-screening-designs-of-experiments
-  acceso: desconocido
+  url_listado: https://www.rmit.edu.au/students/
+  acceso: html
   url_feed: ''
   url_api: ''
+  url_sitemap: https://rmit.edu.au/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -1932,15 +3284,24 @@ fuentes:
   - Beca de Doctorado en Economía Circular de la Moda y los Textiles
   - Beca de doctorado para cuantificar el impacto de la economía circular en la ropa de trabajo australiana.
   - Beca de Doctorado en aprendizaje digital y habilidades creativas y transferibles.
-  motivo: ''
+  motivo: listado encontrado (48 enlaces hermanos)
   activa: true
 - id: rosalux-de
   dominio: rosalux.de
+  nombre: ''
+  nivel: B
   url: https://www.rosalux.de/en/foundation/studienwerk
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://www.rosalux.de/rss.xml
+  acceso: feed
+  url_feed: https://www.rosalux.de/rss.xml
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -1949,52 +3310,88 @@ fuentes:
   activa: true
 - id: rps-org
   dominio: rps.org
+  nombre: ''
+  nivel: B
   url: https://rps.org/
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - 'Becas Royal Photographic Society : Beca Eamonn McCabe'
   - Becas Royal Photographic Society :Beca Ambiental TPA/RPS
   - Becas Royal Photographic Society :Beca Joan Wakelin
-  motivo: ''
+  motivo: sin página de listado (HTTP 404)
   activa: true
 - id: rug-nl
   dominio: rug.nl
+  nombre: ''
+  nivel: B
   url: https://www.rug.nl/education/master/international-students/financial-matters/holland-scholarship/
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Becas NL Futuros Estudiantes
-  motivo: ''
+  motivo: sin página de listado (HTTP 404)
   activa: true
 - id: scholarships-sk
   dominio: scholarships.sk
+  nombre: ''
+  nivel: B
   url: https://scholarships.sk
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Programa Nacional de Becas de la República Eslovaca para 2025
-  motivo: ''
+  motivo: bloqueada_por_robots
   activa: true
 - id: schoolhouseconnection-org
   dominio: schoolhouseconnection.org
+  nombre: ''
+  nivel: B
   url: https://schoolhouseconnection.org/scholarship
-  acceso: desconocido
+  url_listado: https://schoolhouseconnection.org/wp-json/wp/v2/pages?per_page=5
+  acceso: wpjson
   url_feed: ''
-  url_api: ''
+  url_api: https://schoolhouseconnection.org/wp-json/wp/v2/pages?per_page=5
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -2003,11 +3400,20 @@ fuentes:
   activa: true
 - id: seriesmania-com
   dominio: seriesmania.com
+  nombre: ''
+  nivel: B
   url: https://seriesmania.com
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://seriesmania.com/feed
+  acceso: feed
+  url_feed: https://seriesmania.com/feed
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -2016,37 +3422,64 @@ fuentes:
   activa: true
 - id: servicescape-com
   dominio: servicescape.com
+  nombre: ''
+  nivel: B
   url: https://www.servicescape.com/scholarship
-  acceso: desconocido
+  url_listado: ''
+  acceso: sitemap
   url_feed: ''
   url_api: ''
+  url_sitemap: https://servicescape.com/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Beca ServiceScape 2025
-  motivo: ''
+  motivo: sin página de listado (HTTP 404); solo sitemap
   activa: true
 - id: sheffdocfest-com
   dominio: sheffdocfest.com
+  nombre: ''
+  nivel: B
   url: https://sheffdocfest.com
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Sheffield DocFest
-  motivo: ''
+  motivo: sin página de listado (HTTP 404)
   activa: true
 - id: showcasescotlandexpo-com
   dominio: showcasescotlandexpo.com
+  nombre: ''
+  nivel: B
   url: https://www.showcasescotlandexpo.com
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://showcasescotlandexpo.com/feed
+  acceso: feed
+  url_feed: https://showcasescotlandexpo.com/feed
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -2055,11 +3488,20 @@ fuentes:
   activa: true
 - id: showingroots-com
   dominio: showingroots.com
+  nombre: ''
+  nivel: B
   url: https://www.showingroots.com
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://www.showingroots.com/blog-feed.xml
+  acceso: feed
+  url_feed: https://www.showingroots.com/blog-feed.xml
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -2068,50 +3510,86 @@ fuentes:
   activa: true
 - id: si-se
   dominio: si.se
+  nombre: ''
+  nivel: B
   url: https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - SI Scholarship for Global Professionals
-  motivo: ''
+  motivo: bloqueada_por_robots
   activa: true
 - id: sitgesfilmfestival-com
   dominio: sitgesfilmfestival.com
+  nombre: ''
+  nivel: B
   url: https://sitgesfilmfestival.com
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Sitges Festival
-  motivo: ''
+  motivo: sin página de listado (HTTP 503)
   activa: true
 - id: smithfund-org
   dominio: smithfund.org
+  nombre: ''
+  nivel: B
   url: https://www.smithfund.org/the-w-eugene-smith-grant-for-student-photographers
-  acceso: desconocido
+  url_listado: ''
+  acceso: sitemap
   url_feed: ''
   url_api: ''
+  url_sitemap: https://smithfund.org/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Beca anual en fotografía humanística W. Eugene Smith
-  motivo: ''
+  motivo: sin página de listado (HTTP 404); solo sitemap
   activa: true
 - id: somos-arts-org
   dominio: somos-arts.org
+  nombre: ''
+  nivel: B
   url: https://somos-arts.org/berlin-artist-residency/
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://somos-arts.org/feed
+  acceso: feed
+  url_feed: https://somos-arts.org/feed
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -2120,115 +3598,202 @@ fuentes:
   activa: true
 - id: spraoi-com
   dominio: spraoi.com
+  nombre: ''
+  nivel: B
   url: https://www.spraoi.com
+  url_listado: ''
   acceso: desconocido
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Spraoi 2026
-  motivo: ''
+  motivo: 'ConnectTimeout: HTTPSConnectionPool(host=''spraoi.com'', port=443): Max retries exceeded with
+    url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host=''spraoi.com'', port=443) at 0x20f3a2dce00>,
+    ''Connection to spraoi.com timed out. (connect timeout=20)''))'
   activa: true
 - id: springboarddansemontreal-com
   dominio: springboarddansemontreal.com
+  nombre: ''
+  nivel: B
   url: https://springboarddansemontreal.com
+  url_listado: ''
   acceso: desconocido
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Springboard Danse Montreal
-  motivo: ''
+  motivo: 'ConnectTimeout: HTTPSConnectionPool(host=''springboarddansemontreal.com'', port=443): Max retries
+    exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host=''springboarddansemontreal.com'',
+    port=443) at 0x20f3d0ee4b0>, ''Connection to springboarddansemontreal.com timed out. (connect timeout=20)''))'
   activa: true
 - id: stipendiumhungaricum-hu
   dominio: stipendiumhungaricum.hu
+  nombre: ''
+  nivel: B
   url: https://stipendiumhungaricum.hu/apply/
+  url_listado: ''
   acceso: desconocido
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Stipendium Hungaricum in Arts and Humanities 2026/2027
-  motivo: ''
+  motivo: 'ConnectTimeout: HTTPSConnectionPool(host=''stipendiumhungaricum.hu'', port=443): Max retries
+    exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host=''stipendiumhungaricum.hu'',
+    port=443) at 0x20f3a2dd580>, ''Connection to stipendiumhungaricum.hu timed out. (connect timeout=20)''))'
   activa: true
 - id: studyinnl-org
   dominio: studyinnl.org
+  nombre: ''
+  nivel: B
   url: https://www.studyinnl.org/finances/nl-scholarship
-  acceso: desconocido
+  url_listado: ''
+  acceso: sitemap
   url_feed: ''
   url_api: ''
+  url_sitemap: https://studyinnl.org/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Beca NL
-  motivo: ''
+  motivo: sin página de listado (HTTP 404); solo sitemap
   activa: true
 - id: suncinefest-com
   dominio: suncinefest.com
+  nombre: ''
+  nivel: B
   url: https://www.suncinefest.com/
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
   - SUNCINE-Festival Internacional de Cinema del Medi Ambient
-  motivo: ''
+  motivo: sin página de listado (HTTP 404)
   activa: true
 - id: sunnysideofthedoc-com
   dominio: sunnysideofthedoc.com
+  nombre: ''
+  nivel: B
   url: https://www.sunnysideofthedoc.com
-  acceso: desconocido
+  url_listado: ''
+  acceso: sitemap
   url_feed: ''
   url_api: ''
+  url_sitemap: https://sunnysideofthedoc.com/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Sunny Side of the Doc
-  motivo: ''
+  motivo: sin página de listado (HTTP 404); solo sitemap
   activa: true
 - id: superbooth-com
   dominio: superbooth.com
+  nombre: ''
+  nivel: B
   url: https://www.superbooth.com/en/
-  acceso: desconocido
+  url_listado: ''
+  acceso: sitemap
   url_feed: ''
   url_api: ''
+  url_sitemap: https://superbooth.com/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Superbooth Berlin 2026
-  motivo: ''
+  motivo: sin página de listado (sin palabras de convocatoria); solo sitemap
   activa: true
 - id: swiff-org-au
   dominio: swiff.org.au
+  nombre: ''
+  nivel: B
   url: https://www.swiff.org.au/
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
   - SWIFF - Festival Internacional de Cine Femenino de Sídney
-  motivo: ''
+  motivo: sin página de listado (HTTP 404)
   activa: true
 - id: sxsw-com
   dominio: sxsw.com
+  nombre: ''
+  nivel: B
   url: https://www.sxsw.com
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://sxsw.com/feed/
+  acceso: feed
+  url_feed: https://sxsw.com/feed/
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -2237,24 +3802,42 @@ fuentes:
   activa: true
 - id: tabakalera-eus
   dominio: tabakalera.eus
+  nombre: ''
+  nivel: B
   url: https://www.tabakalera.eus/es/convocatoria-residencia-para-el-desarrollo-de-proyectos-artisticos-2025-otono/
-  acceso: desconocido
+  url_listado: https://www.tabakalera.eus/es/
+  acceso: html
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - 'Convocatoria: Residencia para el desarrollo de proyectos artísticos 2025 (otoño)'
-  motivo: ''
+  motivo: listado encontrado (112 enlaces hermanos)
   activa: true
 - id: taiarts-com
   dominio: taiarts.com
+  nombre: ''
+  nivel: B
   url: https://taiarts.com/grupo-de-investigacion/iv-congreso-aie/
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://taiarts.com/feed
+  acceso: feed
+  url_feed: https://taiarts.com/feed
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
@@ -2263,11 +3846,20 @@ fuentes:
   activa: true
 - id: tangoba-org
   dominio: tangoba.org
+  nombre: ''
+  nivel: B
   url: https://tangoba.org/
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://tangoba.org/feed/
+  acceso: feed
+  url_feed: https://tangoba.org/feed/
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
@@ -2276,38 +3868,66 @@ fuentes:
   activa: true
 - id: tanzplattform2026-de
   dominio: tanzplattform2026.de
+  nombre: ''
+  nivel: B
   url: https://tanzplattform2026.de
+  url_listado: ''
   acceso: desconocido
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Tanzplattform Deutschland
-  motivo: ''
+  motivo: 'ReadTimeout: HTTPSConnectionPool(host=''tanzplattform2026.de'', port=443): Read timed out.
+    (read timeout=20)'
   activa: true
 - id: teatroamil
   dominio: teatroamil.cl
+  nombre: ''
+  nivel: B
   url: https://www.teatroamil.cl/static/2024/docs/BASES-DE-POSTULACION-2026.pdf
-  acceso: desconocido
+  url_listado: ''
+  acceso: sitemap
   url_feed: ''
   url_api: ''
+  url_sitemap: https://teatroamil.cl/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
   - 33° Festival Internacional Teatro a Mil
   - Festival Santiago a Mil
-  motivo: ''
+  motivo: sin página de listado (HTTP 404); solo sitemap
   activa: true
 - id: tenmoirgallery-com
   dominio: tenmoirgallery.com
+  nombre: ''
+  nivel: B
   url: https://tenmoirgallery.com/
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://www.tenmoirgallery.com/feed/
+  acceso: feed
+  url_feed: https://www.tenmoirgallery.com/feed/
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
@@ -2316,63 +3936,110 @@ fuentes:
   activa: true
 - id: thailandbiennale-org
   dominio: thailandbiennale.org
+  nombre: ''
+  nivel: B
   url: http://www.thailandbiennale.org/
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
   - Bienal de Tailandia Phuket 2025
-  motivo: ''
+  motivo: sin página de listado (HTTP 429)
   activa: true
 - id: theatre-chaillot-fr
   dominio: theatre-chaillot.fr
+  nombre: ''
+  nivel: B
   url: https://theatre-chaillot.fr/en/archive/2025-2026/lrc-lifes-round-contest-electro-dance-world-cup
+  url_listado: ''
   acceso: desconocido
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - The LRC - Electro Dance World Cup
-  motivo: ''
+  motivo: 'SSLError: HTTPSConnectionPool(host=''theatre-chaillot.fr'', port=443): Max retries exceeded
+    with url: / (Caused by SSLError(SSLCertVerificationError(1, ''[SSL: CERTIFICATE_VERIFY_FAILED] certificate
+    verify failed: unable to get local issuer certificate (_ssl.c:1010)'')))'
   activa: true
 - id: thefonteyn-org
   dominio: thefonteyn.org
+  nombre: ''
+  nivel: B
   url: https://www.thefonteyn.org/es/brazil2025
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
   - The Margot Fonteyn International Ballet Competition
-  motivo: ''
+  motivo: bloqueada_por_robots
   activa: true
 - id: tpam-or-jp
   dominio: tpam.or.jp
+  nombre: ''
+  nivel: B
   url: https://www.tpam.or.jp
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - TPAM Yokohama
-  motivo: ''
+  motivo: 'feed sin entradas: https://tpam.or.jp/feed; feed sin entradas: https://tpam.or.jp/feed/'
   activa: true
 - id: tradfest-com
   dominio: tradfest.com
+  nombre: ''
+  nivel: B
   url: https://www.tradfest.com
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://tradfest.com/feed
+  acceso: feed
+  url_feed: https://tradfest.com/feed
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -2381,63 +4048,110 @@ fuentes:
   activa: true
 - id: turkiyeburslari-gov-tr
   dominio: turkiyeburslari.gov.tr
+  nombre: ''
+  nivel: B
   url: https://turkiyeburslari.gov.tr
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Becas Türkiye Burslari para estudiar en Turquía, 2025
-  motivo: ''
+  motivo: sin página de listado (sin fecha futura en la página)
   activa: true
 - id: uberbau-house-org
   dominio: uberbau-house.org
+  nombre: ''
+  nivel: B
   url: https://www.uberbau-house.org
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Uberbau house + Arquivo [Investigación en Arte Contemporáneo]
-  motivo: ''
+  motivo: sin página de listado (HTTP 404)
   activa: true
 - id: uca-ac-uk
   dominio: uca.ac.uk
+  nombre: ''
+  nivel: B
   url: https://www.uca.ac.uk/study-at-uca/scholarships/
-  acceso: desconocido
+  url_listado: ''
+  acceso: sitemap
   url_feed: ''
   url_api: ''
+  url_sitemap: https://uca.ac.uk/sitemap.xml
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - Beca al Mérito de la Universidad de las Artes Creativas (UCA) (Estudiantes Nuevos y Antiguos)
-  motivo: ''
+  motivo: sin página de listado (HTTP 404); solo sitemap
   activa: true
 - id: universidadabierta-org
   dominio: universidadabierta.org
+  nombre: ''
+  nivel: B
   url: https://universidadabierta.org/2025-congreso-paz-e-inmigracion/#:~:text=El%20congreso%20Paz%20e%20inmigraci%C3%B3n
+  url_listado: ''
   acceso: desconocido
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
   - 2025 Congreso Paz e Inmigración
-  motivo: ''
+  motivo: 'ConnectTimeout: HTTPSConnectionPool(host=''universidadabierta.org'', port=443): Max retries
+    exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host=''universidadabierta.org'',
+    port=443) at 0x20f3c68ae40>, ''Connection to universidadabierta.org timed out. (connect timeout=20)''))'
   activa: true
 - id: ventanasur-com
   dominio: ventanasur.com
+  nombre: ''
+  nivel: B
   url: https://ventanasur.com
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://ventanasur.com/feed/
+  acceso: feed
+  url_feed: https://ventanasur.com/feed/
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
@@ -2446,11 +4160,20 @@ fuentes:
   activa: true
 - id: visionsdureel-ch
   dominio: visionsdureel.ch
+  nombre: ''
+  nivel: B
   url: https://www.visionsdureel.ch/call-for-entries/
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://visionsdureel.ch/feed
+  acceso: feed
+  url_feed: https://visionsdureel.ch/feed
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
@@ -2459,50 +4182,88 @@ fuentes:
   activa: true
 - id: wenow-art
   dominio: wenow.art
+  nombre: ''
+  nivel: B
   url: https://wenow.art/que-es-wenow/
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
   - El Festival WE:NOW
-  motivo: ''
+  motivo: sin página de listado (HTTP 404)
   activa: true
 - id: womex-com
   dominio: womex.com
+  nombre: ''
+  nivel: B
   url: https://www.womex.com
-  acceso: desconocido
+  url_listado: ''
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:
   - WOMEX World Music Expo 2026
-  motivo: ''
+  motivo: sin página de listado (HTTP 404)
   activa: true
 - id: worldconedu-org
   dominio: worldconedu.org
+  nombre: ''
+  nivel: B
   url: https://worldconedu.org/
+  url_listado: ''
   acceso: desconocido
   url_feed: ''
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - CirculaciónInt.
   ejemplos:
   - 12th World Congress on Education (WCE-2025)
-  motivo: ''
+  motivo: 'ConnectTimeout: HTTPSConnectionPool(host=''worldconedu.org'', port=443): Max retries exceeded
+    with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host=''worldconedu.org'', port=443) at
+    0x20f3a06ff20>, ''Connection to worldconedu.org timed out. (connect timeout=20)''))'
   activa: true
 - id: youngatart-co-uk
   dominio: youngatart.co.uk
+  nombre: ''
+  nivel: B
   url: https://www.youngatart.co.uk
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://youngatart.co.uk/feed/
+  acceso: feed
+  url_feed: https://youngatart.co.uk/feed/
   url_api: ''
+  url_sitemap: ''
   js: false
+  hoja_destino: ''
+  idioma: ''
+  selectores: {}
+  paginacion: ''
+  max_paginas: 1
   hojas:
   - Movilidad Internacional
   ejemplos:

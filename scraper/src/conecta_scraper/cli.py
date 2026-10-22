@@ -1,17 +1,23 @@
 """CLI del scraper.
 
-    python -m conecta_scraper diagnostico      # entorno y lectura del maestro
-    python -m conecta_scraper fuentes-init     # genera fuentes/vigilancia.yaml
-    python -m conecta_scraper fuentes-init --sondear --limite 20
+    python -m conecta_scraper diagnostico       # entorno y lectura del maestro
+    python -m conecta_scraper fuentes-init      # genera fuentes/vigilancia.yaml
+    python -m conecta_scraper fuentes-init --sondear
+    python -m conecta_scraper scrape            # corrida completa
+    python -m conecta_scraper scrape --nivel A --solo res-artis
+    python -m conecta_scraper publicar --entrada <xlsx> [--simulacro]
 """
 
 from __future__ import annotations
 
 import argparse
 import sys
+import time
 from collections import Counter
+from pathlib import Path
 
-from . import config, maestro, registro
+from . import bloqueo, config, dedup, decisiones, estado as mod_estado, maestro, registro
+from .modelo import Contexto
 from .normalizar import enlaces as mod_enlaces
 from .normalizar.texto import slug
 
@@ -52,6 +58,19 @@ def _cmd_diagnostico(_args: argparse.Namespace) -> int:
     for nombre, valores in list(vocab.items())[:6]:
         print(f"    {nombre:30}{len(valores)} valores")
 
+    print("\n── Fuentes ──────────────────────────────────────────")
+    for ruta in (registro.ruta_agregadores(), registro.ruta_vigilancia()):
+        reg = registro.cargar(ruta)
+        conteo = Counter(f.acceso for f in reg.fuentes)
+        print(f"  {ruta.name:20}{len(reg.fuentes):>4} fuentes  "
+              f"{dict(conteo.most_common(5))}")
+
+    print("\n── Memoria ──────────────────────────────────────────")
+    vistos = decisiones.hashes_vistos()
+    est = mod_estado.cargar()
+    print(f"  decisiones.jsonl   {len(vistos)} hashes ya propuestos")
+    print(f"  estado.json        {len(est.fuentes)} fuentes con historial"
+          f"  (última corrida: {est.ultima_corrida or '—'})")
     return 0
 
 
@@ -75,14 +94,16 @@ def _cmd_fuentes_init(args: argparse.Namespace) -> int:
             registro.Fuente(
                 id=slug(dominio) or dominio,
                 dominio=dominio,
+                nivel="B",
                 url=filas[0].url,
-                # Si ya se sondeó antes, se respeta lo detectado.
+                url_listado=anterior.url_listado if anterior else "",
                 acceso=(
                     "no_vigilable" if no_vigilable
                     else (anterior.acceso if anterior else "desconocido")
                 ),
                 url_feed=anterior.url_feed if anterior else "",
                 url_api=anterior.url_api if anterior else "",
+                url_sitemap=anterior.url_sitemap if anterior else "",
                 js=anterior.js if anterior else False,
                 hojas=sorted({f.hoja for f in filas}),
                 ejemplos=[f.nombre for f in filas][:5],
@@ -100,16 +121,21 @@ def _cmd_fuentes_init(args: argparse.Namespace) -> int:
 
         cliente = Cliente()
         objetivo = [f for f in fuentes if f.vigilable]
+        if not args.resondear:
+            objetivo = [f for f in objetivo if f.acceso == "desconocido"]
         if args.limite:
             objetivo = objetivo[: args.limite]
         print(f"Sondeando {len(objetivo)} dominios "
               f"(1 petición/s por dominio, respetando robots.txt)…\n")
         for i, f in enumerate(objetivo, 1):
             actualizar_fuente(cliente, f)
-            print(f"  [{i:>3}/{len(objetivo)}] {f.dominio:42} {f.acceso}"
+            print(f"  [{i:>3}/{len(objetivo)}] {f.dominio:42} {f.acceso:14}"
+                  f"{f.url_listado or f.url_feed or f.url_api or ''}"
                   f"{'  ' + f.motivo if f.motivo else ''}")
 
-    registro.guardar(registro.RegistroFuentes(fuentes=fuentes), ruta)
+    registro.guardar(
+        registro.RegistroFuentes(nivel="B", fuentes=fuentes), ruta
+    )
 
     print(f"\n── {ruta.relative_to(config.RAIZ_REPO)} ──")
     print(f"  Dominios          {len(fuentes)}")
@@ -117,35 +143,194 @@ def _cmd_fuentes_init(args: argparse.Namespace) -> int:
     for acceso, n in conteo.most_common():
         print(f"    {acceso:16}{n}")
     print(f"  Vigilables        {sum(1 for f in fuentes if f.vigilable)}")
+    print(f"  Extraíbles        {sum(1 for f in fuentes if f.extraible)}")
+    print(f"  Con url_listado   {sum(1 for f in fuentes if f.url_listado)}")
     return 0
 
 
+def _elegir_fuentes(args: argparse.Namespace) -> list[registro.Fuente]:
+    fuentes = registro.cargar_todas()
+    if args.nivel:
+        fuentes = [f for f in fuentes if f.nivel == args.nivel.upper()]
+    if args.solo:
+        agujas = [a.strip().lower() for a in args.solo.split(",") if a.strip()]
+        fuentes = [
+            f for f in fuentes
+            if any(a in f.id.lower() or a in (f.dominio or "").lower() for a in agujas)
+        ]
+    fuentes = [f for f in fuentes if f.extraible]
+    if args.limite:
+        fuentes = fuentes[: args.limite]
+    return fuentes
+
+
+def _cmd_scrape(args: argparse.Namespace) -> int:
+    from .extraccion import cascada
+    from .red import Cliente
+    from .salida import excel, reporte
+
+    inicio = time.monotonic()
+    hoy = config.hoy()
+    corrida = config.sello_corrida()
+    ruta_maestro = Path(args.maestro) if args.maestro else None
+
+    fuentes = _elegir_fuentes(args)
+    if not fuentes:
+        print("No hay fuentes extraíbles con ese filtro. "
+              "¿Corriste `fuentes-init --sondear`?")
+        return 1
+
+    print(f"── Corrida {corrida} ──")
+    print(f"  Hoy ({config.ZONA}): {hoy}")
+    print(f"  Fuentes: {len(fuentes)}  "
+          f"(nivel A: {sum(1 for f in fuentes if f.nivel == 'A')}, "
+          f"nivel B: {sum(1 for f in fuentes if f.nivel == 'B')})\n")
+
+    registros = maestro.leer(ruta_maestro)
+    indice = dedup.construir(registros)
+    ctx = Contexto.desde_vocabularios(maestro.leer_vocabularios(ruta_maestro), hoy)
+    cliente = Cliente()
+    est = mod_estado.cargar()
+
+    resultados = []
+    for i, fuente in enumerate(fuentes, 1):
+        try:
+            resultado = cascada.procesar(
+                fuente, cliente, ctx, est, indice, corrida,
+                guardar_snapshot=not args.sin_snapshots,
+            )
+        except Exception as e:  # noqa: BLE001
+            # Último cortafuegos: perder una fuente es aceptable, perder la
+            # corrida entera (Excel, reportes, ETag, decisiones) no lo es.
+            resultado = cascada.Resultado(
+                fuente_id=fuente.id,
+                error=f"excepción no prevista: {type(e).__name__}: {e}",
+            )
+            est.registrar(fuente.id, 0, resultado.error)
+        resultados.append(resultado)
+        print(f"  [{i:>3}/{len(fuentes)}] {fuente.id:36} {resultado.resumen}")
+
+    nuevos = [c for r in resultados for c in r.nuevos]
+    carpeta = config.DIR_SALIDAS / corrida
+    ruta_excel = None
+    if nuevos or not args.solo_si_hay:
+        ruta_excel = excel.escribir(
+            nuevos,
+            carpeta / f"Convocatorias_nuevas_{corrida}.xlsx",
+            corrida=corrida, hoy=hoy, ruta_maestro=ruta_maestro,
+        )
+
+    ruta_md, _ = reporte.escribir(
+        resultados, carpeta=carpeta, corrida=corrida, hoy=hoy,
+        estado_corrida=est, ruta_excel=ruta_excel,
+        duracion_s=time.monotonic() - inicio,
+    )
+
+    if nuevos and not args.en_seco:
+        decisiones.registrar_propuestas(nuevos, corrida)
+    if not args.en_seco:
+        mod_estado.guardar(est)
+
+    print(f"\n── Resultado ──")
+    print(f"  Nuevos para revisar  {len(nuevos)}")
+    print(f"  Descartados          {sum(len(r.descartados) for r in resultados)}")
+    print(f"  Fuentes con error    {sum(1 for r in resultados if r.error)}")
+    if ruta_excel:
+        print(f"  Excel de cola        {ruta_excel}")
+    print(f"  Reporte              {ruta_md}")
+    if args.en_seco:
+        print("  (en seco: no se escribió estado.json ni decisiones.jsonl)")
+
+    # Código de salida distinto de cero si TODAS las fuentes fallaron: así la
+    # tarea de Windows lo marca como fallido y queda visible.
+    return 1 if resultados and all(r.error for r in resultados) else 0
+
+
 def main(argv: list[str] | None = None) -> int:
+    _forzar_utf8()
     parser = argparse.ArgumentParser(
         prog="conecta_scraper",
         description="Detección de convocatorias nuevas para la Ventana Internacional.",
     )
     sub = parser.add_subparsers(dest="comando", required=True)
 
-    sub.add_parser("diagnostico", help="Verifica entorno y lectura del Excel maestro")
+    sub.add_parser("diagnostico", help="Verifica entorno, maestro, fuentes y memoria")
 
     p_init = sub.add_parser(
         "fuentes-init", help="Genera fuentes/vigilancia.yaml desde el Excel maestro"
     )
     p_init.add_argument(
         "--sondear", action="store_true",
-        help="Además, consulta cada dominio para detectar feed/API/sitemap",
+        help="Además, consulta cada dominio para detectar feed/API/sitemap/listado",
+    )
+    p_init.add_argument(
+        "--resondear", action="store_true",
+        help="Volver a sondear también los dominios ya clasificados",
     )
     p_init.add_argument(
         "--limite", type=int, default=0,
         help="Sondear solo los primeros N dominios (para probar sin esperar)",
     )
 
+    p_scrape = sub.add_parser("scrape", help="Corrida completa: detecta y deja el Excel de cola")
+    p_scrape.add_argument("--nivel", choices=["A", "B", "a", "b"], default="",
+                          help="Solo Nivel A (descubrimiento) o solo Nivel B (vigilancia)")
+    p_scrape.add_argument("--solo", default="",
+                          help="Filtra fuentes por id o dominio (separados por coma)")
+    p_scrape.add_argument("--limite", type=int, default=0, help="Primeras N fuentes")
+    p_scrape.add_argument("--maestro", default="",
+                          help="Usar otra copia del Excel maestro (obligatorio en pruebas)")
+    p_scrape.add_argument("--en-seco", action="store_true", dest="en_seco",
+                          help="No escribe estado.json ni decisiones.jsonl")
+    p_scrape.add_argument("--sin-snapshots", action="store_true", dest="sin_snapshots",
+                          help="No guarda el HTML crudo de auditoría")
+    p_scrape.add_argument("--solo-si-hay", action="store_true", dest="solo_si_hay",
+                          help="No crear el Excel si no hubo nada nuevo")
+
+    p_pub = sub.add_parser("publicar", help="Pasa las filas aprobadas al maestro y al front")
+    p_pub.add_argument("--entrada", required=True, help="Excel de cola ya revisado")
+    p_pub.add_argument("--maestro", default="", help="Otra copia del maestro")
+    p_pub.add_argument("--simulacro", action="store_true",
+                       help="Informa qué haría, sin escribir nada")
+    p_pub.add_argument("--decisiones", default="",
+                       help="Otro archivo de decisiones. Con --maestro se usa "
+                            "uno junto a esa copia, para que las pruebas no "
+                            "contaminen el historial real")
+    p_pub.add_argument("--sin-geo", action="store_true", dest="sin_geo",
+                       help="No geocodificar (más rápido; deja sin coordenadas lo nuevo)")
+
     args = parser.parse_args(argv)
+
+    if args.comando in ("scrape", "publicar"):
+        from .publicar import cmd_publicar
+
+        try:
+            with bloqueo.tomar():
+                return (
+                    _cmd_scrape(args) if args.comando == "scrape"
+                    else cmd_publicar(args)
+                )
+        except bloqueo.CorridaEnCurso as e:
+            print(f"ERROR: {e}")
+            return 2
+
     return {
         "diagnostico": _cmd_diagnostico,
         "fuentes-init": _cmd_fuentes_init,
     }[args.comando](args)
+
+
+def _forzar_utf8() -> None:
+    """Task Scheduler lanza el proceso con la codificación ANSI del sistema.
+
+    En es-CO eso es cp1252, y el primer `print` con caracteres de caja (──)
+    mataba la corrida semanal con UnicodeEncodeError antes de hacer nada.
+    """
+    for flujo in (sys.stdout, sys.stderr):
+        try:
+            flujo.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):  # flujo redirigido o ya cerrado
+            pass
 
 
 if __name__ == "__main__":

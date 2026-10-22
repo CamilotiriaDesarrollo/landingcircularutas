@@ -10,60 +10,142 @@ Diseño completo: [`docs/PLAN-AUTOSCRAPER-CONVOCATORIAS.md`](../docs/PLAN-AUTOSC
 | Fase | Qué entrega | Estado |
 |---|---|---|
 | F0 | Paquete, dependencias, configuración | ✅ |
-| F1 | Lectura del Excel maestro + normalización de enlaces | ✅ 225 registros (158 + 67) |
+| F1 | Lectura del Excel maestro + normalización de enlaces, fechas y vocabulario | ✅ 225 registros (158 + 67) |
 | F2 | `vigilancia.yaml` generado desde los dominios del maestro | ✅ 190 dominios |
-| F3 | Cascada de extracción (feed → WP REST → sitemap → HTML) | ⬜ |
-| F4 | Excel de cola + reportes | ⬜ |
-| F5 | `publicar`: aprobadas → maestro → dataset del front | ⬜ |
-| F6 | Tarea semanal en Task Scheduler | ⬜ |
-| F7 | Botón en la Ventana Internacional (solo en dev) | ⬜ |
+| F2.1 | Encoding del CLI, sondeo que no acepta fuentes mudas, `url_listado` como unidad de vigilancia | ✅ |
+| F3 | Cascada de extracción (feed → WP REST/API → JSON-LD → HTML → Playwright) + Nivel A | ✅ |
+| F4 | Excel de cola + `reporte.md` / `reporte.json` | ✅ |
+| F5 | `publicar`: aprobadas → maestro → dataset de los dos frontales | ✅ |
+| F6 | Tarea semanal en Task Scheduler | ✅ lunes 06:00 (America/Bogota) |
+| F7 | Botón en la Ventana Internacional (solo en dev) | ✅ |
 
 ## Uso
 
-Desde `scraper/src/`:
+Desde `scraper/` (el paquete vive en `src/`, así que hace falta el `PYTHONPATH`):
 
 ```bash
-# Verifica entorno y que el Excel maestro se lee bien
+# Windows PowerShell
+$env:PYTHONPATH = 'src'; $env:PYTHONIOENCODING = 'utf-8'
+
+# Entorno, maestro, fuentes y memoria de decisiones
 python -m conecta_scraper diagnostico
+
+# Corrida completa: detecta y deja el Excel de cola
+python -m conecta_scraper scrape
+
+# Solo descubrimiento, o solo una fuente, sin tocar estado ni decisiones
+python -m conecta_scraper scrape --nivel A --solo res-artis --en-seco
 
 # Genera fuentes/vigilancia.yaml desde los dominios del Excel
 python -m conecta_scraper fuentes-init
 
-# Igual, pero además consulta cada dominio para ver si tiene feed/API/sitemap.
-# Tarda: va a 1 petición por segundo y por dominio, a propósito.
+# Igual, pero además sondea cada dominio (1 petición/s: los 190 tardan ~45 min)
 python -m conecta_scraper fuentes-init --sondear
+python -m conecta_scraper fuentes-init --sondear --resondear --limite 12
 
-# Sondear solo los primeros N, para probar sin esperar
-python -m conecta_scraper fuentes-init --sondear --limite 12
+# Publicar lo aprobado. SIEMPRE con --simulacro primero.
+python -m conecta_scraper publicar --entrada salidas/<corrida>/Convocatorias_nuevas_*.xlsx --simulacro
+python -m conecta_scraper publicar --entrada salidas/<corrida>/Convocatorias_nuevas_*.xlsx
+```
+
+En pruebas, `--maestro <copia.xlsx>` es **obligatorio**: nunca se ensaya contra
+el Excel del equipo.
+
+## El ciclo completo
+
+```
+scrape  ──►  salidas/<corrida>/Convocatorias_nuevas_<corrida>.xlsx
+                 │   mismas columnas del maestro + columnas de control
+                 │
+                 ▼  una persona escribe estado_revision, revisor y fecha_decision
+                 │
+publicar ──►  respalda el maestro  ──►  inserta solo las `aprobada`
+                 │                       (+ fecha_registro y origen=scraper)
+                 ├──►  client/public/data/eventosInternacionales.json
+                 ├──►  client-angular/public/data/eventosInternacionales.json
+                 └──►  decisiones.jsonl  (quién aprobó qué y cuándo)
+                       el commit y el despliegue los decide una persona
 ```
 
 ## Dos niveles de fuente
 
-**Nivel B — Vigilancia** (lo implementado). Los dominios que ya están en el
-Excel maestro. No descubre convocatorias desconocidas: detecta la **nueva
-edición** de las que el equipo ya registró. `vigilancia.yaml` se genera solo,
-y volver a correr `fuentes-init` conserva lo ya sondeado.
+**Nivel A — Descubrimiento** (`fuentes/agregadores.yaml`, escrito a mano). Los
+portales que publican convocatorias nuevas de forma continua: de aquí sale lo
+que el equipo todavía no conoce. Cada fuente declara solo **dónde está cada
+item y su título**; fecha, país y tipo se derivan del texto con reglas
+deterministas, para que haya menos piezas que se rompan cuando el sitio cambie
+de plantilla.
 
-**Nivel A — Descubrimiento.** Portales agregadores que publican convocatorias
-nuevas de forma continua. Esa lista **no puede salir del Excel**, porque por
-definición trata de lo que todavía no está en él. Pendiente (§8 del plan).
+**Nivel B — Vigilancia** (`fuentes/vigilancia.yaml`, generado). Los 190
+dominios que ya están en el maestro. No descubre: detecta la **nueva edición**.
+Sondeados los 190: **68 con RSS, 32 con sitemap, 13 con WordPress REST, 8 con
+listado HTML** → 121 extraíbles y 89 con página de listado identificada; 46 no
+vigilables (redes, formularios, robots) y 23 sin clasificar (caídos).
+
+El detalle que decide si el Nivel B sirve: la unidad de vigilancia es la
+**página de listado**, no la URL registrada en el Excel. De las 218 URLs del
+maestro, 105 son enlaces profundos a una convocatoria concreta, y la edición
+siguiente se publica en otra URL (de 24 muestreadas, 6 ya dan 404). Vigilar la
+URL vieja no encuentra nada nunca. `listado.py` deriva esa página una vez por
+dominio y la guarda; si no encuentra ninguna, el dominio queda `no_vigilable`
+con su motivo, que es más honesto que vigilar algo que no puede reportar.
+
+## Criterio de «convocatoria nueva»
+
+Las **tres** condiciones, o no se reporta:
+
+1. El texto contiene una palabra de convocatoria (`convocatoria`, `open call`,
+   `deadline`, `beca`, `residenc`…).
+2. Se extrajo al menos una fecha **futura** respecto al día de la corrida.
+3. La clave `dominio | título sin año | año` no existe ni en el maestro ni en
+   `decisiones.jsonl`.
+
+Dos ediciones de años distintos **no** son duplicados: son exactamente lo que
+el scraper viene a buscar. Por eso la comparación difusa de títulos se hace
+dentro del mismo año.
 
 ## Lo que el scraper nunca hace
 
 - **No modifica el Excel maestro** en la fase de detección. Tiene tablas con
   rangos descuadrados, una validación `#REF!` rota y comentarios con tareas
   asignadas: escribir ahí es pedir una corrupción. `publicar` sí escribe, pero
-  respalda antes, siempre.
+  respalda antes, siempre, y no toca los `ref` de `Tabla1`/`Tabla2`.
+- **No publica sin revisor.** Una fila `aprobada` sin `revisor` y
+  `fecha_decision` aborta la publicación (DI-GSI-010 exige saber quién
+  autorizó).
+- **No duplica.** Correr `publicar` dos veces sobre la misma cola omite lo ya
+  insertado, y si el maestro cambió entre la detección y la publicación,
+  aborta.
 - **No inventa datos.** Si una fecha no se puede parsear, la fila va a la cola
-  con `confianza: baja` y la fecha en crudo. Si no hay coordenadas, se publica
-  sin ellas y el reporte lo dice.
-- **No ignora `robots.txt`.** Un dominio que lo prohíbe se marca
-  `bloqueada_por_robots` y no se vuelve a consultar.
+  con `confianza: baja` y los huecos listados en `campos_faltantes`. Si no hay
+  coordenadas, se publica sin pin y el reporte lo dice.
+- **No ignora `robots.txt`**, va a 1 petición por segundo y por dominio, y se
+  identifica con un User-Agent propio del Ministerio. Eso último importa: OEI
+  y AECID bloquean por robots a los crawlers de IA pero permiten `*`.
 - **No usa IA en tiempo de ejecución.** La extracción es determinista. El
   precio: va a proponer ruido, y por eso la cola de aprobación humana no es
   opcional, es el diseño.
+- **No se queda trabado.** Dos corridas no se pisan (`datos/corrida.lock` con
+  el PID), y un candado huérfano se libera solo: si el proceso murió, o si el
+  candado lleva más de 3 h y su PID pudo ser reutilizado, la corrida siguiente
+  lo pisa. Nadie tiene que entrar al servidor a borrar nada, que es el modo de
+  fallo que mataría una tarea semanal sin que se note.
 
-## Carpetas ignoradas por git
+## Disparadores
 
-`datos/` (estado, caché de geocodificación, snapshots HTML) y `salidas/` (las
-corridas). Se regeneran solas.
+- **Tarea semanal** (`CONECTA - Scraper convocatorias internacionales`): lunes
+  06:00, vía `scripts/correr_scraper.ps1`. Para verla o quitarla:
+  `Get-ScheduledTask -TaskName "CONECTA - Scraper convocatorias internacionales"`,
+  `Unregister-ScheduledTask -TaskName "..."`.
+- **Botón en la página**, solo en desarrollo: llama a
+  `POST /api/internacional/scrape` de la API .NET. No es desplegable todavía —
+  la API escucha solo en loopback y no tiene autenticación. Producción exige
+  antes LDAP/SSO y Ethical Hacking.
+
+## Qué se versiona y qué no
+
+| Ruta | Git | Por qué |
+|---|---|---|
+| `decisiones.jsonl` | ✅ versionado | Es la memoria de lo aprobado y lo rechazado, y el registro de quién autorizó qué. Perderlo hace que la corrida siguiente proponga las 225 filas como nuevas. |
+| `datos/` | ❌ ignorado | Caché desechable: ETag, geocodificación, snapshots HTML, logs. Se regenera. |
+| `salidas/` | ❌ ignorado | Una carpeta por corrida. El Excel aprobado ya quedó en el maestro. |

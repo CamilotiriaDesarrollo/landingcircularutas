@@ -1,0 +1,286 @@
+version: 1
+nivel: A
+
+# Nivel A — los portales que publican convocatorias NUEVAS de forma continua.
+# De aquí sale lo que el equipo todavía no conoce; el Nivel B solo detecta la
+# edición siguiente de lo que ya está registrado.
+#
+# Cada entrada se verificó con peticiones reales: URL del listado, tipo de
+# acceso, robots.txt y volumen. El campo `selectores` solo declara DÓNDE está
+# cada item y su título: fecha, país y tipo se derivan del texto con reglas
+# deterministas, para que haya menos piezas que se rompan cuando el sitio
+# cambie de plantilla.
+#
+# Avisos de robots.txt que condicionan esta lista:
+#   - OEI y AECID bloquean ClaudeBot/GPTBot/anthropic-ai pero permiten "*":
+#     por eso el User-Agent del scraper es propio e institucional.
+#   - iberculturaviva.org prohíbe /wp-json/ y exige Crawl-delay 60 -> se usa su RSS.
+#   - sunnysideofthedoc.com prohíbe /wp-json/ aunque responda -> excluido.
+#   - arteinformado.com prohíbe los parámetros ?countryID= y ?edicion= -> solo rutas limpias.
+
+fuentes:
+  # ── Capa 1: alto rendimiento ────────────────────────────────────────
+  - id: res-artis-open-calls
+    nombre: Res Artis — Open Calls
+    nivel: A
+    dominio: resartis.org
+    url: https://resartis.org/open-calls/
+    url_listado: https://resartis.org/open-calls/
+    acceso: html
+    hoja_destino: Movilidad Internacional
+    idioma: Inglés
+    selectores:
+      item: div.grid__item.postcard
+      titulo: h2.card__title
+      enlace: a
+    # 300 convocatorias en UNA sola petición, sin paginación. Verificado.
+    # El texto del item trae "Deadline: 22 Oct 2026 Country: Greece".
+    motivo: ''
+
+  - id: on-the-move-deadlines
+    nombre: On the Move — Deadlines
+    nivel: A
+    dominio: on-the-move.org
+    url: https://on-the-move.org/news/deadlines
+    url_listado: https://on-the-move.org/news/deadlines
+    acceso: html
+    hoja_destino: Movilidad Internacional
+    idioma: Inglés
+    selectores:
+      item: li.list.list--tight
+      titulo: a
+      enlace: a
+    # 75 items con <time datetime> ISO8601: la fecha límite no se adivina.
+    motivo: ''
+
+  - id: arteinformado-premios
+    nombre: ArteInformado — Premios y convocatorias
+    nivel: A
+    dominio: arteinformado.com
+    url: https://www.arteinformado.com/agenda/premios/premios-0_3
+    url_listado: https://www.arteinformado.com/agenda/premios/premios-0_3
+    acceso: html
+    hoja_destino: CirculaciónInt.
+    idioma: Español
+    selectores:
+      item: div.bottom30.col-md-4.col-sm-8
+      titulo: a
+      enlace: a
+    motivo: ''
+
+  - id: arteinformado-becas
+    nombre: ArteInformado — Becas
+    nivel: A
+    dominio: arteinformado.com
+    url: https://www.arteinformado.com/agenda/formacion/becas-0_15
+    url_listado: https://www.arteinformado.com/agenda/formacion/becas-0_15
+    acceso: html
+    hoja_destino: Movilidad Internacional
+    idioma: Español
+    selectores:
+      item: div.bottom30.col-md-4.col-sm-8
+      titulo: a
+      enlace: a
+    motivo: ''
+
+  - id: culture360-opportunities
+    nombre: ASEF culture360 — Opportunities
+    nivel: A
+    dominio: culture360.asef.org
+    url: https://culture360.asef.org/opportunities/
+    url_listado: https://culture360.asef.org/opportunities/
+    acceso: html
+    hoja_destino: Movilidad Internacional
+    idioma: Inglés
+    paginacion: '?page={n}'
+    max_paginas: 3
+    selectores:
+      item: div.c360-card-opportunity
+      titulo: h3.card-title
+      enlace: a
+    motivo: ''
+
+  - id: artist-communities-open-calls
+    nombre: Artist Communities Alliance — Open Calls
+    nivel: A
+    dominio: artistcommunities.org
+    url: https://artistcommunities.org/directory/open-calls
+    url_listado: https://artistcommunities.org/directory/open-calls
+    acceso: html
+    hoja_destino: Movilidad Internacional
+    idioma: Inglés
+    selectores:
+      item: div.views-row
+      titulo: a
+      enlace: a
+    motivo: ''
+
+  # ── Capa 2: APIs JSON oficiales ─────────────────────────────────────
+  - id: bdns-cultura
+    nombre: BDNS — Subvenciones del Estado español (cultura)
+    nivel: A
+    dominio: infosubvenciones.es
+    url: https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias
+    url_api: https://www.infosubvenciones.es/bdnstrans/api/convocatorias/busqueda?page=0&pageSize=50&descripcion=cultura&descripcionTipoBusqueda=1
+    acceso: api
+    hoja_destino: Movilidad Internacional
+    idioma: Español
+    activa: false
+    motivo: >-
+      el listado trae 50 convocatorias pero NINGUNA fecha límite (solo
+      fechaRecepcion, que es la de publicación), así que el criterio de
+      novedad las descarta todas; además el filtro descripcion=cultura trae
+      decretos agrícolas. Para usarla hay que pedir el detalle de cada
+      convocatoria: una petición por ítem.
+
+  - id: campus-bourses
+    nombre: Campus France — Campus Bourses
+    nivel: A
+    dominio: campusfrance.org
+    url: https://www.campusfrance.org/es/campusbourse-buscador-becas-internacional
+    url_api: https://bourses-api.campusfrance.org/sgetgrants/es
+    acceso: api
+    hoja_destino: Movilidad Internacional
+    idioma: Español
+    activa: false
+    motivo: >-
+      devuelve 378 programas en una sola petición, pero sin fecha límite en el
+      listado: 295 se descartan por eso y 83 por no mencionar convocatoria.
+      Necesita el endpoint de detalle por programa.
+
+  # ── Capa 3: institucionales iberoamericanas y redes sectoriales ─────
+  # Bajo volumen (1-6 convocatorias por ciclo) pero obligatorias: se vigilan
+  # por cambio, no por volumen.
+  - id: ibermusicas
+    nombre: Ibermúsicas
+    nivel: A
+    dominio: ibermusicas.org
+    url: https://www.ibermusicas.org/
+    url_api: https://www.ibermusicas.org/wp-json/wp/v2/posts?per_page=30
+    acceso: wpjson
+    hoja_destino: Movilidad Internacional
+    idioma: Español
+    motivo: ''
+
+  - id: ibercultura-viva-editais
+    nombre: Ibercultura Viva — Editais
+    nivel: A
+    dominio: iberculturaviva.org
+    url: https://iberculturaviva.org/category/editais/
+    url_feed: https://iberculturaviva.org/category/editais/feed/
+    acceso: feed
+    hoja_destino: Movilidad Internacional
+    idioma: Español
+    # robots.txt prohíbe /wp-json/ y pide Crawl-delay 60: se usa el RSS.
+    motivo: ''
+
+  - id: ibermuseos
+    nombre: Ibermuseos
+    nivel: A
+    dominio: ibermuseos.org
+    url: https://www.ibermuseos.org/
+    url_feed: https://www.ibermuseos.org/feed/
+    acceso: feed
+    hoja_destino: Movilidad Internacional
+    idioma: Español
+    motivo: ''
+
+  - id: iberbibliotecas
+    nombre: Iberbibliotecas
+    nivel: A
+    dominio: iberbibliotecas.org
+    url: https://www.iberbibliotecas.org/
+    url_api: https://www.iberbibliotecas.org/wp-json/wp/v2/posts?per_page=30
+    acceso: wpjson
+    hoja_destino: Movilidad Internacional
+    idioma: Español
+    activa: false
+    motivo: 'su robots.txt bloquea /wp-json/ y el feed; reactivar solo si cambia'
+
+  - id: segib
+    nombre: SEGIB — Secretaría General Iberoamericana
+    nivel: A
+    dominio: segib.org
+    url: https://segib.org/es/
+    url_feed: https://segib.org/es/feed/
+    acceso: feed
+    hoja_destino: Movilidad Internacional
+    idioma: Español
+    motivo: ''
+
+  - id: casa-america
+    nombre: Casa de América
+    nivel: A
+    dominio: casamerica.es
+    url: https://www.casamerica.es/
+    url_feed: https://www.casamerica.es/rss.xml
+    acceso: feed
+    hoja_destino: CirculaciónInt.
+    idioma: Español
+    motivo: ''
+
+  - id: fundacion-carolina
+    nombre: Fundación Carolina
+    nivel: A
+    dominio: fundacioncarolina.es
+    url: https://www.fundacioncarolina.es/
+    url_api: https://www.fundacioncarolina.es/wp-json/wp/v2/posts?per_page=30
+    acceso: wpjson
+    hoja_destino: Movilidad Internacional
+    idioma: Español
+    motivo: ''
+
+  - id: fundacion-botin
+    nombre: Fundación Botín
+    nivel: A
+    dominio: fundacionbotin.org
+    url: https://fundacionbotin.org/
+    url_api: https://fundacionbotin.org/wp-json/wp/v2/posts?per_page=30
+    acceso: wpjson
+    hoja_destino: Movilidad Internacional
+    idioma: Español
+    motivo: ''
+
+  - id: fulbright-colombia
+    nombre: Fulbright Colombia
+    nivel: A
+    dominio: fulbright.edu.co
+    url: https://fulbright.edu.co/
+    url_api: https://fulbright.edu.co/wp-json/wp/v2/posts?per_page=30
+    acceso: wpjson
+    hoja_destino: Movilidad Internacional
+    idioma: Español
+    motivo: ''
+
+  - id: icom-noticias
+    nombre: ICOM — International Council of Museums
+    nivel: A
+    dominio: icom.museum
+    url: https://icom.museum/en/
+    url_api: https://icom.museum/en/wp-json/wp/v2/news?per_page=30
+    acceso: wpjson
+    hoja_destino: Movilidad Internacional
+    idioma: Inglés
+    motivo: ''
+
+  - id: assitej
+    nombre: ASSITEJ International
+    nivel: A
+    dominio: assitej-international.org
+    url: https://www.assitej-international.org/
+    url_api: https://www.assitej-international.org/wp-json/wp/v2/posts?per_page=30
+    acceso: wpjson
+    hoja_destino: CirculaciónInt.
+    idioma: Inglés
+    motivo: ''
+
+  - id: aerowaves
+    nombre: Aerowaves — danza contemporánea europea
+    nivel: A
+    dominio: aerowaves.org
+    url: https://aerowaves.org/
+    url_feed: https://aerowaves.org/feed/
+    acceso: feed
+    hoja_destino: CirculaciónInt.
+    idioma: Inglés
+    motivo: ''
