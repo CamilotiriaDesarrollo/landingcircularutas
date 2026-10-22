@@ -40,17 +40,6 @@
     }
   </main>
 
-  <!-- Las fuentes que vigila el sistema. Van entre el contenido y la tirilla,
-       y solo en la portada: en la Ventana Internacional competirían con el
-       mapa, que es lo que se va a usar allí. -->
-  @if (vista() === 'landing') {
-    @defer (on viewport) {
-      <app-fuentes />
-    } @placeholder {
-      <div class="fnt-reserva"></div>
-    }
-  }
-
   <!-- Fuera de <main>, igual que en Home.tsx: la tirilla tiene sus propios
        bordes y .page-main no debe envolverla. -->
   <app-tirilla-f

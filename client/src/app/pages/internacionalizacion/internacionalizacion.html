@@ -105,8 +105,9 @@
             (change)="onFiltroEstado($event)"
           >
             <option value="">Estado</option>
-            <option value="Próximo">Próximo</option>
-            <option value="Finalizado">Finalizado</option>
+            @for (e of estadosDisponibles(); track e) {
+              <option [value]="e">{{ e }}</option>
+            }
           </select>
           <svg
             viewBox="0 0 12 12"
@@ -163,6 +164,38 @@
         <app-boton-buscar-convocatorias />
       }
     </div>
+  </div>
+
+  <!-- ── Abiertas / Cerradas ──
+       Pestañas y no un filtro más: de las 228 del maestro, 189 ya cerraron.
+       Mezcladas, quien busca a qué postularse pesca 39 vivas entre 189. -->
+  <div class="int-solapas" role="tablist" aria-label="Estado de las convocatorias">
+    <button
+      class="int-solapa"
+      [class.int-solapa--activa]="solapa() === 'abiertas'"
+      role="tab"
+      [attr.aria-selected]="solapa() === 'abiertas'"
+      (click)="elegirSolapa('abiertas')"
+    >
+      Abiertas
+      <span class="int-solapa__num">{{ numAbiertas() }}</span>
+    </button>
+    <button
+      class="int-solapa"
+      [class.int-solapa--activa]="solapa() === 'cerradas'"
+      role="tab"
+      [attr.aria-selected]="solapa() === 'cerradas'"
+      (click)="elegirSolapa('cerradas')"
+    >
+      Cerrados
+      <span class="int-solapa__num">{{ numCerradas() }}</span>
+    </button>
+    @if (solapa() === 'cerradas') {
+      <span class="int-solapas__nota">
+        Convocatorias cuyo plazo ya pasó. Se conservan como referencia: muchas
+        vuelven a abrir en la edición siguiente.
+      </span>
+    }
   </div>
 
   <!-- ── Acordeón horizontal de regiones ── -->
@@ -293,4 +326,14 @@
       }
     </div>
   </div>
+
+  <!-- ── Fuentes ──
+       Aquí y no en la portada: es la trastienda de esta página. Quien mira
+       convocatorias es quien quiere saber de dónde salen y seguir los sitios
+       por su cuenta. En la portada quedaba siete pantallas abajo. -->
+  @defer (on viewport) {
+    <app-fuentes />
+  } @placeholder {
+    <div class="fnt-reserva"></div>
+  }
 </div>

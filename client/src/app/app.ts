@@ -3,9 +3,6 @@ import { AccesibilidadBar } from '@/components/accesibilidad-bar/accesibilidad-b
 import { Agentation } from '@/components/agentation/agentation'
 import { HeaderMincultura } from '@/components/header-mincultura/header-mincultura'
 import { FooterMincultura } from '@/components/footer-mincultura/footer-mincultura'
-// Dentro de un @defer de la plantilla: su catálogo son 210 fichas y no hace
-// falta tenerlas en el bundle inicial para pintar la portada.
-import { Fuentes } from '@/components/fuentes/fuentes'
 import { TirillaF } from '@/components/tirilla-f/tirilla-f'
 import { HomeLanding } from '@/pages/home-landing/home-landing'
 // Solo se usa dentro del bloque @defer de la plantilla: por eso Angular la
@@ -27,7 +24,6 @@ type Vista = 'landing' | 'internacional'
     AccesibilidadBar,
     HeaderMincultura,
     FooterMincultura,
-    Fuentes,
     TirillaF,
     HomeLanding,
     InternacionalizacionPage,

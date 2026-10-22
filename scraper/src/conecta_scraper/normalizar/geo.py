@@ -26,6 +26,35 @@ NOMINATIM = "https://nominatim.openstreetmap.org/search"
 NO_GEOCODIFICABLES = {"", "internacional", "a distancia", "online", "virtual",
                       "rotativo", "varios paises", "remoto"}
 
+# Centro geográfico de cada país, en forma canónica (sin tildes, minúscula).
+#
+# Está aquí y no en la caché por dos razones. La primera es que Nominatim
+# **bloquea el User-Agent del scraper en su robots.txt**: comprobado, una
+# consulta de «Alemania» devuelve `bloqueada_por_robots`, así que la rama de
+# red nunca resuelve un país nuevo y 51 filas de la hoja de Movilidad se
+# publicaban sin pin. La segunda es que el centro de un país no es un dato
+# que haya que preguntarle a nadie: no cambia, y tenerlo versionado permite
+# revisarlo en un diff.
+#
+# Solo países. Las ciudades siguen yendo por caché: son demasiadas y cada una
+# admite discusión sobre dónde cae su centro.
+CENTROS_PAIS: dict[str, tuple[float, float]] = {
+    "alemania": (51.1657, 10.4515),
+    "canada": (56.1304, -106.3468),
+    "china": (35.8617, 104.1954),
+    "ecuador": (-1.8312, -78.1834),
+    "egipto": (26.8206, 30.8025),
+    "escocia": (56.4907, -4.2026),
+    "eslovaquia": (48.6690, 19.6990),
+    "estonia": (58.5953, 25.0136),
+    "hungria": (47.1625, 19.5033),
+    "india": (20.5937, 78.9629),
+    "irlanda": (53.4129, -8.2439),
+    "paises bajos": (52.1326, 5.2913),
+    "serbia": (44.0165, 21.0059),
+    "turquia": (38.9637, 35.2433),
+}
+
 
 def _clave(pais: str, ciudad: str) -> str:
     return f"{clave(ciudad)}|{clave(pais)}"
@@ -132,6 +161,15 @@ def coordenadas(
         if encontrado:
             cache[k] = [encontrado[0], encontrado[1]]
             return encontrado
+
+    # Antes del respaldo y después de la red: si había ciudad, un acierto de
+    # Nominatim es más preciso que el centro del país; si no lo hubo —o si
+    # robots lo bloqueó, que es lo que pasa hoy—, el centro del país es la
+    # mejor respuesta que se puede dar sin inventar nada.
+    centro = CENTROS_PAIS.get(clave(pais))
+    if centro:
+        cache[_clave(pais, "")] = [centro[0], centro[1]]
+        return centro
 
     if respaldo:
         return float(respaldo[0]), float(respaldo[1])

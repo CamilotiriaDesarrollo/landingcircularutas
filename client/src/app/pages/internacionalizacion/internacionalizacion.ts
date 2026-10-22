@@ -11,6 +11,9 @@ import {
   type OnDestroy,
 } from '@angular/core'
 import { BotonBuscarConvocatorias } from '@/components/boton-buscar-convocatorias/boton-buscar-convocatorias'
+// En un @defer de la plantilla: su catálogo son 210 fichas y el mapa tiene
+// que pintar antes.
+import { Fuentes } from '@/components/fuentes/fuentes'
 import * as L from 'leaflet'
 import {
   COLOR_REGION_DESCONOCIDA,
@@ -78,7 +81,7 @@ interface GrupoRegion {
 
 @Component({
   selector: 'app-internacionalizacion-page',
-  imports: [BotonBuscarConvocatorias],
+  imports: [BotonBuscarConvocatorias, Fuentes],
   templateUrl: './internacionalizacion.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -105,12 +108,48 @@ export class InternacionalizacionPage implements AfterViewInit, OnDestroy {
     Array.from(new Set(this.eventos().map(e => e.pais))).sort()
   )
 
+  /**
+   * Abiertas o cerradas. Es una pestaña y no un filtro más porque no son dos
+   * vistas del mismo interés: de las 228 del maestro, 189 ya cerraron. Sin
+   * separarlas, quien entra a buscar a qué postularse tiene que pescar 39
+   * oportunidades vivas entre 189 vencidas.
+   *
+   * «Cerrada» es exactamente `estado === 'Finalizado'`. Lo demás —«Próximo»,
+   * «En curso», «Convocatoria anual», «Abierta periódicamente» y las que no
+   * declaran estado— cuenta como abierta: son convocatorias recurrentes o sin
+   * plazo publicado, y darlas por cerradas sería afirmar algo que el maestro
+   * no dice.
+   */
+  protected readonly solapa = signal<'abiertas' | 'cerradas'>('abiertas')
+
+  private readonly porSolapa = computed(() => {
+    const cerradas = this.eventos().filter(e => e.estado === 'Finalizado')
+    const abiertas = this.eventos().filter(e => e.estado !== 'Finalizado')
+    return { abiertas, cerradas }
+  })
+
+  protected readonly numAbiertas = computed(() => this.porSolapa().abiertas.length)
+  protected readonly numCerradas = computed(() => this.porSolapa().cerradas.length)
+
+  /**
+   * Los estados que de verdad hay en la solapa activa. El desplegable los
+   * traía fijos («Próximo», «Finalizado»), y con las dos solapas eso dejaba
+   * opciones que no pueden dar nada: «Finalizado» dentro de Abiertas devuelve
+   * cero por definición. Además el maestro trae estados que no estaban en la
+   * lista fija —«Convocatoria anual», «Abierta periódicamente»— y no había
+   * forma de filtrar por ellos.
+   */
+  protected readonly estadosDisponibles = computed(() =>
+    Array.from(new Set(this.porSolapa()[this.solapa()].map(e => e.estado).filter(Boolean))).sort()
+  )
+
   protected readonly eventosFiltrados = computed(() => {
     const filtroTipo = this.filtroTipo()
     const filtroEstado = this.filtroEstado()
     const filtroModalidad = this.filtroModalidad()
     const filtroPais = this.filtroPais()
-    return this.eventos().filter(e => {
+    const base = this.porSolapa()[this.solapa()]
+    return base.filter(e => {
       if (filtroTipo && e.tipo !== filtroTipo) return false
       if (filtroEstado && e.estado !== filtroEstado) return false
       if (filtroModalidad && e.modalidad !== filtroModalidad) return false
@@ -244,6 +283,18 @@ export class InternacionalizacionPage implements AfterViewInit, OnDestroy {
     this.filtroEstado.set('')
     this.filtroModalidad.set('')
     this.filtroPais.set('')
+  }
+
+  protected elegirSolapa(cual: 'abiertas' | 'cerradas'): void {
+    if (this.solapa() === cual) return
+    this.solapa.set(cual)
+    // El estado elegido es de la otra solapa y ahí no existe: dejarlo puesto
+    // deja la lista vacía sin que se vea por qué.
+    this.filtroEstado.set('')
+    // La selección y la región abierta son de la otra lista: dejarlas deja el
+    // mapa encuadrado sobre un evento que ya no está en pantalla.
+    this.selectedEvento.set(null)
+    this.expandedRegion.set(null)
   }
 
   protected onFiltroPais(evento: Event): void {

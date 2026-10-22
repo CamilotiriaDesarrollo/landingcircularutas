@@ -87,6 +87,21 @@ def hash_archivo(ruta: Path) -> str:
     return h.hexdigest()[:16]
 
 
+def _estado_convocatoria(limite, hoy: date, cacheado: str) -> str:
+    """Estado de una convocatoria que solo tiene fecha límite.
+
+    La hoja de Movilidad no registra fechas de evento: una beca no «ocurre»
+    entre dos días, se cierra el día del plazo. Con solo ese dato no existe
+    el estado «En curso», así que son dos: abierta hasta el plazo (incluido)
+    y cerrada después. Sin plazo se respeta lo que diga la columna del Excel
+    antes que inventar un estado.
+    """
+    lim = fechas.de_excel(limite)
+    if lim is None:
+        return colapsar(cacheado)
+    return "Finalizado" if hoy > lim else "Próximo"
+
+
 def _estado_evento(inicio, fin, hoy: date, cacheado: str) -> str:
     """El estado del evento, calculado en Python y no leído del Excel.
 
@@ -218,12 +233,18 @@ def generar_dataset_front(
 
     Un solo archivo para React y Angular: publicar en uno y no en el otro es
     cómo se desincronizan los datasets.
+
+    **Las dos hojas, no una.** Hasta ahora solo se leía `CirculaciónInt.`, así
+    que de las 228 filas del maestro llegaban 70 a la página y las 158 de
+    `Movilidad Internacional` —becas, residencias, programas de movilidad—
+    eran invisibles desde el primer día. No estaban mal cargadas ni
+    descartadas: nadie las leía. Las dos hojas describen lo mismo con
+    columnas distintas, y la diferencia que importa es la fecha: un evento
+    transcurre entre dos días y una beca se cierra en uno.
     """
     ruta_maestro = ruta_maestro or config.MAESTRO
     hoy = hoy or config.hoy()
     libro = openpyxl.load_workbook(ruta_maestro, data_only=True)
-    ws = libro[config.HOJA_CIRCULACION]
-    encabezados, filas = _filas_de_hoja(ws, config.FILA_ENCABEZADO[config.HOJA_CIRCULACION])
 
     def col(fila: dict, *nombres: str):
         for n in nombres:
@@ -234,44 +255,77 @@ def generar_dataset_front(
 
     eventos = []
     sin_coordenadas: list[str] = []
-    for i, fila in enumerate(filas, start=1):
-        pais = colapsar(col(fila, "País"))
-        ciudad = colapsar(col(fila, "Ciudad"))
-        punto = geo.coordenadas(pais, ciudad, cache, cliente=cliente)
-        nombre = colapsar(col(fila, "Nombre"))
-        if punto is None:
-            sin_coordenadas.append(nombre)
 
-        eventos.append(
-            {
-                "id": f"ei-{i:03d}",
-                "nombre": nombre,
-                "estado": _estado_evento(
+    # `clave()` ignora tildes y mayúsculas, así que «Región Geografica» de una
+    # hoja y «Región Geográfica» de la otra caen en el mismo `col()`. Eso
+    # ahorra un mapa de alias por hoja; lo que sí cambia es qué columnas
+    # existen, y eso se resuelve abajo.
+    for prefijo, hoja in (("ei", config.HOJA_CIRCULACION), ("mi", config.HOJA_MOVILIDAD)):
+        ws = libro[hoja]
+        _, filas = _filas_de_hoja(ws, config.FILA_ENCABEZADO[hoja])
+        es_movilidad = hoja == config.HOJA_MOVILIDAD
+
+        for i, fila in enumerate(filas, start=1):
+            pais = colapsar(col(fila, "País"))
+            # Movilidad no registra ciudad: la beca es del país o del
+            # programa, no de un sitio. Se geocodifica por país y el pin cae
+            # en su centroide, que es lo correcto y no una ciudad inventada.
+            ciudad = "" if es_movilidad else colapsar(col(fila, "Ciudad"))
+            punto = geo.coordenadas(pais, ciudad, cache, cliente=cliente)
+            nombre = colapsar(col(fila, "Nombre"))
+            if punto is None:
+                sin_coordenadas.append(nombre)
+
+            if es_movilidad:
+                estado = _estado_convocatoria(
+                    col(fila, "Fecha límite"),
+                    hoy,
+                    col(fila, "Estado Actual de las Inscripciones"),
+                )
+            else:
+                estado = _estado_evento(
                     col(fila, "Fecha inicio evento"),
                     col(fila, "Fecha fin evento"),
                     hoy,
                     col(fila, "Estado Automatico", "Estado Actual del Evento"),
-                ),
-                "edicion": colapsar(col(fila, "Edición")),
-                "pais": pais,
-                "ciudad": ciudad,
-                "region": colapsar(col(fila, "Región Geográfica")),
-                "tipo": colapsar(col(fila, "Tipo de evento")),
-                "frecuencia": colapsar(col(fila, "Frecuencia")),
-                "fechaInicio": _fecha_front(col(fila, "Fecha inicio evento")),
-                "fechaFin": _fecha_front(col(fila, "Fecha fin evento")),
-                "fechaLimite": _fecha_front(col(fila, "Fecha límite inscripcion")),
-                "sector": colapsar(col(fila, "Sector")),
-                "disciplina": colapsar(col(fila, "Disciplina")),
-                "organizador": colapsar(col(fila, "Organizador")),
-                "modalidad": colapsar(col(fila, "Modalidad")),
-                "web": colapsar(col(fila, "Pagina Web")),
-                "inscripcion": colapsar(col(fila, "Enlace de inscripción")),
-                "lat": punto[0] if punto else None,
-                "lng": punto[1] if punto else None,
-                "ambito": vocabulario.ambito(pais),
-            }
-        )
+                )
+
+            eventos.append(
+                {
+                    "id": f"{prefijo}-{i:03d}",
+                    # De qué hoja salió. La página lo usa para saber que una
+                    # beca sin fechas de evento no es un dato incompleto.
+                    "origen": "movilidad" if es_movilidad else "circulacion",
+                    "nombre": nombre,
+                    "estado": estado,
+                    "edicion": colapsar(col(fila, "Edición")),
+                    "pais": pais,
+                    "ciudad": ciudad,
+                    "region": colapsar(col(fila, "Región Geográfica")),
+                    "tipo": colapsar(col(fila, "Tipo de evento", "Tipo")),
+                    "frecuencia": colapsar(col(fila, "Frecuencia")),
+                    "fechaInicio": _fecha_front(col(fila, "Fecha inicio evento")),
+                    "fechaFin": _fecha_front(col(fila, "Fecha fin evento")),
+                    "fechaLimite": _fecha_front(
+                        col(fila, "Fecha límite inscripcion", "Fecha límite")
+                    ),
+                    "sector": colapsar(col(fila, "Sector")),
+                    "disciplina": colapsar(col(fila, "Disciplina")),
+                    "organizador": colapsar(col(fila, "Organizador")),
+                    "modalidad": colapsar(col(fila, "Modalidad")),
+                    "web": colapsar(col(fila, "Pagina Web")),
+                    "inscripcion": colapsar(col(fila, "Enlace de inscripción")),
+                    # Solo en Movilidad. Se emiten siempre para que la ficha
+                    # del front no tenga que mirar de qué hoja viene.
+                    "idioma": colapsar(col(fila, "Idioma")),
+                    "cantidad": colapsar(col(fila, "Cantidad de becas")),
+                    "duracion": colapsar(col(fila, "Duración del programa")),
+                    "enfoque": colapsar(col(fila, "Enfoque diferencial")),
+                    "lat": punto[0] if punto else None,
+                    "lng": punto[1] if punto else None,
+                    "ambito": vocabulario.ambito(pais),
+                }
+            )
 
     contenido = json.dumps(eventos, ensure_ascii=False, indent=2) + "\n"
     for destino in destinos:

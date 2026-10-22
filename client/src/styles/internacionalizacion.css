@@ -1594,3 +1594,75 @@ section[id] {
     animation: none;
   }
 }
+
+/* ── Solapas Abiertas / Cerrados ───────────────────────────── */
+/* Van entre la barra de filtros y el acordeón: la barra ya está llena y
+   meterlas ahí obligaba a elegir entre ellas y el contador de resultados. */
+.int-solapas {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  /* `width: 100%` antes del `max-width`: `.int-page` es flex, así que sin
+     esto la barra encoge al ancho de sus dos botones (326px medidos) y el
+     `margin: 0 auto` la centra descuadrada respecto a los filtros y al
+     acordeón, que sí ocupan los 1200. Es lo mismo que hace `.int-hacc`. */
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 24px 0;
+  background: #fafafe;
+}
+.int-solapa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  background: transparent;
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: #7a6faa;
+  cursor: pointer;
+  transition:
+    background 0.18s,
+    color 0.18s;
+}
+.int-solapa:hover {
+  color: #4c1d95;
+}
+.int-solapa--activa {
+  background: #fff;
+  border-color: rgba(167, 139, 250, 0.22);
+  color: #16103a;
+}
+.int-solapa__num {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: rgba(167, 139, 250, 0.16);
+  color: #6d28d9;
+}
+.int-solapa--activa .int-solapa__num {
+  background: #7c3aed;
+  color: #fff;
+}
+.int-solapas__nota {
+  margin-left: 14px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #8b7fb5;
+  max-width: 560px;
+}
+@media (max-width: 760px) {
+  .int-solapas {
+    flex-wrap: wrap;
+    padding: 12px 16px 0;
+  }
+  .int-solapas__nota {
+    margin: 6px 0 0;
+  }
+}
