@@ -23,6 +23,9 @@ builder.Services.AddCors(options =>
 
 builder.Services.AddControllers();
 builder.Services.AddSingleton<ISistemasService, SistemasService>();
+// Singleton a propósito: lleva el estado de la corrida en curso y garantiza
+// que solo haya una. Ver ScraperService para las restricciones de seguridad.
+builder.Services.AddSingleton<IScraperService, ScraperService>();
 
 var app = builder.Build();
 
