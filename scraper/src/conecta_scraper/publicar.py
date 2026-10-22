@@ -409,10 +409,19 @@ def cmd_publicar(args) -> int:
     _anotar_decisiones(aprobadas, rechazadas, meta, ruta_decisiones)
 
     cache = geo.cargar_cache()
-    ts_front = config.RAIZ_REPO / "client" / "src" / "data" / "eventosInternacionales.ts"
-    sembradas = geo.sembrar_desde_dataset(ts_front, cache)
-    if sembradas:
-        print(f"  Geocaché    {sembradas} coordenadas recuperadas del dataset actual")
+    ts_front = config.dataset_ts()
+    if ts_front is None:
+        # Ruidoso a propósito: sin la siembra, perder la caché significa volver
+        # a geocodificar 67 filas una por segundo, o publicarlas sin pin.
+        print("  AVISO: no se encontró el dataset embebido del front; no se "
+              "pudieron recuperar las coordenadas hechas a mano.")
+        print(f"         Buscado en: "
+              f"{', '.join(str(r.relative_to(config.RAIZ_REPO)) for r in config.CANDIDATOS_DATASET_TS)}")
+    else:
+        sembradas = geo.sembrar_desde_dataset(ts_front, cache)
+        if sembradas:
+            print(f"  Geocaché    {sembradas} coordenadas recuperadas de "
+                  f"{ts_front.relative_to(config.RAIZ_REPO)}")
 
     cliente = None
     if not args.sin_geo:
