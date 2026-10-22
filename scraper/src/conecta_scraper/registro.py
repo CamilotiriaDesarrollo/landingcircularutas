@@ -61,6 +61,19 @@ class Fuente(BaseModel):
     url_api: str = ""
     url_sitemap: str = ""
     js: bool = False
+    # Esta fuente solo se alcanza con el navegador: `requests` no conecta.
+    # Lo apunta el sondeo cuando tuvo que recurrir a Chromium, y así la corrida
+    # va directa a él en vez de esperar un minuto a que `requests` se rinda.
+    # No es `js`: aquí el navegador solo trae los bytes y el extractor es el
+    # de siempre; `js` es para páginas que no sirven nada sin ejecutar su JS.
+    via_navegador: bool = False
+    # Si no está vacío, una persona afinó esta fuente a mano y el sondeo no la
+    # toca. El texto dice POR QUÉ, y vive aquí y no en un comentario del YAML
+    # porque este archivo se regenera entero y los comentarios no sobreviven.
+    # Sin esto, `fuentes-init --sondear --resondear` volvía a sondear todas las
+    # fuentes vigilables y pisaba cada corrección con el feed general que el
+    # sondeo había elegido, que es justo lo que la corrección estaba arreglando.
+    curada: str = ""
 
     hoja_destino: str = ""
     idioma: str = ""
@@ -86,8 +99,32 @@ class Fuente(BaseModel):
         return self.activa and self.acceso in VIAS_UTILES
 
     @property
+    def usa_sitemap(self) -> bool:
+        """¿Lo que se lee es el sitemap, y no la página o el feed?
+
+        Es el caso de las fuentes `sitemap`, y también el de las `html` SIN
+        selectores: `html.extraer` devuelve `[]` sin un selector `item`, así
+        que un listado HTML no declarado no da nada por sí solo. El sondeo
+        prefiere `html` sobre `sitemap` cuando encuentra las dos cosas y
+        conserva `url_sitemap`, y por eso había fuentes con un sitemap sin
+        usar dando cero (aucegypt, campusfrance, daad, oas, rmit).
+
+        Si la fuente SÍ declara selectores, manda la página: es más precisa.
+        """
+        if not self.url_sitemap:
+            return False
+        return self.acceso == "sitemap" or (
+            self.acceso in ("html", "playwright") and not self.selectores
+        )
+
+    @property
     def objetivo(self) -> str:
         """La URL que se consulta en la corrida, en orden de preferencia."""
+        if self.usa_sitemap:
+            # Antes se descargaba la portada del sitio y se le pasaba un
+            # extractor HTML sin selectores: las fuentes de sitemap daban
+            # cero items. Lo que hay que leer es el sitemap.
+            return self.url_sitemap
         return (
             self.url_feed
             or self.url_api

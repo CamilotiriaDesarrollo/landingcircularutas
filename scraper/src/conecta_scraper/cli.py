@@ -109,6 +109,10 @@ def _cmd_fuentes_init(args: argparse.Namespace) -> int:
                 url_api=anterior.url_api if anterior else "",
                 url_sitemap=anterior.url_sitemap if anterior else "",
                 js=anterior.js if anterior else False,
+                # Sin esto, regenerar el registro borraba lo que el sondeo
+                # había descubierto sobre qué sitios solo abren con navegador.
+                via_navegador=anterior.via_navegador if anterior else False,
+                curada=anterior.curada if anterior else "",
                 hojas=sorted({f.hoja for f in filas}),
                 ejemplos=[f.nombre for f in filas][:5],
                 motivo=(
@@ -131,11 +135,15 @@ def _cmd_fuentes_init(args: argparse.Namespace) -> int:
             objetivo = objetivo[: args.limite]
         print(f"Sondeando {len(objetivo)} dominios "
               f"(1 petición/s por dominio, respetando robots.txt)…\n")
-        for i, f in enumerate(objetivo, 1):
-            actualizar_fuente(cliente, f)
-            print(f"  [{i:>3}/{len(objetivo)}] {f.dominio:42} {f.acceso:14}"
-                  f"{f.url_listado or f.url_feed or f.url_api or ''}"
-                  f"{'  ' + f.motivo if f.motivo else ''}")
+        try:
+            for i, f in enumerate(objetivo, 1):
+                actualizar_fuente(cliente, f)
+                print(f"  [{i:>3}/{len(objetivo)}] {f.dominio:42} {f.acceso:14}"
+                      f"{'[navegador] ' if f.via_navegador else ''}"
+                      f"{f.url_listado or f.url_feed or f.url_api or ''}"
+                      f"{'  ' + f.motivo if f.motivo else ''}", flush=True)
+        finally:
+            cliente.cerrar()
 
     registro.guardar(
         registro.RegistroFuentes(nivel="B", fuentes=fuentes), ruta
@@ -197,22 +205,28 @@ def _cmd_scrape(args: argparse.Namespace) -> int:
     est = mod_estado.cargar()
 
     resultados = []
-    for i, fuente in enumerate(fuentes, 1):
-        try:
-            resultado = cascada.procesar(
-                fuente, cliente, ctx, est, indice, corrida,
-                guardar_snapshot=not args.sin_snapshots,
-            )
-        except Exception as e:  # noqa: BLE001
-            # Último cortafuegos: perder una fuente es aceptable, perder la
-            # corrida entera (Excel, reportes, ETag, decisiones) no lo es.
-            resultado = cascada.Resultado(
-                fuente_id=fuente.id,
-                error=f"excepción no prevista: {type(e).__name__}: {e}",
-            )
-            est.registrar(fuente.id, 0, resultado.error)
-        resultados.append(resultado)
-        print(f"  [{i:>3}/{len(fuentes)}] {fuente.id:36} {resultado.resumen}")
+    try:
+        for i, fuente in enumerate(fuentes, 1):
+            try:
+                resultado = cascada.procesar(
+                    fuente, cliente, ctx, est, indice, corrida,
+                    guardar_snapshot=not args.sin_snapshots,
+                )
+            except Exception as e:  # noqa: BLE001
+                # Último cortafuegos: perder una fuente es aceptable, perder la
+                # corrida entera (Excel, reportes, ETag, decisiones) no lo es.
+                resultado = cascada.Resultado(
+                    fuente_id=fuente.id,
+                    error=f"excepción no prevista: {type(e).__name__}: {e}",
+                )
+                est.registrar(fuente.id, 0, resultado.error)
+            resultados.append(resultado)
+            print(f"  [{i:>3}/{len(fuentes)}] {fuente.id:36} {resultado.resumen}",
+                  flush=True)
+    finally:
+        # Chromium, si se abrió, es un proceso hijo: dejarlo vivo tras una
+        # corrida que falla lo deja ocupando memoria hasta reiniciar.
+        cliente.cerrar()
 
     nuevos = [c for r in resultados for c in r.nuevos]
     descartes = [

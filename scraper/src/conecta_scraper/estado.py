@@ -29,6 +29,12 @@ class SaludFuente:
     corridas_sin_resultados: int = 0
     ultimo_error: str = ""
     hash_contenido: str = ""
+    # Solo las fuentes `sitemap`: claves de las páginas ya descargadas, para no
+    # pedirlas otra vez (ver `extraccion/sitemap.py`). Es desechable como todo
+    # el estado: si se borra, la corrida siguiente vuelve a mirarlas, y la
+    # deduplicación contra el historial de decisiones evita proponerlas de
+    # nuevo.
+    urls_vistas: list[str] = field(default_factory=list)
 
     @property
     def para_revisar(self) -> bool:

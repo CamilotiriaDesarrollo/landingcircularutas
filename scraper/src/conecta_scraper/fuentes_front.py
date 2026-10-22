@@ -26,6 +26,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from . import config, registro
+from .red import explicar_fallo
 from .normalizar.texto import clave
 
 # Palabras que aparecen PEGADAS dentro de estos dominios, más unas pocas del
@@ -75,24 +76,25 @@ _DIGITOS_INICIO = re.compile(r"^(\d+)([a-z]+)$")
 _DIGITOS_FINAL = re.compile(r"^([a-z]+)(\d+)$")
 
 # Las URL que el scraper consulta pero una persona no debería abrir.
-_ENDPOINT = re.compile(r"/wp-json/|/feed/?$|/rss/?$|\.xml($|\?)", re.I)
+#
+# Cada alternativa lleva su límite de segmento (`/`, fin o `?`) para no
+# confundir una página con un feed: `/feedback/` y `/feed-the-world/` son
+# páginas. Y admite parámetros, que es donde fallaba: con el ancla `$`, un feed
+# como `/feeds/posts/rss/?post_category_id=23` o `/?feed=rss2` se colaba como
+# «página» y la ficha pública abría XML crudo.
+_ENDPOINT = re.compile(
+    r"/wp-json/"
+    r"|/feeds?(/|$|\?)"
+    r"|/rss(/|\.xml|$|\?)"
+    r"|/atom(/|\.xml|$|\?)"
+    r"|[?&]feed="
+    r"|\.xml($|\?)",
+    re.I,
+)
 
 # `printWidth` de .prettierrc. El archivo se genera ya formateado como lo
 # dejaría Prettier, para que `prettier --write` no lo cambie.
 ANCHO_PRETTIER = 100
-
-# El sondeo guarda la excepción entera en `motivo`, con host, puerto y
-# `_ssl.c:1010`. En la ficha de una fuente eso no dice nada: lo que importa es
-# si el sitio se puede volver a intentar o no. El orden importa, que
-# NameResolutionError llega dentro de un ConnectionError.
-_FALLOS_DE_RED = (
-    ("NameResolutionError", "el dominio ya no resuelve"),
-    ("SSLError", "su certificado HTTPS no valida"),
-    ("ConnectTimeout", "no respondió a tiempo"),
-    ("ReadTimeout", "no respondió a tiempo"),
-    ("ConnectionError", "rechazó la conexión"),
-)
-
 
 @lru_cache(maxsize=1)
 def _extractor():
@@ -216,10 +218,9 @@ def _motivo_legible(f: registro.Fuente) -> str:
         return "su robots.txt no permite rastrearla"
     if motivo.startswith("feed sin entradas"):
         return "su feed no publica entradas"
-    for firma, explicacion in _FALLOS_DE_RED:
-        if firma in motivo:
-            return explicacion
-    return motivo
+    # Los volcados de excepción del sondeo no dicen nada en la ficha de una
+    # fuente: lo que importa es si el sitio se puede volver a intentar.
+    return explicar_fallo(motivo)
 
 
 def catalogo() -> list[dict]:

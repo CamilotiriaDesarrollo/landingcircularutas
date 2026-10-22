@@ -19,7 +19,9 @@ from dataclasses import dataclass, field
 
 from .. import config, dedup
 from ..modelo import Candidato, Contexto
-from . import feeds, html as mod_html, jsonld, navegador, wpjson
+from ..normalizar.enlaces import dominio_de
+from . import feeds, html as mod_html, jsonld, sitemap, wpjson
+from .sitemap import MAX_VISTAS
 
 LIMITE_SNAPSHOT = 400_000
 
@@ -34,6 +36,14 @@ class Resultado:
     sin_cambios: bool = False
     via: str = ""
     recortado: int = 0
+    # Solo sitemap: páginas que se pidieron y no contestaron. No son un error
+    # de la fuente —el sitemap sí abrió—, pero conviene que el reporte las
+    # cuente, porque una fuente que pierde la mitad de sus páginas está mal.
+    paginas_fallidas: int = 0
+    # Lo que el informe debe decir de esta fuente cuando «0 items» necesita
+    # explicación. Un sitemap sin ninguna URL reciente que parezca convocatoria
+    # no está roto, y «5 corridas sin devolver nada» sonaba a que sí.
+    nota: str = ""
 
     @property
     def resumen(self) -> str:
@@ -94,23 +104,34 @@ def procesar(
     salud = estado.salud(fuente.id)
     partes: list[str] = []
 
+    es_sitemap = fuente.usa_sitemap
+
     for i, url in enumerate(urls):
         if fuente.js:
-            texto = navegador.contenido(
-                url, espera_selector=(fuente.selectores or {}).get("item", "")
+            # Por el cliente y no directo: así el navegador pasa por robots.txt
+            # y por el límite de una petición por segundo, que antes se
+            # saltaba.
+            respuesta = cliente.obtener_navegador(
+                url,
+                renderizar=True,
+                espera_selector=(fuente.selectores or {}).get("item", ""),
             )
-            if not texto:
-                resultado.error = "el navegador no devolvió contenido"
+            if not respuesta.ok or not respuesta.texto:
+                resultado.error = respuesta.motivo or "el navegador no devolvió contenido"
                 break
-            partes.append(texto)
+            partes.append(respuesta.texto)
             continue
 
         # El GET condicional solo tiene sentido en la primera página: es la
-        # que no cambia cuando no hay novedades.
+        # que no cambia cuando no hay novedades. Salvo en un sitemap: allí un
+        # 304 pararía el trabajo pendiente, porque cada corrida solo descarga
+        # un tope de páginas y el resto espera a la siguiente.
+        condicional = i == 0 and not es_sitemap
         respuesta = cliente.obtener(
             url,
-            etag=salud.etag if i == 0 else "",
-            last_modified=salud.last_modified if i == 0 else "",
+            etag=salud.etag if condicional else "",
+            last_modified=salud.last_modified if condicional else "",
+            navegador=fuente.via_navegador,
         )
         if respuesta.motivo == "sin_cambios":
             resultado.sin_cambios = True
@@ -138,14 +159,53 @@ def procesar(
     # sin esto, una sola fuente mala se llevaba el Excel de cola, los reportes,
     # los ETag y la salud de todas las fuentes ya procesadas.
     try:
-        candidatos, via = _extraer(fuente.acceso, texto, fuente, ctx)
+        if es_sitemap:
+            # El sitemap solo da URLs: hay que descargar las páginas, y para
+            # eso hace falta el cliente (robots, tasa, navegador).
+            sm = sitemap.extraer(texto, fuente, ctx, cliente, set(salud.urls_vistas))
+            candidatos, via = sm.candidatos, "sitemap"
+        else:
+            sm = None
+            candidatos, via = _extraer(fuente.acceso, texto, fuente, ctx)
     except Exception as e:  # noqa: BLE001 — se reporta por fuente, no se propaga
         resultado.error = f"fallo al extraer: {type(e).__name__}: {e}"
         estado.registrar(fuente.id, 0, resultado.error)
         return resultado
 
+    if sm is not None:
+        resultado.paginas_fallidas = sm.fallidas
+        if sm.urls_candidatas == 0:
+            resultado.nota = (
+                f"el sitemap abrió con {sm.urls_total} URLs y ninguna parece una "
+                "convocatoria reciente"
+            )
+        if sm.sin_novedades:
+            # Todo lo candidato ya se descargó en corridas anteriores. Es lo
+            # mismo que un 304: una fuente al día, no una fuente muda.
+            resultado.sin_cambios = True
+            resultado.via = "sitemap"
+            estado.registrar(fuente.id, salud.items_ultima_corrida)
+            return resultado
+        # Lo visto se acumula, con tope: el estado se reescribe en cada
+        # corrida y no puede crecer sin límite.
+        salud.urls_vistas = (salud.urls_vistas + sorted(sm.vistas_nuevas))[-MAX_VISTAS:]
+
+        if sm.descargadas == 0 and sm.fallidas > 0:
+            # El sitemap abrió pero no se pudo leer ni una página. Sin esto
+            # quedaba como «sin resultados» y, a las dos corridas, «para
+            # revisar»: una fuente que parece muda cuando en realidad el
+            # problema son sus páginas (un WAF que rechaza con 412, un host
+            # que corta las conexiones).
+            resultado.error = (
+                f"el sitemap abrió, pero ninguna de las {sm.fallidas} páginas contestó"
+            )
+            estado.registrar(fuente.id, 0, resultado.error)
+            return resultado
+
     resultado.encontrados = len(candidatos)
-    resultado.via = via
+    resultado.via = via + (
+        " · navegador" if dominio_de(fuente.objetivo) in cliente.hosts_navegador else ""
+    )
     salud.hash_contenido = hashlib.sha1(texto.encode("utf-8", "replace")).hexdigest()[:16]
 
     for candidato in candidatos:

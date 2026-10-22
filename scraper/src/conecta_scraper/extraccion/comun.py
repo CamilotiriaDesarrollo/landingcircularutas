@@ -42,11 +42,21 @@ def _fecha_etiquetada(texto: str, ctx: Contexto) -> date | None:
     return None
 
 
-def completar(c: Candidato, ctx: Contexto, textos: list[str]) -> Candidato:
-    """Rellena lo derivable y deja en blanco lo que no se puede afirmar."""
+def completar(
+    c: Candidato, ctx: Contexto, textos: list[str], *, buscar_palabra: bool = True
+) -> Candidato:
+    """Rellena lo derivable y deja en blanco lo que no se puede afirmar.
+
+    `buscar_palabra=False` respeta una `palabra_disparo` vacía en vez de
+    calcularla sobre `textos`. Hace falta porque «vacía» significa a la vez
+    «calcúlala» y «ya la busqué y no hay»: un extractor que ya hizo su propia
+    búsqueda, más estricta, no podía decir lo segundo, y `completar` la
+    rehacía sobre el texto completo, donde casi cualquier página trae «apply»
+    o «deadline» en algún rincón.
+    """
     bruto = " ".join(t for t in textos if t)
 
-    if not c.palabra_disparo:
+    if buscar_palabra and not c.palabra_disparo:
         c.palabra_disparo = vocabulario.palabra_convocatoria(c.nombre, bruto)
 
     if not c.pais:

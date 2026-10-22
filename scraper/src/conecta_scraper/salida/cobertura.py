@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from ..red import explicar_fallo
+
 # Orden de la hoja: lo accionable arriba. Una fuente que falla es trabajo
 # pendiente; una que aporta solo es una confirmación, y puede quedar al final.
 ORDEN = (
@@ -38,7 +40,8 @@ SIGNIFICADO = {
     ),
     "sin cambios": (
         "El sitio contestó que no ha cambiado desde la corrida anterior "
-        "(HTTP 304). No se descargó nada, y es correcto."
+        "(HTTP 304), o —en las fuentes de sitemap— no hay páginas nuevas que "
+        "descargar. No se pidió nada, y es correcto."
     ),
     "sin resultados": (
         "Respondió sin error pero no devolvió ni un item. Suele significar "
@@ -92,7 +95,10 @@ def construir(todas, resultados, estado) -> list[FilaFuente]:
                 est, det = "desactivada", f.motivo or "apagada en el catálogo"
             else:
                 est = "no consultada"
-                det = f.motivo or f"el sondeo la clasificó «{f.acceso}»"
+                # Traducido: el motivo guardado puede ser un volcado de
+                # excepción con host, puerto y `_ssl.c:1010`. El texto crudo
+                # sigue en el YAML y en reporte.json; la celda es para leerla.
+                det = explicar_fallo(f.motivo) or f"el sondeo la clasificó «{f.acceso}»"
             filas.append(
                 FilaFuente(f.id, f.nivel, f.dominio, est, det, 0, 0, 0, "",
                            sin_aportar, "")
@@ -101,12 +107,20 @@ def construir(todas, resultados, estado) -> list[FilaFuente]:
 
         nuevos, desc = len(r.nuevos), len(r.descartados)
         if r.error:
-            est, det = "error", r.error
+            est, det = "error", explicar_fallo(r.error)
         elif r.sin_cambios:
-            est, det = "sin cambios", "el sitio respondió 304"
+            est = "sin cambios"
+            det = (
+                "ninguna página nueva en el sitemap"
+                if (getattr(r, "via", "") or "").startswith("sitemap")
+                else "el sitio respondió 304"
+            )
         elif r.encontrados == 0:
             est = "sin resultados"
-            det = (
+            # Si la fuente sabe explicar su cero, manda su explicación: «5
+            # corridas sin devolver nada» sobre un sitemap que abre bien y
+            # solo carece de URLs recientes sonaba a fuente rota.
+            det = getattr(r, "nota", "") or (
                 f"{sin_aportar} corridas seguidas sin devolver nada"
                 if sin_aportar else "no devolvió ningún item"
             )
@@ -115,6 +129,12 @@ def construir(todas, resultados, estado) -> list[FilaFuente]:
         else:
             est = "sin novedad"
             det = f"{r.encontrados} items, los {desc} descartados"
+        # Páginas de un sitemap que no contestaron: la fuente abrió, pero si
+        # pierde una parte de sus páginas el resultado está incompleto, y
+        # conviene que se vea en vez de quedar escondido tras «aporta».
+        fallidas = getattr(r, "paginas_fallidas", 0)
+        if fallidas and est in ("aporta", "sin novedad"):
+            det += f" · {fallidas} páginas no respondieron"
 
         filas.append(
             FilaFuente(f.id, f.nivel, f.dominio, est, det, r.encontrados,

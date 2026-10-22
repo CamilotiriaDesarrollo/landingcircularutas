@@ -93,6 +93,51 @@ URL vieja no encuentra nada nunca. `listado.py` deriva esa página una vez por
 dominio y la guarda; si no encuentra ninguna, el dominio queda `no_vigilable`
 con su motivo, que es más honesto que vigilar algo que no puede reportar.
 
+## Cómo se alcanza una fuente
+
+Dos preguntas distintas, que conviene no mezclar: **quién trae los bytes**
+(transporte) y **cómo se sacan los items de ellos** (extractor). Todo es
+determinista; ninguna parte usa IA.
+
+**Extractor**, el primero que aplique:
+
+| Vía | Cuándo | Qué da |
+|---|---|---|
+| `feed`, `wpjson`, `api` | el sitio publica RSS o WordPress REST | items con título, enlace y fecha |
+| `jsonld` | la página trae schema.org (`Event`, `Grant`…) | items con fechas |
+| `html` | la fuente declara selectores (`item`, `titulo`) | items; **solo Nivel A los tiene** |
+| `sitemap` | no hay selectores pero sí `url_sitemap` | URLs; cada una se descarga |
+
+El sitemap es lo que rescata las fuentes que ningún selector alcanza: da URLs,
+no títulos ni fechas, así que `extraccion/sitemap.py` descarga las que
+**parecen** convocatoria (por su ruta y su `lastmod`) y las pasa por la misma
+derivación de siempre. Tres límites deliberados: 25 páginas por fuente y
+corrida, lo ya descargado no se vuelve a pedir (`urls_vistas` en el estado,
+con `lastmod` en la clave para que una página actualizada se vea de nuevo) y
+la palabra de convocatoria se busca en título, ruta y entradilla, **no** en el
+cuerpo entero (medido: en el cuerpo, la precisión era del 15 %).
+
+**Transporte**: `requests`, y Chromium (Playwright) solo cuando la conexión
+FALLA —certificado con la cadena incompleta, servidor que no contesta a un
+cliente Python—. El navegador pasa por los mismos guardarraíles que
+`requests` (robots.txt, 1 petición/s, el mismo User-Agent), y hay dos líneas
+que no cruza:
+
+- **Nunca ignora errores de certificado.** Un certificado vencido o con el
+  nombre equivocado es un problema del sitio.
+- **Nunca se usa tras un rechazo.** Un 403, un 429 o un robots.txt que
+  prohíbe son una negativa; probar con otro cliente para insistir sería
+  evadirla. Las fuentes bloqueadas por robots.txt siguen bloqueadas.
+
+Cuando el sondeo tiene que recurrir al navegador, lo apunta en el YAML
+(`via_navegador: true`) y la corrida va directa a él, sin esperar el minuto
+que tarda `requests` en rendirse. Si el sitio arregla su certificado, el
+siguiente sondeo lo suelta.
+
+Para reclasificar las fuentes que quedaron sin clasificar (`desconocido`):
+`python -m conecta_scraper fuentes-init --sondear`. Tarda: cada host caído
+cuesta unos dos minutos hasta que se confirma por los dos caminos.
+
 ## Criterio de «convocatoria nueva»
 
 Las **tres** condiciones, o no se reporta:

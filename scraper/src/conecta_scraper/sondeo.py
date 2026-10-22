@@ -14,9 +14,11 @@ además se busca la **página de listado** del sitio: ver `listado.py`.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from urllib.parse import urlparse
 
 from . import config
 from .extraccion import feeds, wpjson
+from .normalizar.enlaces import dominio_de
 from .red import Cliente
 from .registro import Fuente, TipoAcceso
 
@@ -70,13 +72,48 @@ def _feed_declarado(html: str, base: str) -> str:
     return ""
 
 
+def _origenes(dominio: str, url_registrada: str) -> list[str]:
+    """Por dónde probar la raíz: el origen que registró el Excel, y luego los dos de siempre.
+
+    Antes se probaba solo `https://{dominio}`, con el dominio SIN `www.`. Pero el
+    Excel guarda la URL real, y hay sitios que solo sirven en `www.`: su
+    certificado no vale para el nombre pelado. Mirar solo el pelado los
+    clasificaba como «desconocido» aunque `https://www.ispa.org` abría sin
+    problema (lo comprobé: así estaban `ispa.org` y `cairdefestival.com`).
+    """
+    candidatos: list[str] = []
+    if url_registrada:
+        p = urlparse(url_registrada)
+        if p.netloc:
+            candidatos.append(f"https://{p.netloc}")
+    candidatos += [f"https://{dominio}", f"https://www.{dominio}"]
+    return list(dict.fromkeys(candidatos))
+
+
+def _fallo_de_certificado(motivo: str) -> bool:
+    return "SSLError" in (motivo or "") or "ERR_CERT_" in (motivo or "")
+
+
 def sondear(cliente: Cliente, dominio: str, url_registrada: str = "") -> Hallazgo:
-    base = f"https://{dominio}"
     hoy = config.hoy()
     hallazgo = Hallazgo()
 
     # 0. ¿Responde? ¿Y robots lo permite?
-    raiz = cliente.obtener(base)
+    #
+    # Se cambia de variante (con/sin `www.`) SOLO si el fallo es de
+    # certificado: un nombre que no coincide con su certificado es justo lo que
+    # arregla probar el otro. Un timeout o un DNS caído no mejora por añadir
+    # `www.`, y cada intento cuesta más de un minuto.
+    raiz, base = None, ""
+    for candidato in _origenes(dominio, url_registrada):
+        intento = cliente.obtener(candidato)
+        if raiz is None:
+            raiz, base = intento, candidato  # el primero fija el motivo si todo falla
+        if intento.ok or intento.estado or intento.motivo == "bloqueada_por_robots":
+            raiz, base = intento, candidato
+            break
+        if not _fallo_de_certificado(intento.motivo):
+            break
     if not raiz.ok and raiz.motivo == "bloqueada_por_robots":
         return Hallazgo(acceso="no_vigilable", motivo="bloqueada_por_robots")
     if not raiz.ok and raiz.estado == 0:
@@ -143,12 +180,22 @@ def sondear(cliente: Cliente, dominio: str, url_registrada: str = "") -> Hallazg
 
 
 def actualizar_fuente(cliente: Cliente, fuente: Fuente) -> Fuente:
+    if fuente.curada:
+        # Afinada a mano: volver a sondearla sobrescribiría la corrección con
+        # lo que el sondeo automático había elegido mal.
+        return fuente
     hallazgo = sondear(cliente, fuente.dominio, fuente.url)
     fuente.acceso = hallazgo.acceso
     fuente.url_feed = hallazgo.url_feed
     fuente.url_api = hallazgo.url_api
     fuente.url_sitemap = hallazgo.url_sitemap
     fuente.url_listado = hallazgo.url_listado
+    # Si `requests` no conectó y el navegador sí, se deja apuntado: la corrida
+    # va entonces directa a Chromium. Sin esto cada corrida esperaría lo que
+    # `requests` tarda en rendirse (más de un minuto por sitio) antes de
+    # probar lo único que funciona. Se sigue el último sondeo, no se acumula:
+    # si el sitio arregla su certificado, el siguiente sondeo lo suelta.
+    fuente.via_navegador = dominio_de(fuente.dominio) in cliente.hosts_navegador
     if hallazgo.motivo:
         fuente.motivo = hallazgo.motivo
     return fuente
