@@ -219,11 +219,11 @@ La persona abre el Excel y pone `aprobada` o `rechazada` en cada fila. Es el mis
 4. Geocodifica lo nuevo y regenera el dataset del front.
 5. Deja el resultado en el working tree, **sin commitear**: el commit y el despliegue los decide una persona.
 
-### Dataset del front: pasar de `.ts` a JSON
+### Dataset del front: pasar de `.ts` a JSON — **HECHO**
 
-Hoy el dataset es un array literal dentro de `client/src/data/eventosInternacionales.ts`. Recomendación: generar `client/public/data/eventosInternacionales.json` y que la página lo lea con `fetch`, exactamente como ya hace el mapa (`client/src/pages/MapaCirculacion.tsx:2487`, con guard `if (!r.ok) throw new Error(...)` y `.catch(() => setErrorDatos(true))`). Ventajas: publicar deja de requerir `tsc`, y el archivo es inspeccionable. La interfaz `EventoInternacional` se queda donde está, como tipo del `fetch`.
+Era una recomendación cuando el dataset vivía como array literal dentro del `.ts` de la página. Ya está implementado: `publicar` escribe `client/public/data/eventosInternacionales.json` y la Ventana Internacional lo lee con `fetch` (`RUTA_DATASET` en `pages/internacionalizacion/internacionalizacion.ts`), con el array embebido en `src/app/data/eventosInternacionales.ts` como respaldo si el JSON no está. Publicar ya no exige compilar.
 
-Alternativa de cero cambios en la página: regenerar el `.ts`. Funciona, pero mantiene el acople entre publicar datos y compilar código.
+Ese `.ts` embebido conserva además las 67 coordenadas geocodificadas a mano, de donde `publicar` siembra `geocache.json`. Su ruta cambió con la migración a Angular (`src/data/` → `src/app/data/`) y el publicador la buscaba donde ya no estaba, fallando en silencio; por eso ahora se prueban varias ubicaciones conocidas y, si no encuentra ninguna, avisa (ver `config.CANDIDATOS_DATASET_TS` y el fix `4406294`).
 
 **Ya no hay dos frontales.** Mientras se portaba, convivieron `client/` (React) y `client-angular/`; la migración terminó y Angular reemplazó a React, así que hay un solo destino: `client/public/data/eventosInternacionales.json`. Ver riesgo 6, cerrado.
 

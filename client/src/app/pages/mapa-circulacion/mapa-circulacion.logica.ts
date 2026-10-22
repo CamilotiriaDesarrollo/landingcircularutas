@@ -1,6 +1,7 @@
 // Lógica pura del mapa de circulación, portada VERBATIM desde el cliente React
-// (client/src/pages/MapaCirculacion.tsx): constantes, tipos, geometría, mallas de
-// colisión, solvers de posicionamiento de etiquetas y cálculos de encuadre. Nada
+// que existió en `client/src/pages/MapaCirculacion.tsx` hasta que Angular lo
+// reemplazó (ver 798999e; el original sigue en la historia de git): constantes,
+// tipos, geometría, mallas de colisión, solvers de etiquetas y encuadres. Nada
 // de esto depende de React (ni de Angular): solo de Leaflet y de los datos del
 // proyecto, así que se mueve tal cual -- mismos nombres, mismos números, mismos
 // comentarios. Los componentes de mapa viven aparte.
