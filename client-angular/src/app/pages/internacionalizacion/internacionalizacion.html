@@ -54,7 +54,7 @@
             (change)="onFiltroPais($event)"
           >
             <option value="">País</option>
-            @for (p of paises; track p) {
+            @for (p of paises(); track p) {
               <option [value]="p">{{ p }}</option>
             }
           </select>
@@ -148,6 +148,9 @@
         </div>
         @if (hayFiltros()) {
           <button class="int-clear-btn" (click)="limpiarFiltros()">✕ Limpiar</button>
+        }
+        @if (esDev) {
+          <app-boton-buscar-convocatorias />
         }
       </div>
       <div class="int-filtros__result">

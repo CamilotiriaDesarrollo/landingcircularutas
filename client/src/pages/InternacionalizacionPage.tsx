@@ -2,14 +2,24 @@ import { useState, useMemo, useRef, useEffect, forwardRef } from 'react'
 import { MapContainer, TileLayer, CircleMarker, Tooltip, useMap } from 'react-leaflet'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
+import BotonBuscarConvocatorias from '@/components/botonBuscarConvocatorias'
 import {
   eventosInternacionales,
   REGIONES,
   TIPOS_EVENTO,
   REGION_COLORS,
+  COLOR_REGION_DESCONOCIDA,
   COUNTRY_CENTERS,
   type EventoInternacional,
 } from '@/data/eventosInternacionales'
+
+/** Dataset publicado por el scraper tras la aprobación humana.
+ *
+ *  Lo consumen este front y el de Angular desde el mismo archivo: publicar en
+ *  uno y no en el otro es como se desincronizan los datasets. El array
+ *  embebido en `@/data` queda como respaldo, para que la página siga
+ *  funcionando si el JSON no está. */
+const RUTA_DATASET = '/data/eventosInternacionales.json'
 
 const WORLD_BOUNDS: [[number, number], [number, number]] = [
   [-60, -170],
@@ -60,7 +70,7 @@ function MapViewController({
   const map = useMap()
 
   useEffect(() => {
-    if (evento) {
+    if (evento && evento.lat !== null && evento.lng !== null) {
       map.setView([evento.lat, evento.lng], 8, { animate: true, duration: 0.7 })
       map.closePopup()
       L.popup({ className: 'int-popup-wrap', offset: [0, -6] })
@@ -128,7 +138,7 @@ const EventoCard = forwardRef<
     onClick: () => void
   }
 >(({ ev, selected, onClick }, ref) => {
-  const color = REGION_COLORS[ev.region] ?? '#7C3AED'
+  const color = REGION_COLORS[ev.region] ?? COLOR_REGION_DESCONOCIDA
   const estadoClass = ev.estado === 'Próximo' ? 'int-badge--proximo' : 'int-badge--finalizado'
 
   useEffect(() => {
@@ -239,20 +249,52 @@ export default function InternacionalizacionPage() {
 
   const cardRefs = useRef<Record<string, HTMLElement | null>>({})
 
-  const paises = useMemo(() => {
-    const set = new Set(eventosInternacionales.map(e => e.pais))
-    return Array.from(set).sort()
+  const [eventos, setEventos] = useState<EventoInternacional[]>(eventosInternacionales)
+
+  useEffect(() => {
+    let vigente = true
+    fetch(RUTA_DATASET)
+      .then(r => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`)
+        return r.json() as Promise<EventoInternacional[]>
+      })
+      .then(datos => {
+        if (vigente && Array.isArray(datos) && datos.length) setEventos(datos)
+      })
+      .catch(() => {
+        // Sin JSON publicado se usa el array embebido: la página no se queda
+        // en blanco por un archivo que todavía no existe.
+      })
+    return () => {
+      vigente = false
+    }
   }, [])
 
+  const paises = useMemo(() => {
+    const set = new Set(eventos.map(e => e.pais))
+    return Array.from(set).sort()
+  }, [eventos])
+
   const eventosFiltrados = useMemo(() => {
-    return eventosInternacionales.filter(e => {
+    return eventos.filter(e => {
       if (filtroTipo && e.tipo !== filtroTipo) return false
       if (filtroEstado && e.estado !== filtroEstado) return false
       if (filtroModalidad && e.modalidad !== filtroModalidad) return false
       if (filtroPais && e.pais !== filtroPais) return false
       return true
     })
-  }, [filtroTipo, filtroEstado, filtroModalidad, filtroPais])
+  }, [eventos, filtroTipo, filtroEstado, filtroModalidad, filtroPais])
+
+  /** Solo los que tienen un punto real. Una convocatoria «a distancia» o
+   *  «rotativa» se lista en su región, pero no se le inventa un pin. */
+  const eventosConPunto = useMemo(
+    () =>
+      eventosFiltrados.filter(
+        (e): e is EventoInternacional & { lat: number; lng: number } =>
+          typeof e.lat === 'number' && typeof e.lng === 'number'
+      ),
+    [eventosFiltrados]
+  )
 
   function clearFiltros() {
     setFiltroTipo('')
@@ -341,8 +383,8 @@ export default function InternacionalizacionPage() {
           />
           <DisableScrollZoom />
           <MapViewController region={expandedRegion} pais={filtroPais} evento={selectedEvento} />
-          {eventosFiltrados.map((ev, i) => {
-            const color = REGION_COLORS[ev.region] ?? '#7C3AED'
+          {eventosConPunto.map((ev, i) => {
+            const color = REGION_COLORS[ev.region] ?? COLOR_REGION_DESCONOCIDA
             const isSelected = selectedEvento?.id === ev.id
             return (
               <CircleMarker
@@ -439,6 +481,7 @@ export default function InternacionalizacionPage() {
                 ✕ Limpiar
               </button>
             )}
+            {import.meta.env.DEV && <BotonBuscarConvocatorias />}
           </div>
           <div className="int-filtros__result">
             <span className="int-filtros__result-num">{eventosFiltrados.length}</span>
@@ -463,7 +506,7 @@ export default function InternacionalizacionPage() {
             REGIONES.map(region => {
               const evs = eventosFiltrados.filter(e => e.region === region)
               if (evs.length === 0) return null
-              const color = REGION_COLORS[region] ?? '#7C3AED'
+              const color = REGION_COLORS[region] ?? COLOR_REGION_DESCONOCIDA
               const open = expandedRegion === region
               return (
                 <div

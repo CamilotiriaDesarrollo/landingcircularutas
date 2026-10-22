@@ -289,6 +289,31 @@
 .int-clear-btn:hover {
   background: rgba(196, 181, 253, 0.32);
 }
+.int-clear-btn:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+/* Disparador del scraper de convocatorias. Solo se renderiza en desarrollo
+   (ver botonBuscarConvocatorias.tsx): en producción no hay backend al que
+   llamar, y el endpoint todavía no tiene autenticación. */
+.int-scraper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.int-scraper__nota {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: #5b5570;
+  max-width: 44ch;
+  line-height: 1.35;
+}
+.int-scraper__nota--error {
+  color: #b91c1c;
+}
 .int-filtros__result {
   display: flex;
   flex-direction: column;

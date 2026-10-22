@@ -4,13 +4,16 @@ import {
   ElementRef,
   computed,
   effect,
+  isDevMode,
   signal,
   viewChild,
   type AfterViewInit,
   type OnDestroy,
 } from '@angular/core'
+import { BotonBuscarConvocatorias } from '@/components/boton-buscar-convocatorias/boton-buscar-convocatorias'
 import * as L from 'leaflet'
 import {
+  COLOR_REGION_DESCONOCIDA,
   COUNTRY_CENTERS,
   REGION_COLORS,
   REGIONES,
@@ -18,6 +21,13 @@ import {
   eventosInternacionales,
   type EventoInternacional,
 } from '@/data/eventosInternacionales'
+
+/** Dataset publicado por el scraper tras la aprobación humana.
+ *
+ *  Es el MISMO archivo que consume el front de React: publicar en uno y no en
+ *  el otro es como se desincronizan los datasets. El array embebido en
+ *  `@/data` queda como respaldo si el JSON todavía no está publicado. */
+const RUTA_DATASET = '/data/eventosInternacionales.json'
 
 const WORLD_BOUNDS: L.LatLngBoundsLiteral = [
   [-60, -170],
@@ -68,10 +78,14 @@ interface GrupoRegion {
 
 @Component({
   selector: 'app-internacionalizacion-page',
+  imports: [BotonBuscarConvocatorias],
   templateUrl: './internacionalizacion.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InternacionalizacionPage implements AfterViewInit, OnDestroy {
+  /** Equivale al `import.meta.env.DEV` que usa React para el mismo botón. */
+  protected readonly esDev = isDevMode()
+
   private readonly contenedorMapa = viewChild.required<ElementRef<HTMLDivElement>>('mapa')
 
   /* ── Estado (useState en React) ── */
@@ -84,15 +98,19 @@ export class InternacionalizacionPage implements AfterViewInit, OnDestroy {
 
   protected readonly tiposEvento = TIPOS_EVENTO
 
-  /** React: `useMemo(..., [])` — lista fija, con el `.sort()` por defecto. */
-  protected readonly paises = Array.from(new Set(eventosInternacionales.map(e => e.pais))).sort()
+  /** Arranca con el array embebido y se reemplaza con el JSON publicado. */
+  private readonly eventos = signal<readonly EventoInternacional[]>(eventosInternacionales)
+
+  protected readonly paises = computed(() =>
+    Array.from(new Set(this.eventos().map(e => e.pais))).sort()
+  )
 
   protected readonly eventosFiltrados = computed(() => {
     const filtroTipo = this.filtroTipo()
     const filtroEstado = this.filtroEstado()
     const filtroModalidad = this.filtroModalidad()
     const filtroPais = this.filtroPais()
-    return eventosInternacionales.filter(e => {
+    return this.eventos().filter(e => {
       if (filtroTipo && e.tipo !== filtroTipo) return false
       if (filtroEstado && e.estado !== filtroEstado) return false
       if (filtroModalidad && e.modalidad !== filtroModalidad) return false
@@ -123,7 +141,7 @@ export class InternacionalizacionPage implements AfterViewInit, OnDestroy {
     for (const region of REGIONES) {
       const evs = eventos.filter(e => e.region === region)
       if (evs.length === 0) continue
-      grupos.push({ region, color: REGION_COLORS[region] ?? '#7C3AED', evs })
+      grupos.push({ region, color: REGION_COLORS[region] ?? COLOR_REGION_DESCONOCIDA, evs })
     }
     return grupos
   })
@@ -133,6 +151,8 @@ export class InternacionalizacionPage implements AfterViewInit, OnDestroy {
   private readonly marcadores = new Map<string, L.CircleMarker>()
 
   constructor() {
+    void this.cargarDataset()
+
     // <CircleMarker> declarativo de react-leaflet: se crean, actualizan y
     // eliminan a mano según cambian la lista filtrada y la selección.
     effect(() => {
@@ -241,7 +261,7 @@ export class InternacionalizacionPage implements AfterViewInit, OnDestroy {
   }
 
   protected colorEvento(ev: EventoInternacional): string {
-    return REGION_COLORS[ev.region] ?? '#7C3AED'
+    return REGION_COLORS[ev.region] ?? COLOR_REGION_DESCONOCIDA
   }
 
   /** `int-mod-badge--${ev.modalidad.toLowerCase().replace('í','i')}` del JSX. */
@@ -262,6 +282,18 @@ export class InternacionalizacionPage implements AfterViewInit, OnDestroy {
   }
 
   /* ── Mapa: marcadores ── */
+  /** Trae el JSON publicado; si no está, se queda con el array embebido. */
+  private async cargarDataset(): Promise<void> {
+    try {
+      const respuesta = await fetch(RUTA_DATASET)
+      if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`)
+      const datos = (await respuesta.json()) as EventoInternacional[]
+      if (Array.isArray(datos) && datos.length > 0) this.eventos.set(datos)
+    } catch {
+      // Sin JSON publicado la página sigue funcionando con los datos embebidos.
+    }
+  }
+
   private sincronizarMarcadores(
     eventos: readonly EventoInternacional[],
     seleccionado: EventoInternacional | null
@@ -270,9 +302,15 @@ export class InternacionalizacionPage implements AfterViewInit, OnDestroy {
     if (!map) return
 
     const vigentes = new Set<string>()
-    eventos.forEach((ev, i) => {
+    // Solo los que tienen un punto real: a una convocatoria «a distancia» o
+    // «rotativa» no se le inventa un pin.
+    const conPunto = eventos.filter(
+      (e): e is EventoInternacional & { lat: number; lng: number } =>
+        typeof e.lat === 'number' && typeof e.lng === 'number'
+    )
+    conPunto.forEach((ev, i) => {
       vigentes.add(ev.id)
-      const color = REGION_COLORS[ev.region] ?? '#7C3AED'
+      const color = REGION_COLORS[ev.region] ?? COLOR_REGION_DESCONOCIDA
       const isSelected = seleccionado?.id === ev.id
       const centro: L.LatLngTuple = [jitter(ev.lat, i), jitter(ev.lng, i + 1)]
       const estilo: L.PathOptions = {
@@ -336,7 +374,7 @@ export class InternacionalizacionPage implements AfterViewInit, OnDestroy {
     const map = this.map
     if (!map) return
 
-    if (evento) {
+    if (evento && evento.lat !== null && evento.lng !== null) {
       map.setView([evento.lat, evento.lng], 8, { animate: true, duration: 0.7 })
       map.closePopup()
       L.popup({ className: 'int-popup-wrap', offset: [0, -6] })

@@ -30,7 +30,8 @@ Portal de entrada (landing) a los sistemas de información del **Ministerio de l
 - **Landing principal** (`HomeLanding`) — hero institucional, accesos a los sistemas y secciones de contenido.
 - **Mapa de circulación** (`MapaCirculacion`) — mapa interactivo de Colombia con **Leaflet / react-leaflet** y capas GeoJSON por departamento; 88 circuitos repartidos en 6 familias (Libro, Sonoro, Patrimonio, Escénico, Nodos Mercados, Nodos BICN), cada una con su color y su pestaña de "tipo de circuito".
 - **Ecosistema de circulación** — carrusel paginado de iniciativas/nodos culturales.
-- **Ventana internacional** (`InternacionalizacionPage`) — sección de eventos internacionales **cargada bajo demanda** (`React.lazy` + `Suspense`) para aligerar el bundle inicial.
+- **Ventana internacional** (`InternacionalizacionPage`) — sección de eventos internacionales **cargada bajo demanda** (`React.lazy` + `Suspense`) para aligerar el bundle inicial. Los datos salen de `client/public/data/eventosInternacionales.json`, que genera el scraper tras la aprobación humana; el array embebido en `src/data/` queda como respaldo si el JSON no está.
+- **Auto-scraper de convocatorias** (`scraper/`) — detecta convocatorias internacionales nuevas una vez por semana y las deja en un Excel de cola. **Nada se publica sin que una persona lo apruebe.** Extracción determinista, sin IA en tiempo de ejecución. Ver [el plan](docs/PLAN-AUTOSCRAPER-CONVOCATORIAS.md) y [el README del scraper](scraper/README.md).
 - **Accesibilidad** — barra de accesibilidad flotante y semántica orientada a grado AA (NTC 5854).
 
 ---
@@ -47,6 +48,7 @@ Portal de entrada (landing) a los sistemas de información del **Ministerio de l
 | HTTP | Axios |
 | Estilos | CSS puro modularizado por sección (sin frameworks de UI) |
 | Backend | ASP.NET Core 10 (LTS) + C# |
+| Auto-scraper | Python 3.12 · requests + BeautifulSoup + feedparser · Playwright solo donde hace falta JS · openpyxl |
 | Seguridad backend | Cabeceras de seguridad propias + CORS |
 | Despliegue | Vercel (frontend) · IIS / Azure App Service (backend) |
 
@@ -188,8 +190,18 @@ landingcircularutas/
 │   ├── Middleware/SecurityHeadersMiddleware.cs
 │   └── Data/sistemas.json           # Lista de sistemas servida por la API
 │
+├── scraper/                         # Auto-scraper de convocatorias (Python 3.12)
+│   ├── fuentes/agregadores.yaml     # Nivel A: portales que publican convocatorias nuevas
+│   ├── fuentes/vigilancia.yaml      # Nivel B: los 190 dominios que ya están en el maestro
+│   ├── decisiones.jsonl             # Versionado: qué se aprobó y rechazó, y quién
+│   └── src/conecta_scraper/         # CLI: diagnostico · fuentes-init · scrape · publicar
+│
+├── scripts/
+│   └── correr_scraper.ps1           # Lo que invoca la tarea semanal de Windows
+│
 ├── docs/
-│   └── CONTEXTO-INSTITUCIONAL.md     # Infraestructura y lineamientos del Ministerio
+│   ├── CONTEXTO-INSTITUCIONAL.md     # Infraestructura y lineamientos del Ministerio
+│   └── PLAN-AUTOSCRAPER-CONVOCATORIAS.md  # Diseño, fuentes validadas y riesgos del scraper
 │
 ├── .editorconfig · .prettierrc.json · .gitattributes
 └── README.md
@@ -217,8 +229,12 @@ API ASP.NET Core en `http://localhost:3000`. Cabeceras de seguridad en toda resp
 |--------|------|-------------|-----------|
 | `GET` | `/api/health` | Healthcheck | `{ "status": "ok", "timestamp": "<ISO>" }` |
 | `GET` | `/api/sistemas` | Lista de sistemas institucionales | Array de `Sistema` desde `Data/sistemas.json` |
+| `POST` | `/api/internacional/scrape` | Dispara una corrida del scraper de convocatorias | `202` con el id de la corrida, o `409` si ya hay una |
+| `GET` | `/api/internacional/corridas/{id}` | Estado y últimas líneas de esa corrida | `{ id, estado, mensaje, salida[] }` |
 
 El JSON sale en camelCase (convención web de `System.Text.Json`), igual que lo devolvía el backend anterior, así que el cliente no necesitó cambios.
+
+Los dos endpoints de `/api/internacional` **no son desplegables tal como están**: la API escucha solo en loopback (`Program.cs`) y no tiene autenticación, y el endpoint lanza un proceso del sistema. Por eso el botón que los usa solo se renderiza en desarrollo, no aceptan ningún parámetro del cliente y admiten un único trabajo concurrente. Habilitarlos en producción exige antes LDAP/SSO y Ethical Hacking (DI-GSI-010). El disparador de producción, hoy, es la tarea semanal de Windows.
 
 Tipo `Sistema` (`client/src/types/index.ts`):
 
@@ -275,4 +291,6 @@ Para infraestructura propia del Ministerio (IIS / Nginx / Apache), basta servir 
 
 - [Documentación técnica del componente TirillaF](client/src/components/TIRILLA_F_README.md)
 - [Contexto institucional y lineamientos del Ministerio](docs/CONTEXTO-INSTITUCIONAL.md)
+- [Plan del auto-scraper de convocatorias](docs/PLAN-AUTOSCRAPER-CONVOCATORIAS.md) — diseño, las fuentes Nivel A validadas con peticiones reales, y los riesgos con su arreglo
+- [README del scraper](scraper/README.md) — comandos, el ciclo detectar → aprobar → publicar, y lo que el scraper nunca hace
 - `CIRCUITOS OCT. 8.docx` (raíz del repo) — el documento fuente de los circuitos, con comentarios de Word anotando qué se construyó en el mapa por sección, los casos límite verificados (nombres oficiales, departamentos, tramos sin vía) y por qué algunas secciones (Circuito Museológico, Nodos arqueológicos, Festivales) no se convirtieron en circuitos del mapa.

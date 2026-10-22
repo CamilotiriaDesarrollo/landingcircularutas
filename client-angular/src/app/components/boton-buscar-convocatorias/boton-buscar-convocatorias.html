@@ -1,0 +1,16 @@
+<div class="int-scraper">
+  <button
+    class="int-clear-btn"
+    (click)="buscar()"
+    [disabled]="corriendo()"
+    [attr.aria-busy]="corriendo()"
+  >
+    {{ corriendo() ? 'Buscando…' : '⟳ Buscar nuevas convocatorias' }}
+  </button>
+
+  @if (error()) {
+    <p class="int-scraper__nota int-scraper__nota--error" role="alert">{{ error() }}</p>
+  } @else if (corrida()) {
+    <p class="int-scraper__nota" role="status" aria-live="polite">{{ nota() }}</p>
+  }
+</div>

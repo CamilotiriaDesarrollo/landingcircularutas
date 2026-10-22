@@ -17,8 +17,12 @@ export interface EventoInternacional {
   modalidad: string
   web: string
   inscripcion: string
-  lat: number
-  lng: number
+  // Nulos cuando el lugar no se pudo geocodificar, o cuando no hay lugar:
+  // una convocatoria «a distancia» o «rotativa» no tiene un punto en el mapa,
+  // y antes caía al encuadre mundial como si fuera un error de datos.
+  lat: number | null
+  lng: number | null
+  ambito?: 'pais' | 'remoto' | 'rotativo' | 'multipais'
 }
 
 export const eventosInternacionales: EventoInternacional[] = [
@@ -1555,7 +1559,17 @@ export const REGION_COLORS: Record<string, string> = {
   Asia: '#0EA5E9',
   África: '#EC4899',
   Oceanía: '#06B6D4',
+  // Las 4 regiones restantes del catálogo del Excel. Faltaban, y como el
+  // color de respaldo era el violeta de Europa, quedaban indistinguibles de
+  // Europa en el mapa y en la leyenda.
+  Internacional: '#8B5CF6',
+  Online: '#14B8A6',
+  Mundial: '#A855F7',
+  Iberoamérica: '#F97316',
 }
+
+/** Región fuera de catálogo: gris neutro, nunca el color de otra región. */
+export const COLOR_REGION_DESCONOCIDA = '#64748B'
 
 export const COUNTRY_CENTERS: Record<string, [number, number]> = {
   Suecia: [59.33, 18.07],
