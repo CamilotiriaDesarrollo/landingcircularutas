@@ -27,6 +27,12 @@ from openpyxl.worksheet.datavalidation import DataValidation
 from .. import config, maestro
 from ..modelo import Candidato
 from ..normalizar.texto import clave
+from . import descartes as mod_descartes
+
+# La hoja del informe. Nunca es una hoja de cola: `publicar.leer_cola` solo
+# lee las dos hojas del maestro, así que nada de lo que se escriba aquí puede
+# acabar insertado en la base.
+HOJA_DESCARTES = "Por qué se descartó"
 
 # Columnas de control que el scraper añade al final. El revisor solo escribe
 # en las tres primeras.
@@ -132,7 +138,14 @@ def escribir(
     corrida: str,
     hoy: date | None = None,
     ruta_maestro: Path | None = None,
+    descartes: list[tuple[str, str, str]] | None = None,
 ) -> Path:
+    """`descartes` son (fuente, nombre, motivo): van a su propia hoja de informe.
+
+    El revisor abre este archivo y ve 60 filas de 843 items. Sin el desglose
+    al lado no tiene forma de saber si las otras 783 se perdieron o se
+    descartaron a conciencia, y es la primera pregunta que hace.
+    """
     hoy = hoy or config.hoy()
     destino.parent.mkdir(parents=True, exist_ok=True)
 
@@ -190,10 +203,85 @@ def escribir(
             ancho = 46 if clave(col) in ("nombre", "descripcion (100 a 150 palabras)") else 18
             ws.column_dimensions[get_column_letter(i)].width = ancho
 
+    _hoja_descartes(libro, descartes or [], corrida)
     _hoja_metadatos(libro, corrida, hoy, ruta_maestro)
 
     libro.save(destino)
     return destino
+
+
+def _hoja_descartes(libro, filas: list[tuple[str, str, str]], corrida: str) -> None:
+    """Resumen por motivo arriba, el detalle completo debajo.
+
+    El detalle va entero y no una muestra: la hoja existe para que alguien
+    pueda buscar una convocatoria concreta que esperaba ver y no vio, y una
+    muestra no responde esa pregunta.
+    """
+    ws = libro.create_sheet(HOJA_DESCARTES[:31])
+    titulo = Font(bold=True, size=12)
+    cabecera = Font(bold=True)
+    relleno = PatternFill("solid", fgColor="E8E3F5")
+
+    if not filas:
+        ws["A1"] = f"Corrida {corrida}: no se descartó nada."
+        ws["A1"].font = titulo
+        ws.column_dimensions["A"].width = 60
+        return
+
+    resumen = mod_descartes.resumen([(n, m) for _, n, m in filas])
+    sin_novedad = sum(m["cuantos"] for m in resumen if not m["es_novedad"])
+
+    ws["A1"] = f"Por qué se descartó · corrida {corrida}"
+    ws["A1"].font = titulo
+    ws["A2"] = (
+        f"{len(filas)} items descartados: {sin_novedad} ya se conocían de "
+        f"antes y {len(filas) - sin_novedad} no eran convocatorias o estaban "
+        "vencidas. Los filtros se aplican en orden, así que un item que cae "
+        "en el primero no se cuenta en los siguientes."
+    )
+    ws["A2"].alignment = Alignment(wrap_text=True, vertical="top")
+    ws.merge_cells("A2:E2")
+    ws.row_dimensions[2].height = 46
+
+    ws.append([])
+    ws.append(["Motivo", "Cuántos", "% de descartes", "Tipo", "Qué significa"])
+    for celda in ws[ws.max_row]:
+        celda.font = cabecera
+        celda.fill = relleno
+    for m in resumen:
+        ws.append([
+            m["motivo"],
+            m["cuantos"],
+            m["porcentaje"] / 100,
+            "no servía" if m["es_novedad"] else "ya se conocía",
+            m["explicacion"],
+        ])
+        ws.cell(row=ws.max_row, column=3).number_format = "0.0%"
+        ws.cell(row=ws.max_row, column=5).alignment = Alignment(wrap_text=True, vertical="top")
+
+    ws.append([])
+    ws.append(["Detalle", "", "", "", ""])
+    ws.cell(row=ws.max_row, column=1).font = titulo
+    fila_detalle = ws.max_row + 1
+    ws.append(["Fuente", "Nombre", "Motivo", "Tipo", ""])
+    for celda in ws[ws.max_row]:
+        celda.font = cabecera
+        celda.fill = relleno
+
+    for fuente, nombre, motivo in filas:
+        fam = mod_descartes.familia(motivo)
+        ws.append([
+            fuente,
+            nombre,
+            motivo,
+            "no servía" if fam not in mod_descartes.SIN_NOVEDAD else "ya se conocía",
+        ])
+
+    # Congelar bajo la cabecera del detalle, que es lo que se recorre.
+    ws.freeze_panes = f"A{fila_detalle + 1}"
+    ws.auto_filter.ref = f"A{fila_detalle}:D{ws.max_row}"
+    for letra, ancho in (("A", 28), ("B", 70), ("C", 52), ("D", 14), ("E", 58)):
+        ws.column_dimensions[letra].width = ancho
 
 
 def _hoja_metadatos(libro, corrida: str, hoy: date, ruta_maestro: Path | None) -> None:

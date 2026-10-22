@@ -13,6 +13,7 @@ from datetime import date
 from pathlib import Path
 
 from .. import config
+from . import descartes as mod_descartes
 
 
 def _tabla(filas: list[list[str]], cabecera: list[str]) -> list[str]:
@@ -48,6 +49,13 @@ def escribir(
         if salud.para_revisar
     ]
 
+    pares_descarte = [(n, m) for r in resultados for n, m in r.descartados]
+    por_motivo = mod_descartes.resumen(pares_descarte)
+    # Lo que se descartó por no servir, separado de lo que se descartó por no
+    # ser nuevo. Son las dos cifras que hay que mirar: la primera dice si el
+    # filtro acierta, la segunda solo dice que la fuente no ha cambiado.
+    sin_novedad = sum(m["cuantos"] for m in por_motivo if not m["es_novedad"])
+
     datos = {
         "corrida": corrida,
         "fecha": hoy.isoformat(),
@@ -61,7 +69,10 @@ def escribir(
             "descartados": total_descartados,
             "con_error": len(con_error),
             "sin_cambios": len(sin_cambios),
+            "descartados_sin_novedad": sin_novedad,
+            "descartados_no_servian": total_descartados - sin_novedad,
         },
+        "descartes_por_motivo": por_motivo,
         "fuentes_para_revisar": para_revisar,
         "fuentes": [
             {
@@ -116,6 +127,34 @@ def escribir(
     if ruta_excel:
         md.append(f"- Excel de cola: `{ruta_excel.name}`")
     md.append("")
+
+    if por_motivo:
+        md += [
+            "## Por qué se descartó",
+            "",
+            f"De {total_encontrados} items encontrados se descartaron "
+            f"{total_descartados}. De esos, {sin_novedad} ya se conocían (no "
+            f"son descartes por calidad) y {total_descartados - sin_novedad} "
+            "no eran convocatorias o estaban vencidas.",
+            "",
+            "Los filtros se aplican en orden, así que un item que cae en el "
+            "primero nunca se cuenta en los siguientes.",
+            "",
+        ]
+        md += _tabla(
+            [
+                [
+                    m["motivo"],
+                    m["cuantos"],
+                    f"{m['porcentaje']}%",
+                    "no servía" if m["es_novedad"] else "ya se conocía",
+                    m["explicacion"],
+                ]
+                for m in por_motivo
+            ],
+            ["Motivo", "Cuántos", "% de descartes", "Tipo", "Qué significa"],
+        )
+        md.append("")
 
     if para_revisar:
         md += [

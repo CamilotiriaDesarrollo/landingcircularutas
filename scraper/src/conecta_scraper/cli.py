@@ -211,6 +211,11 @@ def _cmd_scrape(args: argparse.Namespace) -> int:
         print(f"  [{i:>3}/{len(fuentes)}] {fuente.id:36} {resultado.resumen}")
 
     nuevos = [c for r in resultados for c in r.nuevos]
+    descartes = [
+        (r.fuente_id, nombre, motivo)
+        for r in resultados
+        for nombre, motivo in r.descartados
+    ]
     carpeta = config.DIR_SALIDAS / corrida
     ruta_excel = None
     if nuevos or not args.solo_si_hay:
@@ -218,6 +223,7 @@ def _cmd_scrape(args: argparse.Namespace) -> int:
             nuevos,
             carpeta / f"Convocatorias_nuevas_{corrida}.xlsx",
             corrida=corrida, hoy=hoy, ruta_maestro=ruta_maestro,
+            descartes=descartes,
         )
 
     ruta_md, _ = reporte.escribir(

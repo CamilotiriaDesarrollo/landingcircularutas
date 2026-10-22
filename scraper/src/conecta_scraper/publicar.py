@@ -150,9 +150,17 @@ def leer_cola(ruta: Path) -> tuple[dict[str, list[dict]], dict[str, str]]:
             if fila and fila[0]:
                 meta[str(fila[0])] = colapsar(fila[1] if len(fila) > 1 else "")
 
+    # Lista blanca, no lista negra. Antes se leía toda hoja que no fuera
+    # `_corrida`, así que cualquier hoja añadida al archivo de cola —la de
+    # descartes, o una que pegue el revisor— entraba como si fuera cola. Si
+    # además traía un `estado_revision` que dijera «aprobada», `publicar`
+    # terminaba haciendo `libro["Descartes"]` sobre el maestro. Solo las dos
+    # hojas del maestro son cola; lo demás es informe.
+    hojas_cola = {h[:31]: h for h in (config.HOJA_MOVILIDAD, config.HOJA_CIRCULACION)}
+
     por_hoja: dict[str, list[dict]] = {}
     for nombre in libro.sheetnames:
-        if nombre == HOJA_META:
+        if nombre not in hojas_cola:
             continue
         _, filas = _filas_de_hoja(libro[nombre], 1)
         por_hoja[nombre] = filas

@@ -133,14 +133,34 @@ export class BotonBuscarConvocatorias implements OnDestroy {
   })
 
   /**
+   * «779 descartadas» a secas se lee como que el scraper tira casi todo. La
+   * mayor parte no es descarte por calidad: es que ya se conocían. El reporte
+   * trae las dos cifras separadas desde la corrida del 2026-10-22; si vienen
+   * de una anterior, esta línea no se muestra en vez de inventarlas.
+   */
+  protected readonly desgloseDescartes = computed(() => {
+    const t = this.corrida()?.totales ?? this.ultima()?.totales
+    const noServian = t?.['descartados_no_servian']
+    const yaConocidas = t?.['descartados_sin_novedad']
+    if (noServian === undefined || yaConocidas === undefined) return ''
+    return (
+      `De las descartadas, ${yaConocidas} ya se conocían de antes y ` +
+      `${noServian} no eran convocatorias o estaban vencidas. El desglose ` +
+      'completo está en la hoja «Por qué se descartó» del Excel.'
+    )
+  })
+
+  /**
    * Todo lo que antes ocupaba un bloque bajo los filtros vive ahora aquí: el
    * resumen de la corrida y el paso de aprobación. Es información que se
    * consulta cuando hace falta, no que deba estar siempre a la vista.
    */
   protected readonly tituloDescarga = computed(() => {
     const r = this.resumen()
+    const d = this.desgloseDescartes()
     return (
-      (r ? `${r}\n\n` : '') +
+      (r ? `${r}\n` : '') +
+      (d ? `${d}\n\n` : r ? '\n' : '') +
       'Descarga el Excel de la cola. Marca cada fila como aprobada o rechazada en ' +
       'estado_revision, completa revisor y fecha_decision, y publica con:\n' +
       'python -m conecta_scraper publicar --entrada <archivo>'
