@@ -2,6 +2,7 @@ using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Circulaturas.Api.Models;
 
 namespace Circulaturas.Api.Services;
@@ -26,6 +27,18 @@ public interface IScraperService
     /// cron quedarían invisibles.
     /// </summary>
     CorridaEnDisco? UltimaEnDisco();
+
+    /// <summary>
+    /// Las cifras por fuente de la última corrida en disco, para la grilla de
+    /// fuentes de la página.
+    ///
+    /// No se apoya en <see cref="UltimaEnDisco"/> a propósito: aquella exige
+    /// que la corrida haya dejado Excel de cola, porque su razón de ser es
+    /// ofrecer la descarga. Una corrida sin nada nuevo que revisar no deja
+    /// Excel y aun así vigiló sus fuentes, que es justo lo que la grilla
+    /// enseña. Devuelve null solo si no hay ningún reporte en disco.
+    /// </summary>
+    FuentesEnDisco? FuentesUltimaCorrida();
 }
 
 /// <summary>Una corrida encontrada en disco, sin estado en memoria.</summary>
@@ -34,6 +47,28 @@ public sealed record CorridaEnDisco(
     string RutaExcel,
     DateTimeOffset Fecha,
     Dictionary<string, int>? Totales
+);
+
+/// <summary>Lo que vigiló la última corrida, fuente por fuente.</summary>
+public sealed record FuentesEnDisco(
+    string Corrida,
+    DateTimeOffset Fecha,
+    IReadOnlyList<FuenteCorrida> Fuentes
+);
+
+/// <summary>
+/// Las cifras de una fuente en una corrida. El catálogo (nombre, dominio,
+/// enlace, nivel) no sale de aquí: es estático y vive en el cliente, que cruza
+/// las dos mitades por <paramref name="Id"/>.
+/// </summary>
+public sealed record FuenteCorrida(
+    string Id,
+    int Encontrados,
+    int Nuevos,
+    int Descartados,
+    string Error,
+    bool SinCambios,
+    bool ParaRevisar
 );
 
 /// <summary>
@@ -213,16 +248,65 @@ public sealed class ScraperService : IScraperService
             return null;
         }
 
-        var (carpeta, totales) = LeerReporte(reporte);
+        var datos = LeerReporte(reporte);
         var excel = ExcelJuntoA(reporte);
         return excel is null
             ? null
             : new CorridaEnDisco(
-                carpeta ?? reporte.Directory!.Name,
+                datos?.Corrida ?? reporte.Directory!.Name,
                 excel,
                 new DateTimeOffset(reporte.LastWriteTime),
-                totales
+                datos?.Totales
             );
+    }
+
+    public FuentesEnDisco? FuentesUltimaCorrida()
+    {
+        var reporte = BuscarReporte(null);
+        if (reporte is null)
+        {
+            return null;
+        }
+
+        var fuentesCrudas = LeerFuentesDe(reporte);
+        if (fuentesCrudas is null)
+        {
+            return null;
+        }
+
+        var datos = LeerReporte(reporte);
+
+        // El reporte guarda los ids a revisar en una lista aparte, no como
+        // bandera de cada fuente. La grilla los necesita pegados a su fila,
+        // así que el cruce se hace aquí y no se le pasa al cliente una
+        // segunda lista que tendría que volver a cruzar.
+        var paraRevisar = new HashSet<string>(
+            datos?.FuentesParaRevisar ?? [],
+            StringComparer.OrdinalIgnoreCase
+        );
+
+        var fuentes = fuentesCrudas
+            .Where(f => !string.IsNullOrWhiteSpace(f.Id))
+            .Select(f => new FuenteCorrida(
+                f.Id!,
+                f.Encontrados,
+                f.Nuevos,
+                f.Descartados,
+                // El cliente espera siempre una cadena: "" es "sin error".
+                f.Error ?? string.Empty,
+                f.SinCambios,
+                paraRevisar.Contains(f.Id!)
+            ))
+            .ToList();
+
+        return new FuentesEnDisco(
+            datos?.Corrida ?? reporte.Directory!.Name,
+            // La fecha del reporte es solo el día ("2026-10-22"), sin hora:
+            // para distinguir dos corridas del mismo día sirve la marca de
+            // escritura del archivo, que es lo que ya usa UltimaEnDisco.
+            new DateTimeOffset(reporte.LastWriteTime),
+            fuentes
+        );
     }
 
     /// <summary>
@@ -248,21 +332,20 @@ public sealed class ScraperService : IScraperService
         return candidatos.MaxBy(f => f.LastWriteTime);
     }
 
-    private (string? Carpeta, Dictionary<string, int>? Totales) LeerReporte(FileInfo reporte)
+    private ReporteCorrida? LeerReporte(FileInfo reporte)
     {
         try
         {
             using var flujo = reporte.OpenRead();
-            var datos = JsonSerializer.Deserialize<ReporteCorrida>(
+            return JsonSerializer.Deserialize<ReporteCorrida>(
                 flujo,
                 new JsonSerializerOptions(JsonSerializerDefaults.Web)
             );
-            return (datos?.Corrida, datos?.Totales);
         }
         catch (Exception e)
         {
             _log.LogWarning(e, "No se pudo leer {Ruta}", reporte.FullName);
-            return (null, null);
+            return null;
         }
     }
 
@@ -295,14 +378,101 @@ public sealed class ScraperService : IScraperService
             return;
         }
 
-        var (carpeta, totales) = LeerReporte(reporte);
-        corrida.Carpeta = carpeta ?? reporte.Directory?.Name;
-        corrida.Totales = totales;
+        var datos = LeerReporte(reporte);
+        corrida.Carpeta = datos?.Corrida ?? reporte.Directory?.Name;
+        corrida.Totales = datos?.Totales;
         corrida.RutaExcel = ExcelJuntoA(reporte);
     }
 
-    /// <summary>Los campos del `reporte.json` que la API necesita.</summary>
-    private sealed record ReporteCorrida(string? Corrida, Dictionary<string, int>? Totales);
+    /// <summary>
+    /// Los campos del `reporte.json` que la API necesita.
+    ///
+    /// Las opciones de lectura son las de la web (camelCase e insensible a
+    /// mayúsculas), y el reporte lo escribe Python en snake_case: `Corrida` y
+    /// `Totales` coinciden por casualidad porque son de una sola palabra, pero
+    /// todo nombre compuesto necesita su [JsonPropertyName]. Sin él, `SinCambios`
+    /// se busca como `sinCambios`, no aparece, y la propiedad queda en su valor
+    /// por defecto sin que nada falle: un error mudo.
+    /// </summary>
+    private sealed record ReporteCorrida(
+        string? Corrida,
+        Dictionary<string, int>? Totales,
+        [property: JsonPropertyName("fuentes_para_revisar")] List<string>? FuentesParaRevisar
+    );
+
+    /// <summary>
+    /// El array `fuentes` del reporte, leído aparte del resto.
+    ///
+    /// Aparte y no como un campo más de <see cref="ReporteCorrida"/>: es un
+    /// array de 138 entradas que escribe un proceso externo, y si una sola
+    /// trae un valor mal formado, la deserialización del objeto ENTERO lanza.
+    /// Metido en el mismo record, eso dejaba <c>/ultima</c> respondiendo
+    /// <c>totales: null</c> —un endpoint que funcionaba desde antes— por un
+    /// dato que solo necesita la grilla de fuentes. Lo accesorio no puede
+    /// tumbar lo que ya servía.
+    /// </summary>
+    private sealed record FuenteReporte(
+        string? Id,
+        int Encontrados,
+        int Nuevos,
+        int Descartados,
+        string? Error,
+        [property: JsonPropertyName("sin_cambios")] bool SinCambios
+    );
+
+    /// <summary>
+    /// Lee solo el array `fuentes`. Una entrada ilegible se salta; las demás
+    /// llegan. Devuelve null si el reporte no trae la clave, que es distinto
+    /// de traerla vacía: lo primero es un reporte viejo, lo segundo una
+    /// corrida sin fuentes.
+    /// </summary>
+    private List<FuenteReporte>? LeerFuentesDe(FileInfo reporte)
+    {
+        try
+        {
+            using var flujo = reporte.OpenRead();
+            using var doc = JsonDocument.Parse(flujo);
+            if (!doc.RootElement.TryGetProperty("fuentes", out var array)
+                || array.ValueKind != JsonValueKind.Array)
+            {
+                return null;
+            }
+
+            var opciones = new JsonSerializerOptions(JsonSerializerDefaults.Web);
+            var fuentes = new List<FuenteReporte>();
+            var ilegibles = 0;
+            foreach (var item in array.EnumerateArray())
+            {
+                try
+                {
+                    var f = item.Deserialize<FuenteReporte>(opciones);
+                    if (f is not null)
+                    {
+                        fuentes.Add(f);
+                    }
+                }
+                catch (JsonException)
+                {
+                    ilegibles++;
+                }
+            }
+
+            if (ilegibles > 0)
+            {
+                _log.LogWarning(
+                    "{Ruta}: {Ilegibles} fuentes ilegibles, se omiten",
+                    reporte.FullName,
+                    ilegibles
+                );
+            }
+            return fuentes;
+        }
+        catch (Exception e)
+        {
+            _log.LogWarning(e, "No se pudo leer las fuentes de {Ruta}", reporte.FullName);
+            return null;
+        }
+    }
 
     private void MatarArbol(Process proceso)
     {

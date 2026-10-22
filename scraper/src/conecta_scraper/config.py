@@ -53,6 +53,12 @@ ARCHIVO_DECISIONES = RAIZ_SCRAPER / "decisiones.jsonl"
 # así que queda una sola ruta. Sigue siendo tupla porque `publicar` la itera.
 DATASETS_FRONT = (RAIZ_REPO / "client" / "public" / "data" / "eventosInternacionales.json",)
 
+# Catálogo de las fuentes que se vigilan, para la grilla de la página
+# principal. Lo GENERA `fuentes-front` desde los dos YAML de fuentes/: es un
+# .ts y no un .json porque el frontal lo importa, no lo descarga, y así el
+# compilador avisa si el contrato cambia.
+CATALOGO_FUENTES_TS = RAIZ_REPO / "client" / "src" / "app" / "data" / "fuentes.ts"
+
 # De aquí se recuperan las 67 coordenadas que alguien geocodificó A MANO, para
 # no volver a pedirlas a un servicio. Se buscan en varias ubicaciones porque la
 # ruta ya cambió una vez (`src/data/` en React, `src/app/data/` en Angular) y

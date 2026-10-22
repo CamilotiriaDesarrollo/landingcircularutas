@@ -111,6 +111,52 @@ public sealed class ConvocatoriasController : ControllerBase
         );
     }
 
+    /// <summary>
+    /// Las cifras por fuente de la última corrida, para la grilla de fuentes
+    /// de la página principal.
+    ///
+    /// Solo van los números. El catálogo —nombre, dominio, enlace, nivel— es
+    /// estático, sale de los YAML del scraper y lo lleva el propio cliente:
+    /// cambia cuando alguien edita los YAML, no en cada corrida, así que no
+    /// tiene por qué viajar en cada petición. Las dos mitades se cruzan por
+    /// id, y una fuente puede no aparecer aquí (no es vigilable, está
+    /// desactivada, o la corrida no llegó a ella) sin desaparecer de la grilla.
+    ///
+    /// Como el resto del controlador: sin parámetros del cliente, solo lectura,
+    /// y de las rutas en disco no sale ninguna.
+    /// </summary>
+    [HttpGet("fuentes")]
+    public IActionResult Fuentes()
+    {
+        var corrida = _scraper.FuentesUltimaCorrida();
+        if (corrida is null)
+        {
+            // Dos causas con el mismo 404, y el mensaje no puede afirmar la
+            // primera: puede no haber ningún reporte, o haberlo sin la clave
+            // `fuentes` —un reporte anterior a que el scraper la escribiera—.
+            // Decir «no hay ninguna corrida» cuando `/ultima` está
+            // respondiendo 200 con esa misma corrida manda a buscar el fallo
+            // al sitio equivocado.
+            return NotFound(
+                new
+                {
+                    mensaje = "No hay cifras por fuente: o no se ha corrido el "
+                        + "scraper todavía, o la última corrida es anterior a "
+                        + "que el reporte las incluyera.",
+                }
+            );
+        }
+
+        return Ok(
+            new
+            {
+                corrida = corrida.Corrida,
+                fecha = corrida.Fecha,
+                fuentes = corrida.Fuentes,
+            }
+        );
+    }
+
     [HttpGet("ultima/excel")]
     public IActionResult UltimaExcel()
     {

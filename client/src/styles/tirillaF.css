@@ -3,7 +3,10 @@
   background: #fff;
   border-top: 1px solid #ebebeb;
   border-bottom: 1px solid #ebebeb;
-  padding: 20px 0 16px;
+  /* Con 20px arriba los rotulos quedaban pegados al borde de la seccion
+     anterior y la tirilla se leia como el final de esa seccion en vez de
+     como una banda propia. */
+  padding: 52px 0 24px;
   user-select: none;
 }
 /* ╔══════════════════════════════════════════════════════════════
@@ -327,7 +330,7 @@
 .tirilla-f__titles {
   display: flex;
   align-items: flex-end;
-  padding: 0 32px 6px;
+  padding: 0 32px 14px;
   gap: 0;
 }
 

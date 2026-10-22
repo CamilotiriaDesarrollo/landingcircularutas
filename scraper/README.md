@@ -43,6 +43,10 @@ python -m conecta_scraper fuentes-init
 python -m conecta_scraper fuentes-init --sondear
 python -m conecta_scraper fuentes-init --sondear --resondear --limite 12
 
+# Regenera el catálogo que alimenta la grilla de fuentes del frontal
+# (client/src/app/data/fuentes.ts). Hay que correrlo tras cada `fuentes-init`.
+python -m conecta_scraper fuentes-front
+
 # Publicar lo aprobado. SIEMPRE con --simulacro primero.
 python -m conecta_scraper publicar --entrada salidas/<corrida>/Convocatorias_nuevas_*.xlsx --simulacro
 python -m conecta_scraper publicar --entrada salidas/<corrida>/Convocatorias_nuevas_*.xlsx
