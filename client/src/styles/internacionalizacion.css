@@ -295,7 +295,7 @@
 }
 
 /* Disparador del scraper de convocatorias. Solo se renderiza en desarrollo
-   (ver botonBuscarConvocatorias.tsx): en producción no hay backend al que
+   (ver boton-buscar-convocatorias): en producción no hay backend al que
    llamar, y el endpoint todavía no tiene autenticación. */
 .int-scraper {
   display: flex;

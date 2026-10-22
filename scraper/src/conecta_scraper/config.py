@@ -48,12 +48,10 @@ ARCHIVO_GEOCACHE = DIR_DATOS / "geocache.json"
 # Vive fuera de datos/ a propósito, para que git lo versione.
 ARCHIVO_DECISIONES = RAIZ_SCRAPER / "decisiones.jsonl"
 
-# El mismo dataset para los dos frontales. Se escribe en los dos a la vez a
-# propósito: publicar en uno y no en el otro es como se desincronizan.
-DATASETS_FRONT = (
-    RAIZ_REPO / "client" / "public" / "data" / "eventosInternacionales.json",
-    RAIZ_REPO / "client-angular" / "public" / "data" / "eventosInternacionales.json",
-)
+# Dataset del frontal. Fue una tupla de dos mientras convivieron el cliente
+# React y el de Angular; desde la migración hay un solo `client/` (Angular),
+# así que queda una sola ruta. Sigue siendo tupla porque `publicar` la itera.
+DATASETS_FRONT = (RAIZ_REPO / "client" / "public" / "data" / "eventosInternacionales.json",)
 
 # Similitud de títulos para considerar duplicado, del MISMO año. Dos ediciones
 # de años distintos no son duplicados: son exactamente lo que buscamos.

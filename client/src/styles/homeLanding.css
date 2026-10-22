@@ -384,7 +384,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background-image: url('../assets/images/bailarines.jpg');
+  background-image: url('/images/bailarines.jpg');
   background-size: 120% auto;
   background-position: center -40px;
   opacity: 0.3;

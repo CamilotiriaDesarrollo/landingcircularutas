@@ -62,7 +62,6 @@ scrape  ──►  salidas/<corrida>/Convocatorias_nuevas_<corrida>.xlsx
 publicar ──►  respalda el maestro  ──►  inserta solo las `aprobada`
                  │                       (+ fecha_registro y origen=scraper)
                  ├──►  client/public/data/eventosInternacionales.json
-                 ├──►  client-angular/public/data/eventosInternacionales.json
                  └──►  decisiones.jsonl  (quién aprobó qué y cuándo)
                        el commit y el despliegue los decide una persona
 ```

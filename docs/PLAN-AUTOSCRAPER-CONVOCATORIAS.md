@@ -23,7 +23,7 @@ Excel maestro (curado a mano, viene de una biblioteca SharePoint del Ministerio)
 client/src/data/eventosInternacionales.ts   ← 67 registros embebidos en TypeScript
         │  import estático (React.lazy → chunk aparte)
         ▼
-client/src/pages/InternacionalizacionPage.tsx  → mapa Leaflet + filtros + acordeón
+client/src/app/pages/internacionalizacion/   → mapa Leaflet + filtros + acordeón
         │
         ▼  tsc && vite build → client/dist → Vercel (Root Directory = client, 100% estático)
 ```
@@ -225,7 +225,7 @@ Hoy el dataset es un array literal dentro de `client/src/data/eventosInternacion
 
 Alternativa de cero cambios en la página: regenerar el `.ts`. Funciona, pero mantiene el acople entre publicar datos y compilar código.
 
-**Hay dos frontales, no uno.** `client-angular/` (commits `222809d` y `68b3407`) ya tiene su propia Ventana Internacional y su propia copia del dataset. Publicar en un solo `client/public/data/eventosInternacionales.json` que ambos consuman —React con `fetch`, Angular con `HttpClient`— es lo que evita que se desincronicen. Ver riesgo 6.
+**Ya no hay dos frontales.** Mientras se portaba, convivieron `client/` (React) y `client-angular/`; la migración terminó y Angular reemplazó a React, así que hay un solo destino: `client/public/data/eventosInternacionales.json`. Ver riesgo 6, cerrado.
 
 Tres cosas de la página que el publicador tiene que respetar o va a romper algo (son reales, están en el código hoy):
 
@@ -421,9 +421,9 @@ Reproducido: `python -m conecta_scraper diagnostico` con la consola en cp1252 re
 `REGION_COLORS` (`eventosInternacionales.ts:1550`) tiene 7 regiones y el maestro trae 12; el fallback de las líneas 131, 345 y 466 es `?? '#7C3AED'`, que **es exactamente el color de Europa**: `Norteamérica` (8 filas), `Internacional` (8), `América Latina` (5), `América Latina y el Caribe` (3) y `Online` (1) quedarían **indistinguibles de Europa** en el mapa y en la leyenda. `COUNTRY_CENTERS` tiene 21 países y el maestro trae 39: 18 sin coordenadas, que afectan a 64 filas. Y hay 5 «países» que no son lugares y que Nominatim nunca va a geocodificar: `A distancia`, `Internacional`, `Rotativo`, `Europa (rotativo)`, `Reino Unido y Francia`.
 *Arreglo:* `publicar` **aborta ruidosamente** si una región no está en el catálogo de 9; escribe la entrada nueva en `COUNTRY_CENTERS` al geocodificar; y se añade al modelo un campo `ambito` (`pais` | `remoto` | `rotativo` | `multipais`) para que la página liste sin pin lo que no tiene lugar, en vez de mandarlo al encuadre mundial.
 
-**6. Hay dos frontales con el dataset duplicado.**
-`client-angular/` (commits `222809d` y `68b3407`) ya tiene su propia Ventana Internacional y su propia copia de `eventosInternacionales.ts`. Publicar solo en el React deja el Angular con datos viejos, y mientras el port está en curso no está claro cuál es el objetivo de despliegue.
-*Arreglo:* generar **un solo** `client/public/data/eventosInternacionales.json` y que ambos frontales lo consuman — el React con el patrón de `fetch` que ya usa `MapaCirculacion.tsx:2487`, el Angular con `HttpClient` —, dejando los dos `.ts` de datos solo como tipos. Si el port Angular va a reemplazar al React, decidirlo y publicar solo ahí.
+**6. Hay dos frontales con el dataset duplicado.** — **CERRADO.**
+Era real mientras el port estaba en curso: `client/` (React) y `client-angular/` tenían cada uno su Ventana Internacional y su copia del dataset, y publicar en uno solo dejaba al otro con datos viejos.
+*Cómo se cerró:* la migración a Angular terminó y reemplazó al cliente React. Queda un solo `client/`, y `DATASETS_FRONT` en `config.py` tiene una sola ruta. El riesgo desaparece por construcción: ya no hay dos copias que puedan desincronizarse.
 
 **7. La aprobación no deja rastro de quién aprobó: incumple DI-GSI-010.**
 El lineamiento exige trazabilidad con fecha/hora, IP, **usuario** y tipo de mensaje. Hoy la decisión más auditable de todo el sistema —quién autorizó publicar una convocatoria en un portal del Ministerio— es una celda de Excel que cualquiera con el archivo puede cambiar sin registro.

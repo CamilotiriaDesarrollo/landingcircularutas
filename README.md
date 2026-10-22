@@ -28,9 +28,9 @@ Portal de entrada (landing) a los sistemas de información del **Ministerio de l
 
 - **TirillaF** — barra institucional de logos con efecto *dock magnético* (escalado por proximidad del cursor, estilo macOS) y *carrusel infinito* animado por `requestAnimationFrame`, sin librerías de animación externas. Variantes clara/oscura y responsive de 320 px a 4K.
 - **Landing principal** (`HomeLanding`) — hero institucional, accesos a los sistemas y secciones de contenido.
-- **Mapa de circulación** (`MapaCirculacion`) — mapa interactivo de Colombia con **Leaflet / react-leaflet** y capas GeoJSON por departamento; 88 circuitos repartidos en 6 familias (Libro, Sonoro, Patrimonio, Escénico, Nodos Mercados, Nodos BICN), cada una con su color y su pestaña de "tipo de circuito".
+- **Mapa de circulación** (`MapaCirculacion`) — mapa interactivo de Colombia con **Leaflet** (API imperativa) y capas GeoJSON por departamento; 88 circuitos repartidos en 6 familias (Libro, Sonoro, Patrimonio, Escénico, Nodos Mercados, Nodos BICN), cada una con su color y su pestaña de "tipo de circuito".
 - **Ecosistema de circulación** — carrusel paginado de iniciativas/nodos culturales.
-- **Ventana internacional** (`InternacionalizacionPage`) — sección de eventos internacionales **cargada bajo demanda** (`React.lazy` + `Suspense`) para aligerar el bundle inicial. Los datos salen de `client/public/data/eventosInternacionales.json`, que genera el scraper tras la aprobación humana; el array embebido en `src/data/` queda como respaldo si el JSON no está.
+- **Ventana internacional** (`InternacionalizacionPage`) — sección de eventos internacionales **cargada bajo demanda** (bloque `@defer`) para aligerar el bundle inicial. Los datos salen de `client/public/data/eventosInternacionales.json`, que genera el scraper tras la aprobación humana; el array embebido en `src/app/data/` queda como respaldo si el JSON no está.
 - **Auto-scraper de convocatorias** (`scraper/`) — detecta convocatorias internacionales nuevas una vez por semana y las deja en un Excel de cola. **Nada se publica sin que una persona lo apruebe.** Extracción determinista, sin IA en tiempo de ejecución. Ver [el plan](docs/PLAN-AUTOSCRAPER-CONVOCATORIAS.md) y [el README del scraper](scraper/README.md).
 - **Accesibilidad** — barra de accesibilidad flotante y semántica orientada a grado AA (NTC 5854).
 
@@ -41,11 +41,9 @@ Portal de entrada (landing) a los sistemas de información del **Ministerio de l
 | Capa | Tecnología |
 |------|------------|
 | Lenguaje | TypeScript 5 |
-| UI | React 18 (hooks funcionales) |
-| Enrutado | React Router 6 |
-| Build / dev server | Vite 5 |
-| Mapas | Leaflet 1.9 + react-leaflet 4 |
-| HTTP | Axios |
+| UI | Angular 22 (standalone + signals, zoneless) |
+| Build / dev server | Angular CLI (`@angular/build`) |
+| Mapas | Leaflet 1.9 (API imperativa, sin wrapper) |
 | Estilos | CSS puro modularizado por sección (sin frameworks de UI) |
 | Backend | ASP.NET Core 10 (LTS) + C# |
 | Auto-scraper | Python 3.12 · requests + BeautifulSoup + feedparser · Playwright solo donde hace falta JS · openpyxl |
@@ -91,7 +89,7 @@ cd server
 dotnet run
 ```
 
-El cliente proxea automáticamente las llamadas a `/api` hacia `http://localhost:3000` (configurado en `client/vite.config.ts`), por lo que no hay que tocar URLs en el frontend. Si el puerto 3000 está ocupado, levanta el backend en otro (variable de entorno `PORT`, o `appsettings.Development.json`) y apunta el proxy creando `client/.env.local` con `API_PROXY_TARGET=http://localhost:4001` (ese archivo está ignorado por Git).
+El cliente proxea automáticamente las llamadas a `/api` hacia `http://localhost:3000` (configurado en `client/proxy.conf.json`), por lo que no hay que tocar URLs en el frontend. Si el puerto 3000 está ocupado, levanta el backend en otro (variable de entorno `PORT`, o `appsettings.Development.json`) y cambia el `target` de ese mismo archivo.
 
 ---
 
@@ -101,11 +99,11 @@ Cliente (`client/`, npm):
 
 | Script | Qué hace |
 |--------|----------|
-| `npm run dev` | Vite dev server con HMR |
-| `npm run build` | `tsc` + `vite build` → `client/dist/` |
-| `npm run preview` | Sirve el build de producción |
-| `npm run lint` / `lint:fix` | ESLint (con autofix) |
-| `npm run format` / `format:check` | Prettier (escribe / verifica) |
+| `npm start` | Dev server de Angular en :4200, con proxy `/api` → :3000 |
+| `npm run build` | `ng build` → `client/dist/client/browser/` |
+| `npm run watch` | Build incremental en modo desarrollo |
+| `npm run logos` | Regenera `data/logos-inline.ts` desde `public/logos/*.svg` |
+| `npx prettier --write "src/**/*.{ts,html,css}"` | Formatea |
 
 Servidor (`server/`, .NET CLI):
 
@@ -137,45 +135,44 @@ En producción, los valores sensibles van por variables de entorno del servidor 
 
 ```
 landingcircularutas/
-├── client/                          # Frontend (React + Vite)
-│   ├── index.html
-│   ├── vite.config.ts               # Proxy /api → :3000, alias @ → src, chunks react/leaflet
-│   ├── tsconfig.json
-│   ├── eslint.config.js             # ESLint 9 flat config (jsx-a11y, react-hooks)
-│   ├── public/data/                 # GeoJSON del mapa: circuitos.geojson (espacios), rutas_lineas.geojson, municipios_circuitos.geojson (polígonos DANE)
+├── client/                          # Frontend (Angular 22, standalone + signals)
+│   ├── angular.json                 # Estilos globales (leaflet.css antes que los propios), presupuestos
+│   ├── proxy.conf.json              # Proxy /api → :3000 del dev server
+│   ├── vercel.json                  # framework angular, salida dist/client/browser, rewrite SPA
+│   ├── tsconfig.json                # strict + alias @/* → src/app/*
+│   ├── scripts/generar-logos-inline.mjs  # Sustituye al `?raw` de Vite (npm run logos)
+│   ├── public/                      # Servido en la raíz
+│   │   ├── data/                    # GeoJSON del mapa: circuitos, rutas_lineas, municipios_circuitos (DANE)
+│   │   ├── images/ · logos/         # bailarines.jpg, banners, SVG de los sistemas
 │   └── src/
-│       ├── assets/
-│       │   ├── images/              # bailarines.jpg (fondo)
-│       │   └── logos/               # SVG de los sistemas (sipa, sinic, sia, …)
-│       ├── components/
-│       │   ├── tirillaF.tsx         # Barra de logos (dock magnético + carrusel)
-│       │   ├── headerMincultura.tsx # Header institucional
-│       │   ├── footerMincultura.tsx # Footer institucional
-│       │   ├── accesibilidadBar.tsx # Barra de accesibilidad flotante
-│       │   ├── ecosistema.tsx       # Carrusel paginado del ecosistema
-│       │   └── TIRILLA_F_README.md  # Documentación técnica del componente
-│       ├── data/                    # Datasets locales (fuente de datos inicial)
-│       │   ├── sistemasDemo.ts      # Sistemas + logos SVG inline
-│       │   ├── eventosInternacionales.ts
-│       │   ├── iniciativas.ts
-│       │   ├── circuitosPropuestos.ts  # Circuitos del mapa (88, en 6 familias): municipio → espacio cultural real
-│       │   └── nodosCulturales.ts
-│       ├── pages/
-│       │   ├── Home.tsx             # Compone la landing y conmuta vistas
-│       │   ├── HomeLanding.tsx      # Vista principal
-│       │   ├── MapaCirculacion.tsx  # Mapa Leaflet de circulación
-│       │   └── InternacionalizacionPage.tsx  # Ventana internacional (lazy)
-│       ├── styles/                  # CSS modularizado por sección
-│       │   ├── base.css
-│       │   ├── tirillaF.css
-│       │   ├── footer.css
-│       │   ├── homeLanding.css
-│       │   ├── mapaCirculacion.css
-│       │   └── internacionalizacion.css
-│       ├── types/index.ts           # Tipos de dominio (Sistema, Usuario)
-│       ├── App.tsx                  # Rutas
-│       ├── main.tsx                 # Punto de entrada
-│       └── index.css                # Orquesta los parciales de styles/ vía @import
+│       ├── styles.css               # Orquesta los parciales de styles/ vía @import
+│       ├── styles/                  # CSS global modularizado (base, tirillaF, footer,
+│       │                            #   homeLanding, mapaCirculacion, internacionalizacion).
+│       │                            #   Global a propósito: las clases son BEM compartidas y
+│       │                            #   el encapsulamiento de Angular las rompería.
+│       └── app/
+│           ├── app.ts / app.html    # Shell: conmuta landing ↔ ventana internacional
+│           ├── components/
+│           │   ├── tirilla-f/               # Dock magnético + carrusel infinito (rAF)
+│           │   ├── header-mincultura/ · footer-mincultura/
+│           │   ├── accesibilidad-bar/
+│           │   ├── ecosistema/              # Carrusel paginado del ecosistema
+│           │   └── boton-buscar-convocatorias/  # Dispara el scraper (solo en dev)
+│           ├── data/                # Datasets locales
+│           │   ├── sistemasDemo.ts · logos-inline.ts (generado)
+│           │   ├── eventosInternacionales.ts · iniciativas.ts · nodosCulturales.ts
+│           │   ├── redesSociales.ts
+│           │   └── circuitosPropuestos.ts   # 88 circuitos en 6 familias
+│           ├── pages/
+│           │   ├── home-landing/            # Vista principal
+│           │   ├── internacionalizacion/    # Ventana internacional (@defer)
+│           │   └── mapa-circulacion/
+│           │       ├── mapa-circulacion.ts/.html  # Paneles, ficha y orquestación
+│           │       ├── mapa-circulacion.logica.ts # Geometría pura portada verbatim
+│           │       ├── capa-circuito.ts           # Polígonos, nodos, banderines, ruta
+│           │       ├── capas-mapa.ts              # Región, puntos, rutas, control de paneo
+│           │       └── ficha-desplegable/ · tipo-tabs-carrusel/
+│           └── types/index.ts       # Tipos de dominio (Sistema, Usuario)
 │
 ├── server/                          # Backend (ASP.NET Core 10 + C#)
 │   ├── Circulaturas.sln
@@ -211,12 +208,12 @@ landingcircularutas/
 
 ## Arquitectura del frontend
 
-- **Composición de la vista.** `App.tsx` enruta `/` a `Home`. `Home` compone header, `HomeLanding`, `TirillaF` y footer, y conmuta entre la vista *landing* y la *ventana internacional* mediante estado local. La ventana internacional se importa con `React.lazy`, difiriendo su código y su dataset del bundle inicial.
-- **Alias de imports.** `@` apunta a `client/src` (configurado en Vite y en `tsconfig`), p. ej. `import TirillaF from '@/components/tirillaF'`.
+- **Composición de la vista.** `app.ts` compone barra de accesibilidad, header, `HomeLanding`, `TirillaF` y footer, y conmuta entre la vista *landing* y la *ventana internacional* con una señal local — sin router, para que el botón «atrás» del navegador siga comportándose igual que antes. La ventana internacional va en un bloque `@defer`, que la saca del bundle inicial junto con su dataset.
+- **Alias de imports.** `@` apunta a `client/src/app` (en `tsconfig.json`), p. ej. `import { TirillaF } from '@/components/tirilla-f/tirilla-f'`.
 - **Logos SVG inline.** Los logos se importan como texto crudo (`?raw`) y se inyectan en el DOM, heredando color vía `currentColor`. Ver `data/sistemasDemo.ts`.
 - **Estilos.** `index.css` solo orquesta, vía `@import`, los parciales de `src/styles/` divididos por sección; el CSS compilado es equivalente al monolito previo.
-- **Code-splitting.** En `vite.config.ts`, `manualChunks` separa `react`/`react-router` y `leaflet`/`react-leaflet` en chunks propios para mejorar el cacheo.
-- **Circuitos del mapa.** `data/circuitosPropuestos.ts` define cada circuito (recorrido, nodo principal y sus municipios) — 88 circuitos en 6 familias: Circuito Libro (40), Circuito Sonoro (13), Circuito Patrimonio (9), Circuito Escénico (9), Nodos Mercados populares (7) y Nodos BICN (10). Cada familia es una entrada de `CIRCUITO_CONFIG` en `MapaCirculacion.tsx` (color, etiqueta de la pestaña «tipo de circuito»); sumar una familia nueva no pide más cambio de código que esa entrada, siempre que sus circuitos sigan el mismo modelo Región → Subregión → Circuito → Nodo → Recorrido. Cada municipio se ancla a **un** espacio cultural real de `public/data/circuitos.geojson` mediante `espacioId` (biblioteca, casa de la cultura, teatro...), y de ese mismo espacio salen el marcador, la parada de la ruta, la tarjeta y la lista «Puntos del circuito»: primero se busca un espacio del tipo propio de la familia en ese municipio; si no hay, el mejor espacio real de cualquier tipo que exista en ese mismo municipio; nunca se usa un espacio de otro municipio. Para los municipios sin ningún espacio cultural en el dataset (8 casos: Barranquilla, Bucaramanga, Medellín, Plato, Chiquinquirá, Orocué, Cravo Norte, Fonseca), el ancla es un punto sintético en el centroide real de su polígono municipal del DANE, con `circuito: 'Centroide municipal'` y una `fuente` que lo deja explícito — nunca se inventa un edificio. Las rutas (`rutas_lineas.geojson`) usan geometría de carretera calculada con OSRM sobre OpenStreetMap, enlazadas por el texto del recorrido (donde no hay vía real, la geometría es una línea recta entre paradas, sin distancia/tiempo inventados — `geometria_fuente: 'recta (sin ruta vial)'`); los polígonos de municipio (`municipios_circuitos.geojson`, 171 en total) son del DANE (MGN 2021). Un circuito puede tener de 1 a 4 paradas (los de un solo nodo, como Vaupés o Medellín-Escénico, no tienen ruta que dibujar). En desarrollo, `verificarAnclas()` avisa por consola si algún `espacioId` dejó de coincidir con su espacio (p. ej. al regenerar `circuitos.geojson`).
+- **Code-splitting.** El `@defer` de la ventana internacional la deja en un chunk aparte (~203 kB) que no se descarga hasta abrirla.
+- **Circuitos del mapa.** `data/circuitosPropuestos.ts` define cada circuito (recorrido, nodo principal y sus municipios) — 88 circuitos en 6 familias: Circuito Libro (40), Circuito Sonoro (13), Circuito Patrimonio (9), Circuito Escénico (9), Nodos Mercados populares (7) y Nodos BICN (10). Cada familia es una entrada de `CIRCUITO_CONFIG` en `mapa-circulacion.logica.ts` (color, etiqueta de la pestaña «tipo de circuito»); sumar una familia nueva no pide más cambio de código que esa entrada, siempre que sus circuitos sigan el mismo modelo Región → Subregión → Circuito → Nodo → Recorrido. Cada municipio se ancla a **un** espacio cultural real de `public/data/circuitos.geojson` mediante `espacioId` (biblioteca, casa de la cultura, teatro...), y de ese mismo espacio salen el marcador, la parada de la ruta, la tarjeta y la lista «Puntos del circuito»: primero se busca un espacio del tipo propio de la familia en ese municipio; si no hay, el mejor espacio real de cualquier tipo que exista en ese mismo municipio; nunca se usa un espacio de otro municipio. Para los municipios sin ningún espacio cultural en el dataset (8 casos: Barranquilla, Bucaramanga, Medellín, Plato, Chiquinquirá, Orocué, Cravo Norte, Fonseca), el ancla es un punto sintético en el centroide real de su polígono municipal del DANE, con `circuito: 'Centroide municipal'` y una `fuente` que lo deja explícito — nunca se inventa un edificio. Las rutas (`rutas_lineas.geojson`) usan geometría de carretera calculada con OSRM sobre OpenStreetMap, enlazadas por el texto del recorrido (donde no hay vía real, la geometría es una línea recta entre paradas, sin distancia/tiempo inventados — `geometria_fuente: 'recta (sin ruta vial)'`); los polígonos de municipio (`municipios_circuitos.geojson`, 171 en total) son del DANE (MGN 2021). Un circuito puede tener de 1 a 4 paradas (los de un solo nodo, como Vaupés o Medellín-Escénico, no tienen ruta que dibujar). En desarrollo, `verificarAnclas()` avisa por consola si algún `espacioId` dejó de coincidir con su espacio (p. ej. al regenerar `circuitos.geojson`).
 - **Selección de región y de tipo.** En «Circuitos propuestos» cada región se elige tocando su cabecera: el mapa se acerca a ella, marca sus departamentos y muestra **solo** las rutas de sus circuitos, cada una con el nombre del circuito (al tocar una ruta o su nombre se abre ese circuito); sin región elegida se ve el mapa completo. Las pestañas «Tipo de circuito» (una por familia de `CIRCUITO_CONFIG`) filtran además por familia. Para sumar una región nueva, además de sus circuitos en `circuitosPropuestos.ts`, agrega sus departamentos (`DEPARTAMENTOS_REGION`, códigos DANE de 2 dígitos) y, si quieres un encuadre propio, `LIMITES_REGION` (si no, el mapa se ajusta solo a los municipios de sus circuitos). Una misma región de la app puede listar más de un departamento ya usado por otra región (p. ej. Casanare aparece en Orinoquia y en Llanos) cuando el Word clasifica esa misma geografía en familias de circuito distintas — es intencional, está comentado en el código donde ocurre.
 
 ---
@@ -254,7 +251,12 @@ interface Sistema {
 
 ## Despliegue
 
-El frontend se despliega en **Vercel**, importando el repositorio con **Root Directory = `client`** (en "Import Project" → "Import single project" sobre la carpeta `client`, no sobre la raíz del monorepo ni el preset "Services"). Con eso, Vercel detecta Vite solo y usa el `build` de `client/package.json` (`tsc && vite build`) y su salida (`dist`) sin configuración adicional — no hace falta un `vercel.json`: si existe uno en la raíz con rutas tipo `cd client && ...`, choca con el Root Directory ya puesto en `client` (intenta entrar a `client/client`) y el build falla.
+El frontend se despliega en **Vercel**, importando el repositorio con **Root Directory = `client`** (en "Import Project" → "Import single project" sobre la carpeta `client`, no sobre la raíz del monorepo ni el preset "Services").
+
+La configuración vive en `client/vercel.json`, no en la raíz: `framework: angular`, `outputDirectory: dist/client/browser` y un *rewrite* de `/(.*)` a `/index.html` para que la SPA responda en cualquier ruta. Dos cosas que importan:
+
+- **La salida de Angular no es `dist/`**, sino `dist/<nombre del proyecto>/browser`. El proyecto se llama `client` (en `angular.json` y `package.json`), de ahí `dist/client/browser`. Si se renombra el proyecto, hay que cambiar también el `outputDirectory`.
+- **El `vercel.json` no puede estar en la raíz del repo.** Con Root Directory ya puesto en `client`, un archivo en la raíz con rutas tipo `cd client && ...` hace que Vercel intente entrar a `client/client` y el build falla (ya pasó una vez, ver `f0d0859`).
 
 **El backend .NET no corre en Vercel** (sus runtimes son Node, Python, Go y Ruby). Va en IIS con el ASP.NET Core Hosting Bundle, o en Azure App Service:
 
@@ -271,7 +273,7 @@ Para infraestructura propia del Ministerio (IIS / Nginx / Apache), basta servir 
 
 ## Calidad de código
 
-- **ESLint 9** (flat config) con `typescript-eslint`; en el cliente además `jsx-a11y` y `react-hooks`.
+- **ESLint 9** (flat config) con `typescript-eslint` en el servidor; el cliente Angular usa el chequeo estricto de plantillas de `ng build`.
 - **Prettier** + **EditorConfig** + `.gitattributes` (finales de línea LF) para estilo consistente.
 - Antes de subir cambios: en `client/`, `npm run lint` y `npm run format:check` deben pasar en verde; en `server/`, `dotnet build` (sin advertencias, el proyecto las trata como errores) y `dotnet format --verify-no-changes`.
 

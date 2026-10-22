@@ -6,7 +6,7 @@ var builder = WebApplication.CreateBuilder(args);
 // PORT y CLIENT_URL se leen de la configuración, que ya incluye las variables
 // de entorno: así se conservan los mismos nombres que usaba el backend Express
 // con dotenv. El puerto por defecto sigue siendo 3000 para no romper el proxy
-// /api del cliente (client/vite.config.ts).
+// /api del cliente (client/proxy.conf.json).
 var port = builder.Configuration["PORT"] ?? "3000";
 var clientUrl = builder.Configuration["CLIENT_URL"] ?? "http://localhost:5173";
 
