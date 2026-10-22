@@ -91,7 +91,11 @@ export interface RutaLinea {
 // tramo real de `puntos` buscando el punto más cercano a cada parada. No
 // inventa trazado: usa el mismo camino real (OSRM) que ya dibuja la ruta
 // completa, solo que acotado.
-export function indicePuntoMasCercano(puntos: [number, number][], lat: number, lng: number): number {
+export function indicePuntoMasCercano(
+  puntos: [number, number][],
+  lat: number,
+  lng: number
+): number {
   let mejorIndice = 0
   let mejorDistancia = Infinity
   puntos.forEach(([pLat, pLng], i) => {
@@ -218,7 +222,18 @@ export const ICONOS_NODO_POR_TIPO: Record<string, { principal: L.DivIcon; secund
 // Los datos vienen en MAYÚSCULAS ("BIBLIOTECA PÚBLICA MUNICIPAL DE SAN PELAYO"):
 // pasa a "Título" como se escribe un nombre propio en español -- conectores
 // (de, del, la, y...) en minúscula salvo al empezar el texto o una cita.
-export const CONECTORES_MINUSCULA = new Set(['de', 'del', 'la', 'las', 'los', 'el', 'y', 'e', 'en', 'con'])
+export const CONECTORES_MINUSCULA = new Set([
+  'de',
+  'del',
+  'la',
+  'las',
+  'los',
+  'el',
+  'y',
+  'e',
+  'en',
+  'con',
+])
 export const ARTICULOS = new Set(['el', 'la', 'los', 'las'])
 export function aTitulo(texto: string): string {
   return texto
@@ -415,7 +430,11 @@ export const rectaChocaRecta = (a: Recta, b: Recta, margen = MARGEN_CHOQUE_PX) =
   a[0] + a[2] + margen > b[0] &&
   a[1] < b[1] + b[3] + margen &&
   a[1] + a[3] + margen > b[1]
-export const rectaChocaCirculo = (rc: Recta, c: Punto & { r: number }, margen = MARGEN_CHOQUE_PX) => {
+export const rectaChocaCirculo = (
+  rc: Recta,
+  c: Punto & { r: number },
+  margen = MARGEN_CHOQUE_PX
+) => {
   const cx = Math.max(rc[0], Math.min(c.x, rc[0] + rc[2]))
   const cy = Math.max(rc[1], Math.min(c.y, rc[1] + rc[3]))
   return Math.hypot(c.x - cx, c.y - cy) < c.r + margen
@@ -599,10 +618,12 @@ export const NIVELES_NOMBRE: NivelNombre[] = [
 // letra normal y luego la un punto más chica. Así la letra normal gana siempre que
 // quepa con el mismo aire, pero un sitio limpio con letra chica le gana a uno donde
 // la letra normal pisaría el contorno.
-export const PASOS_NOMBRE: { nivel: NivelNombre; compacto: boolean }[] = NIVELES_NOMBRE.flatMap(nivel => [
-  { nivel, compacto: false },
-  { nivel, compacto: true },
-])
+export const PASOS_NOMBRE: { nivel: NivelNombre; compacto: boolean }[] = NIVELES_NOMBRE.flatMap(
+  nivel => [
+    { nivel, compacto: false },
+    { nivel, compacto: true },
+  ]
+)
 // Para dejar un nombre en el centroide que Leaflet le da (el estilo del ejemplo
 // validado) en vez de buscarle otro sitio: bien adentro de su polígono, lejos de la
 // ruta, de los puntitos y de los marcadores, y cerca de SU marcador (a lo sumo
@@ -1236,7 +1257,10 @@ export function encuadreCircuito(
 // abre ese circuito. Sin región elegida se ve el mapa completo.
 export const MARGEN_REGION_PX = 24
 export const ZOOM_MAXIMO_REGION = 8
-export function encuadreRegion(map: L.Map, bounds: L.LatLngBounds): { center: L.LatLng; zoom: number } {
+export function encuadreRegion(
+  map: L.Map,
+  bounds: L.LatLngBounds
+): { center: L.LatLng; zoom: number } {
   const zoomActual = map.getZoom()
   const disponible = map.getSize().subtract(L.point(MARGEN_REGION_PX * 2, MARGEN_REGION_PX * 2))
   const extension = map
@@ -1406,7 +1430,11 @@ export function elegirPosicionesEtiquetasRuta(
 // La etiqueta es un <span> posicionado por CSS respecto del punto de anclaje (ícono sin
 // tamaño): así no hace falta medir su ancho para pegarla a la línea.
 export const iconosEtiquetaRuta = new Map<string, L.DivIcon>()
-export function iconoEtiquetaRuta(lineas: string[], lado: LadoEtiquetaRuta, aire: number): L.DivIcon {
+export function iconoEtiquetaRuta(
+  lineas: string[],
+  lado: LadoEtiquetaRuta,
+  aire: number
+): L.DivIcon {
   const clave = `${lado}|${aire}|${lineas.join('|')}`
   let icono = iconosEtiquetaRuta.get(clave)
   if (!icono) {

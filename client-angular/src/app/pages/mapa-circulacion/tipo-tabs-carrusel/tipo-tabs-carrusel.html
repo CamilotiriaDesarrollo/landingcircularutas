@@ -1,0 +1,62 @@
+<div class="mcirc__tipo-carrusel">
+  <button
+    type="button"
+    class="mcirc__tipo-nav mcirc__tipo-nav--prev"
+    (click)="desplazar(-1)"
+    [disabled]="!puedeIzq()"
+    aria-label="Tipos de circuito anteriores"
+    [attr.tabIndex]="puedeIzq() ? 0 : -1"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      width="13"
+      height="13"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <polyline points="15 18 9 12 15 6" />
+    </svg>
+  </button>
+
+  <div #scroller class="mcirc__tipo-tabs" role="group" aria-label="Tipo de circuito">
+    @for (t of tipos; track t.key) {
+      <button
+        type="button"
+        [attr.aria-pressed]="activo() === t.key"
+        class="mcirc__tipo-tab"
+        [class.mcirc__tipo-tab--active]="activo() === t.key"
+        [style.--tipo-color]="t.color"
+        (click)="elegir.emit(t.key)"
+      >
+        {{ t.label }}
+      </button>
+    }
+  </div>
+
+  <button
+    type="button"
+    class="mcirc__tipo-nav mcirc__tipo-nav--next"
+    (click)="desplazar(1)"
+    [disabled]="!puedeDer()"
+    aria-label="Más tipos de circuito"
+    [attr.tabIndex]="puedeDer() ? 0 : -1"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      width="13"
+      height="13"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <polyline points="9 18 15 12 9 6" />
+    </svg>
+  </button>
+</div>

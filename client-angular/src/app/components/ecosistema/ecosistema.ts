@@ -10,7 +10,7 @@ import {
 type Filtro = CategoriaId | 'todos'
 
 const catById = new Map<CategoriaId, Categoria>(
-  CATEGORIAS.map((c): [CategoriaId, Categoria] => [c.id, c]),
+  CATEGORIAS.map((c): [CategoriaId, Categoria] => [c.id, c])
 )
 const PAGE_SIZE = 8
 
@@ -94,15 +94,15 @@ export class Ecosistema {
 
   // Carrusel: 8 fuentes por página (2 filas × 4)
   protected readonly totalPaginas = computed(() =>
-    Math.max(1, Math.ceil(this.filtradas().length / PAGE_SIZE)),
+    Math.max(1, Math.ceil(this.filtradas().length / PAGE_SIZE))
   )
   protected readonly paginaActual = computed(() => Math.min(this.pagina(), this.totalPaginas() - 1))
   protected readonly paginas = computed(() =>
-    Array.from({ length: this.totalPaginas() }, (_, i) => i),
+    Array.from({ length: this.totalPaginas() }, (_, i) => i)
   )
 
   protected readonly hayFiltros = computed(
-    () => this.categoria() !== 'todos' || this.direccion() !== 'todas' || this.query().trim() !== '',
+    () => this.categoria() !== 'todos' || this.direccion() !== 'todas' || this.query().trim() !== ''
   )
 
   protected readonly tarjetas = computed<TarjetaVista[]>(() => {
