@@ -48,4 +48,10 @@
     labelCarousel="Aliados — Otras plataformas"
   />
   <app-footer-mincultura />
+
+  <!-- Panel de anotaciones para señalar cambios sobre la página. Solo en
+       desarrollo: su servidor escucha en 127.0.0.1:4747. -->
+  @if (esDev) {
+    <app-agentation />
+  }
 </div>

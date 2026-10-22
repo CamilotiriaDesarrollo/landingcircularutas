@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core'
+import { ChangeDetectionStrategy, Component, isDevMode, signal } from '@angular/core'
 import { AccesibilidadBar } from '@/components/accesibilidad-bar/accesibilidad-bar'
+import { Agentation } from '@/components/agentation/agentation'
 import { HeaderMincultura } from '@/components/header-mincultura/header-mincultura'
 import { FooterMincultura } from '@/components/footer-mincultura/footer-mincultura'
 import { TirillaF } from '@/components/tirilla-f/tirilla-f'
@@ -26,6 +27,7 @@ type Vista = 'landing' | 'internacional'
     TirillaF,
     HomeLanding,
     InternacionalizacionPage,
+    Agentation,
   ],
   templateUrl: './app.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -33,6 +35,8 @@ type Vista = 'landing' | 'internacional'
 export class App {
   protected readonly vista = signal<Vista>('landing')
   protected readonly sistemas = sistemasDemo
+  /** El panel de anotaciones solo existe en desarrollo. */
+  protected readonly esDev = isDevMode()
 
   protected abrirInternacional(): void {
     this.vista.set('internacional')
