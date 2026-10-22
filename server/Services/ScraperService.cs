@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Text;
+using System.Text.Json;
 using Circulaturas.Api.Models;
 
 namespace Circulaturas.Api.Services;
@@ -16,7 +17,24 @@ public interface IScraperService
 
     CorridaScraper? Obtener(string id);
     CorridaScraper? EnCurso();
+
+    /// <summary>
+    /// La corrida más reciente que haya en <c>scraper/salidas/</c>, la haya
+    /// lanzado quien la haya lanzado. Importa porque el disparador de
+    /// producción es la tarea semanal de Windows, no el botón: sin esto la
+    /// página solo podría ofrecer las corridas de su propio proceso y las del
+    /// cron quedarían invisibles.
+    /// </summary>
+    CorridaEnDisco? UltimaEnDisco();
 }
+
+/// <summary>Una corrida encontrada en disco, sin estado en memoria.</summary>
+public sealed record CorridaEnDisco(
+    string Carpeta,
+    string RutaExcel,
+    DateTimeOffset Fecha,
+    Dictionary<string, int>? Totales
+);
 
 /// <summary>
 /// Dispara el scraper de convocatorias, que es un CLI de Python en
@@ -155,9 +173,17 @@ public sealed class ScraperService : IScraperService
 
             corrida.CodigoSalida = proceso.ExitCode;
             corrida.Estado = proceso.ExitCode == 0 ? "terminada" : "fallida";
+
+            if (proceso.ExitCode == 0)
+            {
+                LocalizarSalida(corrida);
+            }
+
             corrida.Mensaje =
                 proceso.ExitCode == 0
-                    ? "Corrida terminada. El Excel de cola está en scraper/salidas/."
+                    ? corrida.Carpeta is null
+                        ? "Corrida terminada, pero no se encontró su reporte en scraper/salidas/."
+                        : $"Corrida {corrida.Carpeta} terminada."
                     : $"El scraper terminó con código {proceso.ExitCode}.";
         }
         catch (Exception e)
@@ -178,6 +204,105 @@ public sealed class ScraperService : IScraperService
             }
         }
     }
+
+    public CorridaEnDisco? UltimaEnDisco()
+    {
+        var reporte = BuscarReporte(null);
+        if (reporte is null)
+        {
+            return null;
+        }
+
+        var (carpeta, totales) = LeerReporte(reporte);
+        var excel = ExcelJuntoA(reporte);
+        return excel is null
+            ? null
+            : new CorridaEnDisco(
+                carpeta ?? reporte.Directory!.Name,
+                excel,
+                new DateTimeOffset(reporte.LastWriteTime),
+                totales
+            );
+    }
+
+    /// <summary>
+    /// El `reporte.json` más reciente de `scraper/salidas/`. Con
+    /// <paramref name="desde"/>, solo si se escribió después de ese instante.
+    /// </summary>
+    private FileInfo? BuscarReporte(DateTimeOffset? desde)
+    {
+        var salidas = new DirectoryInfo(Path.Combine(_raizScraper, "salidas"));
+        if (!salidas.Exists)
+        {
+            return null;
+        }
+
+        var candidatos = salidas.EnumerateFiles("reporte.json", SearchOption.AllDirectories);
+        if (desde is not null)
+        {
+            // Un margen de 5 s antes del inicio cubre el desfase de reloj
+            // entre el proceso y el sistema de archivos.
+            var limite = desde.Value.LocalDateTime.AddSeconds(-5);
+            candidatos = candidatos.Where(f => f.LastWriteTime >= limite);
+        }
+        return candidatos.MaxBy(f => f.LastWriteTime);
+    }
+
+    private (string? Carpeta, Dictionary<string, int>? Totales) LeerReporte(FileInfo reporte)
+    {
+        try
+        {
+            using var flujo = reporte.OpenRead();
+            var datos = JsonSerializer.Deserialize<ReporteCorrida>(
+                flujo,
+                new JsonSerializerOptions(JsonSerializerDefaults.Web)
+            );
+            return (datos?.Corrida, datos?.Totales);
+        }
+        catch (Exception e)
+        {
+            _log.LogWarning(e, "No se pudo leer {Ruta}", reporte.FullName);
+            return (null, null);
+        }
+    }
+
+    /// <summary>
+    /// El Excel de cola que está junto al reporte. Se resuelve así, y no por
+    /// la ruta absoluta que trae el JSON, porque si el repositorio se movió de
+    /// sitio entre corridas esa ruta apuntaría al lugar anterior.
+    /// </summary>
+    private static string? ExcelJuntoA(FileInfo reporte) =>
+        reporte
+            .Directory?.EnumerateFiles("Convocatorias_nuevas_*.xlsx")
+            .MaxBy(f => f.LastWriteTime)
+            ?.FullName;
+
+    /// <summary>
+    /// Busca la carpeta que acaba de dejar el scraper y lee su `reporte.json`.
+    ///
+    /// No se deduce del id de la corrida: ese es el sello de cuando la API
+    /// recibió la petición, y el scraper se pone el suyo propio al arrancar,
+    /// así que nunca coinciden. Tampoco se parsea el stdout, que cambiaría con
+    /// cualquier retoque del CLI. Se toma la carpeta más reciente cuyo reporte
+    /// se escribió después de arrancar esta corrida.
+    /// </summary>
+    private void LocalizarSalida(CorridaScraper corrida)
+    {
+        var reporte = BuscarReporte(corrida.Inicio);
+        if (reporte is null)
+        {
+            _log.LogWarning("Corrida {Id}: no se encontró reporte.json nuevo", corrida.Id);
+            return;
+        }
+
+        var (carpeta, totales) = LeerReporte(reporte);
+        corrida.Carpeta = carpeta ?? reporte.Directory?.Name;
+        corrida.Totales = totales;
+        corrida.RutaExcel = ExcelJuntoA(reporte);
+    }
+
+    /// <summary>Los campos del `reporte.json` que la API necesita.</summary>
+    private sealed record ReporteCorrida(string? Corrida, Dictionary<string, int>? Totales);
 
     private void MatarArbol(Process proceso)
     {

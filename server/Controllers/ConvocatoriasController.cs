@@ -75,8 +75,99 @@ public sealed class ConvocatoriasController : ControllerBase
                 fin = corrida.Fin,
                 codigoSalida = corrida.CodigoSalida,
                 mensaje = corrida.Mensaje,
+                carpeta = corrida.Carpeta,
+                totales = corrida.Totales,
+                // La página solo necesita saber si hay algo que descargar; la
+                // ruta en disco no sale de aquí.
+                hayExcel = corrida.RutaExcel is not null,
                 salida,
             }
+        );
+    }
+
+    /// <summary>
+    /// La última corrida que haya en disco, la haya disparado el botón o la
+    /// tarea semanal. Es lo que permite que la página ofrezca la cola del cron
+    /// —que es el disparador de producción— y no solo las corridas que inició
+    /// este proceso, que se pierden al reiniciar la API.
+    /// </summary>
+    [HttpGet("ultima")]
+    public IActionResult Ultima()
+    {
+        var corrida = _scraper.UltimaEnDisco();
+        if (corrida is null)
+        {
+            return NotFound(new { mensaje = "Todavía no hay ninguna corrida con Excel de cola." });
+        }
+
+        return Ok(
+            new
+            {
+                carpeta = corrida.Carpeta,
+                fecha = corrida.Fecha,
+                totales = corrida.Totales,
+                hayExcel = true,
+            }
+        );
+    }
+
+    [HttpGet("ultima/excel")]
+    public IActionResult UltimaExcel()
+    {
+        var corrida = _scraper.UltimaEnDisco();
+        if (corrida is null || !System.IO.File.Exists(corrida.RutaExcel))
+        {
+            return NotFound(new { mensaje = "Todavía no hay ninguna corrida con Excel de cola." });
+        }
+
+        return PhysicalFile(
+            corrida.RutaExcel,
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            Path.GetFileName(corrida.RutaExcel)
+        );
+    }
+
+    /// <summary>
+    /// Descarga el Excel de cola de una corrida: lo que una persona abre para
+    /// marcar `aprobada` / `rechazada` antes de que se publique nada.
+    ///
+    /// El cliente manda SOLO el id de la corrida. La ruta en disco sale del
+    /// estado que guardó el servidor al leer el reporte, nunca del cliente:
+    /// un endpoint de descarga que acepte rutas es un salto de directorio con
+    /// otro nombre.
+    /// </summary>
+    [HttpGet("corridas/{id}/excel")]
+    public IActionResult Excel(string id)
+    {
+        var corrida = _scraper.Obtener(id);
+        if (corrida is null)
+        {
+            return NotFound(new { mensaje = $"No hay una corrida con id {id}." });
+        }
+
+        if (corrida.RutaExcel is null)
+        {
+            return NotFound(
+                new
+                {
+                    mensaje = corrida.Estado is "pendiente" or "corriendo"
+                        ? "La corrida todavía no ha terminado."
+                        : "Esa corrida no dejó un Excel de cola.",
+                }
+            );
+        }
+
+        if (!System.IO.File.Exists(corrida.RutaExcel))
+        {
+            return NotFound(
+                new { mensaje = "El Excel de esa corrida ya no está en disco." }
+            );
+        }
+
+        return PhysicalFile(
+            corrida.RutaExcel,
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            Path.GetFileName(corrida.RutaExcel)
         );
     }
 }

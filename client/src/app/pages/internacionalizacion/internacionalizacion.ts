@@ -134,14 +134,38 @@ export class InternacionalizacionPage implements AfterViewInit, OnDestroy {
       !!(this.filtroTipo() || this.filtroEstado() || this.filtroModalidad() || this.filtroPais())
   )
 
-  /** `REGIONES.map(...)` del JSX, ya sin las regiones vacías. */
+  /**
+   * Los eventos agrupados por región, en el orden del catálogo.
+   *
+   * DIVERGENCIA INTENCIONAL respecto a React: allí el JSX hacía
+   * `REGIONES.map(...)`, así que un evento con una región fuera del catálogo
+   * —o vacía— no caía en ningún grupo y **desaparecía de la lista sin
+   * rastro**, aunque su pin sí saliera en el mapa. Pasó de verdad: las 3
+   * primeras convocatorias publicadas por el scraper llegaron con `region: ''`
+   * y la cabecera contaba 70 mientras la lista mostraba 67.
+   *
+   * Aquí los sobrantes van a un grupo visible al final. La página no debe
+   * esconder datos que recibió: si el dato viene mal, que se vea que viene mal.
+   */
   protected readonly gruposRegion = computed<GrupoRegion[]>(() => {
     const eventos = this.eventosFiltrados()
     const grupos: GrupoRegion[] = []
+    const agrupados = new Set<EventoInternacional>()
+
     for (const region of REGIONES) {
       const evs = eventos.filter(e => e.region === region)
       if (evs.length === 0) continue
+      evs.forEach(e => agrupados.add(e))
       grupos.push({ region, color: REGION_COLORS[region] ?? COLOR_REGION_DESCONOCIDA, evs })
+    }
+
+    const sueltos = eventos.filter(e => !agrupados.has(e))
+    if (sueltos.length > 0) {
+      grupos.push({
+        region: 'Sin región asignada',
+        color: COLOR_REGION_DESCONOCIDA,
+        evs: sueltos,
+      })
     }
     return grupos
   })
