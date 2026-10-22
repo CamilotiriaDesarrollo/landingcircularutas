@@ -15,9 +15,31 @@ from ..normalizar import fechas, vocabulario
 from ..normalizar.texto import colapsar
 
 
+import re
+
+# Segmentos donde una fuente dice que esa fecha ES la fecha límite. Solo de
+# ahí se puede afirmar que lo es; en la prosa suelta puede ser la fecha de
+# publicación o la del evento.
+_RE_FECHA_ETIQUETADA = re.compile(
+    r"(?:deadline|fecha\s+l[ií]mite|cierre\s+de\s+(?:inscripciones|"
+    r"convocatoria)|closes?\s+on|hasta\s+el|applications?\s+due|"
+    r"submission\s+deadline)\s*:?\s*([^\n|·;]{4,60})",
+    re.IGNORECASE,
+)
+
+
 def fecha_de_texto(textos: list[str], ctx: Contexto) -> date | None:
     """Primera fecha futura entre varios textos. ISO primero, prosa después."""
     return fechas.primera_futura([t for t in textos if t], ctx.hoy)
+
+
+def _fecha_etiquetada(texto: str, ctx: Contexto) -> date | None:
+    """Fecha tomada solo de un segmento que la declara como fecha límite."""
+    for encontrado in _RE_FECHA_ETIQUETADA.finditer(texto or ""):
+        hallada = fechas.una(encontrado.group(1))
+        if fechas.futura(hallada, ctx.hoy):
+            return hallada
+    return None
 
 
 def completar(c: Candidato, ctx: Contexto, textos: list[str]) -> Candidato:
@@ -28,7 +50,13 @@ def completar(c: Candidato, ctx: Contexto, textos: list[str]) -> Candidato:
         c.palabra_disparo = vocabulario.palabra_convocatoria(c.nombre, bruto)
 
     if not c.pais:
-        c.pais = vocabulario.pais_por_catalogo(f"{c.nombre} {bruto}", ctx.paises)
+        # Solo de donde la fuente DECLARA el lugar, o del título. Buscarlo en
+        # todo el cuerpo saca países citados de pasada: un artículo del
+        # Festival de Huelva salía como Estados Unidos porque el texto
+        # mencionaba ese país, y el pin aterrizaba en el continente errado.
+        c.pais = vocabulario.pais_etiquetado(bruto, ctx.paises) or (
+            vocabulario.pais_por_catalogo(c.nombre, ctx.paises)
+        )
     c.ambito = vocabulario.ambito(c.pais) if c.pais else c.ambito
 
     if not c.tipo:
@@ -36,11 +64,30 @@ def completar(c: Candidato, ctx: Contexto, textos: list[str]) -> Candidato:
 
     if c.region:
         c.region = vocabulario.region(c.region, ctx.regiones) or c.region
+    elif c.ambito == "remoto":
+        c.region = "Online"
+    elif c.ambito in ("multipais", "rotativo"):
+        c.region = "Internacional"
+    elif c.pais:
+        # El catálogo de regiones existe y el país ya está resuelto: dejar la
+        # región vacía obligaba al revisor a completarla a mano en cada fila,
+        # y el publicador la insertaba vacía sin avisar.
+        c.region = vocabulario.region_por_pais(c.pais)
     if c.modalidad:
         c.modalidad = vocabulario.modalidad(c.modalidad, ctx.modalidades) or c.modalidad
 
     if not c.fecha_limite:
-        c.fecha_limite = fecha_de_texto(textos, ctx)
+        etiquetada = _fecha_etiquetada(bruto, ctx)
+        if etiquetada:
+            c.fecha_limite, c.fecha_explicita = etiquetada, True
+        else:
+            c.fecha_limite = fecha_de_texto(textos, ctx)
+
+    if c.fecha_limite == ctx.hoy and not c.fecha_explicita:
+        # Una «fecha límite» que cae justo hoy y que se dedujo de la prosa
+        # suele ser la fecha de publicación de la entrada.
+        c.nota = (c.nota + " · fecha límite deducida = día de la corrida, "
+                  "verificar").strip(" ·")
 
     c.nombre = colapsar(c.nombre)[:300]
     c.descripcion = colapsar(c.descripcion)[:1200]

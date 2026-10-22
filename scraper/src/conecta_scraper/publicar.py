@@ -336,6 +336,36 @@ def cmd_publicar(args) -> int:
         print(f"  Ya publicadas {len(ya_publicadas)}  (se omiten: están en "
               f"decisiones.jsonl)")
 
+    # Guardia de región. La página agrupa por región, así que una fila sin
+    # región —o con una fuera del catálogo— no se puede listar: su pin sale en
+    # el mapa pero no aparece en ninguna lista. Insertarla deja datos
+    # inservibles en el maestro sin que nadie se entere, así que se aborta.
+    sin_region: list[tuple[str, str]] = []
+    if aprobadas:
+        vocab = maestro.leer_vocabularios(ruta_maestro)
+        catalogo = vocab.get("Región Geográfica") or vocab.get("Región Geografica") or []
+        validas = {clave(r) for r in catalogo}
+        for filas in aprobadas.values():
+            for fila in filas:
+                valor = ""
+                for encabezado, contenido in fila.items():
+                    if clave(encabezado) == "region geografica":
+                        valor = colapsar(contenido)
+                        break
+                if not valor or clave(valor) not in validas:
+                    sin_region.append(
+                        (colapsar(fila.get("Nombre", ""))[:60], valor or "(vacía)")
+                    )
+
+    if sin_region:
+        print(f"\nERROR: {len(sin_region)} filas aprobadas sin una "
+              f"`Región Geográfica` del catálogo. La página agrupa por región: "
+              f"sin ella la convocatoria no aparece en ninguna lista.")
+        for nombre, valor in sin_region[:10]:
+            print(f"    - {nombre}  [{valor}]")
+        print(f"  Valores válidos: {', '.join(catalogo)}")
+        return 1
+
     if sin_revisor:
         print(f"\nERROR: {len(sin_revisor)} filas aprobadas sin `revisor` o "
               f"`fecha_decision`. DI-GSI-010 exige saber quién autorizó:")

@@ -10,6 +10,8 @@ catalogados, 52 de tipo para 8, y `Hibrido` sin tilde en el catálogo contra
 
 from __future__ import annotations
 
+import re
+
 from .texto import clave
 
 # Región: el catálogo tiene 9; estos son los valores reales fuera de catálogo.
@@ -193,6 +195,118 @@ PAIS_EN_ES = {
     "royaume-uni": "Reino Unido", "etats-unis": "Estados Unidos",
     "bresil": "Brasil", "brésil": "Brasil",
 }
+
+
+# País -> región del catálogo de 9. Sin esta tabla, la extracción sacaba el
+# país correcto y dejaba la región vacía: las filas llegaban al maestro sin
+# región y la página no sabía en qué grupo listarlas.
+_PAISES_POR_REGION = {
+    "Europa": (
+        "Albania Alemania Andorra Armenia Austria Azerbaiyán Bélgica Bielorrusia "
+        "Bosnia y Herzegovina Bulgaria Chipre Croacia Dinamarca Eslovaquia "
+        "Eslovenia España Estonia Finlandia Francia Georgia Grecia Hungría "
+        "Irlanda Islandia Italia Kosovo Letonia Liechtenstein Lituania "
+        "Luxemburgo Macedonia del Norte Malta Moldavia Mónaco Montenegro "
+        "Noruega Países Bajos Polonia Portugal Reino Unido República Checa "
+        "Rumania Rusia San Marino Serbia Suecia Suiza Turquía Ucrania "
+        "Ciudad del Vaticano"
+    ),
+    "América del Norte": "Canadá Estados Unidos México",
+    "América Central": (
+        "Antigua y Barbuda Bahamas Barbados Belice Costa Rica Cuba Dominica "
+        "El Salvador Granada Guatemala Haití Honduras Jamaica Nicaragua Panamá "
+        "República Dominicana Santa Lucía Trinidad y Tobago"
+    ),
+    "América del Sur": (
+        "Argentina Bolivia Brasil Chile Colombia Ecuador Guyana Paraguay Perú "
+        "Surinam Uruguay Venezuela"
+    ),
+    "Asia": (
+        "Afganistán Arabia Saudita Bangladés Baréin Birmania Myanmar Brunéi "
+        "Bután Camboya Catar China Corea del Norte Corea del Sur "
+        "Emiratos Árabes Unidos Filipinas India Indonesia Irak Irán Israel "
+        "Japón Jordania Kazajistán Kirguistán Kuwait Laos Líbano Malasia "
+        "Maldivas Mongolia Nepal Omán Pakistán Palestina Singapur Siria "
+        "Sri Lanka Tailandia Tayikistán Timor Oriental Turkmenistán Uzbekistán "
+        "Vietnam Yemen"
+    ),
+    "África": (
+        "Angola Argelia Benín Botsuana Burkina Faso Burundi Cabo Verde Camerún "
+        "Chad Comoras Congo Costa de Marfil Egipto Eritrea Esuatini Etiopía "
+        "Gabón Gambia Ghana Guinea Guinea-Bisáu Guinea Ecuatorial Kenia Lesoto "
+        "Liberia Libia Madagascar Malaui Malí Marruecos Mauricio Mauritania "
+        "Mozambique Namibia Níger Nigeria República Centroafricana "
+        "República Democrática del Congo Ruanda Senegal Seychelles Sierra Leona "
+        "Somalia Sudáfrica Sudán Sudán del Sur Tanzania Togo Túnez Uganda "
+        "Yibuti Zambia Zimbabue"
+    ),
+    "Oceanía": (
+        "Australia Fiyi Islas Marshall Islas Salomón Kiribati Micronesia Nauru "
+        "Nueva Zelanda Palaos Papúa Nueva Guinea Samoa Tonga Tuvalu Vanuatu"
+    ),
+}
+
+# Los nombres compuestos obligan a listarlos aparte: partir por espacios
+# rompería "Costa Rica" o "Reino Unido".
+_COMPUESTOS = (
+    "Bosnia y Herzegovina", "Macedonia del Norte", "Ciudad del Vaticano",
+    "Países Bajos", "Reino Unido", "República Checa", "San Marino",
+    "Costa Rica", "El Salvador", "República Dominicana", "Santa Lucía",
+    "Trinidad y Tobago", "Antigua y Barbuda", "Estados Unidos",
+    "Arabia Saudita", "Corea del Norte", "Corea del Sur",
+    "Emiratos Árabes Unidos", "Sri Lanka", "Timor Oriental", "Burkina Faso",
+    "Cabo Verde", "Costa de Marfil", "Guinea Ecuatorial", "Guinea-Bisáu",
+    "República Centroafricana", "República Democrática del Congo",
+    "Sierra Leona", "Sudán del Sur", "Islas Marshall", "Islas Salomón",
+    "Nueva Zelanda", "Papúa Nueva Guinea", "Santo Tomé y Príncipe",
+    "San Cristóbal y Nieves", "San Vicente y las Granadinas",
+)
+
+
+def _construir_region_por_pais() -> dict[str, str]:
+    """Primero los nombres compuestos, y lo que sobra son países de una palabra.
+
+    El orden importa: si se partiera por espacios sin sacar antes los
+    compuestos, «Costa Rica» daría «Costa» y «Rica».
+    """
+    tabla: dict[str, str] = {}
+    for region_nombre, texto in _PAISES_POR_REGION.items():
+        resto = texto
+        for compuesto in _COMPUESTOS:
+            if compuesto in resto:
+                tabla[clave(compuesto)] = region_nombre
+                resto = resto.replace(compuesto, " ")
+        for simple in resto.split():
+            tabla[clave(simple)] = region_nombre
+    return tabla
+
+
+REGION_POR_PAIS = _construir_region_por_pais()
+
+
+def region_por_pais(nombre_pais: str) -> str:
+    """La región del catálogo que corresponde al país, o '' si no se sabe."""
+    return REGION_POR_PAIS.get(clave(nombre_pais), "")
+
+
+# Segmentos donde una fuente declara el lugar de verdad. Buscar el país en
+# TODO el texto del item sacaba países citados de pasada: un artículo del
+# Festival de Huelva (España) salía como Estados Unidos porque el cuerpo
+# mencionaba ese país. Un pin en el país equivocado es peor que ningún pin.
+_RE_PAIS_ETIQUETADO = re.compile(
+    r"(?:countr(?:y|ies)|pa[ií]s(?:es)?|location|ubicaci[oó]n|sede|lugar|"
+    r"venue|where|held\s+in|celebra\s+en)\s*:?\s*([^\n|·;]{2,60})",
+    re.IGNORECASE,
+)
+
+
+def pais_etiquetado(texto: str, catalogo: list[str]) -> str:
+    """País tomado solo de un segmento que lo declara explícitamente."""
+    for encontrado in _RE_PAIS_ETIQUETADO.finditer(texto or ""):
+        hallado = pais_por_catalogo(encontrado.group(1), catalogo)
+        if hallado:
+            return hallado
+    return ""
 
 
 def pais_por_catalogo(texto: str, catalogo: list[str]) -> str:

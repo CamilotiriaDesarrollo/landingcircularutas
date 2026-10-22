@@ -76,6 +76,12 @@ def extraer(html: str, fuente, ctx: Contexto) -> list[Candidato]:
             url_inscripcion=href,
             idioma=fuente.idioma,
             via="html",
+            # `<time datetime>` o un selector de fecha declarado por la
+            # fuente: en ambos casos la fecha es un dato, no una deducción.
+            fecha_explicita=bool(
+                _fecha_del_item(item, ctx)
+                or (sel.get("fecha") and _primero(item, sel["fecha"]))
+            ),
             fecha_limite=_fecha_del_item(item, ctx)
             or fechas.una(_texto(_primero(item, sel.get("fecha", "")))),
             pais=_texto(_primero(item, sel.get("pais", ""))),

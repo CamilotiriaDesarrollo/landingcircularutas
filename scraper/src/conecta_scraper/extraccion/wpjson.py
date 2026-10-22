@@ -116,6 +116,8 @@ def extraer(texto: str, fuente, ctx: Contexto) -> list[Candidato]:
             pais=pais,
             ciudad=ciudad,
             via="wpjson" if "wp-json/wp/v2" in fuente.objetivo else "api",
+            # Hay un campo de fecha límite de verdad, no una deducción.
+            fecha_explicita=bool(_primera(item, _CLAVES_FECHA_LIMITE)),
             fecha_limite=fechas.una(_primera(item, _CLAVES_FECHA_LIMITE)),
             fecha_inicio=fechas.una(_primera(item, _CLAVES_INICIO)),
         )

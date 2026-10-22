@@ -102,6 +102,11 @@ class Candidato:
     via: str = ""  # feed | wpjson | api | jsonld | html | playwright
     palabra_disparo: str = ""
     nota: str = ""
+    # True solo si la fecha salió de un campo o una etiqueta que dice que es la
+    # fecha límite. Si se dedujo de la prosa, puede ser la fecha de
+    # publicación: 6 filas de la primera corrida real traían como límite el
+    # día de la corrida.
+    fecha_explicita: bool = False
 
     @property
     def dominio(self) -> str:
@@ -132,14 +137,25 @@ class Candidato:
         faltan = [c for c in CAMPOS_MINIMOS if not getattr(self, c)]
         if self.ambito == "pais" and not self.pais:
             faltan.append("pais")
+        # La región es obligatoria para que la página sepa en qué grupo
+        # listar la convocatoria. Sin esto, llegaban filas sin región y el
+        # revisor no tenía ninguna señal de que faltara algo.
+        if not self.region:
+            faltan.append("region")
         return faltan
 
     @property
     def confianza(self) -> str:
-        """Alta: vino estructurado y completo. Baja: hay que abrir la página."""
+        """Alta: estructurada, completa y con la fecha límite declarada.
+
+        Antes bastaba con que la vía fuera estructurada, y eso marcaba como
+        «alta» justo las filas que resultaron ser noticias y no llamados: el
+        campo no predecía utilidad. Ahora exige además que la fecha venga de
+        un campo o etiqueta de fecha límite, no deducida de la prosa.
+        """
         if self.campos_faltantes:
             return "baja"
-        if self.via in ("jsonld", "api", "wpjson", "feed"):
+        if self.via in ("jsonld", "api", "wpjson", "feed") and self.fecha_explicita:
             return "alta"
         return "media"
 
