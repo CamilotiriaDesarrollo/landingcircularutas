@@ -5,42 +5,19 @@
     [disabled]="corriendo()"
     [attr.aria-busy]="corriendo()"
   >
-    {{ corriendo() ? 'Buscando…' : '⟳ Buscar nuevas convocatorias' }}
+    {{ corriendo() ? 'Buscando…' : '⟳ Buscar convocatorias' }}
   </button>
 
   @if (error()) {
-    <p class="int-scraper__nota int-scraper__nota--error" role="alert">{{ error() }}</p>
-  } @else if (corrida()) {
-    <p class="int-scraper__nota" role="status" aria-live="polite">
-      {{ nota() }}
-      @if (resumen()) {
-        <span class="int-scraper__resumen">{{ resumen() }}</span>
-      }
-    </p>
-  }
-
-  @if (descargable()) {
-    <!-- Nada se publica desde aquí: el scraper solo deja una cola que una
-         persona tiene que aprobar. Por eso el enlace descarga el Excel en vez
-         de ofrecer un botón de "publicar". -->
-    <div class="int-scraper__cola">
-      <a class="int-clear-btn" [href]="urlExcel()" download>
-        ⭳ Descargar Excel de la cola
-        @if (carpetaDescarga()) {
-          <span class="int-scraper__corrida">({{ carpetaDescarga() }})</span>
-        }
-      </a>
-      @if (!corrida() && resumen()) {
-        <p class="int-scraper__nota">Última corrida disponible · {{ resumen() }}</p>
-      }
-      <p class="int-scraper__nota">
-        Ábrelo, marca cada fila como <strong>aprobada</strong> o <strong>rechazada</strong> en la
-        columna <code>estado_revision</code> y completa <code>revisor</code> y
-        <code>fecha_decision</code>. Luego, desde <code>scraper/</code>:
-        <code>python -m conecta_scraper publicar --entrada &lt;ese archivo&gt; --simulacro</code>
-        para ensayar, y sin <code>--simulacro</code> para publicarlo de verdad. Solo entonces entran
-        al maestro y al mapa.
-      </p>
-    </div>
+    <span class="int-scraper__nota int-scraper__nota--error" role="alert">{{ error() }}</span>
+  } @else if (corriendo()) {
+    <span class="int-scraper__nota" role="status" aria-live="polite">{{ nota() }}</span>
+  } @else if (descargable()) {
+    <!-- Solo la fecha de la última corrida y la descarga. El paso de
+         aprobación se explica en el title, que es donde se busca cuando hace
+         falta, sin ocupar la barra de filtros. -->
+    <a class="int-scraper__cola-link" [href]="urlExcel()" download [title]="tituloDescarga()">
+      ⭳ {{ fechaCorrida() }}
+    </a>
   }
 </div>

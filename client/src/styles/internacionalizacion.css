@@ -9,7 +9,8 @@
 /* ── Header ── */
 .int-header {
   background: #fff;
-  padding: 48px 48px 44px;
+  /* Compactada: ocupaba demasiado alto y dejaba el mapa como una franja. */
+  padding: 26px 48px 22px;
   position: relative;
   overflow: hidden;
   border-bottom: 1px solid #f0ecfc;
@@ -18,7 +19,7 @@
   position: absolute;
   pointer-events: none;
   user-select: none;
-  font-size: clamp(48px, 7vw, 110px);
+  font-size: clamp(40px, 5vw, 74px);
   font-weight: 900;
   text-transform: uppercase;
   color: #c4b5fd;
@@ -26,7 +27,7 @@
   line-height: 1;
   white-space: nowrap;
   letter-spacing: -3px;
-  top: 16px;
+  top: 10px;
   left: 48px;
   z-index: 0;
 }
@@ -45,18 +46,18 @@
   flex-direction: column;
 }
 .int-header__title {
-  font-size: clamp(32px, 4vw, 58px);
+  font-size: clamp(26px, 2.6vw, 38px);
   font-weight: 900;
   color: #16103a;
   line-height: 1.05;
-  letter-spacing: -2px;
-  margin: 6px 0 14px;
+  letter-spacing: -1.2px;
+  margin: 0 0 8px;
   text-transform: uppercase;
 }
 .int-header__desc {
-  font-size: 14px;
+  font-size: 13px;
   color: #7a6faa;
-  line-height: 1.75;
+  line-height: 1.6;
   max-width: 480px;
 }
 .int-header__stats {
@@ -65,8 +66,8 @@
   gap: 0;
   background: rgba(196, 181, 253, 0.12);
   border: 1px solid rgba(167, 139, 250, 0.2);
-  border-radius: 20px;
-  padding: 24px 32px;
+  border-radius: 16px;
+  padding: 14px 24px;
   backdrop-filter: blur(8px);
 }
 .int-stat {
@@ -100,7 +101,8 @@
 /* ── Mapa ── */
 .int-map-wrap {
   position: relative;
-  height: 220px;
+  /* 220px lo dejaban como una franja; en 1440 el mapa es el protagonista. */
+  height: clamp(320px, 42vh, 460px);
   border-bottom: 1px solid #ede8f8;
 }
 .int-leaflet {
@@ -314,36 +316,23 @@
 .int-scraper__nota--error {
   color: #b91c1c;
 }
-.int-scraper__resumen {
-  display: block;
-  color: #7a6faa;
+/* La cola de revisión es un enlace más de la barra, no un bloque aparte: es
+   herramienta de desarrollo y no debe competir con el contenido. El resumen
+   de la corrida y el paso de aprobación viven en su `title`. */
+.int-scraper__cola-link {
+  font-size: 11px;
   font-weight: 700;
-}
-/* Bloque de la cola de revisión: ocupa toda la fila de filtros porque explica
-   el paso manual (aprobar en el Excel) y no cabe en una línea. */
-.int-scraper__cola {
-  flex-basis: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-top: 4px;
-  padding: 10px 12px;
-  border: 1px solid rgba(167, 139, 250, 0.28);
-  border-radius: 10px;
-  background: rgba(196, 181, 253, 0.1);
-}
-.int-scraper__cola > a {
-  align-self: flex-start;
+  color: #5b5570;
   text-decoration: none;
+  white-space: nowrap;
+  padding: 5px 10px;
+  border: 1px solid rgba(167, 139, 250, 0.28);
+  border-radius: 99px;
+  background: rgba(196, 181, 253, 0.12);
 }
-.int-scraper__cola .int-scraper__nota {
-  max-width: none;
-}
-.int-scraper__cola code {
-  font-size: 10.5px;
-  background: rgba(91, 85, 112, 0.1);
-  border-radius: 3px;
-  padding: 1px 4px;
+.int-scraper__cola-link:hover {
+  background: rgba(196, 181, 253, 0.3);
+  color: #16103a;
 }
 .int-filtros__result {
   display: flex;
@@ -1595,9 +1584,4 @@ section[id] {
   .eco-card {
     animation: none;
   }
-}
-.int-scraper__corrida {
-  font-weight: 500;
-  opacity: 0.75;
-  margin-left: 4px;
 }

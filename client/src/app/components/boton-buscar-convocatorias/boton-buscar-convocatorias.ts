@@ -86,10 +86,35 @@ export class BotonBuscarConvocatorias implements OnDestroy {
       : '/api/internacional/ultima/excel'
   })
 
-  /** Qué corrida es la que se va a descargar. */
-  protected readonly carpetaDescarga = computed(
+  /** Qué corrida es la que se va a descargar, p. ej. `2026-10-22_1015`. */
+  private readonly carpetaDescarga = computed(
     () => this.corrida()?.carpeta ?? this.ultima()?.carpeta ?? ''
   )
+
+  /**
+   * La carpeta en corto, para la barra de filtros: `2026-10-22_1015` → `22 oct, 10:15`.
+   * Si el formato no es el esperado se muestra tal cual, que es más útil que
+   * una cadena vacía.
+   */
+  protected readonly fechaCorrida = computed(() => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})_(\d{2})(\d{2})$/.exec(this.carpetaDescarga())
+    if (!m) return this.carpetaDescarga()
+    const meses = [
+      'ene',
+      'feb',
+      'mar',
+      'abr',
+      'may',
+      'jun',
+      'jul',
+      'ago',
+      'sep',
+      'oct',
+      'nov',
+      'dic',
+    ]
+    return `${Number(m[3])} ${meses[Number(m[2]) - 1]}, ${m[4]}:${m[5]}`
+  })
 
   /** Resumen de la corrida en una línea, para no abrir el Excel a ciegas. */
   protected readonly resumen = computed(() => {
@@ -105,6 +130,21 @@ export class BotonBuscarConvocatorias implements OnDestroy {
     }
     if (t['con_error']) partes.push(`${t['con_error']} con error`)
     return partes.join(' · ')
+  })
+
+  /**
+   * Todo lo que antes ocupaba un bloque bajo los filtros vive ahora aquí: el
+   * resumen de la corrida y el paso de aprobación. Es información que se
+   * consulta cuando hace falta, no que deba estar siempre a la vista.
+   */
+  protected readonly tituloDescarga = computed(() => {
+    const r = this.resumen()
+    return (
+      (r ? `${r}\n\n` : '') +
+      'Descarga el Excel de la cola. Marca cada fila como aprobada o rechazada en ' +
+      'estado_revision, completa revisor y fecha_decision, y publica con:\n' +
+      'python -m conecta_scraper publicar --entrada <archivo>'
+    )
   })
 
   constructor() {

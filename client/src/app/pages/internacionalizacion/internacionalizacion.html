@@ -1,10 +1,11 @@
 <div class="int-page">
   <!-- ── Header ── -->
   <div class="int-header">
-    <span class="int-header__watermark" aria-hidden="true">INTERNACIONALIZACIÓN</span>
+    <!-- La marca de agua decía lo mismo que el h1 y se pisaban. Ahora dice
+         "Ventana", que es lo que aportaba la etiqueta de encima (ya retirada). -->
+    <span class="int-header__watermark" aria-hidden="true">VENTANA</span>
     <div class="int-header__inner">
       <div class="int-header__left">
-        <span class="home-sec-label">Ventana de</span>
         <h1 class="int-header__title">Internacionalización</h1>
         <p class="int-header__desc">
           Festivales, ferias, congresos y oportunidades para la circulación de la cultura colombiana
@@ -149,9 +150,6 @@
         @if (hayFiltros()) {
           <button class="int-clear-btn" (click)="limpiarFiltros()">✕ Limpiar</button>
         }
-        @if (esDev) {
-          <app-boton-buscar-convocatorias />
-        }
       </div>
       <div class="int-filtros__result">
         <span class="int-filtros__result-num">{{ eventosFiltrados().length }}</span>
@@ -159,6 +157,11 @@
           >resultado{{ eventosFiltrados().length !== 1 ? 's' : '' }}</span
         >
       </div>
+      <!-- A la derecha de los filtros, no debajo: es una herramienta de
+           desarrollo y no debe competir con el contenido. -->
+      @if (esDev) {
+        <app-boton-buscar-convocatorias />
+      }
     </div>
   </div>
 
