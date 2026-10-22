@@ -342,9 +342,13 @@ fuentes:
   nombre: ''
   nivel: B
   url: https://assitej-international.org/2024/12/12/international-forum-of-researchers-and-critics-of-performing-arts-for-children-youth/
-  url_listado: https://assitej-international.org/feed/
+  # El feed general traia el boletin entero; este es el de la categoria
+  # «opportunities», que el sitio mantiene aparte. Medido: entran «Open Call:
+  # Performances for ASSITEJ World Congress 2027» y «Next Generation Placement
+  # For Opening Doors Festival», y no se pierde ninguna de las que ya llegaban.
+  url_listado: https://assitej-international.org/category/opportunities/feed/
   acceso: feed
-  url_feed: https://assitej-international.org/feed/
+  url_feed: https://assitej-international.org/category/opportunities/feed/
   url_api: ''
   url_sitemap: ''
   js: false
@@ -2407,9 +2411,14 @@ fuentes:
   nombre: ''
   nivel: B
   url: https://www.ifcolombie.fr/convocatoria/resi-if-cite
-  url_listado: https://www.ifcolombie.fr/feeds/posts/rss/?post_category_id=24
+  # La categoria 23 es convocatorias; la 24, actualidad. El sondeo cogio la 24
+  # y la fuente llevaba cuatro corridas trayendo noticias («El exito de la
+  # Feria Destino Francia 2026»). La pagina /es/convocatorias/ declara sus
+  # propios feeds en la cabecera y ahi esta el 23. Medido: con el 23 entra
+  # «Convocatoria Colegio Francofono de Excelencia», limite 2026-10-30.
+  url_listado: https://www.ifcolombie.fr/feeds/posts/rss/?post_category_id=23
   acceso: feed
-  url_feed: https://www.ifcolombie.fr/feeds/posts/rss/?post_category_id=24
+  url_feed: https://www.ifcolombie.fr/feeds/posts/rss/?post_category_id=23
   url_api: ''
   url_sitemap: ''
   js: false
