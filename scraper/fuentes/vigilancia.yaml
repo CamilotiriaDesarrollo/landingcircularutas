@@ -12,6 +12,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -34,6 +36,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -56,6 +60,8 @@ fuentes:
   url_api: https://a2imindieweek.org/wp-json/wp/v2/pages?per_page=5
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -78,6 +84,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -100,6 +108,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -122,6 +132,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -144,6 +156,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -155,7 +169,8 @@ fuentes:
   - 'Foro de la Sociedad Civil: Ágora cívica y MONDIACULT 2025'
   motivo: 'SSLError: HTTPSConnectionPool(host=''agoracivica.cat'', port=443): Max retries exceeded with
     url: / (Caused by SSLError(SSLCertVerificationError(1, "[SSL: CERTIFICATE_VERIFY_FAILED] certificate
-    verify failed: Hostname mismatch, certificate is not valid for ''agoracivica.cat''. (_ssl.c:1010)")))'
+    verify failed: Hostname mismatch, certificate is not valid for ''agoracivica.cat''. (_ssl.c:1010)")))
+    · el navegador tampoco: navegador: ERR_CERT_COMMON_NAME_INVALID'
   activa: true
 - id: annecyfestival-com
   dominio: annecyfestival.com
@@ -168,6 +183,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://annecyfestival.com/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -190,6 +207,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -212,6 +231,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -221,9 +242,10 @@ fuentes:
   - Movilidad Internacional
   ejemplos:
   - APAX 2026
-  motivo: 'ConnectTimeout: HTTPSConnectionPool(host=''apax.org.au'', port=443): Max retries exceeded with
-    url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host=''apax.org.au'', port=443) at 0x20f3c1ae330>,
-    ''Connection to apax.org.au timed out. (connect timeout=20)''))'
+  motivo: 'ConnectTimeout: HTTPSConnectionPool(host=''www.apax.org.au'', port=443): Max retries exceeded
+    with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host=''www.apax.org.au'', port=443) at
+    0x2d2fae92ae0>, ''Connection to www.apax.org.au timed out. (connect timeout=20)'')) · el navegador
+    tampoco: sin conexión, no se pudo leer robots.txt (navegador: ERR_CONNECTION_TIMED_OUT)'
   activa: true
 - id: aquaartmiami-com
   dominio: aquaartmiami.com
@@ -236,6 +258,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -258,6 +282,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -280,6 +306,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -297,11 +325,13 @@ fuentes:
   nivel: B
   url: https://artphotobcn.com/convocatoria/visionados/
   url_listado: ''
-  acceso: desconocido
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -311,9 +341,7 @@ fuentes:
   - CirculaciónInt.
   ejemplos:
   - Festival de Imagen Barcelona
-  motivo: 'ConnectTimeout: HTTPSConnectionPool(host=''artphotobcn.com'', port=443): Max retries exceeded
-    with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host=''artphotobcn.com'', port=443) at
-    0x20f3a2cf710>, ''Connection to artphotobcn.com timed out. (connect timeout=20)''))'
+  motivo: bloqueada_por_robots
   activa: true
 - id: arts-britishcouncil-org
   dominio: arts.britishcouncil.org
@@ -326,6 +354,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -342,16 +372,16 @@ fuentes:
   nombre: ''
   nivel: B
   url: https://assitej-international.org/2024/12/12/international-forum-of-researchers-and-critics-of-performing-arts-for-children-youth/
-  # El feed general traia el boletin entero; este es el de la categoria
-  # «opportunities», que el sitio mantiene aparte. Medido: entran «Open Call:
-  # Performances for ASSITEJ World Congress 2027» y «Next Generation Placement
-  # For Opening Doors Festival», y no se pierde ninguna de las que ya llegaban.
   url_listado: https://assitej-international.org/category/opportunities/feed/
   acceso: feed
   url_feed: https://assitej-international.org/category/opportunities/feed/
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: 'Feed de la categoria «opportunities», que el sitio mantiene aparte del feed general (que trae
+    el boletin). Medido el 2026-10-22: entran el llamado del World Congress 2027 y el de Opening Doors,
+    sin perder ningun llamado que ya llegara.'
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -361,6 +391,8 @@ fuentes:
   - CirculaciónInt.
   ejemplos:
   - Foro de Investigadores y Críticos de Artes Escénicas para Niños y Jóvenes
+  - 'Open Call: 33rd Festival Of Ecological Theatre For Children And Youth'
+  - Call For Artists – Visioni International Masterclass For Performing Artists
   motivo: ''
   activa: true
 - id: ateliersolar-org
@@ -374,6 +406,8 @@ fuentes:
   url_api: https://ateliersolar.org/wp-json/wp/v2/pages?per_page=5
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -396,6 +430,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://aucegypt.edu/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -418,6 +454,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://baboro.ie/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -440,6 +478,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -462,6 +502,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -484,6 +526,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -506,6 +550,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -530,6 +576,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -552,6 +600,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -574,6 +624,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -596,6 +648,8 @@ fuentes:
   url_api: https://bigci.org/wp-json/wp/v2/pages?per_page=5
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -618,6 +672,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -640,6 +696,8 @@ fuentes:
   url_api: https://bionicfestival.com/wp-json/wp/v2/pages?per_page=5
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -662,6 +720,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -684,6 +744,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://boustany-foundation.org/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -706,6 +768,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -728,6 +792,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://buchmesse.de/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -745,11 +811,13 @@ fuentes:
   nivel: B
   url: https://www.cairdefestival.com
   url_listado: ''
-  acceso: desconocido
+  acceso: sitemap
   url_feed: ''
   url_api: ''
-  url_sitemap: ''
+  url_sitemap: https://www.cairdefestival.com/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -759,9 +827,7 @@ fuentes:
   - Movilidad Internacional
   ejemplos:
   - Cairde Sligo Arts Festival and Earagail Arts Festival 2026
-  motivo: 'SSLError: HTTPSConnectionPool(host=''cairdefestival.com'', port=443): Max retries exceeded
-    with url: / (Caused by SSLError(SSLCertVerificationError(1, "[SSL: CERTIFICATE_VERIFY_FAILED] certificate
-    verify failed: Hostname mismatch, certificate is not valid for ''cairdefestival.com''. (_ssl.c:1010)")))'
+  motivo: sin página de listado (HTTP 404); solo sitemap
   activa: true
 - id: campuschina-org
   dominio: campuschina.org
@@ -774,6 +840,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://campuschina.org/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -796,6 +864,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://campusfrance.org/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -818,6 +888,8 @@ fuentes:
   url_api: https://caramiatheatre.org/wp-json/wp/v2/pages?per_page=5
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -840,6 +912,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -862,6 +936,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -886,6 +962,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -908,6 +986,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://cinars.org/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -932,6 +1012,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -954,6 +1036,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -971,11 +1055,13 @@ fuentes:
   nivel: B
   url: https://www.colombia.emb-japan.go.jp/itpr_es/pregrado.html
   url_listado: ''
-  acceso: desconocido
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -985,9 +1071,7 @@ fuentes:
   - Movilidad Internacional
   ejemplos:
   - Becas para pregrado en diferentes áreas con la Embajada de Japón
-  motivo: 'ConnectionError: HTTPSConnectionPool(host=''colombia.emb-japan.go.jp'', port=443): Max retries
-    exceeded with url: / (Caused by NameResolutionError("HTTPSConnection(host=''colombia.emb-japan.go.jp'',
-    port=443): Failed to resolve ''colombia.emb-japan.go.jp'' ([Errno 11001] getaddrinfo failed)"))'
+  motivo: bloqueada_por_robots
   activa: true
 - id: conference-cies-us
   dominio: conference.cies.us
@@ -1000,6 +1084,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1022,6 +1108,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1044,6 +1132,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1054,9 +1144,10 @@ fuentes:
   ejemplos:
   - XII Congreso Iberoamericano de Indicadores de Ciencia y Tecnología “Midiendo el aporte de la ciencia
     para un mundo sostenible
-  motivo: 'ConnectTimeout: HTTPSConnectionPool(host=''congreso2025.ricyt.org'', port=443): Max retries
-    exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host=''congreso2025.ricyt.org'',
-    port=443) at 0x20f3ccc47d0>, ''Connection to congreso2025.ricyt.org timed out. (connect timeout=20)''))'
+  motivo: 'SSLError: HTTPSConnectionPool(host=''congreso2025.ricyt.org'', port=443): Max retries exceeded
+    with url: / (Caused by SSLError(SSLCertVerificationError(1, ''[SSL: CERTIFICATE_VERIFY_FAILED] certificate
+    verify failed: certificate has expired (_ssl.c:1010)''))) · el navegador tampoco: sin conexión, no
+    se pudo leer robots.txt (navegador: ERR_CERT_DATE_INVALID)'
   activa: true
 - id: congresocosides-org
   dominio: congresocosides.org
@@ -1069,6 +1160,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1086,12 +1179,14 @@ fuentes:
   nombre: ''
   nivel: B
   url: https://congresoiberoamericanodecultura.org/
-  url_listado: ''
-  acceso: desconocido
+  url_listado: https://congresoiberoamericanodecultura.org/wp-json/wp/v2/pages?per_page=5
+  acceso: wpjson
   url_feed: ''
-  url_api: ''
+  url_api: https://congresoiberoamericanodecultura.org/wp-json/wp/v2/pages?per_page=5
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1117,6 +1212,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1139,6 +1236,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://congresomundialinfancia.com/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1156,11 +1255,13 @@ fuentes:
   nivel: B
   url: https://www.contextotipea.com.ar/
   url_listado: ''
-  acceso: desconocido
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1170,9 +1271,7 @@ fuentes:
   - CirculaciónInt.
   ejemplos:
   - IX Congreso Internacional de Teatro CON/TEXTO tipea “Intervenciones”
-  motivo: 'SSLError: HTTPSConnectionPool(host=''contextotipea.com.ar'', port=443): Max retries exceeded
-    with url: / (Caused by SSLError(SSLCertVerificationError(1, ''[SSL: CERTIFICATE_VERIFY_FAILED] certificate
-    verify failed: certificate has expired (_ssl.c:1010)'')))'
+  motivo: sin página de listado (HTTP 404)
   activa: true
 - id: convocatoria-fiesta-poncho-catamarca-gob-ar
   dominio: convocatoria-fiesta-poncho.catamarca.gob.ar
@@ -1185,6 +1284,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1197,7 +1298,7 @@ fuentes:
   motivo: 'ConnectionError: HTTPSConnectionPool(host=''convocatoria-fiesta-poncho.catamarca.gob.ar'',
     port=443): Max retries exceeded with url: / (Caused by NameResolutionError("HTTPSConnection(host=''convocatoria-fiesta-poncho.catamarca.gob.ar'',
     port=443): Failed to resolve ''convocatoria-fiesta-poncho.catamarca.gob.ar'' ([Errno 11001] getaddrinfo
-    failed)"))'
+    failed)")) · el navegador tampoco: sin conexión, no se pudo leer robots.txt (navegador: ERR_NAME_NOT_RESOLVED)'
   activa: true
 - id: copperleg-rae-ee
   dominio: copperleg.rae.ee
@@ -1210,6 +1311,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1232,6 +1335,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1254,6 +1359,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1276,6 +1383,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://corkmidsummer.com/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1298,6 +1407,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://creativedebuts.co.uk/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1320,6 +1431,8 @@ fuentes:
   url_api: https://cultura.comune.salerno.it/wp-json/wp/v2/pages?per_page=5
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1342,6 +1455,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://daad.co/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1364,6 +1479,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://diaphonique.org/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1386,6 +1503,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1408,6 +1527,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1430,6 +1551,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1452,6 +1575,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1474,6 +1599,8 @@ fuentes:
   url_api: https://dublingalleryweekend.ie/wp-json/wp/v2/pages?per_page=5
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1496,6 +1623,8 @@ fuentes:
   url_api: https://dublintheatrefestival.ie/wp-json/wp/v2/pages?per_page=5
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1518,6 +1647,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1540,6 +1671,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1562,6 +1695,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1579,12 +1714,14 @@ fuentes:
   nombre: ''
   nivel: B
   url: https://eventos.unad.edu.co/congreso-internacional-de-investigacion-en-ciencias-de-la-educacion
-  url_listado: ''
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://eventos.unad.edu.co/?format=feed&type=rss
+  acceso: feed
+  url_feed: https://eventos.unad.edu.co/?format=feed&type=rss
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: true
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1609,6 +1746,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://faa.illinois.edu/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1631,6 +1770,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1653,6 +1794,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://farmstudio.cz/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1675,6 +1818,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1697,6 +1842,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1719,6 +1866,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1743,6 +1892,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1765,6 +1916,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1787,6 +1940,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1809,6 +1964,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1831,6 +1988,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://fidba.com.ar/wp-sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1856,6 +2015,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1878,6 +2039,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1889,7 +2052,8 @@ fuentes:
   - FIG Bilbao, Festival Internacional de Grabado y Arte sobre Papel de Bilbao
   motivo: 'ConnectionError: HTTPSConnectionPool(host=''figonlinefair.com'', port=443): Max retries exceeded
     with url: / (Caused by NameResolutionError("HTTPSConnection(host=''figonlinefair.com'', port=443):
-    Failed to resolve ''figonlinefair.com'' ([Errno 11001] getaddrinfo failed)"))'
+    Failed to resolve ''figonlinefair.com'' ([Errno 11002] getaddrinfo failed)")) · el navegador tampoco:
+    sin conexión, no se pudo leer robots.txt (navegador: ERR_NAME_NOT_RESOLVED)'
   activa: true
 - id: fil-com
   dominio: fil.com.mx
@@ -1902,6 +2066,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1924,6 +2090,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1947,6 +2115,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1969,6 +2139,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://folk.org/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1991,6 +2163,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2013,6 +2187,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2035,6 +2211,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2059,6 +2237,8 @@ fuentes:
   url_api: https://fundacionbotin.org/wp-json/wp/v2/posts?per_page=5
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2081,6 +2261,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2103,6 +2285,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://gijon.es/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2125,6 +2309,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2147,6 +2333,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://gmsmediaconference.com/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2169,6 +2357,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://goethe.de/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2191,6 +2381,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2213,6 +2405,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2235,6 +2429,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2259,6 +2455,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2281,6 +2479,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://horowitz-foundation.org/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2303,6 +2503,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2313,6 +2515,8 @@ fuentes:
   ejemplos:
   - 'Convocatoria de artículos: «3° Congreso internacional sobre cultura visual iberoamericana (siglos
     XVI a XIX)»'
+  - 'Convocatoria de resúmenes: 7as. Jornadas de Viajeros y Ciudades «Espacios locales y globales. Representaciones
+    desde la alteridad»'
   motivo: ''
   activa: true
 - id: iaarresearch-com
@@ -2326,6 +2530,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2337,7 +2543,8 @@ fuentes:
   - International Conference on Arts Education and Creativity (ICOAEC - 25)
   motivo: 'ConnectionError: HTTPSConnectionPool(host=''iaarresearch.com'', port=443): Max retries exceeded
     with url: / (Caused by NameResolutionError("HTTPSConnection(host=''iaarresearch.com'', port=443):
-    Failed to resolve ''iaarresearch.com'' ([Errno 11002] getaddrinfo failed)"))'
+    Failed to resolve ''iaarresearch.com'' ([Errno 11001] getaddrinfo failed)")) · el navegador tampoco:
+    sin conexión, no se pudo leer robots.txt (navegador: ERR_NAME_NOT_RESOLVED)'
   activa: true
 - id: ibermusicas-org
   dominio: ibermusicas.org
@@ -2350,6 +2557,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2373,6 +2582,8 @@ fuentes:
   url_api: https://icom.museum/wp-json/wp/v2/pages?per_page=5
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2395,6 +2606,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2411,17 +2624,15 @@ fuentes:
   nombre: ''
   nivel: B
   url: https://www.ifcolombie.fr/convocatoria/resi-if-cite
-  # La categoria 23 es convocatorias; la 24, actualidad. El sondeo cogio la 24
-  # y la fuente llevaba cuatro corridas trayendo noticias («El exito de la
-  # Feria Destino Francia 2026»). La pagina /es/convocatorias/ declara sus
-  # propios feeds en la cabecera y ahi esta el 23. Medido: con el 23 entra
-  # «Convocatoria Colegio Francofono de Excelencia», limite 2026-10-30.
   url_listado: https://www.ifcolombie.fr/feeds/posts/rss/?post_category_id=23
   acceso: feed
   url_feed: https://www.ifcolombie.fr/feeds/posts/rss/?post_category_id=23
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: 'La categoria 23 del feed es la de convocatorias; el sondeo habia cogido la 24, que es actualidad.
+    Medido el 2026-10-22: con la 23 entra «Convocatoria Colegio Francofono de Excelencia» (limite 2026-10-30).'
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2444,6 +2655,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2466,6 +2679,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2490,6 +2705,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2512,6 +2729,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://irelandmusicweek.com/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2534,6 +2753,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2545,7 +2766,8 @@ fuentes:
   - 'Programa de Becas de Irlanda: Premio Roger Casement de Derechos Humanos 2026-2027'
   motivo: 'ConnectTimeout: HTTPSConnectionPool(host=''irishaidfellowships.ie'', port=443): Max retries
     exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host=''irishaidfellowships.ie'',
-    port=443) at 0x20f3a1391f0>, ''Connection to irishaidfellowships.ie timed out. (connect timeout=20)''))'
+    port=443) at 0x2d2fb14f560>, ''Connection to irishaidfellowships.ie timed out. (connect timeout=20)''))
+    · el navegador tampoco: sin conexión, no se pudo leer robots.txt (navegador: ERR_CONNECTION_TIMED_OUT)'
   activa: true
 - id: ispa-org
   dominio: ispa.org
@@ -2553,11 +2775,13 @@ fuentes:
   nivel: B
   url: https://www.ispa.org
   url_listado: ''
-  acceso: desconocido
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2567,9 +2791,7 @@ fuentes:
   - Movilidad Internacional
   ejemplos:
   - ISPA Congress
-  motivo: 'SSLError: HTTPSConnectionPool(host=''ispa.org'', port=443): Max retries exceeded with url:
-    / (Caused by SSLError(SSLCertVerificationError(1, "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify
-    failed: Hostname mismatch, certificate is not valid for ''ispa.org''. (_ssl.c:1010)")))'
+  motivo: sin página de listado (HTTP 404)
   activa: true
 - id: itsliquid-com
   dominio: itsliquid.com
@@ -2582,6 +2804,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2605,6 +2829,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://iwp.uiowa.edu/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2627,6 +2853,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2649,6 +2877,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2671,6 +2901,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://labiennaledelyon.com/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2693,6 +2925,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://latingrammyculturalfoundation.org/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2718,6 +2952,8 @@ fuentes:
   url_api: https://latirfestival.org/wp-json/wp/v2/posts?per_page=5
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2740,6 +2976,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2763,6 +3001,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2785,6 +3025,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://londonbookfair.co.uk/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2807,6 +3049,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2829,6 +3073,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2851,6 +3097,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2860,9 +3108,10 @@ fuentes:
   - CirculaciónInt.
   ejemplos:
   - MICSUR-Mercado de Industrias Culturales del Sur
-  motivo: 'ConnectionError: HTTPSConnectionPool(host=''micsur.cultura.gob.cl'', port=443): Max retries
-    exceeded with url: / (Caused by NameResolutionError("HTTPSConnection(host=''micsur.cultura.gob.cl'',
-    port=443): Failed to resolve ''micsur.cultura.gob.cl'' ([Errno 11001] getaddrinfo failed)"))'
+  motivo: 'ConnectionError: HTTPSConnectionPool(host=''www.micsur.cultura.gob.cl'', port=443): Max retries
+    exceeded with url: / (Caused by NameResolutionError("HTTPSConnection(host=''www.micsur.cultura.gob.cl'',
+    port=443): Failed to resolve ''www.micsur.cultura.gob.cl'' ([Errno 11001] getaddrinfo failed)")) ·
+    el navegador tampoco: sin conexión, no se pudo leer robots.txt (navegador: ERR_NAME_NOT_RESOLVED)'
   activa: true
 - id: museonuriarengifo-org
   dominio: museonuriarengifo.org
@@ -2875,6 +3124,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2897,6 +3148,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://nationalcelticfestival.com/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2919,6 +3172,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://newmusicdublin.ie/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2941,6 +3196,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://oas.org/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2968,6 +3225,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2990,6 +3249,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3012,6 +3273,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3034,6 +3297,8 @@ fuentes:
   url_api: https://panoramaducinemacolombien.com/wp-json/wp/v2/pages?per_page=5
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3051,11 +3316,13 @@ fuentes:
   nivel: B
   url: https://www.penumbrafoundation.org/fujifilmpenumbra-foundation-internship-program
   url_listado: ''
-  acceso: desconocido
+  acceso: sitemap
   url_feed: ''
   url_api: ''
-  url_sitemap: ''
+  url_sitemap: https://www.penumbrafoundation.org/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3065,10 +3332,7 @@ fuentes:
   - Movilidad Internacional
   ejemplos:
   - Programa de Pasantías de la Fundación Fujifilm/Penumbra 2025
-  motivo: 'ConnectionError: HTTPSConnectionPool(host=''penumbrafoundation.org'', port=443): Max retries
-    exceeded with url: / (Caused by NewConnectionError("HTTPSConnection(host=''penumbrafoundation.org'',
-    port=443): Failed to establish a new connection: [WinError 10061] No se puede establecer una conexión
-    ya que el equipo de destino denegó expresamente dicha conexión"))'
+  motivo: sin página de listado (HTTP 404); solo sitemap
   activa: true
 - id: peointernational-org
   dominio: peointernational.org
@@ -3081,6 +3345,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3103,6 +3369,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3125,6 +3393,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3147,6 +3417,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3169,6 +3441,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3191,6 +3465,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3213,6 +3489,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3235,6 +3513,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3257,6 +3537,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3279,6 +3561,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://rmit.edu.au/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3306,6 +3590,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3328,6 +3614,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3352,6 +3640,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3374,6 +3664,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3396,6 +3688,8 @@ fuentes:
   url_api: https://schoolhouseconnection.org/wp-json/wp/v2/pages?per_page=5
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3418,6 +3712,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3440,6 +3736,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://servicescape.com/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3462,6 +3760,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3484,6 +3784,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3506,6 +3808,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3528,6 +3832,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3550,6 +3856,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3572,6 +3880,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://smithfund.org/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3594,6 +3904,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3616,6 +3928,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3625,9 +3939,10 @@ fuentes:
   - Movilidad Internacional
   ejemplos:
   - Spraoi 2026
-  motivo: 'ConnectTimeout: HTTPSConnectionPool(host=''spraoi.com'', port=443): Max retries exceeded with
-    url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host=''spraoi.com'', port=443) at 0x20f3a2dce00>,
-    ''Connection to spraoi.com timed out. (connect timeout=20)''))'
+  motivo: 'ConnectTimeout: HTTPSConnectionPool(host=''www.spraoi.com'', port=443): Max retries exceeded
+    with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host=''www.spraoi.com'', port=443) at
+    0x2d2fb0f3cb0>, ''Connection to www.spraoi.com timed out. (connect timeout=20)'')) · el navegador
+    tampoco: sin conexión, no se pudo leer robots.txt (navegador: ERR_CONNECTION_TIMED_OUT)'
   activa: true
 - id: springboarddansemontreal-com
   dominio: springboarddansemontreal.com
@@ -3635,11 +3950,13 @@ fuentes:
   nivel: B
   url: https://springboarddansemontreal.com
   url_listado: ''
-  acceso: desconocido
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3649,9 +3966,7 @@ fuentes:
   - Movilidad Internacional
   ejemplos:
   - Springboard Danse Montreal
-  motivo: 'ConnectTimeout: HTTPSConnectionPool(host=''springboarddansemontreal.com'', port=443): Max retries
-    exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host=''springboarddansemontreal.com'',
-    port=443) at 0x20f3d0ee4b0>, ''Connection to springboarddansemontreal.com timed out. (connect timeout=20)''))'
+  motivo: sin página de listado (HTTP 404)
   activa: true
 - id: stipendiumhungaricum-hu
   dominio: stipendiumhungaricum.hu
@@ -3659,11 +3974,13 @@ fuentes:
   nivel: B
   url: https://stipendiumhungaricum.hu/apply/
   url_listado: ''
-  acceso: desconocido
+  acceso: no_vigilable
   url_feed: ''
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3673,9 +3990,7 @@ fuentes:
   - Movilidad Internacional
   ejemplos:
   - Stipendium Hungaricum in Arts and Humanities 2026/2027
-  motivo: 'ConnectTimeout: HTTPSConnectionPool(host=''stipendiumhungaricum.hu'', port=443): Max retries
-    exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host=''stipendiumhungaricum.hu'',
-    port=443) at 0x20f3a2dd580>, ''Connection to stipendiumhungaricum.hu timed out. (connect timeout=20)''))'
+  motivo: sin página de listado (sin palabras de convocatoria)
   activa: true
 - id: studyinnl-org
   dominio: studyinnl.org
@@ -3688,6 +4003,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://studyinnl.org/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3710,6 +4027,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3732,6 +4051,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://sunnysideofthedoc.com/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3754,6 +4075,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://superbooth.com/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3776,6 +4099,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3798,6 +4123,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3820,6 +4147,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3842,6 +4171,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3864,6 +4195,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3881,11 +4214,13 @@ fuentes:
   nivel: B
   url: https://tanzplattform2026.de
   url_listado: ''
-  acceso: desconocido
+  acceso: sitemap
   url_feed: ''
   url_api: ''
-  url_sitemap: ''
+  url_sitemap: https://tanzplattform2026.de/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3895,8 +4230,7 @@ fuentes:
   - Movilidad Internacional
   ejemplos:
   - Tanzplattform Deutschland
-  motivo: 'ReadTimeout: HTTPSConnectionPool(host=''tanzplattform2026.de'', port=443): Read timed out.
-    (read timeout=20)'
+  motivo: sin página de listado (HTTP 404); solo sitemap
   activa: true
 - id: teatroamil
   dominio: teatroamil.cl
@@ -3909,6 +4243,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://teatroamil.cl/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3932,6 +4268,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3954,6 +4292,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3970,12 +4310,14 @@ fuentes:
   nombre: ''
   nivel: B
   url: https://theatre-chaillot.fr/en/archive/2025-2026/lrc-lifes-round-contest-electro-dance-world-cup
-  url_listado: ''
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://theatre-chaillot.fr/rss.xml
+  acceso: feed
+  url_feed: https://theatre-chaillot.fr/rss.xml
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: true
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -4000,6 +4342,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -4022,6 +4366,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -4044,6 +4390,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -4066,6 +4414,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -4088,6 +4438,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -4110,6 +4462,8 @@ fuentes:
   url_api: ''
   url_sitemap: https://uca.ac.uk/sitemap.xml
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -4126,12 +4480,14 @@ fuentes:
   nombre: ''
   nivel: B
   url: https://universidadabierta.org/2025-congreso-paz-e-inmigracion/#:~:text=El%20congreso%20Paz%20e%20inmigraci%C3%B3n
-  url_listado: ''
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://universidadabierta.org/feed/
+  acceso: feed
+  url_feed: https://universidadabierta.org/feed/
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -4156,6 +4512,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -4178,6 +4536,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -4200,6 +4560,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -4222,6 +4584,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -4238,12 +4602,14 @@ fuentes:
   nombre: ''
   nivel: B
   url: https://worldconedu.org/
-  url_listado: ''
-  acceso: desconocido
-  url_feed: ''
+  url_listado: https://worldconedu.org/feed/
+  acceso: feed
+  url_feed: https://worldconedu.org/feed/
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -4268,6 +4634,8 @@ fuentes:
   url_api: ''
   url_sitemap: ''
   js: false
+  via_navegador: false
+  curada: ''
   hoja_destino: ''
   idioma: ''
   selectores: {}
