@@ -353,8 +353,9 @@ export const FUENTES: FuenteCatalogo[] = [
     acceso: 'desconocido',
     idioma: '',
     destino: '',
-    activa: true,
-    motivo: '',
+    activa: false,
+    motivo:
+      'su certificado HTTPS no es valido para el dominio (el nombre no coincide), con y sin www. Comprobado el 2026-10-22 con requests y con navegador.',
   },
   {
     id: 'annecyfestival-com',
@@ -389,8 +390,9 @@ export const FUENTES: FuenteCatalogo[] = [
     acceso: 'desconocido',
     idioma: '',
     destino: '',
-    activa: true,
-    motivo: '',
+    activa: false,
+    motivo:
+      'no responde: la conexion agota el tiempo tambien con navegador. Comprobado el 2026-10-22 con requests y con navegador.',
   },
   {
     id: 'aquaartmiami-com',
@@ -821,8 +823,9 @@ export const FUENTES: FuenteCatalogo[] = [
     acceso: 'desconocido',
     idioma: '',
     destino: '',
-    activa: true,
-    motivo: '',
+    activa: false,
+    motivo:
+      'su certificado HTTPS esta vencido. Comprobado el 2026-10-22 con requests y con navegador.',
   },
   {
     id: 'congresocosides-org',
@@ -905,8 +908,9 @@ export const FUENTES: FuenteCatalogo[] = [
     acceso: 'desconocido',
     idioma: '',
     destino: '',
-    activa: true,
-    motivo: '',
+    activa: false,
+    motivo:
+      'el dominio ya no existe (DNS no resuelve). Comprobado el 2026-10-22 con requests y con navegador.',
   },
   {
     id: 'copperleg-rae-ee',
@@ -1277,8 +1281,9 @@ export const FUENTES: FuenteCatalogo[] = [
     acceso: 'desconocido',
     idioma: '',
     destino: '',
-    activa: true,
-    motivo: '',
+    activa: false,
+    motivo:
+      'el dominio ya no existe (DNS no resuelve). Comprobado el 2026-10-22 con requests y con navegador.',
   },
   {
     id: 'fil-com',
@@ -1517,8 +1522,9 @@ export const FUENTES: FuenteCatalogo[] = [
     acceso: 'desconocido',
     idioma: '',
     destino: '',
-    activa: true,
-    motivo: '',
+    activa: false,
+    motivo:
+      'el dominio ya no existe (DNS no resuelve). Comprobado el 2026-10-22 con requests y con navegador.',
   },
   {
     id: 'ibermusicas-org',
@@ -1625,8 +1631,9 @@ export const FUENTES: FuenteCatalogo[] = [
     acceso: 'desconocido',
     idioma: '',
     destino: '',
-    activa: true,
-    motivo: '',
+    activa: false,
+    motivo:
+      'no responde: la conexion agota el tiempo tambien con navegador. Comprobado el 2026-10-22 con requests y con navegador.',
   },
   {
     id: 'ispa-org',
@@ -1793,8 +1800,9 @@ export const FUENTES: FuenteCatalogo[] = [
     acceso: 'desconocido',
     idioma: '',
     destino: '',
-    activa: true,
-    motivo: '',
+    activa: false,
+    motivo:
+      'el dominio ya no existe (DNS no resuelve). Comprobado el 2026-10-22 con requests y con navegador.',
   },
   {
     id: 'museonuriarengifo-org',
@@ -2201,8 +2209,9 @@ export const FUENTES: FuenteCatalogo[] = [
     acceso: 'desconocido',
     idioma: '',
     destino: '',
-    activa: true,
-    motivo: '',
+    activa: false,
+    motivo:
+      'no responde: la conexion agota el tiempo tambien con navegador. Comprobado el 2026-10-22 con requests y con navegador.',
   },
   {
     id: 'springboarddansemontreal-com',
