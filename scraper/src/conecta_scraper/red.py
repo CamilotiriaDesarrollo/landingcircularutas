@@ -66,6 +66,30 @@ def _netloc(url: str) -> str:
     return urlparse(url).netloc.lower()
 
 
+def _texto_de(r) -> str:
+    """El cuerpo de una respuesta como texto, sin el mojibake de `requests`.
+
+    `requests` decodifica como ISO-8859-1 todo `text/*` cuyo servidor no
+    declare `charset` en la cabecera (así lo manda el RFC 2616), aunque la
+    página sea UTF-8 y lo diga en su `<meta>`. El resultado: «Fundación» llega
+    como «FundaciÃ³n» y «Foundation®» como «FoundationÂ®». Pasó de verdad: una
+    convocatoria de la Latin GRAMMY Cultural Foundation entró en la cola con
+    «Â®» en el nombre, y de haberse aprobado habría acabado así en el maestro.
+
+    Si el servidor declara charset se respeta. Si no, UTF-8 primero —es lo que
+    sirve casi toda la web, y XML sin declaración también es UTF-8 por
+    defecto—, y solo si no es UTF-8 válido se recurre a la detección. `-sig`
+    para que un BOM no quede como un `\\ufeff` delante del XML.
+    """
+    if "charset" in (r.headers.get("Content-Type") or "").lower():
+        return r.text
+    try:
+        return r.content.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        r.encoding = r.apparent_encoding or "utf-8"
+        return r.text
+
+
 @dataclass
 class Respuesta:
     url: str
@@ -251,7 +275,7 @@ class Cliente:
             url=url,
             ok=True,
             estado=r.status_code,
-            texto="" if solo_cabeceras else r.text,
+            texto="" if solo_cabeceras else _texto_de(r),
             etag=r.headers.get("ETag", ""),
             last_modified=r.headers.get("Last-Modified", ""),
         )
