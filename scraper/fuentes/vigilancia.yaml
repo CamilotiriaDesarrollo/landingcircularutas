@@ -159,7 +159,8 @@ fuentes:
   via_navegador: false
   curada: 'Desactivada el 2026-10-23 por decision del equipo, tras comprobar que no se puede abrir. Para
     reactivarla: `activa: true` y vaciar este campo; el siguiente `fuentes-init --sondear` la volvera
-    a clasificar.'
+    a clasificar. Causa tecnica: hostname mismatch del certificado, con y sin www; comprobado con requests
+    y con navegador.'
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -169,8 +170,7 @@ fuentes:
   - CirculaciónInt.
   ejemplos:
   - 'Foro de la Sociedad Civil: Ágora cívica y MONDIACULT 2025'
-  motivo: su certificado HTTPS no es valido para el dominio (el nombre no coincide), con y sin www. Comprobado
-    el 2026-10-22 con requests y con navegador.
+  motivo: su certificado de seguridad no es valido para este dominio. Comprobado el 22 de octubre de 2026.
   activa: false
 - id: annecyfestival-com
   dominio: annecyfestival.com
@@ -234,7 +234,7 @@ fuentes:
   via_navegador: false
   curada: 'Desactivada el 2026-10-23 por decision del equipo, tras comprobar que no se puede abrir. Para
     reactivarla: `activa: true` y vaciar este campo; el siguiente `fuentes-init --sondear` la volvera
-    a clasificar.'
+    a clasificar. Causa tecnica: connect timeout; comprobado con requests y con navegador.'
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -244,8 +244,7 @@ fuentes:
   - Movilidad Internacional
   ejemplos:
   - APAX 2026
-  motivo: 'no responde: la conexion agota el tiempo tambien con navegador. Comprobado el 2026-10-22 con
-    requests y con navegador.'
+  motivo: el sitio no responde a las conexiones. Comprobado el 22 de octubre de 2026.
   activa: false
 - id: aquaartmiami-com
   dominio: aquaartmiami.com
@@ -1135,7 +1134,7 @@ fuentes:
   via_navegador: false
   curada: 'Desactivada el 2026-10-23 por decision del equipo, tras comprobar que no se puede abrir. Para
     reactivarla: `activa: true` y vaciar este campo; el siguiente `fuentes-init --sondear` la volvera
-    a clasificar.'
+    a clasificar. Causa tecnica: certificado vencido; comprobado con requests y con navegador.'
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1146,7 +1145,7 @@ fuentes:
   ejemplos:
   - XII Congreso Iberoamericano de Indicadores de Ciencia y Tecnología “Midiendo el aporte de la ciencia
     para un mundo sostenible
-  motivo: su certificado HTTPS esta vencido. Comprobado el 2026-10-22 con requests y con navegador.
+  motivo: su certificado de seguridad esta vencido. Comprobado el 22 de octubre de 2026.
   activa: false
 - id: congresocosides-org
   dominio: congresocosides.org
@@ -1286,7 +1285,7 @@ fuentes:
   via_navegador: false
   curada: 'Desactivada el 2026-10-23 por decision del equipo, tras comprobar que no se puede abrir. Para
     reactivarla: `activa: true` y vaciar este campo; el siguiente `fuentes-init --sondear` la volvera
-    a clasificar.'
+    a clasificar. Causa tecnica: DNS no resuelve; comprobado con requests y con navegador.'
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -1296,7 +1295,7 @@ fuentes:
   - CirculaciónInt.
   ejemplos:
   - Fiesta Nacional del Poncho
-  motivo: el dominio ya no existe (DNS no resuelve). Comprobado el 2026-10-22 con requests y con navegador.
+  motivo: el dominio ya no existe. Comprobado el 22 de octubre de 2026.
   activa: false
 - id: copperleg-rae-ee
   dominio: copperleg.rae.ee
@@ -2040,7 +2039,7 @@ fuentes:
   via_navegador: false
   curada: 'Desactivada el 2026-10-23 por decision del equipo, tras comprobar que no se puede abrir. Para
     reactivarla: `activa: true` y vaciar este campo; el siguiente `fuentes-init --sondear` la volvera
-    a clasificar.'
+    a clasificar. Causa tecnica: DNS no resuelve; comprobado con requests y con navegador.'
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2050,7 +2049,7 @@ fuentes:
   - CirculaciónInt.
   ejemplos:
   - FIG Bilbao, Festival Internacional de Grabado y Arte sobre Papel de Bilbao
-  motivo: el dominio ya no existe (DNS no resuelve). Comprobado el 2026-10-22 con requests y con navegador.
+  motivo: el dominio ya no existe. Comprobado el 22 de octubre de 2026.
   activa: false
 - id: fil-com
   dominio: fil.com.mx
@@ -2530,7 +2529,7 @@ fuentes:
   via_navegador: false
   curada: 'Desactivada el 2026-10-23 por decision del equipo, tras comprobar que no se puede abrir. Para
     reactivarla: `activa: true` y vaciar este campo; el siguiente `fuentes-init --sondear` la volvera
-    a clasificar.'
+    a clasificar. Causa tecnica: DNS no resuelve; comprobado con requests y con navegador.'
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2540,7 +2539,7 @@ fuentes:
   - CirculaciónInt.
   ejemplos:
   - International Conference on Arts Education and Creativity (ICOAEC - 25)
-  motivo: el dominio ya no existe (DNS no resuelve). Comprobado el 2026-10-22 con requests y con navegador.
+  motivo: el dominio ya no existe. Comprobado el 22 de octubre de 2026.
   activa: false
 - id: ibermusicas-org
   dominio: ibermusicas.org
@@ -2752,7 +2751,7 @@ fuentes:
   via_navegador: false
   curada: 'Desactivada el 2026-10-23 por decision del equipo, tras comprobar que no se puede abrir. Para
     reactivarla: `activa: true` y vaciar este campo; el siguiente `fuentes-init --sondear` la volvera
-    a clasificar.'
+    a clasificar. Causa tecnica: connect timeout; comprobado con requests y con navegador.'
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -2762,8 +2761,7 @@ fuentes:
   - Movilidad Internacional
   ejemplos:
   - 'Programa de Becas de Irlanda: Premio Roger Casement de Derechos Humanos 2026-2027'
-  motivo: 'no responde: la conexion agota el tiempo tambien con navegador. Comprobado el 2026-10-22 con
-    requests y con navegador.'
+  motivo: el sitio no responde a las conexiones. Comprobado el 22 de octubre de 2026.
   activa: false
 - id: ispa-org
   dominio: ispa.org
@@ -3096,7 +3094,7 @@ fuentes:
   via_navegador: false
   curada: 'Desactivada el 2026-10-23 por decision del equipo, tras comprobar que no se puede abrir. Para
     reactivarla: `activa: true` y vaciar este campo; el siguiente `fuentes-init --sondear` la volvera
-    a clasificar.'
+    a clasificar. Causa tecnica: DNS no resuelve; comprobado con requests y con navegador.'
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3106,7 +3104,7 @@ fuentes:
   - CirculaciónInt.
   ejemplos:
   - MICSUR-Mercado de Industrias Culturales del Sur
-  motivo: el dominio ya no existe (DNS no resuelve). Comprobado el 2026-10-22 con requests y con navegador.
+  motivo: el dominio ya no existe. Comprobado el 22 de octubre de 2026.
   activa: false
 - id: museonuriarengifo-org
   dominio: museonuriarengifo.org
@@ -3926,7 +3924,7 @@ fuentes:
   via_navegador: false
   curada: 'Desactivada el 2026-10-23 por decision del equipo, tras comprobar que no se puede abrir. Para
     reactivarla: `activa: true` y vaciar este campo; el siguiente `fuentes-init --sondear` la volvera
-    a clasificar.'
+    a clasificar. Causa tecnica: connect timeout; comprobado con requests y con navegador.'
   hoja_destino: ''
   idioma: ''
   selectores: {}
@@ -3936,8 +3934,7 @@ fuentes:
   - Movilidad Internacional
   ejemplos:
   - Spraoi 2026
-  motivo: 'no responde: la conexion agota el tiempo tambien con navegador. Comprobado el 2026-10-22 con
-    requests y con navegador.'
+  motivo: el sitio no responde a las conexiones. Comprobado el 22 de octubre de 2026.
   activa: false
 - id: springboarddansemontreal-com
   dominio: springboarddansemontreal.com
