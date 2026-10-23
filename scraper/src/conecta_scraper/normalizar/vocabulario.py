@@ -224,6 +224,63 @@ def palabra_convocatoria(*textos: str) -> str:
     return m.group(0) if m else ""
 
 
+# Títulos que anuncian el DESENLACE de una convocatoria y no la convocatoria:
+# «Announces Winners of its 2026 … Grant Program», «Scholarship Recipients».
+# Tienen palabra de convocatoria («grant», «scholarship») y a menudo una fecha
+# futura, así que pasaban las dos primeras puertas de `cascada`.
+#
+# Es un filtro NEGATIVO, y los negativos son peligrosos: lo que tiran se pierde
+# sin rastro. Por eso se midió antes de escribirlo, contra datos con verdad
+# conocida: sobre las 228 convocatorias que el equipo ya verificó en el maestro
+# da 0 falsos positivos; no toca ninguna de las 3 que aprobaron; y de los 449
+# nombres distintos que han pasado por la cola en 13 corridas quita 3, los 3
+# notas de resultados («2026 International Folk Music Awards Winners» y dos
+# «Scholarship Recipient(s)» de IAFOR).
+#
+# Se aplica solo al TÍTULO. En el cuerpo, «winners» o «results» aparecen en
+# cualquier convocatoria que cuente quién ganó el año pasado.
+#
+# Deliberadamente corto. Se dejó fuera `beneficiari` (hay convocatorias
+# «para beneficiarios de…»), `seleccion` a secas (la «Selección Oficial» de
+# un festival) y `contemplad`. Si una nota de resultados se cuela, es más barato
+# que la descarte la persona que revisa que perder una convocatoria real.
+PREFIJOS_RESULTADO = (
+    # español
+    "ganador", "premiad", "seleccionad", "adjudicatari",
+    "fallo del jurado", "fallo de jurado", "acta del jurado",
+    # portugués
+    "vencedor",
+    # inglés
+    "winner", "shortlist", "recipient", "awardee", "congratulat",
+    # francés, italiano, alemán
+    "laureat", "gagnant", "palmares", "vincitor", "gewinner", "preistrager",
+)
+
+# Palabra completa: sin el límite final, `result` casaría con «resultante».
+PALABRAS_EXACTAS_RESULTADO = (
+    "results", "result", "resultados", "resultado", "resultats", "resultat",
+    "risultati", "ergebnisse", "ergebnis", "honored", "honoured",
+)
+
+_RE_RESULTADO = re.compile(
+    r"\b(?:" + "|".join(
+        re.escape(p) for p in sorted(PREFIJOS_RESULTADO, key=len, reverse=True)
+    ) + r")"
+    r"|\b(?:" + "|".join(re.escape(p) for p in PALABRAS_EXACTAS_RESULTADO) + r")\b"
+)
+
+
+# El motivo con el que `cascada` descarta, y la clave con la que lo agrupa el
+# informe de descartes. Un solo sitio, para que no se desincronicen.
+MOTIVO_RESULTADO = "anuncia resultados, no una convocatoria"
+
+
+def anuncia_resultado(titulo: str) -> str:
+    """La palabra que delata una nota de resultados en el título, o '' si no hay."""
+    m = _RE_RESULTADO.search(clave(titulo or ""))
+    return m.group(0) if m else ""
+
+
 # Las fuentes de mayor rendimiento están en inglés y dicen "Greece" donde el
 # catálogo del Excel dice "Grecia". Sin esta tabla, el país se perdería en
 # justo las fuentes que más convocatorias aportan.

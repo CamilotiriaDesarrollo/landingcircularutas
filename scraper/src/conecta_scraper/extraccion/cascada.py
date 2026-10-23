@@ -19,6 +19,7 @@ from dataclasses import dataclass, field
 
 from .. import config, dedup
 from ..modelo import Candidato, Contexto
+from ..normalizar import vocabulario
 from ..normalizar.enlaces import dominio_de
 from . import feeds, html as mod_html, jsonld, sitemap, wpjson
 from .sitemap import MAX_VISTAS
@@ -211,6 +212,12 @@ def procesar(
     for candidato in candidatos:
         if not candidato.palabra_disparo:
             resultado.descartados.append((candidato.nombre, "sin palabra de convocatoria"))
+            continue
+        # Antes de la fecha, no después: una nota de ganadores con fecha vieja
+        # debe quedar como «anuncia resultados» y no como «sin fecha futura»,
+        # que es lo que diría de una convocatoria cerrada.
+        if vocabulario.anuncia_resultado(candidato.nombre):
+            resultado.descartados.append((candidato.nombre, vocabulario.MOTIVO_RESULTADO))
             continue
         if not candidato.vence_en_el_futuro(ctx.hoy):
             resultado.descartados.append((candidato.nombre, "sin fecha futura"))

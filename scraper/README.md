@@ -143,10 +143,22 @@ cuesta unos dos minutos hasta que se confirma por los dos caminos.
 Las **tres** condiciones, o no se reporta:
 
 1. El texto contiene una palabra de convocatoria (`convocatoria`, `open call`,
-   `deadline`, `beca`, `residenc`…).
+   `deadline`, `beca`, `residenc`…) **y el título no anuncia resultados**
+   (`winners`, `ganadores`, `recipients`, `lauréats`…): una nota de ganadores
+   trae «grant» o «scholarship» y a veces fecha futura, pero es el desenlace de
+   una convocatoria, no una convocatoria.
 2. Se extrajo al menos una fecha **futura** respecto al día de la corrida.
 3. La clave `dominio | título sin año | año` no existe ni en el maestro ni en
    `decisiones.jsonl`.
+
+El filtro de resultados es **negativo**, así que se midió antes de escribirlo:
+0 falsos positivos sobre las 228 convocatorias que el equipo ya verificó en el
+maestro. Es corto a propósito (no incluye `beneficiarios` ni `selección` a
+secas, que aparecen en convocatorias reales) y solo mira el título: en el
+cuerpo, «winners» aparece en cualquier convocatoria que cuente quién ganó el
+año pasado. Quita poco —1 de 88 en la corrida de prueba—: la mayor parte del
+ruido son páginas informativas (admisiones, guías), que no se distinguen de una
+convocatoria sin falsos positivos, y eso lo resuelve la revisión humana.
 
 Dos ediciones de años distintos **no** son duplicados: son exactamente lo que
 el scraper viene a buscar. Por eso la comparación difusa de títulos se hace

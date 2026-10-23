@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from collections import Counter
 
+from ..normalizar.vocabulario import MOTIVO_RESULTADO
+
 # Familia -> qué significa, en el idioma del revisor y no en el del scraper.
 # El orden es el del embudo en `extraccion/cascada.py`: un item descartado por
 # el primer filtro nunca llega al segundo, así que leerlas en orden explica
@@ -26,6 +28,12 @@ EXPLICACIONES: dict[str, str] = {
         "Ni el título ni el texto dicen que se pueda postular a nada. Son "
         "noticias, reseñas, notas de prensa y páginas institucionales que "
         "viven en la misma sección que las convocatorias."
+    ),
+    MOTIVO_RESULTADO: (
+        "El título anuncia ganadores, premiados o resultados: es el desenlace "
+        "de una convocatoria que ya se resolvió, no una a la que se pueda "
+        "postular. Tenía palabra de convocatoria («grant», «scholarship») y a "
+        "veces fecha futura, por eso había que filtrarla aparte."
     ),
     "sin fecha futura": (
         "La única fecha que trae ya pasó. La convocatoria está cerrada, o la "
