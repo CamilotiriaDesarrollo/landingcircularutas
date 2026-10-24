@@ -88,6 +88,10 @@ _ENDPOINT = re.compile(
     r"|/rss(/|\.xml|$|\?)"
     r"|/atom(/|\.xml|$|\?)"
     r"|[?&]feed="
+    # Joomla: `?format=feed&type=rss`. Lo producía `eventos.unad.edu.co`, y su
+    # ficha pública enlazaba a XML crudo.
+    r"|[?&]format=(?:feed|rss|atom)(?:&|$)"
+    r"|[?&]type=(?:rss|atom)(?:&|$)"
     r"|\.xml($|\?)",
     re.I,
 )
@@ -202,7 +206,7 @@ def derivar_nombre(dominio: str) -> str:
     )
 
 
-def _url_publica(f: registro.Fuente) -> str:
+def url_publica(f: registro.Fuente) -> str:
     """La URL que se le enseña a una persona, no la que consulta el scraper."""
     if f.url_listado and not _ENDPOINT.search(f.url_listado):
         return f.url_listado
@@ -234,7 +238,7 @@ def catalogo() -> list[dict]:
             "id": f.id,
             "nombre": f.nombre or derivar_nombre(f.dominio),
             "dominio": f.dominio,
-            "url": _url_publica(f),
+            "url": url_publica(f),
             "nivel": f.nivel,
             "acceso": f.acceso,
             "idioma": f.idioma,

@@ -16,13 +16,16 @@ trazabilidad de quién autorizó publicar, que es lo que exige DI-GSI-010.
 
 from __future__ import annotations
 
+import textwrap
 from datetime import date
 from pathlib import Path
 
 from openpyxl import Workbook
-from openpyxl.styles import Alignment, Font, PatternFill
+from openpyxl.comments import Comment
+from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
+from openpyxl.worksheet.properties import PageSetupProperties
 
 from .. import config, maestro
 from ..modelo import Candidato
@@ -34,19 +37,7 @@ from . import descartes as mod_descartes
 # las dos hojas del maestro, así que nada de lo que se escriba aquí puede
 # acabar insertado en la base.
 HOJA_DESCARTES = "Por qué se descartó"
-HOJA_COBERTURA = "Qué aportó cada fuente"
-
-# Color por estado de fuente. Sirve para recorrer la hoja de un vistazo: lo
-# rojo es trabajo pendiente, lo verde es lo que está funcionando.
-_COLOR_ESTADO = {
-    "error": "F8D7DA",
-    "sin resultados": "F8D7DA",
-    "no consultada": "FFF3CD",
-    "desactivada": "E9ECEF",
-    "sin novedad": "FFFFFF",
-    "sin cambios": "F1F3F5",
-    "aporta": "D4EDDA",
-}
+HOJA_COBERTURA = "Fuentes"
 
 # Columnas de control que el scraper añade al final. El revisor solo escribe
 # en las tres primeras.
@@ -230,87 +221,196 @@ def escribir(
     return destino
 
 
-def _hoja_cobertura(libro, filas: list, corrida: str) -> None:
-    """Una fila por fuente del catálogo, las no consultadas incluidas.
+def _ajustar(texto: str, ancho: int, max_lineas: int) -> tuple[str, int, bool]:
+    """(texto, líneas que ocupa, si se cortó) para una columna de `ancho` caracteres.
 
-    Van primero las que hay que mirar —error, sin resultados, no
-    consultada— y al final las que aportan: la hoja existe para encontrar lo
-    que está roto, no para celebrar lo que funciona.
+    openpyxl no mide texto, y sin altura explícita cada visor decide la suya:
+    el resultado era una tabla con filas de alturas que dependían de quién la
+    abriera. Con la altura puesta aquí, la hoja se ve igual en todas partes.
+
+    Se simula el ajuste por palabras con `textwrap` y no una simple división:
+    una palabra larga que no cabe salta entera a la línea siguiente, y dividir
+    la longitud entre el ancho se queda corto justo en los textos que más
+    importan. El 1,1 es porque el texto medio es algo más estrecho que el «0»
+    con el que Excel define el ancho de columna.
+
+    Y se corta por LÍNEAS ajustadas, no por caracteres: cortar a 280 caracteres
+    para «4 líneas» daba 5 al ajustar por palabras.
+    """
+    cpl = max(1, int(ancho * 1.1))
+    lineas = textwrap.wrap(texto or "", width=cpl)
+    if len(lineas) <= max_lineas:
+        return texto or "", max(1, len(lineas)), False
+    corte = lineas[:max_lineas]
+    corte[-1] = corte[-1].rstrip()[: cpl - 1].rstrip() + "…"
+    return " ".join(corte), max_lineas, True
+
+
+# Qué se escribe en cada columna, de izquierda a derecha, y en ESE orden de
+# importancia: lo que hace falta para decidir y para ir a mirar (las cinco
+# primeras caben en una pantalla de 1440 sin desplazarse) y, al final, lo
+# accesorio. `enlace` marca las columnas que son un hipervínculo.
+_COLUMNAS_FUENTES = (
+    # (encabezado, ancho, valor, es_enlace, ajustar_texto)
+    ("Consultar a mano", 11, lambda f: "Sí" if f.a_mano else "No", False, False),
+    ("Estado", 24, lambda f: f.grupo, False, False),
+    ("Fuente", 40, lambda f: f.nombre, False, False),
+    ("Enlace", 46, lambda f: f.enlace, True, False),
+    ("Novedad", 64, lambda f: f.novedad, False, True),
+    ("Ya tenemos de aquí", 46, lambda f: f.ya_tenemos, False, True),
+    ("En la base", 9, lambda f: f.en_base, False, False),
+    ("Va en", 12, lambda f: f.va_en, False, False),
+    ("Sitio", 30, lambda f: f.sitio, True, False),
+    ("Tipo", 9, lambda f: "Portal" if f.nivel == "A" else "Sitio", False, False),
+    ("Detalle técnico", 30,
+     lambda f: f"{f.estado} · {f.via}" if f.via else f.estado, False, False),
+    ("Revisada el", 15, lambda f: "", False, False),
+    ("Notas", 38, lambda f: "", False, False),
+)
+
+# (fondo fuerte, texto sobre él, fondo de la fila). El fuerte va en las dos
+# primeras columnas y es lo que se ve al recorrer la hoja de un vistazo; la fila
+# lleva el mismo color más suave, para que 81 filas coloreadas se puedan leer.
+#
+# El rojo es rojo de verdad (C00000, con texto blanco: contraste 7:1). La
+# primera versión usaba el rosa de «Malo» de Excel (FFC7CE) y, ya renderizada, se
+# leía como un rosa tímido: se pidió que lo que no se pudo abrir quedara en
+# rojo, y eso tiene que ser lo primero que se vea. El texto de las filas sigue
+# siendo negro sobre un tono claro: el color fuerte es solo para las dos
+# columnas de clasificación, no para texto largo.
+_COLOR_GRUPO = {
+    mod_cobertura.ACCESO_NO: ("C00000", "FFFFFF", "FFD5D5"),
+    mod_cobertura.NO_SE_LEE: ("FFC000", "4D3300", "FFF2CC"),
+    mod_cobertura.NOVEDADES: ("00843D", "FFFFFF", "DDF1E4"),
+    mod_cobertura.SIN_NOVEDADES: (None, "000000", None),
+}
+
+_FILA_ENCABEZADO = 6  # 1 título + 4 grupos + 1 encabezado de la tabla
+
+
+def _hoja_cobertura(libro, filas: list, corrida: str) -> None:
+    """La lista de trabajo: una fila por fuente, lo que hay que mirar a mano primero.
+
+    Es una hoja para FILTRAR, no para leer de arriba abajo. Lo que la
+    antecesora hacía mal, y que esta corrige:
+
+    - La leyenda compartía columnas con la tabla, así que su texto se estiraba
+      en una columna estrecha y el encabezado ocupaba media pantalla. Ahora la
+      cabecera son seis filas, la tabla empieza justo debajo y esas seis filas
+      se quedan fijas al desplazarse.
+    - La URL era la del feed que lee el scraper, que una persona no puede
+      abrir con provecho. Ahora es la página a la que ir a mirar.
+    - Los siete estados técnicos pasan a cuatro grupos que se leen sin saber
+      cómo funciona el sistema; el estado técnico queda en una columna aparte.
     """
     ws = libro.create_sheet(HOJA_COBERTURA[:31])
-    titulo = Font(bold=True, size=12)
-    cabecera = Font(bold=True)
+    ws.sheet_properties.tabColor = "C00000"
+    ws.sheet_view.showGridLines = False
 
     if not filas:
-        ws["A1"] = f"Corrida {corrida}: sin datos de cobertura."
-        ws["A1"].font = titulo
+        ws["A1"] = f"Corrida {corrida}: sin datos de fuentes."
+        ws["A1"].font = Font(bold=True, size=12)
         ws.column_dimensions["A"].width = 60
         return
 
     r = mod_cobertura.resumen(filas)
-    ws["A1"] = f"Qué aportó cada fuente · corrida {corrida}"
-    ws["A1"].font = titulo
-    ws["A2"] = (
-        f"{r['configuradas']} fuentes en el catálogo · {r['consultadas']} se "
-        f"consultaron · {r['trajeron_items']} devolvieron algo · "
-        f"{r['aportaron']} "
-        f"{'produjo' if r['aportaron'] == 1 else 'produjeron'} "
-        "convocatorias nuevas."
+    ncol = len(_COLUMNAS_FUENTES)
+    ultima = get_column_letter(ncol)
+
+    # ── Cabecera: título y los cuatro grupos, que además sirven de leyenda ──
+    ws["A1"] = (
+        f"Fuentes · corrida {corrida} · {r['configuradas']} fuentes · "
+        f"{r['a_mano']} para consultar a mano  "
+        "(filtra la columna «Consultar a mano» = Sí)"
     )
-    ws["A2"].alignment = Alignment(wrap_text=True, vertical="top")
-    ws.merge_cells("A2:E2")
-    ws["A3"] = (
-        "Ordenadas por lo que hay que atender: primero las que fallan, al "
-        "final las que funcionan. Una fuente con varias corridas sin aportar "
-        "suele tener el selector o la URL rotos."
-    )
-    ws["A3"].alignment = Alignment(wrap_text=True, vertical="top")
-    ws.merge_cells("A3:E3")
-    ws.row_dimensions[3].height = 30
+    ws["A1"].font = Font(bold=True, size=13)
+    ws.row_dimensions[1].height = 24
 
-    ws.append([])
-    ws.append(["Estado", "Fuentes", "Qué significa"])
-    for celda in ws[ws.max_row]:
-        celda.font = cabecera
-        celda.fill = PatternFill("solid", fgColor="E8E3F5")
-    for estado in mod_cobertura.ORDEN:
-        if not r.get(estado):
-            continue
-        ws.append([estado, r[estado], mod_cobertura.SIGNIFICADO[estado]])
-        ws.cell(row=ws.max_row, column=1).fill = PatternFill(
-            "solid", fgColor=_COLOR_ESTADO[estado]
-        )
-        ws.cell(row=ws.max_row, column=3).alignment = Alignment(
-            wrap_text=True, vertical="top"
-        )
+    for i, grupo in enumerate(mod_cobertura.GRUPOS, start=2):
+        fuerte, texto, _ = _COLOR_GRUPO[grupo]
+        cuenta = ws.cell(row=i, column=1, value=r["grupos"][grupo])
+        etiqueta = ws.cell(row=i, column=2, value=grupo)
+        for c in (cuenta, etiqueta):
+            c.font = Font(bold=True, color=texto)
+            if fuerte:
+                c.fill = PatternFill("solid", fgColor=fuerte)
+        cuenta.alignment = Alignment(horizontal="center")
+        # El significado cae en una celda sin ajuste de texto: se desborda hacia
+        # la derecha sobre celdas vacías, y no estira la fila.
+        ws.cell(row=i, column=3, value=mod_cobertura.SIGNIFICADO_GRUPO[grupo])
 
-    ws.append([])
-    fila_detalle = ws.max_row + 1
-    ws.append([
-        "Fuente", "Nivel", "Dominio", "Estado", "Detalle", "Items", "Nuevas",
-        "Descartadas", "Vía", "Corridas sin aportar", "URL que se consulta",
-    ])
-    for celda in ws[ws.max_row]:
-        celda.font = cabecera
-        celda.fill = PatternFill("solid", fgColor="E8E3F5")
+    # ── Encabezado de la tabla ──
+    fila_enc = _FILA_ENCABEZADO
+    for col, (encabezado, ancho, _, _, _) in enumerate(_COLUMNAS_FUENTES, start=1):
+        c = ws.cell(row=fila_enc, column=col, value=encabezado)
+        c.font = Font(bold=True, color="FFFFFF")
+        c.fill = PatternFill("solid", fgColor="512DA8")
+        c.alignment = Alignment(vertical="center", wrap_text=True)
+        ws.column_dimensions[get_column_letter(col)].width = ancho
+    ws.row_dimensions[fila_enc].height = 30
 
-    for f in filas:
-        ws.append([
-            f.id, f.nivel, f.dominio, f.estado, f.detalle,
-            f.encontrados, f.nuevos, f.descartados, f.via,
-            f.corridas_sin_aportar, f.url_consultada,
-        ])
-        ws.cell(row=ws.max_row, column=4).fill = PatternFill(
-            "solid", fgColor=_COLOR_ESTADO.get(f.estado, "FFFFFF")
-        )
+    # ── Filas ──
+    fino = Side(style="thin", color="D9D9D9")
+    borde = Border(left=fino, right=fino, top=fino, bottom=fino)
+    enlace_fuente = Font(color="0563C1", underline="single")
+    anchos = [c[1] for c in _COLUMNAS_FUENTES]
+    # Hasta cuatro líneas: una nota más larga se corta con «…» y el texto
+    # completo queda en una nota de la celda. Una fila de seis líneas rompe el
+    # ritmo de una hoja que se recorre bajando.
+    max_lineas = 4
 
-    ws.freeze_panes = f"A{fila_detalle + 1}"
-    ws.auto_filter.ref = f"A{fila_detalle}:K{ws.max_row}"
-    for letra, ancho in (
-        ("A", 34), ("B", 7), ("C", 30), ("D", 16), ("E", 46), ("F", 8),
-        ("G", 8), ("H", 12), ("I", 10), ("J", 20), ("K", 60),
-    ):
-        ws.column_dimensions[letra].width = ancho
+    for n, f in enumerate(filas):
+        fila = fila_enc + 1 + n
+        fuerte, texto_color, suave = _COLOR_GRUPO[f.grupo]
+        lineas = 1
+        for col, (_, ancho, valor, es_enlace, ajustar) in enumerate(_COLUMNAS_FUENTES, start=1):
+            v = valor(f)
+            completo = None
+            if ajustar and isinstance(v, str):
+                completo = v
+                v, n_lineas, cortado = _ajustar(v, ancho, max_lineas)
+                lineas = max(lineas, n_lineas)
+                if not cortado:
+                    completo = None
+            c = ws.cell(row=fila, column=col, value=v if v != "" else None)
+            if completo:
+                # Lo cortado no se pierde: queda en una nota de la celda, con
+                # su indicador rojo en la esquina, para quien quiera leerlo.
+                nota = Comment(completo, "Fuentes")
+                nota.width, nota.height = 420, 160
+                c.comment = nota
+            c.border = borde
+            c.alignment = Alignment(vertical="top", wrap_text=ajustar)
+            if suave and col <= ncol - 2:  # las dos últimas son para escribir
+                c.fill = PatternFill("solid", fgColor=suave)
+            if es_enlace and v:
+                c.hyperlink = v
+                c.font = enlace_fuente
+        # Las dos primeras columnas llevan el color fuerte y el texto del color
+        # del grupo: es lo que se ve al recorrer la hoja de un vistazo.
+        c_mano, c_estado = ws.cell(row=fila, column=1), ws.cell(row=fila, column=2)
+        # Con color fuerte, el texto del grupo (blanco sobre el rojo y el
+        # verde); sin él, el «No» de una fuente cubierta va en gris, que es lo
+        # que es: algo que no pide nada.
+        c_mano.font = (Font(bold=True, color=texto_color) if fuerte
+                       else Font(color="7F7F7F"))
+        c_estado.font = Font(bold=f.grupo != mod_cobertura.SIN_NOVEDADES, color=texto_color)
+        if fuerte:
+            c_mano.fill = c_estado.fill = PatternFill("solid", fgColor=fuerte)
+        ws.cell(row=fila, column=1).alignment = Alignment(horizontal="center", vertical="top")
+        ws.cell(row=fila, column=7).alignment = Alignment(horizontal="center", vertical="top")
+        ws.row_dimensions[fila].height = 15 * lineas
+
+    ws.freeze_panes = f"A{fila_enc + 1}"
+    ws.auto_filter.ref = f"A{fila_enc}:{ultima}{fila_enc + len(filas)}"
+
+    # Por si se imprime: apaisada, a una página de ancho y con la cabecera de la
+    # tabla repetida en cada hoja.
+    ws.page_setup.orientation = "landscape"
+    ws.page_setup.fitToWidth = 1
+    ws.page_setup.fitToHeight = 0
+    ws.sheet_properties.pageSetUpPr = PageSetupProperties(fitToPage=True)
+    ws.print_title_rows = f"{fila_enc}:{fila_enc}"
 
 
 def _hoja_descartes(libro, filas: list[tuple[str, str, str]], corrida: str) -> None:

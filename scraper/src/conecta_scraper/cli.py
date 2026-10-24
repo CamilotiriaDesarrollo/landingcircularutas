@@ -237,7 +237,15 @@ def _cmd_scrape(args: argparse.Namespace) -> int:
     # El catálogo ENTERO, no `fuentes`: esa ya viene filtrada por `extraible`,
     # y las que se quedaron fuera —72 de 210 en la corrida 2026-10-22_1209— son
     # justo las que nadie estaba mirando.
-    filas_cobertura = cobertura.construir(registro.cargar_todas(), resultados, est)
+    #
+    # Con el maestro, para contar cuántas convocatorias de la base vienen de
+    # cada fuente; y con las corridas anteriores, para saber si una caída es la
+    # primera o lleva semanas (un 503 de una vez no es un sitio muerto).
+    filas_cobertura = cobertura.construir(
+        registro.cargar_todas(), resultados, est,
+        registros=registros,
+        previos=cobertura.errores_previos(config.DIR_SALIDAS, corrida),
+    )
 
     carpeta = config.DIR_SALIDAS / corrida
     ruta_excel = None

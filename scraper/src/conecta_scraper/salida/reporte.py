@@ -89,6 +89,11 @@ def escribir(
                 "recortado": r.recortado,
                 "error": r.error,
                 "sin_cambios": r.sin_cambios,
+                # Sin estos dos, un reporte guardado no podía explicar por qué
+                # una fuente dio cero ni cuántas de sus páginas fallaron, y la
+                # hoja de fuentes tenía que adivinarlo al regenerarse.
+                "nota": getattr(r, "nota", ""),
+                "paginas_fallidas": getattr(r, "paginas_fallidas", 0),
             }
             for r in resultados
         ],
@@ -136,39 +141,38 @@ def escribir(
     if cobertura:
         c = mod_cobertura.resumen(cobertura)
         md += [
-            "## Qué aportó cada fuente",
+            "## Fuentes",
             "",
-            f"De las {c['configuradas']} fuentes del catálogo se consultaron "
-            f"{c['consultadas']}, {c['trajeron_items']} devolvieron algo y "
-            f"**{c['aportaron']} "
-            f"{'produjo' if c['aportaron'] == 1 else 'produjeron'} "
-            "convocatorias nuevas**.",
+            f"De las {c['configuradas']} fuentes del catálogo, "
+            f"**{c['a_mano']} hay que consultarlas a mano** y "
+            f"{c['configuradas'] - c['a_mano']} las cubre el sistema. "
+            "La lista completa y filtrable, con el enlace de cada una, está en "
+            "la hoja «Fuentes» del Excel de cola.",
             "",
         ]
         md += _tabla(
             [
-                [e, c[e], mod_cobertura.SIGNIFICADO[e]]
-                for e in mod_cobertura.ORDEN
-                if c.get(e)
+                [g, c["grupos"][g], mod_cobertura.SIGNIFICADO_GRUPO[g]]
+                for g in mod_cobertura.GRUPOS
             ],
-            ["Estado", "Fuentes", "Qué significa"],
+            ["Estado", "Fuentes", "Qué hacer"],
         )
         md.append("")
-        atender = [f for f in cobertura if f.estado in ("error", "sin resultados")]
-        if atender:
+        sin_acceso = [f for f in cobertura if f.grupo == mod_cobertura.ACCESO_NO]
+        if sin_acceso:
             md += [
-                f"### Para atender ({len(atender)})",
+                f"### No se pudo acceder ({len(sin_acceso)})",
                 "",
-                "Se consultaron y no devolvieron nada. Si llevan varias "
-                "corridas así, el selector o la URL del sitio cambiaron.",
+                "Las que más conviene mirar a mano. Una caída de «primera vez» "
+                "suele ser pasajera y el sistema la reintenta sola.",
                 "",
             ]
             md += _tabla(
                 [
-                    [f"`{f.id}`", f.estado, f.corridas_sin_aportar, f.detalle[:90]]
-                    for f in atender
+                    [f.nombre, f.novedad[:110], f.enlace or "—"]
+                    for f in sin_acceso
                 ],
-                ["Fuente", "Estado", "Corridas sin aportar", "Detalle"],
+                ["Fuente", "Novedad", "Enlace"],
             )
             md.append("")
 

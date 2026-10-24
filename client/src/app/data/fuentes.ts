@@ -1117,7 +1117,7 @@ export const FUENTES: FuenteCatalogo[] = [
     id: 'eventos-unad-edu-co',
     nombre: 'Eventos Unad',
     dominio: 'eventos.unad.edu.co',
-    url: 'https://eventos.unad.edu.co/?format=feed&type=rss',
+    url: 'https://eventos.unad.edu.co/congreso-internacional-de-investigacion-en-ciencias-de-la-educacion',
     nivel: 'B',
     acceso: 'feed',
     idioma: '',
