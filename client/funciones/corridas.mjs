@@ -84,6 +84,18 @@ export async function autorizar(req, res) {
     responder(res, 401, { mensaje: 'Clave del equipo incorrecta.' })
     return null
   }
+  // Ya con la clave verificada (el mensaje no sale a cualquiera): un token con
+  // caracteres que no son ASCII imprimible no puede ir en una cabecera HTTP.
+  // Pasa al pegar el token recortado que muestra GitHub («github_pat_…»).
+  if (!/^[\x21-\x7e]+$/.test(token)) {
+    responder(res, 503, {
+      mensaje:
+        'GITHUB_TOKEN_CORRIDAS no es un token válido: trae caracteres raros (¿se pegó ' +
+        'recortado, con «…»?). Genera el token otra vez en GitHub, cópialo con su botón ' +
+        'de copiar, pégalo completo en Vercel y vuelve a desplegar.',
+    })
+    return null
+  }
   return token
 }
 
