@@ -86,6 +86,13 @@ const COUNTRY_MAX_ZOOM: Record<string, number> = {
 
 const RUTA_POLIGONOS = '/data/poligonos_paises_ventana.json'
 
+const RESUMENES_SIN_AREA: Record<string, string> = {
+  'ei-059': 'Cine realizado por mujeres',
+  'ei-068': 'Teatro ecológico para jóvenes',
+  'ei-069': 'Formación en artes escénicas',
+  'ei-070': 'Ciudades y representaciones culturales',
+}
+
 function iconoEvento(color: string, seleccionado: boolean): L.DivIcon {
   return L.divIcon({
     className: `int-event-marker${seleccionado ? ' int-event-marker--selected' : ''}`,
@@ -399,21 +406,43 @@ export class InternacionalizacionPage implements AfterViewInit, OnDestroy {
     return `int-mod-badge int-mod-badge--${ev.modalidad.toLowerCase().replace('í', 'i')}`
   }
 
-  protected sufijoFecha(ev: EventoInternacional): string {
-    return ev.fechaFin && ev.fechaFin !== ev.fechaInicio ? ` → ${ev.fechaFin}` : ''
+  protected ubicacionEvento(ev: EventoInternacional): string {
+    const ciudad = ev.ciudad?.trim()
+    const pais = ev.pais?.trim()
+    return ciudad && ciudad !== pais ? `${ciudad}, ${pais}` : pais || 'Ubicación no publicada'
   }
 
-  protected mostrarWeb(ev: EventoInternacional): boolean {
-    return !!ev.web?.startsWith('http')
+  protected fechaEvento(ev: EventoInternacional): string {
+    if (ev.fechaInicio) {
+      return ev.fechaFin && ev.fechaFin !== ev.fechaInicio
+        ? `Evento: ${ev.fechaInicio} → ${ev.fechaFin}`
+        : `Evento: ${ev.fechaInicio}`
+    }
+    return ev.fechaLimite ? `Cierre: ${ev.fechaLimite}` : 'Fecha no publicada'
   }
 
+  /** El catálogo no trae descripciones. La línea temática se construye solo
+   * con campos publicados, sin atribuir al evento información inventada. */
+  protected resumenEvento(ev: EventoInternacional): string {
+    const area = RESUMENES_SIN_AREA[ev.id] || ev.sector?.trim() || ev.disciplina?.trim()
+    const tema = area?.split(/\s*[/;,]\s*/)[0]?.trim()
+    return tema ? `Enfoque: ${tema}` : 'Encuentro cultural internacional'
+  }
+
+  /** Algunas fuentes guardan «www.» sin protocolo o varios enlaces en un campo. */
   protected enlacePrincipal(ev: EventoInternacional): string {
-    if (this.mostrarWeb(ev)) return ev.web
-    return ev.inscripcion?.startsWith('http') ? ev.inscripcion : ''
-  }
-
-  protected mostrarInscripcion(ev: EventoInternacional): boolean {
-    return !!ev.inscripcion?.startsWith('http') && ev.inscripcion !== ev.web
+    for (const fuente of [ev.web, ev.inscripcion]) {
+      const encontrado = fuente?.match(/https?:\/\/[^\s]+|www\.[^\s]+/i)?.[0]
+      if (!encontrado) continue
+      const candidato = encontrado.replace(/[),.;]+$/, '')
+      try {
+        const url = new URL(/^www\./i.test(candidato) ? `https://${candidato}` : candidato)
+        if (url.protocol === 'http:' || url.protocol === 'https:') return url.href
+      } catch {
+        // Una fuente sin URL válida no se convierte en un enlace roto.
+      }
+    }
+    return ''
   }
 
   /* ── Mapa: marcadores ── */

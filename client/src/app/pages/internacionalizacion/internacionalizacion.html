@@ -221,13 +221,15 @@
               </div>
               <div class="int-cards-grid">
                 @for (ev of g.evs; track ev.id) {
-                  <!-- TODO: rediseñar la interacción de la card para que sea accesible por
-                       teclado (contiene enlaces anidados, no puede ser un button) -->
                   <article
                     class="int-card"
                     [class.int-card--selected]="estaSeleccionado(ev)"
                     [style.--card-color]="colorEvento(ev)"
+                    [attr.aria-label]="'Ubicar en el mapa: ' + ev.nombre"
+                    tabindex="0"
                     (click)="onCardClick(ev)"
+                    (keydown.enter)="onCardClick(ev)"
+                    (keydown.space)="$event.preventDefault(); onCardClick(ev)"
                   >
                     <div class="int-card__top">
                       @if (ev.estado) {
@@ -238,50 +240,41 @@
                           >{{ ev.estado }}</span
                         >
                       }
-                      <span class="int-card__tipo">{{ ev.tipo }}</span>
+                      <span class="int-card__tipo" [title]="ev.tipo">{{ ev.tipo || 'Evento cultural' }}</span>
                     </div>
-                    <h3 class="int-card__title">{{ ev.nombre }}</h3>
+                    <h3 class="int-card__title" [title]="ev.nombre">{{ ev.nombre }}</h3>
                     <div class="int-card__loc">
                       <span class="int-card__loc-dot" [style.background]="colorEvento(ev)"></span>
-                      <span>{{ ev.ciudad ? ev.ciudad + ', ' : '' }}<strong>{{ ev.pais }}</strong></span>
-                      <span class="int-card__region">{{ ev.region }}</span>
+                      <span class="int-card__place" [title]="ubicacionEvento(ev)">{{ ubicacionEvento(ev) }}</span>
                     </div>
-                    @if (ev.fechaInicio || ev.fechaFin) {
-                      <div class="int-card__fecha">
-                        <svg
-                          viewBox="0 0 16 16"
-                          width="12"
-                          height="12"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="1.4"
-                        >
-                          <rect x="1" y="3" width="14" height="12" rx="2" />
-                          <path d="M5 1v4M11 1v4M1 7h14" /></svg
-                        >{{ ev.fechaInicio }}{{ sufijoFecha(ev) }}
-                      </div>
-                    }
-                    <div class="int-card__meta">
-                      <span class="int-card__sector">{{ ev.sector }}</span>
-                      @if (ev.modalidad) {
-                        <span [class]="claseModalidad(ev)">{{ ev.modalidad }}</span>
+                    <div class="int-card__fecha" [title]="fechaEvento(ev)">
+                      <svg
+                        viewBox="0 0 16 16"
+                        width="12"
+                        height="12"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.4"
+                        aria-hidden="true"
+                      >
+                        <rect x="1" y="3" width="14" height="12" rx="2" />
+                        <path d="M5 1v4M11 1v4M1 7h14" />
+                      </svg>
+                      <span>{{ fechaEvento(ev) }}</span>
+                    </div>
+                    <div class="int-card__deadline">
+                      @if (ev.fechaInicio && ev.fechaLimite) {
+                        <span [title]="'Cierre: ' + ev.fechaLimite">Cierre: {{ ev.fechaLimite }}</span>
                       }
                     </div>
-                    @if (estaSeleccionado(ev)) {
-                      <div class="int-card__expanded">
-                        @if (ev.disciplina) {
-                          <p class="int-card__disciplina">{{ ev.disciplina }}</p>
-                        }
-                        @if (ev.organizador) {
-                          <p class="int-card__org"><em>Organiza:</em> {{ ev.organizador }}</p>
-                        }
-                        @if (ev.fechaLimite) {
-                          <p class="int-card__limite">
-                            <em>Fecha límite:</em> {{ ev.fechaLimite }}
-                          </p>
-                        }
-                      </div>
-                    }
+                    <p class="int-card__summary" [title]="resumenEvento(ev)">{{ resumenEvento(ev) }}</p>
+                    <div class="int-card__meta">
+                      @if (ev.modalidad) {
+                        <span [class]="claseModalidad(ev)">{{ ev.modalidad }}</span>
+                      } @else {
+                        <span class="int-card__mod-empty">Modalidad no indicada</span>
+                      }
+                    </div>
                     <div class="int-card__action">
                       @if (enlacePrincipal(ev); as url) {
                         <a
@@ -290,20 +283,10 @@
                           rel="noopener noreferrer"
                           class="int-card__link int-card__link--web"
                           (click)="$event.stopPropagation()"
-                          >{{ mostrarWeb(ev) ? 'Ir al sitio' : 'Ir a inscripción' }} ↗</a
+                          >Ir al sitio ↗</a
                         >
                       } @else {
                         <span class="int-card__unavailable">Sin enlace publicado</span>
-                      }
-                      @if (estaSeleccionado(ev) && mostrarWeb(ev) && mostrarInscripcion(ev)) {
-                        <a
-                          [href]="ev.inscripcion"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="int-card__link int-card__link--ins"
-                          (click)="$event.stopPropagation()"
-                          >Inscripción ↗</a
-                        >
                       }
                     </div>
                   </article>
