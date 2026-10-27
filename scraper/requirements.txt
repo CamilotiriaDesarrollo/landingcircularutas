@@ -16,3 +16,7 @@ tldextract>=5.1
 trafilatura>=1.9
 # Solo para las fuentes marcadas js:true. El navegador ya está descargado.
 playwright>=1.44
+# Solo para `identidad`: recortar y normalizar los logos del banco de
+# conocimiento. numpy ya llega con pandas, pero aquí se usa directamente.
+Pillow>=10.0
+numpy>=1.26

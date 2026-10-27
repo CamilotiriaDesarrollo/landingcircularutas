@@ -13,7 +13,7 @@ import {
 import { BotonBuscarConvocatorias } from '@/components/boton-buscar-convocatorias/boton-buscar-convocatorias'
 // En un @defer de la plantilla: su catálogo son 210 fichas y el mapa tiene
 // que pintar antes.
-import { Fuentes } from '@/components/fuentes/fuentes'
+import { BancoConocimiento } from '@/components/banco-conocimiento/banco-conocimiento'
 import * as L from 'leaflet'
 import {
   COLOR_REGION_DESCONOCIDA,
@@ -24,6 +24,7 @@ import {
   eventosInternacionales,
   type EventoInternacional,
 } from '@/data/eventosInternacionales'
+import { distributeEventPositions, type CountryOutlines } from './puntos-mapa'
 
 /** Dataset publicado por el scraper tras la aprobación humana.
  *
@@ -68,8 +69,37 @@ const REGION_BOUNDS: Record<string, L.LatLngBoundsLiteral> = {
   ],
 }
 
-function jitter(val: number, idx: number, scale = 0.08): number {
-  return val + (((idx * 17 + 7) % 10) - 4.5) * scale
+// Algunos catálogos sitúan todas las convocatorias en el centro del país.
+// Para territorios extensos se limita el acercamiento aunque haya un solo punto.
+const COUNTRY_MAX_ZOOM: Record<string, number> = {
+  'Estados Unidos': 4,
+  Canadá: 4,
+  China: 4,
+  Australia: 4,
+  Brasil: 4,
+  Argentina: 5,
+  Chile: 5,
+  México: 5,
+  India: 5,
+  Japón: 5,
+}
+
+const RUTA_POLIGONOS = '/data/poligonos_paises_ventana.json'
+
+function iconoEvento(color: string, seleccionado: boolean): L.DivIcon {
+  return L.divIcon({
+    className: `int-event-marker${seleccionado ? ' int-event-marker--selected' : ''}`,
+    html: `<span class="int-event-marker__shape" style="color:${color}">
+      <svg viewBox="0 0 24 30" width="20" height="25" aria-hidden="true">
+        <path d="M12 1.5C6.2 1.5 2 5.8 2 11.5c0 7.2 10 16.5 10 16.5s10-9.3 10-16.5C22 5.8 17.8 1.5 12 1.5Z" fill="currentColor" stroke="white" stroke-width="1.6"/>
+        <rect x="7.5" y="8.5" width="9" height="8" rx="1.2" fill="none" stroke="white" stroke-width="1.4"/>
+        <path d="M7.5 11h9M10 7v3M14 7v3" fill="none" stroke="white" stroke-width="1.3" stroke-linecap="round"/>
+      </svg>
+    </span>`,
+    iconSize: [20, 25],
+    iconAnchor: [10, 24],
+    popupAnchor: [0, -24],
+  })
 }
 
 /** Agrupación de la lista filtrada por región, para el acordeón horizontal. */
@@ -81,7 +111,7 @@ interface GrupoRegion {
 
 @Component({
   selector: 'app-internacionalizacion-page',
-  imports: [BotonBuscarConvocatorias, Fuentes],
+  imports: [BotonBuscarConvocatorias, BancoConocimiento],
   templateUrl: './internacionalizacion.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -211,10 +241,13 @@ export class InternacionalizacionPage implements AfterViewInit, OnDestroy {
 
   /* ── Mapa (react-leaflet → API imperativa de Leaflet) ── */
   private map: L.Map | null = null
-  private readonly marcadores = new Map<string, L.CircleMarker>()
+  private readonly marcadores = new Map<string, L.Marker>()
+  private poligonos: CountryOutlines = {}
+  private posiciones = distributeEventPositions(eventosInternacionales, this.poligonos)
 
   constructor() {
     void this.cargarDataset()
+    void this.cargarPoligonos()
 
     // <CircleMarker> declarativo de react-leaflet: se crean, actualizan y
     // eliminan a mano según cambian la lista filtrada y la selección.
@@ -283,6 +316,8 @@ export class InternacionalizacionPage implements AfterViewInit, OnDestroy {
     this.filtroEstado.set('')
     this.filtroModalidad.set('')
     this.filtroPais.set('')
+    this.selectedEvento.set(null)
+    this.expandedRegion.set(null)
   }
 
   protected elegirSolapa(cual: 'abiertas' | 'cerradas'): void {
@@ -298,19 +333,39 @@ export class InternacionalizacionPage implements AfterViewInit, OnDestroy {
   }
 
   protected onFiltroPais(evento: Event): void {
-    this.filtroPais.set((evento.target as HTMLSelectElement).value)
+    const pais = (evento.target as HTMLSelectElement).value
+    this.filtroPais.set(pais)
+    // Una ficha anterior no debe mantener el mapa enfocado fuera del nuevo país.
+    this.selectedEvento.set(null)
+    this.expandedRegion.set(pais ? (this.gruposRegion()[0]?.region ?? null) : null)
   }
 
   protected onFiltroTipo(evento: Event): void {
     this.filtroTipo.set((evento.target as HTMLSelectElement).value)
+    this.ajustarSeleccionAlFiltro()
   }
 
   protected onFiltroEstado(evento: Event): void {
     this.filtroEstado.set((evento.target as HTMLSelectElement).value)
+    this.ajustarSeleccionAlFiltro()
   }
 
   protected onFiltroModalidad(evento: Event): void {
     this.filtroModalidad.set((evento.target as HTMLSelectElement).value)
+    this.ajustarSeleccionAlFiltro()
+  }
+
+  private ajustarSeleccionAlFiltro(): void {
+    const visibles = this.eventosFiltrados()
+    const seleccionado = this.selectedEvento()
+    if (seleccionado && !visibles.some(e => e.id === seleccionado.id)) {
+      this.selectedEvento.set(null)
+    }
+    const region = this.expandedRegion()
+    const grupos = this.gruposRegion()
+    if (region && !grupos.some(g => g.region === region)) {
+      this.expandedRegion.set(grupos[0]?.region ?? null)
+    }
   }
 
   private onMarkerClick(ev: EventoInternacional): void {
@@ -352,6 +407,11 @@ export class InternacionalizacionPage implements AfterViewInit, OnDestroy {
     return !!ev.web?.startsWith('http')
   }
 
+  protected enlacePrincipal(ev: EventoInternacional): string {
+    if (this.mostrarWeb(ev)) return ev.web
+    return ev.inscripcion?.startsWith('http') ? ev.inscripcion : ''
+  }
+
   protected mostrarInscripcion(ev: EventoInternacional): boolean {
     return !!ev.inscripcion?.startsWith('http') && ev.inscripcion !== ev.web
   }
@@ -363,9 +423,27 @@ export class InternacionalizacionPage implements AfterViewInit, OnDestroy {
       const respuesta = await fetch(RUTA_DATASET)
       if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`)
       const datos = (await respuesta.json()) as EventoInternacional[]
-      if (Array.isArray(datos) && datos.length > 0) this.eventos.set(datos)
+      if (Array.isArray(datos) && datos.length > 0) {
+        this.posiciones = distributeEventPositions(datos, this.poligonos)
+        this.eventos.set(datos)
+      }
     } catch {
       // Sin JSON publicado la página sigue funcionando con los datos embebidos.
+    }
+  }
+
+  private async cargarPoligonos(): Promise<void> {
+    try {
+      const respuesta = await fetch(RUTA_POLIGONOS)
+      if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`)
+      const datos = (await respuesta.json()) as { countries?: CountryOutlines }
+      if (!datos.countries) return
+      this.poligonos = datos.countries
+      this.posiciones = distributeEventPositions(this.eventos(), this.poligonos)
+      this.sincronizarMarcadores(this.eventosFiltrados(), this.selectedEvento())
+      this.aplicarVista(this.selectedEvento(), this.expandedRegion(), this.filtroPais())
+    } catch {
+      // Las coordenadas originales siguen disponibles si falla este recurso.
     }
   }
 
@@ -383,31 +461,27 @@ export class InternacionalizacionPage implements AfterViewInit, OnDestroy {
       (e): e is EventoInternacional & { lat: number; lng: number } =>
         typeof e.lat === 'number' && typeof e.lng === 'number'
     )
-    conPunto.forEach((ev, i) => {
+    conPunto.forEach(ev => {
       vigentes.add(ev.id)
       const color = REGION_COLORS[ev.region] ?? COLOR_REGION_DESCONOCIDA
       const isSelected = seleccionado?.id === ev.id
-      const centro: L.LatLngTuple = [jitter(ev.lat, i), jitter(ev.lng, i + 1)]
-      const estilo: L.PathOptions = {
-        fillColor: color,
-        fillOpacity: isSelected ? 1 : 0.72,
-        color: isSelected ? '#fff' : color,
-        weight: isSelected ? 2 : 0.4,
-      }
+      const centro: L.LatLngTuple = this.posiciones.get(ev.id) ?? [ev.lat, ev.lng]
+      const icono = iconoEvento(color, isSelected)
 
       const existente = this.marcadores.get(ev.id)
       if (existente) {
         existente.setLatLng(centro)
-        existente.setStyle(estilo)
-        existente.setRadius(isSelected ? 7 : 4)
+        existente.setIcon(icono)
+        existente.setTooltipContent(this.contenidoTooltip(ev))
         return
       }
 
-      const marcador = L.circleMarker(centro, { ...estilo, radius: isSelected ? 7 : 4 })
+      const marcador = L.marker(centro, { icon: icono })
       marcador.on('click', () => this.onMarkerClick(ev))
       // <Tooltip direction="top" offset={[0,-5]} opacity={0.96}>: se construye
       // como nodo DOM para que el texto se escape igual que en JSX.
       marcador.bindTooltip(this.contenidoTooltip(ev), {
+        className: 'int-tooltip-wrap',
         direction: 'top',
         offset: [0, -5],
         opacity: 0.96,
@@ -426,6 +500,7 @@ export class InternacionalizacionPage implements AfterViewInit, OnDestroy {
   private contenidoTooltip(ev: EventoInternacional): HTMLElement {
     const cont = document.createElement('div')
     cont.className = 'int-tooltip'
+    cont.style.setProperty('--int-region-color', REGION_COLORS[ev.region] ?? COLOR_REGION_DESCONOCIDA)
 
     const nombre = document.createElement('strong')
     nombre.textContent = ev.nombre
@@ -433,11 +508,45 @@ export class InternacionalizacionPage implements AfterViewInit, OnDestroy {
     const lugar = document.createElement('span')
     lugar.textContent = `${ev.ciudad}, ${ev.pais}`
 
-    const detalle = document.createElement('span')
-    detalle.textContent = `${ev.tipo} · ${ev.fechaInicio}`
-
-    cont.append(nombre, lugar, detalle)
+    cont.append(nombre, lugar)
     return cont
+  }
+
+  private contenidoPopup(ev: EventoInternacional): HTMLElement {
+    const cont = document.createElement('div')
+    cont.className = 'int-map-popup'
+    cont.style.setProperty('--int-region-color', REGION_COLORS[ev.region] ?? COLOR_REGION_DESCONOCIDA)
+
+    const nombre = document.createElement('strong')
+    nombre.className = 'imp-nombre'
+    nombre.textContent = ev.nombre
+
+    const lugar = document.createElement('span')
+    lugar.className = 'imp-loc'
+    lugar.textContent = `${ev.ciudad}, ${ev.pais}`
+    cont.append(nombre, lugar)
+
+    if (this.posicionAproximada(ev)) {
+      const aproximado = document.createElement('small')
+      aproximado.className = 'imp-note'
+      aproximado.textContent = 'Punto aproximado'
+      cont.append(aproximado)
+    }
+    return cont
+  }
+
+  private posicionAproximada(ev: EventoInternacional): boolean {
+    const posicion = this.posiciones.get(ev.id)
+    return !!posicion && ev.lat !== null && ev.lng !== null
+      && (Math.abs(posicion[0] - ev.lat) > 0.001 || Math.abs(posicion[1] - ev.lng) > 0.001)
+  }
+
+  private puntosDelPais(pais: string): L.LatLng[] {
+    return this.eventos()
+      .filter(ev => ev.pais === pais)
+      .map(ev => this.posiciones.get(ev.id))
+      .filter((point): point is [number, number] => !!point)
+      .map(point => L.latLng(point))
   }
 
   /* ── Mapa: encuadre (MapViewController) ── */
@@ -450,31 +559,40 @@ export class InternacionalizacionPage implements AfterViewInit, OnDestroy {
     if (!map) return
 
     if (evento && evento.lat !== null && evento.lng !== null) {
-      map.setView([evento.lat, evento.lng], 8, { animate: true, duration: 0.7 })
+      const punto = this.posiciones.get(evento.id) ?? [evento.lat, evento.lng]
+      map.setView(punto, 8, { animate: true, duration: 0.7 })
       map.closePopup()
       L.popup({ className: 'int-popup-wrap', offset: [0, -6] })
-        .setLatLng([evento.lat, evento.lng])
-        .setContent(
-          `
-          <div class="int-map-popup">
-            <p class="imp-tipo">${evento.tipo}</p>
-            <strong class="imp-nombre">${evento.nombre}</strong>
-            <p class="imp-loc">${evento.ciudad}, ${evento.pais}</p>
-            ${evento.estado ? `<span class="imp-badge imp-badge--${evento.estado === 'Próximo' ? 'proximo' : 'fin'}">${evento.estado}</span>` : ''}
-          </div>
-        `
-        )
+        .setLatLng(punto)
+        .setContent(this.contenidoPopup(evento))
         .openOn(map)
       return
     }
 
     map.closePopup()
+    if (pais) {
+      // El catálogo publicado puede traer países nuevos. Sus coordenadas
+      // determinan el encuadre sin depender de una lista manual de centros.
+      const puntos = this.puntosDelPais(pais)
+      if (puntos.length) {
+        map.fitBounds(L.latLngBounds(puntos), {
+          padding: [42, 42],
+          maxZoom: COUNTRY_MAX_ZOOM[pais] ?? 6,
+          animate: true,
+          duration: 0.8,
+        })
+        return
+      }
+      const centro = COUNTRY_CENTERS[pais]
+      if (centro) {
+        map.setView(centro, 5, { animate: true, duration: 0.8 })
+        return
+      }
+    }
+
     const limites = region ? REGION_BOUNDS[region] : undefined
-    const centro = pais ? COUNTRY_CENTERS[pais] : undefined
-    if (region && limites) {
+    if (limites) {
       map.fitBounds(limites, { padding: [24, 24], animate: true, duration: 0.9 })
-    } else if (pais && centro) {
-      map.setView(centro, 5, { animate: true, duration: 0.8 })
     } else {
       map.fitBounds(WORLD_BOUNDS, { padding: [10, 10], animate: true, duration: 0.8 })
     }

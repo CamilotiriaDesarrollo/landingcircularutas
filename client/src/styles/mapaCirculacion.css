@@ -57,19 +57,51 @@
   background: #f5f3fc;
 }
 
-/* Título grande, solo eso -- la vista (mapa/gráfico/tabla) vive en la fila
-   de abajo (.mcirc__tabs--vista), no aquí. */
+/* Título del mapa. */
 .mcirc__header-top {
   background: #f5f3fc;
   padding: 20px 32px;
   text-align: center;
 }
+.mcirc__mapa-definicion {
+  position: absolute;
+  left: 32px;
+  bottom: 10px;
+  max-width: 410px;
+  display: grid;
+  gap: 3px;
+  color: #61587b;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.mcirc__mapa-definicion strong {
+  color: #38217d;
+  font-weight: 800;
+}
 .mcirc__main-title {
   font-size: clamp(42px, 3vw, 54px);
   font-weight: 900;
-  color: #16103a;
+  color: var(--cultura-lila);
   letter-spacing: -0.5px;
   line-height: 1;
+}
+.mcirc__tabs--vista {
+  position: relative;
+  min-height: 82px;
+}
+@media (max-width: 1249px) {
+  .mcirc__tabs--vista {
+    flex-wrap: wrap;
+    min-height: 0;
+  }
+  .mcirc__mapa-definicion {
+    position: static;
+    order: 4;
+    flex-basis: 100%;
+    max-width: none;
+    margin-top: 5px;
+    text-align: left;
+  }
 }
 
 .mcirc__tabs {
@@ -271,7 +303,7 @@
 .mcirc__section-title {
   font-size: 30px;
   font-weight: 900;
-  color: #16103a;
+  color: var(--cultura-lila);
   letter-spacing: -0.8px;
   line-height: 1;
 }
@@ -348,6 +380,118 @@
   background: #fff;
   color: #16103a;
 }
+.mcirc__circuitos-propuestos {
+  --tipo-tinta: color-mix(in srgb, var(--tipo-acento) 65%, #16103a);
+  padding: 16px 14px 18px;
+  gap: 0;
+  border-radius: 16px;
+}
+.mcirc__tipo-cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 3px;
+  margin-bottom: 12px;
+}
+.mcirc__tipo-cabecera h3 {
+  color: var(--cultura-lila);
+  font-size: 17px;
+  font-weight: 850;
+  line-height: 1.2;
+}
+.mcirc__tipo-cabecera p {
+  margin-top: 4px;
+  color: #61587b;
+  font-size: 12px;
+  line-height: 1.35;
+}
+.mcirc__limpiar-filtros {
+  flex: 0 0 auto;
+  padding: 6px 8px;
+  border: 1px solid #d7c9f7;
+  border-radius: 8px;
+  background: #f4efff;
+  color: #512da8;
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.mcirc__limpiar-filtros:hover {
+  background: #e9ddff;
+  border-color: #9d75ed;
+}
+.mcirc__limpiar-filtros:focus-visible {
+  outline: 2px solid #7c3aed;
+  outline-offset: 2px;
+}
+.mcirc__circuitos-propuestos app-tipo-tabs {
+  display: block;
+  min-width: 0;
+}
+.mcirc__tipo-resultados {
+  padding: 16px 12px 14px;
+  border: 2px solid var(--tipo-acento);
+  border-radius: 17px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--tipo-acento) 7%, #fff), #fff 82%);
+  box-shadow: 0 8px 24px rgba(81, 45, 168, 0.08);
+}
+.mcirc__tipo-resultados--sin-filtro {
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.mcirc__tipo-resultados--primera {
+  border-top-left-radius: 0;
+}
+.mcirc__tipo-resultados--ultima {
+  border-top-right-radius: 0;
+}
+.mcirc__tipo-resumen {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin-bottom: 15px;
+}
+.mcirc__tipo-resumen-icono {
+  display: grid;
+  flex: 0 0 42px;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  color: var(--tipo-acento);
+  background: color-mix(in srgb, var(--tipo-acento) 15%, #fff);
+}
+.mcirc__tipo-resumen-icono svg {
+  width: 24px;
+  height: 24px;
+}
+.mcirc__tipo-resumen-kicker {
+  display: block;
+  margin-bottom: 3px;
+  color: #61587b;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+}
+.mcirc__tipo-resumen h3 {
+  color: var(--cultura-lila);
+  font-size: 16px;
+  font-weight: 850;
+  line-height: 1.2;
+}
+.mcirc__tipo-resumen p {
+  margin-top: 4px;
+  color: #61587b;
+  font-size: 11px;
+  line-height: 1.35;
+}
 
 /* Circuitos propuestos (selector del sidebar) -- una región por
    .mcirc__ficha-desplegable (mismo componente que "Puntos del circuito" /
@@ -355,54 +499,126 @@
 .mcirc__region-lista {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-top: 4px;
+  gap: 8px;
 }
 .mcirc__circuito-lista {
   list-style: none;
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 .mcirc__circuito-item {
+  --circuito-item-acento: var(--circuito-item-color, var(--tipo-acento));
   width: 100%;
   text-align: left;
-  background: #f5f3fc;
-  border: 1px solid #e8e4f4;
-  border-radius: 8px;
-  padding: 8px 12px;
+  background: #fff;
+  border: 1px solid color-mix(in srgb, var(--circuito-item-acento) 25%, #fff);
+  border-left: 3px solid var(--circuito-item-acento);
+  border-radius: 12px;
+  padding: 11px 10px;
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 5px;
+  box-shadow: 0 3px 10px rgba(49, 27, 146, 0.05);
+  transition:
+    background 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
 }
 .mcirc__circuito-item:hover {
-  background: #ede8f8;
+  background: color-mix(in srgb, var(--circuito-item-acento) 7%, #fff);
+  box-shadow: 0 6px 16px rgba(49, 27, 146, 0.1);
+  transform: translateY(-1px);
 }
 .mcirc__circuito-item--active,
 .mcirc__circuito-item--active:hover {
-  background: var(--circuito-color, #512da8);
-  border-color: var(--circuito-color, #512da8);
+  background: color-mix(in srgb, var(--circuito-item-acento) 12%, #fff);
+  border-color: var(--circuito-item-acento);
+}
+.mcirc__circuito-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 .mcirc__circuito-item-region {
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  color: #8b7fb0;
+  color: #62557d;
 }
-.mcirc__circuito-item--active .mcirc__circuito-item-region {
-  color: #d8cdf2;
+.mcirc__circuito-item-arrow {
+  display: grid;
+  place-items: center;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: var(--circuito-item-acento);
+  background: color-mix(in srgb, var(--circuito-item-acento) 13%, #fff);
+  font-size: 16px;
+  line-height: 1;
+}
+.mcirc__circuito-item-contenido {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.mcirc__circuito-item-miniatura {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 58px;
+  border-radius: 9px;
+  background:
+    radial-gradient(
+      circle at 22% 25%,
+      color-mix(in srgb, var(--tipo-acento) 22%, #fff),
+      transparent 45%
+    ),
+    linear-gradient(135deg, #fff, color-mix(in srgb, var(--circuito-item-acento) 13%, #fff));
+  overflow: hidden;
+}
+.mcirc__circuito-item-miniatura svg {
+  width: 100%;
+  height: 100%;
+}
+.mcirc__circuito-item-miniatura path {
+  stroke: var(--circuito-item-acento);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 5 4;
+}
+.mcirc__circuito-item-miniatura circle {
+  fill: #fff;
+  stroke: var(--circuito-item-acento);
+  stroke-width: 3;
+}
+.mcirc__circuito-item-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
 }
 .mcirc__circuito-item-nombre {
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.3;
   color: #16103a;
 }
-.mcirc__circuito-item--active .mcirc__circuito-item-nombre {
-  color: #fff;
+.mcirc__circuito-item-recorrido {
+  color: #61587b;
+  font-size: 11px;
+  line-height: 1.35;
+}
+.mcirc__circuito-item:focus-visible {
+  outline: 2px solid var(--circuito-item-acento);
+  outline-offset: 2px;
 }
 
 /* White card context overrides -- el morado translúcido original se perdía
@@ -476,97 +692,153 @@
   font-size: 20px;
   font-weight: 800;
   line-height: 1.25;
-  margin-bottom: 10px;
-  color: #fff;
+  color: var(--cultura-lila);
   letter-spacing: -0.3px;
 }
-/* Pestañas de tipo de circuito (Patrimonio/Libro/Sonoro/Escénico/Mercados/
-   BICN...) -- cada una lleva su propio color via --tipo-color inline, no el
-   tema del circuito activo: todas conviven a la vez como opciones. Con 6
-   familias (y alguna más que se sume después) no caben a la vez en el panel
-   angosto: en vez de apilarlas en varias filas, es un carrusel de una sola
-   fila que se desplaza en horizontal. Las flechas no son botones aparte que
-   le resten ancho a las pestañas -- flotan ENCIMA de los extremos de la
-   fila (position: absolute), que ocupa todo el panel; también se puede
-   arrastrar/hacer scroll directo sobre la fila. */
+/* Pestañas desplazables: la activa comparte acento con el panel inferior. */
 .mcirc__tipo-carrusel {
   position: relative;
-}
-.mcirc__tipo-nav {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 1px 4px rgba(22, 16, 58, 0.22);
-  color: #512da8;
-  cursor: pointer;
-  transition:
-    background 0.15s,
-    opacity 0.15s;
-}
-.mcirc__tipo-nav--prev {
-  left: -3px;
-}
-.mcirc__tipo-nav--next {
-  right: -3px;
-}
-.mcirc__tipo-nav:hover:not(:disabled) {
-  background: #fff;
-}
-.mcirc__tipo-nav:disabled {
-  opacity: 0;
-  pointer-events: none;
+  min-width: 0;
+  z-index: 2;
 }
 .mcirc__tipo-tabs {
+  position: relative;
   display: flex;
-  gap: 5px;
+  gap: 4px;
   overflow-x: auto;
-  scroll-behavior: smooth;
   scroll-snap-type: x proximity;
-  scroll-padding-inline: 18px;
-  padding: 1px 16px;
   scrollbar-width: none;
-  -ms-overflow-style: none;
+  padding: 4px 0 14px;
 }
 .mcirc__tipo-tabs::-webkit-scrollbar {
   display: none;
 }
 .mcirc__tipo-tab {
-  flex: 0 0 auto;
-  scroll-snap-align: start;
-  white-space: nowrap;
+  flex: 0 0 86px;
+  min-width: 86px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-family: inherit;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.4px;
-  text-transform: uppercase;
-  color: var(--tipo-color, #512da8);
-  background: #fff;
-  border: 1.5px solid var(--tipo-color, #512da8);
-  border-radius: 7px;
-  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+  color: color-mix(in srgb, var(--tipo-color, #512da8) 65%, #142047);
+  background: color-mix(in srgb, var(--tipo-color, #512da8) 10%, #fff);
+  border: 1px solid color-mix(in srgb, var(--tipo-color, #512da8) 16%, #fff);
+  border-radius: 11px;
+  padding: 7px 4px;
   cursor: pointer;
+  scroll-snap-align: center;
   transition:
-    background 0.15s,
-    color 0.15s;
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
-.mcirc__tipo-tab:hover {
-  background: #efeaf8;
-  background: color-mix(in srgb, var(--tipo-color, #512da8) 12%, #fff);
+.mcirc__tipo-tab span {
+  display: block;
+  max-width: 100%;
+  text-wrap: balance;
+}
+.mcirc__tipo-tab:hover:not(.mcirc__tipo-tab--active) {
+  background: color-mix(in srgb, var(--tipo-color, #512da8) 17%, #fff);
 }
 .mcirc__tipo-tab--active,
 .mcirc__tipo-tab--active:hover {
-  background: var(--tipo-color, #512da8);
-  color: #fff;
+  position: relative;
+  z-index: 2;
+  background: #fff;
+  border: 2px solid var(--tipo-acento);
+  border-bottom-color: #fff;
+  border-radius: 15px 15px 0 0;
+  box-shadow: 0 -3px 12px rgba(81, 45, 168, 0.08);
+  color: color-mix(in srgb, var(--tipo-color, #512da8) 65%, #142047);
+}
+.mcirc__tipo-nav {
+  position: absolute;
+  top: 25px;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--tipo-acento);
+  box-shadow: 0 5px 15px color-mix(in srgb, var(--tipo-acento) 40%, transparent);
+  color: var(--tipo-contraste);
+  cursor: pointer;
+  transition:
+    background 0.18s ease,
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+.mcirc__tipo-nav svg {
+  width: 18px;
+  height: 18px;
+}
+.mcirc__tipo-nav--prev {
+  left: -22px;
+}
+.mcirc__tipo-nav--next {
+  right: -22px;
+}
+.mcirc__tipo-nav:hover {
+  background: color-mix(in srgb, var(--tipo-acento) 85%, #16103a);
+  box-shadow: 0 7px 18px color-mix(in srgb, var(--tipo-acento) 50%, transparent);
+  transform: scale(1.06);
+}
+.mcirc__tipo-progress {
+  position: relative;
+  height: 4px;
+  width: 48%;
+  max-width: 130px;
+  margin: 0 auto 8px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--tipo-acento) 18%, #fff);
+  overflow: hidden;
+}
+.mcirc__tipo-progress span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: inherit;
+  background: var(--tipo-acento);
+  transition:
+    left 0.12s ease,
+    width 0.12s ease;
+}
+.mcirc__tipo-puente {
+  position: absolute;
+  z-index: 3;
+  left: var(--activo-inicio);
+  bottom: -2px;
+  width: var(--activo-ancho);
+  height: 18px;
+  border-left: 2px solid var(--tipo-acento);
+  border-right: 2px solid var(--tipo-acento);
+  background: #fff;
+  pointer-events: none;
+}
+.mcirc__tipo-tab:focus-visible {
+  outline: 2px solid var(--tipo-color, #512da8);
+  outline-offset: 2px;
+  position: relative;
+  z-index: 2;
+}
+.mcirc__tipo-nav:focus-visible {
+  outline: 2px solid var(--tipo-acento);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mcirc__tipo-tab,
+  .mcirc__tipo-nav,
+  .mcirc__tipo-progress span {
+    transition: none;
+  }
 }
 
 .mcirc__circuitos-vacio {
@@ -693,32 +965,49 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  background: none;
-  border: none;
-  border-radius: 8px;
+  flex-shrink: 0;
+  min-height: 40px;
+  background: #fff;
+  border: 1px solid var(--cultura-rosa);
+  border-radius: 999px;
   padding: 8px 18px;
   cursor: pointer;
-  color: #9585c8;
+  color: var(--cultura-lila);
   font-family: inherit;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.3px;
+  white-space: nowrap;
   transition:
     background 0.15s,
-    color 0.15s;
+    color 0.15s,
+    box-shadow 0.15s;
 }
 .mcirc__view-btn svg {
   width: 17px;
   height: 17px;
   flex-shrink: 0;
 }
-.mcirc__view-btn:hover {
-  background: #ede8f8;
-  color: #512da8;
+.mcirc__view-btn:hover:not(.mcirc__view-btn--active) {
+  background: #fff;
+  border-color: #e86f85;
+  color: var(--cultura-lila);
+  box-shadow: 0 3px 10px rgba(75, 60, 137, .1);
 }
 .mcirc__view-btn--active {
-  background: var(--min-morado, #512da8);
-  color: #fff;
+  background: var(--cultura-rosa);
+  border-color: var(--cultura-rosa);
+  color: var(--cultura-lila);
+  box-shadow: 0 4px 12px rgba(75, 60, 137, .14);
+}
+.mcirc__view-btn--active:hover {
+  background: var(--cultura-rosa);
+  border-color: var(--cultura-rosa);
+  color: var(--cultura-lila);
+}
+.mcirc__view-btn:focus-visible {
+  outline: 2px solid var(--cultura-lila);
+  outline-offset: 3px;
 }
 .mcirc__view-btn--pan-active {
   background: var(--min-morado);
@@ -859,7 +1148,7 @@
   font-weight: 600;
   padding: 5px 10px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-family: var(--font-body);
 }
 .mcirc-dept-tip::before {
   display: none;
@@ -956,7 +1245,7 @@
   font-weight: 600;
   font-style: italic;
   color: #6b7280;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-body);
   /* Halo en vez de caja: se lee sobre el polígono sombreado o el mapa base
      sin competir visualmente con las etiquetas de nodo (más "de fondo"). */
   text-shadow:
@@ -993,7 +1282,7 @@
   font-weight: 700;
   line-height: 1.3;
   text-align: center;
-  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-family: var(--font-body);
   box-shadow: 0 2px 5px color-mix(in srgb, var(--circuito-color, #0369a1) 35%, transparent);
 }
 /* La flechita sigue al lado donde queda la etiqueta (ver
@@ -1036,16 +1325,16 @@
   position: absolute;
   white-space: nowrap;
   padding: 4px 10px;
-  border: 1.5px solid var(--circuito-color, #0369a1);
+  border: 1.5px solid var(--etiqueta-color, #0369a1);
   border-radius: 14px;
   text-align: center;
   background: rgba(255, 255, 255, 0.94);
-  color: var(--circuito-color, #0369a1);
-  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: var(--etiqueta-color, #0369a1);
+  font-family: var(--font-body);
   font-size: 11px;
   font-weight: 700;
   line-height: 13px;
-  box-shadow: 0 1px 4px color-mix(in srgb, var(--circuito-color, #0369a1) 25%, transparent);
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--etiqueta-color, #0369a1) 25%, transparent);
   cursor: pointer;
 }
 .mcirc__etiqueta-ruta--right {
@@ -1072,7 +1361,7 @@
 .mcirc__etiqueta-ruta--lejos::before {
   content: '';
   position: absolute;
-  border: 0 solid var(--circuito-color, #0369a1);
+  border: 0 solid var(--etiqueta-color, #0369a1);
 }
 .mcirc__etiqueta-ruta--right.mcirc__etiqueta-ruta--lejos::before {
   right: 100%;
@@ -1100,7 +1389,7 @@
 }
 .mcirc__etiqueta-ruta-ancla:hover .mcirc__etiqueta-ruta,
 .mcirc__etiqueta-ruta-ancla:focus-visible .mcirc__etiqueta-ruta {
-  background: var(--circuito-color, #0369a1);
+  background: var(--etiqueta-color, #0369a1);
   color: #fff;
 }
 .mcirc__etiqueta-ruta-ancla:focus-visible {
@@ -1159,7 +1448,7 @@
   border-radius: 8px;
   padding: 8px 10px;
   box-shadow: 0 3px 10px rgba(22, 16, 58, 0.2);
-  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-family: var(--font-body);
   max-width: 220px;
   white-space: normal;
   transition: box-shadow 0.15s;
@@ -1362,7 +1651,7 @@
 .mcirc__chart-title h3 {
   font-size: 20px;
   font-weight: 800;
-  color: #16103a;
+  color: var(--cultura-lila);
   letter-spacing: -0.3px;
 }
 .mcirc__chart-list {
@@ -1486,6 +1775,124 @@
   gap: 4px;
   padding: 0 0 8px;
   overflow-y: auto;
+}
+.mcirc__presentacion {
+  margin: 16px 14px 4px;
+  padding: 2px 2px 11px;
+  border-bottom: 1px solid #e5dcf6;
+}
+
+.mcirc__grafo-panel {
+  border-top: 3px solid #7c3aed;
+  padding: 20px 16px;
+}
+.mcirc__grafo-panel-kicker {
+  display: block;
+  color: #7b64a7;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1.4px;
+}
+.mcirc__grafo-panel h3,
+.mcirc__grafo-conexiones h3 {
+  margin: 5px 0 7px;
+  color: var(--cultura-lila);
+  font-size: 18px;
+  line-height: 1.2;
+}
+.mcirc__grafo-panel > p,
+.mcirc__grafo-sin-conexiones {
+  margin: 0 0 15px;
+  color: #61587b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.mcirc__grafo-panel-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.mcirc__grafo-panel-item {
+  padding: 11px 12px;
+  border: 1px solid color-mix(in srgb, var(--conexion-color) 35%, #fff);
+  border-left: 4px solid var(--conexion-color);
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--conexion-color) 5%, #fff);
+}
+.mcirc__grafo-panel-tipo {
+  display: block;
+  margin-bottom: 4px;
+  color: color-mix(in srgb, var(--conexion-color) 82%, #16103a);
+  font-size: 10px;
+  font-weight: 800;
+}
+.mcirc__grafo-panel-item strong {
+  display: block;
+  color: #211843;
+  font-size: 12px;
+  line-height: 1.3;
+}
+.mcirc__grafo-panel-item p,
+.mcirc__grafo-panel-item small {
+  display: block;
+  margin: 5px 0 0;
+  color: #625779;
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+.mcirc__grafo-panel-item small {
+  color: #51348f;
+  font-weight: 700;
+}
+.mcirc__grafo-panel-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+.mcirc__grafo-panel-acciones button,
+.mcirc__grafo-conexiones-cabecera button {
+  padding: 6px 8px;
+  border: 1px solid color-mix(in srgb, var(--conexion-color, #7c3aed) 50%, #fff);
+  border-radius: 7px;
+  background: #fff;
+  color: #392477;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.mcirc__grafo-panel-acciones button:hover,
+.mcirc__grafo-conexiones-cabecera button:hover {
+  background: #f1eaff;
+}
+.mcirc__grafo-panel-acciones button:focus-visible,
+.mcirc__grafo-conexiones-cabecera button:focus-visible {
+  outline: 2px solid #7c3aed;
+  outline-offset: 2px;
+}
+.mcirc__grafo-conexiones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 6px 0;
+  padding: 14px 12px;
+  border: 1px solid #e2d5f6;
+  border-radius: 11px;
+  background: #fbf9ff;
+}
+.mcirc__grafo-conexiones-cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 7px;
+}
+.mcirc__grafo-conexiones h3 {
+  margin-bottom: 0;
+  font-size: 15px;
+}
+.mcirc__grafo-conexiones-cabecera button {
+  flex: 0 0 auto;
 }
 /* Ficha de circuito (panel derecho, informativo) -- franja superior del
    color del circuito activo, para que sea consecuente con el panel
@@ -1647,6 +2054,53 @@
   margin-top: 8px;
   padding: 0 1px;
 }
+.mcirc__tipo-resultados .mcirc__ficha-desplegable-cabecera {
+  border-radius: 12px;
+  padding: 12px 11px;
+  background: color-mix(in srgb, var(--tipo-acento) 11%, #fff);
+  border-color: color-mix(in srgb, var(--tipo-acento) 45%, #fff);
+}
+.mcirc__tipo-resultados .mcirc__ficha-desplegable-cabecera span:first-child {
+  color: var(--tipo-tinta);
+}
+.mcirc__tipo-resultados
+  .mcirc__ficha-desplegable--seleccionada
+  > .mcirc__ficha-desplegable-cabecera {
+  background: color-mix(in srgb, var(--tipo-acento) 20%, #fff);
+  border-color: var(--tipo-acento);
+}
+.mcirc__tipo-resultados .mcirc__ficha-desplegable-chevron,
+.mcirc__tipo-resultados .mcirc__ficha-desplegable--seleccionada .mcirc__ficha-desplegable-chevron {
+  background: var(--tipo-acento);
+  color: var(--tipo-contraste);
+}
+.mcirc__tipo-resultados .mcirc__ficha-desplegable-cabecera:focus-visible {
+  outline: 2px solid var(--tipo-acento);
+  outline-offset: 2px;
+}
+.mcirc__tipo-resultados--sin-filtro
+  .mcirc__ficha-desplegable--seleccionada
+  > .mcirc__ficha-desplegable-cabecera {
+  background: var(--tipo-acento);
+  border-color: var(--tipo-acento);
+}
+.mcirc__tipo-resultados--sin-filtro
+  .mcirc__ficha-desplegable--seleccionada
+  > .mcirc__ficha-desplegable-cabecera
+  span:first-child {
+  color: #fff;
+}
+.mcirc__tipo-resultados--sin-filtro
+  .mcirc__ficha-desplegable--seleccionada
+  .mcirc__ficha-desplegable-chevron {
+  background: #fff;
+  color: var(--tipo-acento);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mcirc__circuito-item {
+    transition: none;
+  }
+}
 
 /* Sin circuito activo: antes cuando faltaba un circuito propuesto se veía
    el dashboard nacional viejo (museos/teatros por depto) -- no tenía nada
@@ -1684,15 +2138,15 @@
 }
 .mcirc__ficha-vacia-desc {
   font-size: 12px;
-  color: #8b7fb0;
+  color: #61587b;
   line-height: 1.5;
-  max-width: 220px;
+  max-width: 300px;
 }
 
 /* En portátiles conserva los tres paneles, pero cede más espacio al mapa. */
 @media (min-width: 1180px) and (max-width: 1399px) {
   .mcirc__body {
-    grid-template-columns: 270px minmax(0, 1fr) 285px;
+    grid-template-columns: 320px minmax(0, 1fr) 285px;
     gap: 12px;
     padding: 12px 72px 20px 12px;
   }

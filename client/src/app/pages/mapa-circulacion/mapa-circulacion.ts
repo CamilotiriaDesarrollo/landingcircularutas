@@ -23,10 +23,12 @@ import {
   TIPO_CONFIG,
   entidades,
   type EntidadCultural,
-  type TipoEntidad,
 } from '@/data/nodosCulturales'
 import { FichaDesplegable } from './ficha-desplegable/ficha-desplegable'
-import { TipoTabsCarrusel } from './tipo-tabs-carrusel/tipo-tabs-carrusel'
+import { TipoTabs } from './tipo-tabs/tipo-tabs'
+import { GrafoCircuitos } from './grafo-circuitos/grafo-circuitos'
+import { AgendaFestivales } from './agenda-festivales/agenda-festivales'
+import { GRAFO_CIRCUITOS, type SeleccionGrafo } from './grafo-circuitos.modelo'
 import { CapaCircuitoPropuesto, svgEspacio } from './capa-circuito'
 import {
   CapaCircuitosPuntos,
@@ -38,7 +40,6 @@ import {
 } from './capas-mapa'
 import {
   CIRCUITO_CONFIG,
-  CIRCUITO_PROPUESTO_COLOR,
   COLOMBIA_BOUNDS,
   aTitulo,
   esBiblioteca,
@@ -58,9 +59,18 @@ const URL_DEPARTAMENTOS =
   'https://gist.githubusercontent.com/john-guerra/43c7656821069d00dcbc/raw/' +
   'be6a6e239cd5b5b803c6e7c2ec405b793a9064dd/colombia.geo.json'
 
+const TITULOS_TIPO: Record<string, string> = {
+  'Circuito Patrimonio': 'Circuitos de patrimonio',
+  'Circuito Libro': 'Circuitos del libro',
+  'Circuito Sonoro': 'Circuitos sonoros',
+  'Circuito Escénico': 'Circuitos escénicos',
+  'Nodos Mercados': 'Nodos de mercados',
+  'Nodos BICN': 'Nodos BICN',
+}
+
 @Component({
   selector: 'app-mapa-circulacion',
-  imports: [FichaDesplegable, TipoTabsCarrusel],
+  imports: [FichaDesplegable, TipoTabs, GrafoCircuitos, AgendaFestivales],
   templateUrl: './mapa-circulacion.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -69,7 +79,7 @@ export class MapaCirculacion implements OnInit, OnDestroy {
   // Los circuitos son el modo permanente: esto es lo que se está construyendo.
   // En React quedaban ramas `!mostrarCircuitos` (el mapa general de entidades)
   // que con `mostrarCircuitos = true` constante eran inalcanzables; no se
-  // portaron. Las vistas gráfico y tabla, que sí se usan, están abajo.
+  // portaron. Las vistas constelación y agenda se renderizan por separado.
   protected readonly capa = 'general' as const
 
   // ── Estado ───────────────────────────────────────────────────
@@ -77,17 +87,14 @@ export class MapaCirculacion implements OnInit, OnDestroy {
   protected readonly dept = signal('Todos')
   protected readonly sel = signal<EntidadCultural | null>(null)
   protected readonly panMode = signal(false)
-  /** Categoría activa (Patrimonio/Libro/Sonoro/...): nivel más alto que el
-   *  circuito propuesto específico. Filtra la lista y lo pintado en el mapa. */
-  protected readonly tipoCircuitoActivo = signal<string | null>('Circuito Libro')
-  protected readonly circuitoSeleccionado = signal<string | null>(
-    CIRCUITOS_PROPUESTOS[0]?.id ?? null
-  )
-  /** Región elegida en "Circuitos propuestos" (una a la vez). Abre con la del
-   *  circuito activo. */
-  protected readonly regionSeleccionada = signal<string | null>(
-    CIRCUITOS_PROPUESTOS[0]?.region ?? null
-  )
+  /** Sin filtro inicial: el mapa abre con todos los tipos de circuito. */
+  protected readonly tipoCircuitoActivo = signal<string | null>(null)
+  protected readonly circuitoSeleccionado = signal<string | null>(null)
+  protected readonly tipoGrafoActivo = signal<string | null>(null)
+  protected readonly regionGrafoSeleccionada = signal<string | null>(null)
+  protected readonly seleccionGrafo = signal<SeleccionGrafo | null>(null)
+  /** La región se elige desde "Circuitos propuestos"; al abrir se ve el país. */
+  protected readonly regionSeleccionada = signal<string | null>(null)
   protected readonly tramoSeleccionado = signal<number | null>(null)
   /** Espacio elegido desde la lista de la ficha: solo lo marca en el mapa
    *  (muestra su tarjeta aunque el zoom esté lejos), sin mover la cámara. */
@@ -98,6 +105,8 @@ export class MapaCirculacion implements OnInit, OnDestroy {
   protected readonly rutaAbierta = signal(false)
 
   protected readonly circuitos = signal<EspacioCircuito[]>([])
+  private readonly espaciosPorId = computed(() => new Map(this.circuitos().map(e => [e.id, e])))
+  private readonly panelDetalles = viewChild<ElementRef<HTMLElement>>('panelDetalles')
   protected readonly rutasLineas = signal<RutaLinea[]>([])
   protected readonly municipiosCircuitos = signal<FeatureCollection | null>(null)
   private readonly geoData = signal<FeatureCollection | null>(null)
@@ -112,6 +121,16 @@ export class MapaCirculacion implements OnInit, OnDestroy {
     return tipo ? CIRCUITOS_PROPUESTOS.filter(c => c.tipoCircuito === tipo) : CIRCUITOS_PROPUESTOS
   })
 
+  protected readonly tituloTipo = computed(() => {
+    const tipo = this.tipoCircuitoActivo()
+    return tipo ? (TITULOS_TIPO[tipo] ?? tipo) : 'Circuitos propuestos'
+  })
+
+  protected readonly tituloTipoEnFrase = computed(() => {
+    const titulo = this.tituloTipo()
+    return titulo.charAt(0).toLocaleLowerCase('es-CO') + titulo.slice(1)
+  })
+
   /** Jerarquía región -> circuitos: se elige la región y se despliegan sus
    *  circuitos, en vez de una lista plana de todos a la vez. */
   protected readonly regionesPropuestas = computed(() => {
@@ -124,11 +143,90 @@ export class MapaCirculacion implements OnInit, OnDestroy {
     return [...porRegion.entries()]
   })
 
+  protected readonly circuitosGrafoFiltrados = computed(() => {
+    const tipo = this.tipoGrafoActivo()
+    return tipo ? CIRCUITOS_PROPUESTOS.filter(c => c.tipoCircuito === tipo) : CIRCUITOS_PROPUESTOS
+  })
+
+  protected readonly regionesGrafo = computed(() => {
+    const porRegion = new Map<string, CircuitoPropuesto[]>()
+    for (const circuito of this.circuitosGrafoFiltrados()) {
+      const lista = porRegion.get(circuito.region) ?? []
+      lista.push(circuito)
+      porRegion.set(circuito.region, lista)
+    }
+    return [...porRegion.entries()]
+  })
+
+  protected readonly regionGrafoActiva = computed(() => {
+    const region = this.regionGrafoSeleccionada()
+    return this.regionesGrafo().some(([nombre]) => nombre === region) ? region : null
+  })
+
+  protected readonly circuitoGrafoActivo = computed(() => {
+    const seleccion = this.seleccionGrafo()
+    return seleccion?.tipo === 'circuito'
+      ? (GRAFO_CIRCUITOS.circuitoPorId.get(seleccion.id) ?? null)
+      : null
+  })
+
+  protected readonly tipoPanel = computed(() =>
+    this.vista() === 'grafico' ? this.tipoGrafoActivo() : this.tipoCircuitoActivo()
+  )
+  protected readonly regionPanel = computed(() =>
+    this.vista() === 'grafico' ? this.regionGrafoActiva() : this.regionActiva()
+  )
+  protected readonly regionesPanel = computed(() =>
+    this.vista() === 'grafico' ? this.regionesGrafo() : this.regionesPropuestas()
+  )
+  protected readonly circuitosPanel = computed(() =>
+    this.vista() === 'grafico'
+      ? this.circuitosGrafoFiltrados()
+      : this.circuitosPropuestosFiltrados()
+  )
+  protected readonly circuitoPanel = computed(() =>
+    this.vista() === 'grafico' ? this.circuitoGrafoActivo() : this.circuitoActivo()
+  )
+  protected readonly tituloTipoPanel = computed(() => {
+    const tipo = this.tipoPanel()
+    return tipo ? (TITULOS_TIPO[tipo] ?? tipo) : 'Circuitos propuestos'
+  })
+  protected readonly colorTipoPanel = computed(() => {
+    const tipo = this.tipoPanel()
+    return tipo ? (CIRCUITO_CONFIG[tipo]?.color ?? '#7c3aed') : '#7c3aed'
+  })
+  protected readonly contrasteTipoPanel = computed(() =>
+    ['Circuito Libro', 'Nodos Mercados', 'Nodos BICN'].includes(this.tipoPanel() ?? '')
+      ? '#16103a'
+      : '#fff'
+  )
+  protected readonly temaPanel = computed(() =>
+    this.vista() === 'grafico'
+      ? (this.circuitoGrafoActivo()?.tipoCircuito ?? this.tipoGrafoActivo())
+      : (this.circuitoActivo()?.tipoCircuito ?? this.tipoCircuitoActivo())
+  )
+  protected readonly hayFiltrosPanel = computed(() =>
+    this.vista() === 'grafico'
+      ? this.tipoGrafoActivo() !== null ||
+        this.regionGrafoSeleccionada() !== null ||
+        this.seleccionGrafo() !== null
+      : this.hayFiltrosActivos()
+  )
+
   /** La región elegida solo cuenta si tiene circuitos del tipo activo. */
   protected readonly regionActiva = computed(() => {
     const sel = this.regionSeleccionada()
     return this.regionesPropuestas().some(([region]) => region === sel) ? sel : null
   })
+
+  protected readonly hayFiltrosActivos = computed(
+    () =>
+      this.tipoCircuitoActivo() !== null ||
+      this.regionSeleccionada() !== null ||
+      this.circuitoSeleccionado() !== null ||
+      this.dept() !== 'Todos' ||
+      this.sel() !== null
+  )
 
   protected readonly circuitosRegion = computed(
     () => this.regionesPropuestas().find(([r]) => r === this.regionActiva())?.[1] ?? null
@@ -144,6 +242,35 @@ export class MapaCirculacion implements OnInit, OnDestroy {
     if (tipo && encontrado.tipoCircuito !== tipo) return null
     return encontrado
   })
+
+  protected readonly municipioGrafoActivo = computed(() => {
+    const seleccion = this.seleccionGrafo()
+    return seleccion?.tipo === 'municipio'
+      ? (GRAFO_CIRCUITOS.municipioPorId.get(seleccion.id) ?? null)
+      : null
+  })
+
+  protected readonly conexionesGrafoActivo = computed(() => {
+    const activo = this.circuitoGrafoActivo()
+    return activo ? (GRAFO_CIRCUITOS.conexionesPorCircuito.get(activo.id) ?? []) : []
+  })
+
+  protected nombreEspacio(id: string): string {
+    return this.espaciosPorId().get(id)?.nombre ?? 'Sede registrada'
+  }
+
+  protected numeroConexiones(circuito: CircuitoPropuesto): number {
+    return GRAFO_CIRCUITOS.conexionesPorCircuito.get(circuito.id)?.length ?? 0
+  }
+
+  protected resumenConexiones(circuito: CircuitoPropuesto): string {
+    const conexiones = GRAFO_CIRCUITOS.conexionesPorCircuito.get(circuito.id) ?? []
+    if (!conexiones.length) return 'Sin cruces documentados'
+    const municipios = new Set(
+      conexiones.flatMap(conexion => conexion.municipios.map(m => m.divipola))
+    )
+    return `${conexiones.length} ${conexiones.length === 1 ? 'conexión' : 'conexiones'} · ${municipios.size} ${municipios.size === 1 ? 'municipio compartido' : 'municipios compartidos'}`
+  }
 
   /** Región elegida y ningún circuito abierto: el mapa muestra la región. */
   protected readonly vistaRegion = computed(
@@ -278,38 +405,11 @@ export class MapaCirculacion implements OnInit, OnDestroy {
     }))
   )
 
-  // ── Vistas gráfico y tabla (no dependen del mapa) ────────────
-  protected readonly rankingDepts = (() => {
-    const counts: Record<string, number> = {}
-    for (const e of entidades) counts[e.departamento] = (counts[e.departamento] || 0) + 1
-    return Object.entries(counts)
-      .map(([d, n]) => ({ dept: d, count: n }))
-      .sort((a, b) => b.count - a.count)
-  })()
-
-  protected readonly maxCount = this.rankingDepts[0]?.count ?? 1
-  protected readonly totalEntidades = entidades.length
-
-  protected readonly tablaDatos = (() => {
-    const rows: Record<string, Record<TipoEntidad, number>> = {}
-    for (const e of entidades) {
-      if (!rows[e.departamento]) {
-        rows[e.departamento] = { nodo: 0, infraestructura: 0, evento: 0, espacio_comunitario: 0 }
-      }
-      rows[e.departamento][e.tipo]++
-    }
-    return Object.entries(rows)
-      .map(([d, tipos]) => ({
-        dept: d,
-        ...tipos,
-        total: Object.values(tipos).reduce((a, b) => a + b, 0),
-      }))
-      .sort((a, b) => b.total - a.total)
-  })()
+  // La constelación y la agenda mantienen componentes y estados propios.
 
   // ── Mapa ─────────────────────────────────────────────────────
   // Sin `.required`: el div solo existe en la vista mapa. Al pasar a gráfico o
-  // tabla desaparece y el mapa se destruye, igual que en React, donde
+  // agenda desaparece y el mapa se destruye, igual que en React, donde
   // `{vista === 'mapa' && <MapContainer/>}` desmontaba el contenedor entero.
   private readonly contenedor = viewChild<ElementRef<HTMLDivElement>>('mapa')
   private map?: L.Map
@@ -347,7 +447,7 @@ export class MapaCirculacion implements OnInit, OnDestroy {
         fondo: this.puntosFondo(),
         puntos: this.circuitosFiltradosPorTipo(),
         rutas: this.rutasLineasFiltradas(),
-        color: this.temaCircuitoActivo()?.color ?? CIRCUITO_PROPUESTO_COLOR,
+        color: this.temaCircuitoActivo()?.color ?? '#7c3aed',
         limites: this.limitesRegion(),
         pan: this.panMode(),
       }
@@ -436,7 +536,7 @@ export class MapaCirculacion implements OnInit, OnDestroy {
     this.capaRegion = new CapaRegion(map, c => this.elegirCircuito(c))
     this.capaCircuito = new CapaCircuitoPropuesto(map)
     this.controlPan = new ControlPan(map, () => this.panMode.update(v => !v))
-    // Al recrear el mapa (volver de gráfico/tabla) hay que volver a encuadrar.
+    // Al recrear el mapa (volver de constelación/agenda) hay que volver a encuadrar.
     this.encuadreAnterior = ''
   }
 
@@ -545,6 +645,11 @@ export class MapaCirculacion implements OnInit, OnDestroy {
   /** Elegir una región la marca con sus rutas (y cierra el circuito abierto);
    *  volver a tocarla la quita y deja el mapa completo. */
   protected elegirRegion(region: string): void {
+    if (this.vista() === 'grafico') {
+      this.regionGrafoSeleccionada.set(this.regionGrafoActiva() === region ? null : region)
+      this.seleccionGrafo.set(null)
+      return
+    }
     this.regionSeleccionada.set(this.regionActiva() === region ? null : region)
     this.circuitoSeleccionado.set(null)
     this.limpiarDetalle()
@@ -552,14 +657,72 @@ export class MapaCirculacion implements OnInit, OnDestroy {
 
   /** Tocar el circuito ya abierto lo cierra y vuelve a la región. */
   protected elegirCircuito(c: CircuitoPropuesto): void {
+    if (this.vista() === 'grafico') {
+      this.regionGrafoSeleccionada.set(c.region)
+      if (this.circuitoGrafoActivo()?.id === c.id) this.seleccionGrafo.set(null)
+      else this.elegirEnGrafo({ tipo: 'circuito', id: c.id })
+      return
+    }
     this.regionSeleccionada.set(c.region)
     this.circuitoSeleccionado.update(sel => (sel === c.id ? null : c.id))
     this.limpiarDetalle()
+    this.infoAbierta.set(this.circuitoSeleccionado() !== null)
   }
 
-  protected elegirTipo(key: string): void {
-    this.tipoCircuitoActivo.update(t => (t === key ? null : key))
+  protected elegirTipo(key: string | null): void {
+    if (this.vista() === 'grafico') {
+      if (this.tipoGrafoActivo() === key) return
+      this.tipoGrafoActivo.set(key)
+      this.regionGrafoSeleccionada.set(null)
+      this.seleccionGrafo.set(null)
+      return
+    }
+    if (this.tipoCircuitoActivo() === key) return
+    this.tipoCircuitoActivo.set(key)
+    this.regionSeleccionada.set(null)
+    this.circuitoSeleccionado.set(null)
     this.limpiarDetalle()
+  }
+
+  /** Volver al mapa nacional desde cualquier tipo, región o circuito elegido. */
+  protected limpiarFiltros(): void {
+    if (this.vista() === 'grafico') {
+      this.tipoGrafoActivo.set(null)
+      this.regionGrafoSeleccionada.set(null)
+      this.seleccionGrafo.set(null)
+      return
+    }
+    this.tipoCircuitoActivo.set(null)
+    this.regionSeleccionada.set(null)
+    this.circuitoSeleccionado.set(null)
+    this.dept.set('Todos')
+    this.sel.set(null)
+    this.encuadreAnterior = ''
+    this.limpiarDetalle()
+  }
+
+  protected elegirEnGrafo(seleccion: SeleccionGrafo): void {
+    this.seleccionGrafo.set(seleccion)
+    requestAnimationFrame(() => {
+      const panel = this.panelDetalles()?.nativeElement
+      if (panel) panel.scrollTop = 0
+    })
+    if (seleccion.tipo === 'municipio') return
+    const circuito = GRAFO_CIRCUITOS.circuitoPorId.get(seleccion.id)
+    if (!circuito) return
+    if (this.tipoGrafoActivo() && this.tipoGrafoActivo() !== circuito.tipoCircuito)
+      this.tipoGrafoActivo.set(null)
+    if (this.regionGrafoActiva() && this.regionGrafoActiva() !== circuito.region)
+      this.regionGrafoSeleccionada.set(null)
+  }
+
+  protected abrirCircuitoEnMapa(circuito: CircuitoPropuesto): void {
+    this.tipoCircuitoActivo.set(circuito.tipoCircuito)
+    this.regionSeleccionada.set(circuito.region)
+    this.circuitoSeleccionado.set(circuito.id)
+    this.limpiarDetalle()
+    this.infoAbierta.set(true)
+    this.vista.set('mapa')
   }
 
   /** En React esto se hacía durante el render al cambiar `circuitoActivo?.id`;
@@ -598,6 +761,30 @@ export class MapaCirculacion implements OnInit, OnDestroy {
     return c.municipios.find(m => m.divipola === c.nodoPrincipalDivipola)?.nombre ?? ''
   }
 
+  /** Miniatura esquemática hecha con las paradas reales del circuito. */
+  protected puntosMiniatura(c: CircuitoPropuesto): { x: number; y: number }[] {
+    if (c.municipios.length === 0) return []
+    const longitudes = c.municipios.map(m => m.lng)
+    const latitudes = c.municipios.map(m => m.lat)
+    const minLng = Math.min(...longitudes)
+    const maxLng = Math.max(...longitudes)
+    const minLat = Math.min(...latitudes)
+    const maxLat = Math.max(...latitudes)
+    const ancho = maxLng - minLng
+    const alto = maxLat - minLat
+    const escala = 60 / Math.max(ancho, alto, 0.0001)
+    const x0 = 50 - (ancho * escala) / 2
+    const y0 = 50 - (alto * escala) / 2
+    return c.municipios.map(m => ({
+      x: Math.round(x0 + (m.lng - minLng) * escala),
+      y: Math.round(y0 + (maxLat - m.lat) * escala),
+    }))
+  }
+
+  protected trazadoMiniatura(puntos: { x: number; y: number }[]): string {
+    return puntos.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x} ${p.y}`).join(' ')
+  }
+
   /** Bibliotecas primero: son el foco del circuito, el resto de tipo_lugar
    *  (centro histórico, etc.) va detrás. */
   protected espaciosDe(espacioId: string): EspacioCircuito[] {
@@ -610,10 +797,5 @@ export class MapaCirculacion implements OnInit, OnDestroy {
   protected municipiosDeRegion(): number {
     const circuitos = this.circuitosRegion() ?? []
     return new Set(circuitos.flatMap(c => c.municipios.map(m => m.divipola))).size
-  }
-
-  protected etiquetaTipo(): string {
-    const tipo = this.tipoCircuitoActivo()
-    return tipo ? (CIRCUITO_CONFIG[tipo]?.label ?? '') : ''
   }
 }

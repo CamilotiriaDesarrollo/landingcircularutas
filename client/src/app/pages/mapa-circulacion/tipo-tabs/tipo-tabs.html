@@ -1,0 +1,72 @@
+<div
+  class="mcirc__tipo-carrusel"
+  [style.--activo-inicio.px]="inicioActivo()"
+  [style.--activo-ancho.px]="anchoActivo()"
+>
+  <div class="mcirc__tipo-progress" aria-hidden="true">
+    <span [style.width.%]="anchoProgreso()" [style.left.%]="inicioProgreso()"></span>
+  </div>
+  <div #scroller class="mcirc__tipo-tabs" role="group" aria-label="Tipo de circuito">
+    @for (t of tipos; track t.key; let i = $index) {
+      <button
+        #tab
+        type="button"
+        class="mcirc__tipo-tab"
+        [class.mcirc__tipo-tab--active]="activo() === t.key"
+        [attr.aria-pressed]="activo() === t.key"
+        [attr.title]="activo() === t.key ? 'Ver todos los circuitos' : 'Filtrar por ' + t.label"
+        aria-controls="mcirc-tipos-resultados"
+        [attr.tabindex]="activo() === t.key || (activo() === null && i === 0) ? 0 : -1"
+        [style.--tipo-color]="t.color"
+        (click)="elegirTab(i)"
+        (keydown)="alPresionarTecla($event, i)"
+      >
+        <span>{{ t.label }}</span>
+      </button>
+    }
+  </div>
+
+  @if (puedeIzq()) {
+    <button
+      type="button"
+      class="mcirc__tipo-nav mcirc__tipo-nav--prev"
+      (click)="desplazar(-1)"
+      aria-label="Ver tipos de circuito anteriores"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <polyline points="15 18 9 12 15 6" />
+      </svg>
+    </button>
+  }
+  @if (puedeDer()) {
+    <button
+      type="button"
+      class="mcirc__tipo-nav mcirc__tipo-nav--next"
+      (click)="desplazar(1)"
+      aria-label="Ver más tipos de circuito"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <polyline points="9 18 15 12 9 6" />
+      </svg>
+    </button>
+  }
+  @if (activo() !== null) {
+    <span class="mcirc__tipo-puente" aria-hidden="true"></span>
+  }
+</div>

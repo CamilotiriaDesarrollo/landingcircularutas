@@ -46,3 +46,15 @@ Ventana internacional/respaldos/
 # Lock files de Excel: aparecen al abrir un .xlsx y no deben subirse
 ~$*.xlsx
 
+# Salidas locales de consultas exploratorias; se regeneran cuando hacen falta
+/fuentes_sample.json
+/fuentes_sample_pretty.txt
+/mapacirc_30.json
+/mapacirc_count.json
+/mapacirc_sample.json
+/mapacirc_sample_pretty.txt
+/rutas_all.json
+/rutas_leticia.json
+/rutas_sample.json
+/rutas_sample_pretty.txt
+

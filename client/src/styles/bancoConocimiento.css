@@ -1,0 +1,849 @@
+/* =================================================================
+   BANCO DE CONOCIMIENTO INTERNACIONAL — sitios de referencia para quien crea
+   Sigue los tokens de homeLanding.css (.home-sec-label/.home-sec-title,
+   fondo #f8f7fe, tarjeta blanca con borde lila) y reutiliza la píldora de
+   filtros de la barra de convocatorias (.int-filter-pill, .int-select,
+   .int-clear-btn, .int-filtros__result-*, en internacionalizacion.css): si
+   esa barra cambia, esta cambia con ella, que es lo que se pidió.
+
+   Cada tarjeta lleva el color de la marca del sitio en `--c` (lo pone el
+   componente en línea). De ese único valor salen la franja, el fondo del logo,
+   la etiqueta y el resplandor; sin él, el valor por defecto es el lila de la casa.
+
+   Se usa todo el ancho: el contenedor crece con la pantalla (tope 1840 px) y
+   las columnas salen del ancho de cada tarjeta, no de un número fijo.
+   Puntos de corte:  ≤ 999 barra en dos filas · ≤ 639 teléfono · ≤ 519 una
+   columna con la tarjeta tendida.
+   ================================================================= */
+
+.bco {
+  /* Tamaños que cambian con la pantalla, en un solo sitio. */
+  --bco-plato-alto: 76px;
+  --bco-logo-alto: 54px;
+  --bco-hueco: 16px;
+
+  background: #f8f7fe;
+  border-top: 1px solid #ede8f8;
+  /* Los lados crecen de 20 a 64 px; antes eran 48 fijos más un contenedor de
+     1200 px, que a 1912 de ancho dejaba 356 px vacíos a cada lado. */
+  padding: clamp(44px, 5vw, 72px) clamp(20px, 3.4vw, 64px) clamp(52px, 5.5vw, 80px);
+  position: relative;
+  scroll-margin-top: 80px;
+}
+.bco__inner {
+  max-width: 1840px;
+  margin: 0 auto;
+}
+
+/* ── Cabecera ──────────────────────────────────────────────── */
+.bco__hdr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 22px clamp(28px, 5vw, 88px);
+  align-items: end;
+  margin-bottom: clamp(20px, 2.4vw, 30px);
+}
+.bco__hdr-texto {
+  max-width: 980px;
+}
+.bco__hdr .home-sec-title {
+  /* El título es largo: dos o tres líneas, no una tira que desborde. */
+  display: block;
+}
+
+/* Tres cifras sacadas del catálogo, con el mismo aire que las de la cabecera
+   de convocatorias (.int-header__stats). */
+.bco__cifras {
+  display: flex;
+  align-items: stretch;
+  margin: 0;
+  padding: 14px 8px;
+  background: rgba(196, 181, 253, 0.12);
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  border-radius: 16px;
+}
+.bco__cifra {
+  /* El número arriba y su rótulo debajo, aunque en el HTML el rótulo (dt)
+     va primero: así un lector de pantalla dice «sitios 178». */
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 22px;
+  text-align: center;
+}
+.bco__cifra + .bco__cifra {
+  border-left: 1px solid rgba(167, 139, 250, 0.25);
+}
+.bco__cifra dt {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #766baa;
+}
+.bco__cifra dd {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -1px;
+  color: #5b21b6;
+}
+
+/* ── Buscador y filtros ────────────────────────────────────── */
+.bco-filtros {
+  display: flex;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: clamp(18px, 2.2vw, 26px);
+}
+
+/* La píldora de la barra de convocatorias (.int-filtros__selects), con la
+   palabra clave como primer elemento. */
+.bco-barra {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  border: 1px solid rgba(167, 139, 250, 0.22);
+  border-radius: 99px;
+  padding: 5px 6px;
+  box-shadow: 0 1px 8px rgba(109, 40, 217, 0.05);
+}
+.bco-buscar {
+  flex: 1 1 240px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px;
+  border: 1.5px solid transparent;
+  border-radius: 99px;
+  color: #9580c8;
+  cursor: text;
+  transition:
+    border-color 0.15s,
+    background 0.15s,
+    color 0.15s;
+}
+.bco-buscar:hover {
+  border-color: rgba(167, 139, 250, 0.3);
+  background: rgba(167, 139, 250, 0.05);
+}
+.bco-buscar:focus-within {
+  border-color: rgba(124, 58, 237, 0.4);
+  background: rgba(196, 181, 253, 0.08);
+  color: #7c3aed;
+}
+.bco-buscar svg {
+  flex: none;
+}
+.bco-buscar__input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #16103a;
+}
+.bco-buscar__input::placeholder {
+  color: #766baa;
+  opacity: 1;
+}
+/* La barra de convocatorias marca el foco con un borde lila pálido (~1,9:1); aquí
+   quien navega con teclado ve un anillo de verdad. */
+.bco-buscar:has(:focus-visible),
+.bco-barra .int-select:focus-visible {
+  outline: 2px solid #7c3aed;
+  outline-offset: 1px;
+}
+.bco-barra__sep {
+  flex: none;
+  width: 1px;
+  height: 20px;
+  background: rgba(167, 139, 250, 0.3);
+}
+
+/* Las listas se reparten el ancho que sobra y se achican antes que la caja de
+   palabra clave; el texto elegido se corta con puntos suspensivos. */
+.bco-pill {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.bco-barra .int-select {
+  width: 100%;
+  min-width: 104px;
+  text-overflow: ellipsis;
+}
+
+.bco-meta {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  /* Reserva el sitio de «Limpiar» para que la barra no se corra al aparecer. */
+  min-width: 206px;
+}
+.bco-resultado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 52px;
+}
+.bco-resultado .int-filtros__result-label {
+  font-size: 10px;
+  color: #766baa;
+}
+
+.bco__empty {
+  background: #fff;
+  border: 1px dashed rgba(167, 139, 250, 0.4);
+  border-radius: 18px;
+  padding: 44px 24px;
+  text-align: center;
+  color: #6f64a3;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.bco__clear {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: #7c3aed;
+  padding: 8px 6px;
+}
+.bco__clear:hover {
+  text-decoration: underline;
+}
+
+/* ── Tarjetas ──────────────────────────────────────────────── */
+.bco__grid {
+  display: grid;
+  /* Cuantas tarjetas de 224 px quepan: 5 a 1440, 7 a 1912, 3 en una tablet. */
+  grid-template-columns: repeat(auto-fill, minmax(224px, 1fr));
+  gap: var(--bco-hueco);
+  /* Es una <ul>: sin viñetas ni sangría. */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+/* La tarjeta llena su celda: las de una fila miden lo mismo aunque una
+   descripción sea más corta. `min-width: 0` evita que un nombre largo ensanche la columna. */
+.bco__item {
+  display: flex;
+  min-width: 0;
+}
+.bco__item > .bco-card {
+  flex: 1;
+  min-width: 0;
+}
+
+.bco-card {
+  --c: #8b7fc7;
+  /* El mismo color, oscurecido lo justo para leerse (AA): lo pone el componente. */
+  --ct: #6f64a3;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid rgba(167, 139, 250, 0.22);
+  border-radius: 14px;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform 0.22s,
+    box-shadow 0.22s,
+    border-color 0.22s;
+}
+/* La franja de la marca. */
+.bco-card::before {
+  content: '';
+  flex: none;
+  height: 4px;
+  background: var(--c);
+}
+.bco-card:focus-visible {
+  outline: 2px solid var(--ct);
+  outline-offset: 3px;
+}
+/* El efecto de levantar solo donde hay cursor: en una pantalla táctil el
+   «hover» se queda pegado tras tocar y la tarjeta se quedaba flotando. */
+@media (hover: hover) {
+  .bco-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--c);
+    box-shadow: 0 14px 34px color-mix(in srgb, var(--c) 26%, transparent);
+  }
+  .bco-card:hover .bco-card__ext {
+    color: var(--ct);
+    transform: translate(2px, -2px);
+  }
+}
+
+/* El plato donde se pone el logo: un lavado del color de la marca que se
+   desvanece hacia el blanco. El logo se mezcla con `multiply` para que el
+   blanco de fondo de un JPG o un PNG sin transparencia desaparezca en el
+   lavado en vez de pintar una caja blanca. */
+.bco-card__plato {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--bco-plato-alto);
+  padding: 10px 14px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--c) 13%, #fff) 0%,
+    color-mix(in srgb, var(--c) 3%, #fff) 100%
+  );
+}
+.bco-card__logo {
+  display: block;
+  max-width: 100%;
+  max-height: var(--bco-logo-alto);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+/* Un logo blanco sobre blanco no se ve: se le da un plato oscuro con un
+   toque de la marca. Con `multiply` desaparecería, así que se apaga. */
+.bco-card__plato--oscuro {
+  background: color-mix(in srgb, var(--c) 32%, #16103a);
+}
+.bco-card__plato--oscuro .bco-card__logo {
+  mix-blend-mode: normal;
+}
+/* Sin logo: la inicial, en el color de la marca. */
+.bco-card__inicial {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--ct);
+  color: #fff;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.bco-card__cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px 10px;
+  flex: 1;
+}
+.bco-card__tipo {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ct);
+}
+.bco-card__nombre {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--cultura-lila);
+  overflow-wrap: anywhere;
+}
+.bco-card__desc {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #5b5380;
+  /* Cuatro líneas como tope: a 224 px caben unos 32 caracteres por línea y
+     105 (el máximo de la ficha) piden cuatro; las filas de la grilla no se
+     descuadran porque cada fila se estira a su tarjeta más alta. */
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Dos zonas: los datos a la izquierda, que pueden bajar de línea, y la flecha a la
+   derecha, que no se mueve. Con todo en un solo flex, «También en español»
+   empujaba la flecha a una segunda fila y los pies quedaban desiguales. */
+.bco-card__pie {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px 10px;
+  border-top: 1px solid rgba(167, 139, 250, 0.15);
+  font-size: 11.5px;
+  color: #6f64a3;
+}
+.bco-card__datos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 9px;
+  min-width: 0;
+}
+.bco-card__dato + .bco-card__dato::before {
+  content: '·';
+  margin-right: 9px;
+  color: #c4bde0;
+}
+.bco-card__es {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #0f766e;
+  background: #ecfdf5;
+  border-radius: 99px;
+  padding: 2px 8px;
+}
+.bco-card__ext {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 1px;
+  color: #766baa;
+  transition:
+    color 0.2s,
+    transform 0.2s;
+}
+
+/* Solo para lectores de pantalla. */
+.bco-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Pie de la sección ─────────────────────────────────────── */
+.bco__mas {
+  display: flex;
+  justify-content: center;
+  margin-top: 26px;
+}
+.bco__mas-btn {
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  background: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  color: #6d28d9;
+  padding: 11px 26px;
+  border-radius: 99px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.bco__mas-btn:hover {
+  border-color: #7c3aed;
+  box-shadow: 0 6px 18px rgba(109, 40, 217, 0.12);
+}
+.bco__mas-btn:focus-visible {
+  outline: 2px solid #7c3aed;
+  outline-offset: 2px;
+}
+.bco__mas-resto {
+  margin-left: 6px;
+  font-weight: 600;
+  color: #766baa;
+}
+.bco__nota {
+  margin-top: 28px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: #766baa;
+  text-align: center;
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+
+/* Tablet y portátil pequeño: la barra no cabe en una fila. La palabra clave
+   ocupa la primera, las cuatro listas se reparten la segunda, y debajo, fuera
+   de la píldora, va lo que se encontró y «Limpiar». */
+@media (max-width: 999px) {
+  .bco__hdr {
+    grid-template-columns: 1fr;
+  }
+  .bco__cifras {
+    justify-self: start;
+  }
+  .bco-filtros {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .bco-barra {
+    flex-wrap: wrap;
+    border-radius: 20px;
+    padding: 6px;
+  }
+  .bco-buscar {
+    flex: 1 1 100%;
+  }
+  .bco-barra__sep {
+    display: none;
+  }
+  .bco-pill {
+    flex: 1 1 0;
+  }
+  .bco-meta {
+    min-width: 0;
+    justify-content: space-between;
+    padding: 0 6px;
+  }
+  .bco-resultado {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
+  }
+}
+
+/* Teléfono: dedos, no cursor. Los controles miden 44 px, con 16 px de letra
+   (a menos, iOS acerca la página al tocar la caja de texto) y las listas pasan
+   a dos por fila. */
+@media (max-width: 639px) {
+  .bco {
+    --bco-hueco: 12px;
+  }
+  .bco__cifra {
+    flex: 1;
+    padding: 0 8px;
+  }
+  .bco-barra {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+    gap: 4px;
+  }
+  .bco-buscar {
+    grid-column: 1 / -1;
+    height: 44px;
+  }
+  .bco-buscar__input,
+  .bco-barra .int-select {
+    font-size: 16px;
+  }
+  .bco-barra .int-select {
+    height: 44px;
+  }
+  .bco-meta .int-clear-btn {
+    height: 44px;
+    padding: 0 18px;
+    font-size: 13px;
+  }
+  .bco__mas-btn {
+    width: 100%;
+    min-height: 46px;
+    font-size: 14px;
+  }
+}
+
+/* Teléfono vertical: una columna, y la tarjeta se tiende (logo a la izquierda,
+   texto a la derecha). Una tarjeta de pie mide ~235 px y aquí solo cabe una
+   por fila; tendida mide ~140, así que en la misma pantalla se ven el doble. */
+@media (max-width: 519px) {
+  .bco {
+    --bco-hueco: 10px;
+  }
+  .bco__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bco-card {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    grid-template-areas:
+      'plato cuerpo'
+      'plato pie';
+  }
+  /* La franja de la marca pasa de arriba a la izquierda. */
+  .bco-card::before {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    height: auto;
+    z-index: 1;
+  }
+  .bco-card__plato {
+    grid-area: plato;
+    height: auto;
+    padding: 10px 10px 10px 14px;
+    --bco-logo-alto: 52px;
+  }
+  .bco-card__logo {
+    max-height: var(--bco-logo-alto);
+  }
+  .bco-card__cuerpo {
+    grid-area: cuerpo;
+    padding: 11px 12px 4px;
+  }
+  .bco-card__pie {
+    grid-area: pie;
+    padding: 4px 12px 10px;
+    border-top: 0;
+  }
+  .bco-card__inicial {
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bco-card,
+  .bco-card__ext {
+    transition: none;
+  }
+  .bco-card:hover,
+  .bco-card:hover .bco-card__ext {
+    transform: none;
+  }
+}
+
+/* Reserva del @defer: sin alto, al entrar la sección en el viewport la página
+   pega un salto y empuja la tirilla y el pie hacia abajo bajo el cursor. Se
+   ajusta a lo que mide la sección ya pintada con su primera tanda, un poco por
+   debajo. Los valores se miden con `scratchpad/medir_reserva.py` (ver el README
+   del scraper) a 1912, 1440, 1100, 820 y 390 px. */
+.bco-reserva {
+  min-height: 2000px;
+  background: #f8f7fe;
+  border-top: 1px solid #ede8f8;
+}
+@media (max-width: 1205px) {
+  .bco-reserva {
+    min-height: 2000px;
+  }
+}
+@media (max-width: 860px) {
+  .bco-reserva {
+    min-height: 2000px;
+  }
+}
+@media (max-width: 600px) {
+  .bco-reserva {
+    min-height: 2000px;
+  }
+}
+
+/* Continuidad visual con la cabecera, filtros y tarjetas internacionales. */
+.bco {
+  background: linear-gradient(180deg, #fff 0%, #f8f7fb 18%, #f8f7fb 100%);
+  border-top: 1px solid #e5deee;
+}
+.bco__inner { max-width: 1440px; }
+.bco__hdr { align-items: center; }
+.bco__cifras {
+  padding: 18px 8px;
+  border-color: #dbe5e8;
+  background: linear-gradient(125deg, #e7f0f2, #f8f0f5);
+}
+.bco__cifra { padding: 0 18px; }
+.bco__cifra + .bco__cifra { border-left-color: #c7c9d9; }
+.bco__cifra dt {
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: var(--cultura-rosa);
+  color: var(--cultura-lila);
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.bco__cifra dd {
+  color: var(--cultura-lila);
+  font-family: var(--font-heading);
+  font-size: 36px;
+  font-weight: 800;
+}
+.bco-barra { gap: 8px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.bco-buscar,
+.bco-barra .int-select {
+  height: 42px;
+  border: 1px solid #dcd5eb;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--cultura-lila);
+  font-family: var(--font-body);
+  font-size: 13px;
+}
+.bco-buscar__input { color: var(--cultura-lila); font-size: 13px; }
+.bco-buscar__input::placeholder { color: #665d86; }
+.bco-barra__sep { display: none; }
+.bco-barra .int-select:focus-visible,
+.bco-buscar:has(:focus-visible) { outline-color: var(--cultura-lila); }
+.bco-meta .int-clear-btn {
+  min-height: 42px;
+  height: auto;
+  border: 1px solid var(--cultura-rosa);
+  border-radius: 10px;
+  background: #ffe5e8;
+  color: var(--cultura-lila);
+  font-size: 12px;
+}
+.bco-meta .int-clear-btn:hover { background: var(--cultura-rosa); }
+.bco-resultado .int-filtros__result-label { color: #554b7c; font-size: 11px; }
+.bco__grid { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
+.bco-card { border-color: #e2dbed; box-shadow: 0 4px 18px rgba(75, 60, 137, .05); }
+.bco-card__nombre {
+  color: var(--cultura-lila);
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 750;
+}
+.bco-card__tipo { font-size: 10px; }
+.bco-card__desc,
+.bco-card__pie { color: #51496e; font-family: var(--font-body); font-size: 12.5px; }
+.bco-card__es { color: var(--cultura-lila); background: #e7f0f2; }
+.bco__clear { color: var(--cultura-lila); }
+@media (max-width: 639px) {
+  .bco__cifras { width: 100%; }
+  .bco__cifra { min-width: 0; padding: 0 4px; }
+  .bco__cifra dd { font-size: 28px; }
+  .bco__cifra dt { font-size: 9px; }
+  .bco-barra { gap: 8px; }
+  .bco-buscar,
+  .bco-barra .int-select { min-height: 44px; height: 44px; }
+  .bco-buscar__input,
+  .bco-barra .int-select { font-size: 16px; }
+}
+@media (max-width: 519px) {
+  .bco__grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* La disciplina gobierna la identidad cromática del filtro y las tarjetas. */
+.bco-disciplina {
+  position: relative;
+  flex: 0 1 230px;
+  min-width: 0;
+  z-index: 5;
+}
+.bco-disciplina__trigger {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 11px;
+  border: 1px solid #dcd5eb;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--cultura-lila);
+  font: 700 13px var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+.bco-disciplina__trigger--active {
+  border-color: var(--disc-color);
+  background: color-mix(in srgb, var(--disc-color) 7%, #fff);
+}
+.bco-disciplina__trigger-label {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bco-disciplina__swatch {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--disc-color);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--disc-color) 15%, #fff);
+}
+.bco-disciplina__chevron { flex: none; font-size: 17px; line-height: 1; }
+.bco-disciplina__list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: max(260px, 100%);
+  max-height: 340px;
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid #e2dbed;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 16px 36px rgba(35, 27, 78, .18);
+}
+.bco-disciplina__option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 9px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #251f45;
+  font: 600 12px var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+.bco-disciplina__option > span:nth-child(2) { flex: 1; }
+.bco-disciplina__option:hover,
+.bco-disciplina__option--selected {
+  background: color-mix(in srgb, var(--disc-color) 11%, #fff);
+}
+.bco-disciplina__option:disabled { opacity: .45; cursor: not-allowed; }
+.bco-disciplina__count {
+  flex: none;
+  color: #554b7c;
+  font-size: 11px;
+  font-weight: 700;
+}
+.bco-disciplina__trigger:focus-visible,
+.bco-disciplina__option:focus-visible {
+  outline: 2px solid var(--disc-color, var(--cultura-lila));
+  outline-offset: 2px;
+}
+.bco-card {
+  --ct: color-mix(in srgb, var(--c) 55%, #1a1637);
+}
+.bco-card__etiquetas {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  margin-bottom: 2px;
+}
+.bco-card__disciplina {
+  padding: 3px 7px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--c) 13%, #fff);
+  color: var(--ct);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.bco-card__tipo { color: #554b7c; }
+@media (max-width: 999px) {
+  .bco-disciplina { flex: 1 1 0; }
+}
+@media (max-width: 639px) {
+  .bco-disciplina { width: 100%; }
+  .bco-disciplina__trigger { min-height: 44px; font-size: 16px; }
+  .bco-disciplina__list { max-width: min(300px, calc(100vw - 32px)); }
+}

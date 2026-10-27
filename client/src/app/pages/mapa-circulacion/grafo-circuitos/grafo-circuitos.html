@@ -1,0 +1,167 @@
+<div class="mcirc__grafo" [class.mcirc__grafo--ampliado]="ampliado()">
+  <div class="mcirc__grafo-encabezado">
+    <div>
+      <span class="mcirc__sec-label-dark">RED DE CONEXIONES</span>
+      <h3>Constelación de circuitos</h3>
+      <p>Una red de circuitos, cruces territoriales y puntos independientes.</p>
+    </div>
+    <div class="mcirc__grafo-cifras" aria-label="Resumen de la red">
+      <span
+        ><strong>{{ totalCircuitos }}</strong> circuitos</span
+      >
+      <span
+        ><strong>{{ totalConexiones }}</strong> conexiones</span
+      >
+      <span
+        ><strong>{{ totalAislados }}</strong> sin conexión</span
+      >
+    </div>
+  </div>
+
+  <div class="mcirc__grafo-barra">
+    <div class="mcirc__grafo-busqueda">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="7" />
+        <path d="m16 16 5 5" />
+      </svg>
+      <input
+        type="search"
+        aria-label="Buscar circuito o municipio en la red"
+        placeholder="Buscar circuito o municipio"
+        [value]="busqueda()"
+        (input)="buscar($event)"
+      />
+      @if (resultados().length) {
+        <div class="mcirc__grafo-resultados" aria-label="Resultados de búsqueda">
+          @for (resultado of resultados(); track resultado.id) {
+            <button type="button" (click)="elegirResultado(resultado.id)">
+              <strong>{{ resultado.nombre }}</strong>
+              <span>{{ resultado.tipo }} · {{ resultado.detalle }}</span>
+            </button>
+          }
+        </div>
+      }
+    </div>
+    <div class="mcirc__grafo-controles" aria-label="Controles de la red">
+      @if (filtrosActivos()) {
+        <button
+          type="button"
+          class="mcirc__grafo-vista-general"
+          (click)="limpiar.emit()"
+          title="Volver a toda la red"
+        >
+          Vista general
+        </button>
+      }
+      <button type="button" (click)="alejar()" aria-label="Alejar grafo" title="Alejar">−</button>
+      <button type="button" (click)="acercar()" aria-label="Acercar grafo" title="Acercar">
+        +
+      </button>
+      <button
+        type="button"
+        (click)="encuadrar()"
+        aria-label="Centrar toda la red"
+        title="Centrar red"
+      >
+        ⌗
+      </button>
+      <button
+        type="button"
+        (click)="alternarAmpliado()"
+        [attr.aria-label]="ampliado() ? 'Cerrar vista ampliada' : 'Ampliar red'"
+        [attr.title]="ampliado() ? 'Cerrar vista ampliada' : 'Ampliar red'"
+      >
+        {{ ampliado() ? '↙' : '⛶' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="mcirc__grafo-escena">
+    <div
+      #lienzo
+      class="mcirc__grafo-lienzo"
+      role="img"
+      aria-label="Red interactiva de circuitos conectados por municipios compartidos"
+    ></div>
+    @if (cargando()) {
+      <div class="mcirc__grafo-cargando">Organizando la constelación…</div>
+    }
+    @if (vistaPrevia(); as previa) {
+      <div class="mcirc__grafo-previa" [style.left.px]="previa.x" [style.top.px]="previa.y">
+        <strong>{{ previa.titulo }}</strong>
+        <span>{{ previa.detalle }}</span>
+        <small>Selecciona para explorar</small>
+      </div>
+    }
+    @if (ampliado()) {
+      @if (circuitoEnFoco(); as circuito) {
+        <aside class="mcirc__grafo-cajon" aria-label="Circuito seleccionado en la red">
+          <span class="mcirc__grafo-panel-kicker">CIRCUITO SELECCIONADO</span>
+          <h4>{{ circuito.nombre }}</h4>
+          <p>{{ circuito.region }} · {{ vecinosEnFoco().length }} conexiones territoriales</p>
+          <button type="button" class="mcirc__grafo-cajon-mapa" (click)="abrirMapa.emit(circuito)">
+            Ver ruta en el mapa
+          </button>
+          <strong class="mcirc__grafo-cajon-subtitulo">Continúa por un circuito conectado</strong>
+          @if (vecinosEnFoco().length) {
+            <div class="mcirc__grafo-cajon-lista">
+              @for (conexion of vecinosEnFoco(); track conexion.circuito.id) {
+                <button
+                  type="button"
+                  [style.--conexion-color]="
+                    configuracionTipos[conexion.circuito.tipoCircuito].color
+                  "
+                  (click)="elegirCircuito(conexion.circuito)"
+                >
+                  <span>{{ conexion.circuito.nombre }}</span>
+                  <small>{{ conexion.municipiosTexto }}</small>
+                </button>
+              }
+            </div>
+          } @else {
+            <p>No hay otros circuitos con municipios compartidos registrados.</p>
+          }
+        </aside>
+      } @else if (municipioEnFoco(); as municipio) {
+        <aside class="mcirc__grafo-cajon" aria-label="Municipio seleccionado en la red">
+          <span class="mcirc__grafo-panel-kicker">PUNTO DE CONEXIÓN</span>
+          <h4>{{ municipio.nombre }}</h4>
+          <p>{{ municipio.circuitos.length }} circuitos pasan por este municipio.</p>
+          <div class="mcirc__grafo-cajon-lista">
+            @for (circuito of municipio.circuitos; track circuito.id) {
+              <button
+                type="button"
+                [style.--conexion-color]="configuracionTipos[circuito.tipoCircuito].color"
+                (click)="elegirCircuito(circuito)"
+              >
+                <span>{{ circuito.nombre }}</span>
+                <small>{{ circuito.region }}</small>
+              </button>
+            }
+          </div>
+        </aside>
+      }
+    }
+  </div>
+
+  <p class="mcirc__grafo-ayuda-movil">
+    Arrastra para recorrer la red. Usa «Centrar red» para verla completa.
+  </p>
+  <div class="mcirc__grafo-leyenda">
+    <span class="mcirc__grafo-leyenda-clave">COLOR DEL CIRCUITO</span>
+    @for (tipo of tipos; track tipo.key) {
+      <span><i [style.background]="tipo.color"></i>{{ tipo.label }}</span>
+    }
+  </div>
+  <p class="mcirc__grafo-nota">
+    {{ totalMunicipios }} municipios unen circuitos en estos datos. Cada línea indica al menos uno;
+    no implica colaboración institucional. Las etiquetas indican regiones de cada grupo. Los puntos
+    sueltos no tienen cruces documentados.
+  </p>
+</div>

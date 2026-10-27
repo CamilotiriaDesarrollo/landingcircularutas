@@ -53,11 +53,24 @@ ARCHIVO_DECISIONES = RAIZ_SCRAPER / "decisiones.jsonl"
 # así que queda una sola ruta. Sigue siendo tupla porque `publicar` la itera.
 DATASETS_FRONT = (RAIZ_REPO / "client" / "public" / "data" / "eventosInternacionales.json",)
 
-# Catálogo de las fuentes que se vigilan, para la grilla de la página
-# principal. Lo GENERA `fuentes-front` desde los dos YAML de fuentes/: es un
-# .ts y no un .json porque el frontal lo importa, no lo descarga, y así el
-# compilador avisa si el contrato cambia.
-CATALOGO_FUENTES_TS = RAIZ_REPO / "client" / "src" / "app" / "data" / "fuentes.ts"
+# Banco de conocimiento internacional: los sitios que se enseñan al público,
+# cada uno con su logo, su nombre y una descripción. Lo GENERA `fuentes-front`
+# desde los dos YAML de fuentes/, `banco.yaml` (escrito a mano) e
+# `identidad.json` (lo escribe `identidad`). Es un .ts y no un .json porque el
+# frontal lo importa, no lo descarga, y así el compilador avisa si cambia el
+# contrato.
+BANCO_CONOCIMIENTO_TS = RAIZ_REPO / "client" / "src" / "app" / "data" / "bancoConocimiento.ts"
+# Lo que se cuenta de cada sitio, escrito por una persona.
+RUTA_BANCO = DIR_FUENTES / "banco.yaml"
+# Lo que trae la máquina de cada sitio (logo, color, si abre). Se versiona: el
+# generador no debe necesitar red, y los logos que referencia están en git.
+RUTA_IDENTIDAD = DIR_FUENTES / "identidad.json"
+# Los logos ya normalizados, servidos por el propio sitio. Se copian aquí en
+# vez de enlazarlos: así quien abre la página no le avisa a 200 sitios ajenos.
+DIR_LOGOS_FUENTES = RAIZ_REPO / "client" / "public" / "logos" / "fuentes"
+# Lo crudo de cada sitio (HTML analizado, logos tal como se descargaron).
+# Desechable, como el resto de `datos/`.
+DIR_IDENTIDAD = DIR_DATOS / "identidad"
 
 # De aquí se recuperan las 67 coordenadas que alguien geocodificó A MANO, para
 # no volver a pedirlas a un servicio. Se buscan en varias ubicaciones porque la

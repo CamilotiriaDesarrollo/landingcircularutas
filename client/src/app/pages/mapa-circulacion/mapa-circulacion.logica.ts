@@ -37,7 +37,7 @@ export function resolverDept(rawName: string, deptsSinDatos: Set<string>): strin
 }
 
 export type CapaActiva = TipoEntidad | 'general'
-export type VistaActiva = 'mapa' | 'grafico' | 'tabla'
+export type VistaActiva = 'mapa' | 'grafico' | 'agenda'
 
 // ── Circuitos reales (Espacios_Capas_con_ruta.xlsx + tabla_circuitos.xlsx) ──
 export interface EspacioCircuito {
@@ -169,13 +169,23 @@ export const RUTA_LINE_SIN_VIA: L.PathOptions = {
 
 export const CIRCUITO_PROPUESTO_COLOR = CIRCUITO_CONFIG['Circuito Libro'].color
 
-// Nodo principal: punto con anillo alrededor (como un "centro" en el mapa).
-// Paradas: insignia circular con un libro adentro (circuitos de lectura/libro).
+// El nodo principal conserva un anillo; cada parada muestra el símbolo de su familia.
 // El nodo principal lleva un tono más oscuro del mismo color de la familia --
 // con tantas cosas ancladas en ese mismo punto (ícono, su propia tarjeta, a
 // veces su biblioteca), necesita distinguirse a simple vista del resto, pero
 // sigue siendo reconocible como de la paleta de su tipo de circuito, no un
 // azul fijo ajeno a Patrimonio/Sonoro/Escénico/Mercados/BICN.
+// Los símbolos coinciden con los que ya usa el resumen del panel izquierdo.
+const SIMBOLO_NODO_POR_TIPO: Record<string, string> = {
+  'Circuito Patrimonio': '<path d="M3 9 12 4l9 5M4 10h16M6 20h12M7 10v10M12 10v10M17 10v10"/>',
+  'Circuito Libro': '<path d="M12 6c-2.5-2-5.5-2.5-9-2v14c3.5-.5 6.5 0 9 2 2.5-2 5.5-2.5 9-2V4c-3.5-.5-6.5 0-9 2ZM12 6v14"/>',
+  'Circuito Sonoro': '<path d="M9 18V6l10-2v12M9 9l10-2"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/>',
+  'Circuito Escénico': '<path d="M3 4h18M5 4v13l4-3 3 3 3-3 4 3V4M3 20h18"/>',
+  'Nodos Mercados': '<path d="M3 10 5 4h14l2 6M3 10h18M5 10v10h14V10M9 20v-6h6v6"/>',
+  'Nodos BICN': '<circle cx="12" cy="4" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="m11 6-5 10m7-10 5 10M7 18h10"/>',
+}
+const SIMBOLO_NODO_GENERICO = '<path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/>'
+
 export function oscurecer(hex: string, cantidad: number): string {
   const n = parseInt(hex.slice(1), 16)
   const canal = (despl: number) =>
@@ -184,19 +194,18 @@ export function oscurecer(hex: string, cantidad: number): string {
       .padStart(2, '0')
   return `#${canal(16)}${canal(8)}${canal(0)}`
 }
-export function construirIconoNodo(principal: boolean, colorBase: string): L.DivIcon {
+export function construirIconoNodo(principal: boolean, colorBase: string, tipo: string): L.DivIcon {
   const color = principal ? oscurecer(colorBase, 0.32) : colorBase
+  const simbolo = SIMBOLO_NODO_POR_TIPO[tipo] ?? SIMBOLO_NODO_GENERICO
   const html = principal
-    ? `<svg viewBox="0 0 24 24" width="42" height="42" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="12" cy="12" r="9.5" fill="none" stroke="${color}" stroke-width="2.5"/>
-        <circle cx="12" cy="12" r="4" fill="${color}" stroke="white" stroke-width="1.5"/>
+    ? `<svg viewBox="0 0 42 42" width="42" height="42" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="21" cy="21" r="18.5" fill="white" stroke="${color}" stroke-width="3"/>
+        <circle cx="21" cy="21" r="14" fill="${color}"/>
+        <g transform="translate(13 13) scale(.67)" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${simbolo}</g>
       </svg>`
-    : `<svg viewBox="0 0 24 24" width="28" height="28" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="12" cy="12" r="11" fill="${color}" stroke="white" stroke-width="1.5"/>
-        <g transform="translate(4.8,4.8) scale(0.6)" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-        </g>
+    : `<svg viewBox="0 0 28 28" width="28" height="28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="14" cy="14" r="12" fill="${color}" stroke="white" stroke-width="1.5"/>
+        <g transform="translate(6 6) scale(.67)" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${simbolo}</g>
       </svg>`
   const size = principal ? 42 : 28
   return L.divIcon({
@@ -214,11 +223,15 @@ export const ICONOS_NODO_POR_TIPO: Record<string, { principal: L.DivIcon; secund
     Object.entries(CIRCUITO_CONFIG).map(([key, cfg]) => [
       key,
       {
-        principal: construirIconoNodo(true, cfg.color),
-        secundario: construirIconoNodo(false, cfg.color),
+        principal: construirIconoNodo(true, cfg.color, key),
+        secundario: construirIconoNodo(false, cfg.color, key),
       },
     ])
   )
+export const ICONOS_NODO_GENERICOS = {
+  principal: construirIconoNodo(true, '#4B3C89', ''),
+  secundario: construirIconoNodo(false, '#4B3C89', ''),
+}
 
 // Los datos vienen en MAYÚSCULAS ("BIBLIOTECA PÚBLICA MUNICIPAL DE SAN PELAYO"):
 // pasa a "Título" como se escribe un nombre propio en español -- conectores
@@ -1434,14 +1447,15 @@ export const iconosEtiquetaRuta = new Map<string, L.DivIcon>()
 export function iconoEtiquetaRuta(
   lineas: string[],
   lado: LadoEtiquetaRuta,
-  aire: number
+  aire: number,
+  color: string
 ): L.DivIcon {
-  const clave = `${lado}|${aire}|${lineas.join('|')}`
+  const clave = `${lado}|${aire}|${color}|${lineas.join('|')}`
   let icono = iconosEtiquetaRuta.get(clave)
   if (!icono) {
     const lejos = aire > AIRES_ETIQUETA_RUTA_PX[0] ? ' mcirc__etiqueta-ruta--lejos' : ''
     icono = L.divIcon({
-      html: `<span class="mcirc__etiqueta-ruta mcirc__etiqueta-ruta--${lado}${lejos}" style="--aire:${aire}px">${lineas.map(escaparHtml).join('<br>')}</span>`,
+      html: `<span class="mcirc__etiqueta-ruta mcirc__etiqueta-ruta--${lado}${lejos}" style="--aire:${aire}px;--etiqueta-color:${color}">${lineas.map(escaparHtml).join('<br>')}</span>`,
       className: 'mcirc__etiqueta-ruta-ancla',
       iconSize: [0, 0],
       iconAnchor: [0, 0],
@@ -1451,10 +1465,8 @@ export function iconoEtiquetaRuta(
   return icono
 }
 
-// Departamentos de la región elegida: sombreado suave y contorno, como los municipios
-// de un circuito abierto. Todos los circuitos de una región comparten el tipo activo
-// (circuitosPropuestosFiltrados ya filtra por tipoCircuitoActivo antes de agrupar por
-// región), así que un solo color de familia alcanza para toda la capa.
+// Departamentos de la región elegida: sombreado suave y contorno del color de
+// la selección. Las rutas usan por separado el color de cada circuito.
 export function estiloRegionMarcada(color: string): L.PathOptions {
   return {
     color,

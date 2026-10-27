@@ -9,9 +9,12 @@
 @import './styles/tirillaF.css';
 @import './styles/footer.css';
 @import './styles/homeLanding.css';
+@import './styles/brandBanners.css'; /* composición fotográfica virada del manual 2026 */
 @import './styles/mapaCirculacion.css';
+@import './styles/grafoCircuitos.css';
+@import './styles/agendaFestivales.css';
 @import './styles/internacionalizacion.css';
-@import './styles/fuentes.css';
+@import './styles/bancoConocimiento.css';
 
 /* El CSS de Leaflet se carga antes que este archivo, desde `styles` en
    angular.json, para que los overrides de arriba (.mcirc__leaflet .leaflet-*,

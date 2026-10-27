@@ -48,10 +48,13 @@ interface EnlaceExtraVista {
 }
 
 interface TarjetaVista {
+  id: string
   clave: string
   nombre: string
   tipo: string
+  resumen: string
   descripcion: string
+  direccion: string
   nota: string
   conEnlace: boolean
   url: string
@@ -59,6 +62,12 @@ interface TarjetaVista {
   extras: EnlaceExtraVista[]
   color: string
   retraso: string
+}
+
+function resumirDescripcion(descripcion: string, maximo = 105): string {
+  if (descripcion.length <= maximo) return descripcion
+  const corte = descripcion.lastIndexOf(' ', maximo)
+  return `${descripcion.slice(0, corte > 0 ? corte : maximo).trimEnd()}…`
 }
 
 @Component({
@@ -75,6 +84,7 @@ export class Ecosistema {
   protected readonly query = signal('')
   protected readonly direccion = signal('todas')
   private readonly pagina = signal(0)
+  private readonly detalleActivo = signal<string | null>(null)
 
   protected readonly filtradas = computed(() => {
     const q = this.query().trim().toLowerCase()
@@ -92,7 +102,7 @@ export class Ecosistema {
     })
   })
 
-  // Carrusel: 8 fuentes por página (2 filas × 4)
+  // Ocho fuentes por página; la cuadrícula adapta sus columnas al ancho disponible.
   protected readonly totalPaginas = computed(() =>
     Math.max(1, Math.ceil(this.filtradas().length / PAGE_SIZE))
   )
@@ -116,14 +126,17 @@ export class Ecosistema {
       .map((ini, idx) => {
         const principal = catById.get(ini.categorias[0])
         return {
+          id: ini.id,
           clave: `${clave}-${ini.id}`,
           nombre: ini.nombre,
           tipo: ini.tipo,
+          resumen: resumirDescripcion(ini.descripcion),
           descripcion: ini.descripcion,
+          direccion: DIRECCIONES[ini.direccion] ?? ini.direccion,
           nota: ini.nota ?? '',
           conEnlace: ini.publico && !!ini.url,
           url: ini.url ?? '',
-          ariaVisitar: `Visitar ${ini.nombre} (se abre en una pestaña nueva)`,
+          ariaVisitar: `Ir a la fuente de ${ini.nombre} (se abre en una pestaña nueva)`,
           extras: (ini.enlacesExtra ?? []).map(e => ({
             label: e.label,
             url: e.url,
@@ -135,6 +148,14 @@ export class Ecosistema {
       })
   })
 
+  protected detalleAbierto(id: string): boolean {
+    return this.detalleActivo() === id
+  }
+
+  protected alternarDetalle(id: string): void {
+    this.detalleActivo.update(actual => (actual === id ? null : id))
+  }
+
   // Cualquier cambio de filtro vuelve a la primera página. React lo hacía
   // comparando `${categoria}|${direccion}|${query}` durante el render; aquí se
   // hace en cada setter, y solo cuando el valor cambia de verdad, para que un
@@ -143,18 +164,21 @@ export class Ecosistema {
     if (this.categoria() === c) return
     this.categoria.set(c)
     this.pagina.set(0)
+    this.detalleActivo.set(null)
   }
 
   protected buscar(valor: string): void {
     if (this.query() === valor) return
     this.query.set(valor)
     this.pagina.set(0)
+    this.detalleActivo.set(null)
   }
 
   protected elegirDireccion(valor: string): void {
     if (this.direccion() === valor) return
     this.direccion.set(valor)
     this.pagina.set(0)
+    this.detalleActivo.set(null)
   }
 
   protected limpiar(): void {
@@ -164,17 +188,21 @@ export class Ecosistema {
     this.direccion.set('todas')
     this.query.set('')
     if (cambia) this.pagina.set(0)
+    this.detalleActivo.set(null)
   }
 
   protected anterior(): void {
     this.pagina.update(p => Math.max(0, p - 1))
+    this.detalleActivo.set(null)
   }
 
   protected siguiente(): void {
     this.pagina.update(p => Math.min(this.totalPaginas() - 1, p + 1))
+    this.detalleActivo.set(null)
   }
 
   protected irAPagina(i: number): void {
     this.pagina.set(i)
+    this.detalleActivo.set(null)
   }
 }

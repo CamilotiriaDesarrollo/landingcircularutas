@@ -103,6 +103,13 @@ class Respuesta:
     # Chromium. El reporte lo enseña, porque una fuente que depende del
     # navegador es más frágil y conviene saberlo.
     via: str = ""
+    # Dónde terminó la petición tras las redirecciones. Los enlaces relativos de
+    # una página se resuelven contra ESTA dirección y no contra la pedida: con
+    # `/` → `/en/`, `logo.svg` apunta a `/en/logo.svg`. Vacío si no se sabe.
+    url_final: str = ""
+    # Solo con `binario=True` (imágenes): lo que declaró el servidor y los bytes.
+    tipo: str = ""
+    cuerpo: bytes = b""
 
     @property
     def contenido(self) -> str:
@@ -209,6 +216,7 @@ class Cliente:
         last_modified: str = "",
         solo_cabeceras: bool = False,
         navegador: bool = False,
+        binario: bool = False,
     ) -> Respuesta:
         """GET (o HEAD) con todos los guardarraíles aplicados.
 
@@ -218,6 +226,10 @@ class Cliente:
         `navegador=True` salta `requests` y va directo a Chromium. Es lo que
         usa una fuente que ya se sabe que lo necesita (`via_navegador` en el
         YAML), para no esperar a que `requests` falle cada corrida.
+
+        `binario=True` trae los bytes sin decodificarlos (`cuerpo`), para
+        imágenes. Pasa por el mismo robots.txt, el mismo reloj y el mismo
+        criterio sobre cuándo recurrir al navegador.
         """
         host = dominio_de(url)
         origen = _netloc(url)
@@ -235,7 +247,7 @@ class Cliente:
             self._via_host[origen] = "navegador"
 
         if self._via_host.get(origen) == "navegador":
-            r = self.obtener_navegador(url)
+            r = self.obtener_navegador(url, binario=binario)
             # Sin conexión ni por el navegador (estado 0) y sin que sea una
             # negativa de robots: el host está caído para esta corrida, y las
             # demás URLs suyas no tienen que esperar lo mismo.
@@ -259,7 +271,7 @@ class Cliente:
         except Exception as e:  # noqa: BLE001 — se reporta, no se propaga
             motivo = f"{type(e).__name__}: {e}"
             if isinstance(e, _ERRORES_DE_CONEXION) and not solo_cabeceras:
-                rescate = self._rescatar(url, origen, motivo)
+                rescate = self._rescatar(url, origen, motivo, binario=binario)
                 if rescate is not None:
                     return rescate
             if isinstance(e, _ERRORES_DE_HOST):
@@ -275,9 +287,12 @@ class Cliente:
             url=url,
             ok=True,
             estado=r.status_code,
-            texto="" if solo_cabeceras else _texto_de(r),
+            texto="" if solo_cabeceras or binario else _texto_de(r),
             etag=r.headers.get("ETag", ""),
             last_modified=r.headers.get("Last-Modified", ""),
+            url_final=r.url,
+            tipo=r.headers.get("Content-Type", "") if binario else "",
+            cuerpo=r.content if binario else b"",
         )
 
     # `SSLError` no se reintenta: es determinista. Un certificado que no
@@ -317,7 +332,9 @@ class Cliente:
 
         return Navegador.disponible()
 
-    def _rescatar(self, url: str, origen: str, motivo_previo: str) -> Respuesta | None:
+    def _rescatar(
+        self, url: str, origen: str, motivo_previo: str, *, binario: bool = False
+    ) -> Respuesta | None:
         """`requests` no conectó: se prueba con el navegador.
 
         Devuelve la respuesta del navegador si da algo que contar —éxito, o
@@ -327,7 +344,7 @@ class Cliente:
         if not self._navegador_disponible():
             return None
 
-        r = self.obtener_navegador(url)
+        r = self.obtener_navegador(url, binario=binario)
         if r.ok:
             self._via_host[origen] = "navegador"
             # Aquí sí por dominio: lo lee el sondeo para apuntar en el YAML que
@@ -350,6 +367,7 @@ class Cliente:
         *,
         renderizar: bool = False,
         espera_selector: str = "",
+        binario: bool = False,
     ) -> Respuesta:
         """La misma petición, con Chromium como transporte y las mismas reglas."""
         host = dominio_de(url)
@@ -365,10 +383,15 @@ class Cliente:
             return Respuesta(url, False, motivo=motivo, via="navegador")
 
         self._esperar_turno(host)
+        cuerpo = b""
         try:
-            estado, texto, cabeceras = self._chromium().ir(
-                url, renderizar=renderizar, espera_selector=espera_selector
-            )
+            if binario:
+                estado, cuerpo, cabeceras = self._chromium().ir_binario(url)
+                texto = ""
+            else:
+                estado, texto, cabeceras = self._chromium().ir(
+                    url, renderizar=renderizar, espera_selector=espera_selector
+                )
         except Exception as e:  # noqa: BLE001 — se reporta, no se propaga
             return Respuesta(url, False, motivo=_motivo_navegador(e), via="navegador")
 
@@ -384,6 +407,9 @@ class Cliente:
             etag=cabeceras.get("etag", ""),
             last_modified=cabeceras.get("last-modified", ""),
             via="navegador",
+            url_final=url,
+            tipo=cabeceras.get("content-type", "") if binario else "",
+            cuerpo=cuerpo,
         )
 
     def _permitido_navegador(self, url: str) -> tuple[bool, str]:

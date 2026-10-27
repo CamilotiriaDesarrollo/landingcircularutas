@@ -12,6 +12,7 @@ import type { CircuitoPropuesto } from '@/data/circuitosPropuestos'
 import {
   CIRCUITO_CONFIG,
   CIRCUITO_PROPUESTO_COLOR,
+  ICONOS_NODO_GENERICOS,
   ICONOS_NODO_POR_TIPO,
   OFFSET_ETIQUETA_NODO,
   TARJETA_BANDERIN_ALTO_PX,
@@ -249,7 +250,7 @@ export class CapaCircuitoPropuesto {
     this.marcadores = []
 
     const iconos =
-      ICONOS_NODO_POR_TIPO[e.circuito.tipoCircuito] ?? ICONOS_NODO_POR_TIPO['Circuito Libro']
+      ICONOS_NODO_POR_TIPO[e.circuito.tipoCircuito] ?? ICONOS_NODO_GENERICOS
 
     for (const m of e.circuito.municipios) {
       const esPrincipal = m.divipola === e.circuito.nodoPrincipalDivipola

@@ -291,6 +291,7 @@ Para infraestructura propia del Ministerio (IIS / Nginx / Apache), basta servir 
 
 ## Documentación adicional
 
+- [Historial de cambios de Circulaturas — octubre de 2026](docs/HISTORIAL-CAMBIOS-CIRCULATURAS-2026-10.md) — resumen de identidad, mapa, constelación, agenda, Ventana Internacional y datos
 - [Documentación técnica del componente TirillaF](client/src/components/TIRILLA_F_README.md)
 - [Contexto institucional y lineamientos del Ministerio](docs/CONTEXTO-INSTITUCIONAL.md)
 - [Plan del auto-scraper de convocatorias](docs/PLAN-AUTOSCRAPER-CONVOCATORIAS.md) — diseño, las fuentes Nivel A validadas con peticiones reales, y los riesgos con su arreglo

@@ -20,9 +20,10 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 from pathlib import Path
-from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
+from urllib.parse import urlparse
 
 from ..fuentes_front import derivar_nombre, url_publica
+from ..normalizar.enlaces import limpiar_url
 from ..normalizar.texto import colapsar
 from ..red import explicar_fallo
 
@@ -104,14 +105,6 @@ _HTTP = {
     504: "el servidor tardó demasiado en responder (HTTP 504)",
 }
 
-# Parámetros de seguimiento que no aportan nada a un enlace que se va a abrir
-# a mano, y que a veces apuntan a una página de la tienda del sitio.
-_SEGUIMIENTO = {
-    "srsltid", "fbclid", "gclid", "mc_cid", "mc_eid",
-    "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
-}
-
-
 @dataclass
 class FilaFuente:
     id: str
@@ -147,24 +140,6 @@ class FilaFuente:
 
 
 # ── Enlaces ─────────────────────────────────────────────────────────────────
-def limpiar_url(url: str) -> str:
-    """El enlace sin seguimiento ni fragmento de texto resaltado.
-
-    Solo para mostrar y abrir a mano. Quita lo que no cambia la página
-    —`srsltid`, `utm_*`, `#:~:text=`— y deja el resto de la consulta intacta.
-    Algo que no es http(s) se descarta: un enlace en una hoja de cálculo se
-    abre con un clic, y `file:` o `javascript:` no deben llegar ahí.
-    """
-    url = colapsar(url)
-    p = urlparse(url)
-    if p.scheme not in ("http", "https") or not p.netloc:
-        return ""
-    consulta = [(k, v) for k, v in parse_qsl(p.query, keep_blank_values=True)
-                if k.lower() not in _SEGUIMIENTO]
-    fragmento = "" if p.fragment.startswith(":~:") else p.fragment
-    return urlunparse((p.scheme, p.netloc, p.path, p.params, urlencode(consulta), fragmento))
-
-
 def _origen(url: str) -> str:
     p = urlparse(url)
     return f"{p.scheme}://{p.netloc}" if p.scheme in ("http", "https") and p.netloc else ""

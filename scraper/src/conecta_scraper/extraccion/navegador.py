@@ -95,6 +95,10 @@ class Navegador:
         después de ejecutar el JavaScript de la página.
         """
         pagina = self._contexto().new_page()
+        # Todo lo que haga Playwright con esta página, acotado por el mismo
+        # tiempo. Sin esto solo `goto` tenía límite, y una página de spam con
+        # JavaScript en bucle dejaba colgada una corrida entera.
+        pagina.set_default_timeout(timeout_ms)
         try:
             resp = pagina.goto(url, timeout=timeout_ms, wait_until="domcontentloaded")
             if resp is None:
@@ -112,8 +116,41 @@ class Navegador:
                         pass
                 else:
                     pagina.wait_for_timeout(1500)
+                # Una página que redirige con JavaScript justo ahora está
+                # navegando, y `content()` falla con «the page is navigating».
+                # Se espera a que asiente y se reintenta, en vez de dar por
+                # caído un sitio que solo cambia de dirección.
+                for _ in range(2):
+                    try:
+                        return estado, pagina.content(), cabeceras
+                    except Exception:  # noqa: BLE001
+                        pagina.wait_for_load_state("domcontentloaded", timeout=timeout_ms)
+                        pagina.wait_for_timeout(1000)
                 return estado, pagina.content(), cabeceras
             return estado, resp.text(), cabeceras
+        finally:
+            try:
+                pagina.close()
+            except Exception:  # noqa: BLE001
+                pass
+
+    def ir_binario(
+        self, url: str, *, timeout_ms: int = TIMEOUT_MS
+    ) -> tuple[int, bytes, dict[str, str]]:
+        """Como `ir`, pero con los bytes sin decodificar: para imágenes.
+
+        Existe porque el navegador es, para algunos sitios, la única vía de
+        entrada (un certificado con la cadena incompleta que solo Chromium
+        sabe completar), y ahí un logo tampoco se baja con `requests`.
+        """
+        pagina = self._contexto().new_page()
+        pagina.set_default_timeout(timeout_ms)
+        try:
+            resp = pagina.goto(url, timeout=timeout_ms, wait_until="domcontentloaded")
+            if resp is None:
+                raise RuntimeError("el navegador no recibió respuesta")
+            cabeceras = {k.lower(): v for k, v in resp.headers.items()}
+            return resp.status, (resp.body() if resp.status < 400 else b""), cabeceras
         finally:
             try:
                 pagina.close()

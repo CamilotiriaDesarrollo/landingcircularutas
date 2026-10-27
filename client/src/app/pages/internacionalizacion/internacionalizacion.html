@@ -1,11 +1,9 @@
 <div class="int-page">
   <!-- ── Header ── -->
   <div class="int-header">
-    <!-- La marca de agua decía lo mismo que el h1 y se pisaban. Ahora dice
-         "Ventana", que es lo que aportaba la etiqueta de encima (ya retirada). -->
-    <span class="int-header__watermark" aria-hidden="true">VENTANA</span>
     <div class="int-header__inner">
       <div class="int-header__left">
+        <span class="int-header__eyebrow">Ventana Internacional</span>
         <h1 class="int-header__title">Internacionalización</h1>
         <p class="int-header__desc">
           Festivales, ferias, congresos y oportunidades para la circulación de la cultura colombiana
@@ -245,9 +243,7 @@
                     <h3 class="int-card__title">{{ ev.nombre }}</h3>
                     <div class="int-card__loc">
                       <span class="int-card__loc-dot" [style.background]="colorEvento(ev)"></span>
-                      <span
-                        >{{ ev.ciudad }}, <strong>{{ ev.pais }}</strong></span
-                      >
+                      <span>{{ ev.ciudad ? ev.ciudad + ', ' : '' }}<strong>{{ ev.pais }}</strong></span>
                       <span class="int-card__region">{{ ev.region }}</span>
                     </div>
                     @if (ev.fechaInicio || ev.fechaFin) {
@@ -284,30 +280,32 @@
                             <em>Fecha límite:</em> {{ ev.fechaLimite }}
                           </p>
                         }
-                        <div class="int-card__links">
-                          @if (mostrarWeb(ev)) {
-                            <a
-                              [href]="ev.web"
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              class="int-card__link int-card__link--web"
-                              (click)="$event.stopPropagation()"
-                              >Sitio web →</a
-                            >
-                          }
-                          @if (mostrarInscripcion(ev)) {
-                            <a
-                              [href]="ev.inscripcion"
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              class="int-card__link int-card__link--ins"
-                              (click)="$event.stopPropagation()"
-                              >Inscripción →</a
-                            >
-                          }
-                        </div>
                       </div>
                     }
+                    <div class="int-card__action">
+                      @if (enlacePrincipal(ev); as url) {
+                        <a
+                          [href]="url"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="int-card__link int-card__link--web"
+                          (click)="$event.stopPropagation()"
+                          >{{ mostrarWeb(ev) ? 'Ir al sitio' : 'Ir a inscripción' }} ↗</a
+                        >
+                      } @else {
+                        <span class="int-card__unavailable">Sin enlace publicado</span>
+                      }
+                      @if (estaSeleccionado(ev) && mostrarWeb(ev) && mostrarInscripcion(ev)) {
+                        <a
+                          [href]="ev.inscripcion"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="int-card__link int-card__link--ins"
+                          (click)="$event.stopPropagation()"
+                          >Inscripción ↗</a
+                        >
+                      }
+                    </div>
                   </article>
                 }
               </div>
@@ -327,13 +325,12 @@
     </div>
   </div>
 
-  <!-- ── Fuentes ──
-       Aquí y no en la portada: es la trastienda de esta página. Quien mira
-       convocatorias es quien quiere saber de dónde salen y seguir los sitios
-       por su cuenta. En la portada quedaba siete pantallas abajo. -->
+  <!-- ── Banco de conocimiento internacional ──
+       Aquí y no en la portada: quien mira convocatorias es quien quiere
+       saber a dónde más ir. En la portada quedaba siete pantallas abajo. -->
   @defer (on viewport) {
-    <app-fuentes />
+    <app-banco-conocimiento />
   } @placeholder {
-    <div class="fnt-reserva"></div>
+    <div class="bco-reserva"></div>
   }
 </div>

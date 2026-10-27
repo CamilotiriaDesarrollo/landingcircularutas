@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="Capa_1" version="1.1" viewBox="0 0 51.6 50" width="51.6" height="50">
+
+  <defs>
+    <style>
+      .st0 {
+        fill: #6c757d;
+      }
+    </style>
+  </defs>
+  <polygon class="st0" points=".5 .1 33.4 .1 33.4 15.2 15.8 15.2 15.8 49.5 .5 49.5 .5 .1"/>
+  <rect class="st0" x="34.7" y="0" width="15.2" height="49.3"/>
+  <rect class="st0" x="17" y="34.2" width="16.5" height="15.2"/>
+  <path class="st0" d="M33.4,24.7c0,4.5-3.7,8.2-8.2,8.2s-8.2-3.7-8.2-8.2,3.7-8.2,8.2-8.2,8.2,3.7,8.2,8.2"/>
+</svg>

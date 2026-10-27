@@ -1,0 +1,273 @@
+<section class="bco" id="banco-conocimiento" aria-labelledby="bco-title">
+  <div class="bco__inner">
+    <!-- ══ Cabecera ═══════════════════════════════════════════ -->
+    <header class="bco__hdr">
+      <div class="bco__hdr-texto">
+        <span class="home-sec-label">Para el ciudadano artista</span>
+        <h2 id="bco-title" class="home-sec-title">Banco de conocimiento internacional</h2>
+      </div>
+
+      <dl class="bco__cifras">
+        <div class="bco__cifra">
+          <dt>sitios de referencia</dt>
+          <dd>{{ cifras.sitios }}</dd>
+        </div>
+        <div class="bco__cifra">
+          <dt>países</dt>
+          <dd>{{ cifras.paises }}</dd>
+        </div>
+        <div class="bco__cifra">
+          <dt>con versión en español</dt>
+          <dd>{{ cifras.enEspanol }}</dd>
+        </div>
+      </dl>
+    </header>
+
+    <!-- ══ Buscador y filtros ═════════════════════════════════
+         La misma píldora con listas desplegables de la barra de convocatorias
+         (`int-filter-pill`, `int-select`, `int-clear-btn`), con la palabra clave
+         dentro. Una sola barra: lo que se escribe y lo que se elige se suman. -->
+    <div class="bco-filtros" role="search" aria-label="Buscar en el banco de conocimiento">
+      <div class="bco-barra">
+        <label class="bco-buscar">
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            type="search"
+            class="bco-buscar__input"
+            [value]="query()"
+            (input)="buscar($any($event.target).value)"
+            placeholder="Palabra clave: festival, beca, danza…"
+            aria-label="Buscar por palabra clave"
+            autocomplete="off"
+            enterkeyhint="search"
+          />
+        </label>
+
+        <span class="bco-barra__sep" aria-hidden="true"></span>
+
+        @for (s of selectores(); track s.dim) {
+          @if (s.dim === 'disciplina') {
+            <div
+              #filtroDisciplina
+              class="bco-disciplina"
+              (keydown.escape)="cerrarDisciplinaPorTeclado()"
+            >
+              <button
+                type="button"
+                class="bco-disciplina__trigger"
+                [class.bco-disciplina__trigger--active]="!!s.valor"
+                [style.--disc-color]="colorDisciplina(s.valor)"
+                [attr.aria-expanded]="disciplinaAbierta()"
+                aria-controls="bco-lista-disciplinas"
+                (click)="disciplinaAbierta.set(!disciplinaAbierta())"
+              >
+                <span class="bco-disciplina__swatch" aria-hidden="true"></span>
+                <span class="bco-disciplina__trigger-label">{{ etiquetaDisciplinaActual() }}</span>
+                <span class="bco-disciplina__chevron" aria-hidden="true">⌄</span>
+              </button>
+              @if (disciplinaAbierta()) {
+                <div id="bco-lista-disciplinas" class="bco-disciplina__list" role="group" aria-label="Disciplinas">
+                  <button
+                    type="button"
+                    class="bco-disciplina__option"
+                    [class.bco-disciplina__option--selected]="!s.valor"
+                    [style.--disc-color]="colorDisciplina('')"
+                    (click)="elegirDisciplina('')"
+                  >
+                    <span class="bco-disciplina__swatch" aria-hidden="true"></span>
+                    <span>Todas las disciplinas</span>
+                    <span class="bco-disciplina__count">{{ totalSinDisciplina() }}</span>
+                  </button>
+                  @for (o of s.grupos[0].opciones; track o.valor) {
+                    <button
+                      type="button"
+                      class="bco-disciplina__option"
+                      [class.bco-disciplina__option--selected]="o.valor === s.valor"
+                      [style.--disc-color]="colorDisciplina(o.valor)"
+                      [disabled]="o.conteo === 0 && o.valor !== s.valor"
+                      (click)="elegirDisciplina(o.valor)"
+                    >
+                      <span class="bco-disciplina__swatch" aria-hidden="true"></span>
+                      <span>{{ o.etiqueta }}</span>
+                      <span class="bco-disciplina__count">{{ o.conteo }}</span>
+                    </button>
+                  }
+                </div>
+              }
+            </div>
+          } @else {
+            <div class="int-filter-pill bco-pill">
+              <select
+                class="int-select"
+                [class.int-select--active]="s.valor !== ''"
+                [attr.aria-label]="s.titulo"
+                (change)="elegir(s.dim, $event)"
+              >
+                <option value="" [selected]="s.valor === ''">{{ s.titulo }}</option>
+                @for (g of s.grupos; track g.titulo) {
+                  @if (g.titulo) {
+                    <optgroup [label]="g.titulo">
+                      <ng-container
+                        *ngTemplateOutlet="opcion; context: { grupo: g, actual: s.valor }"
+                      />
+                    </optgroup>
+                  } @else {
+                    <ng-container *ngTemplateOutlet="opcion; context: { grupo: g, actual: s.valor }" />
+                  }
+                }
+              </select>
+              <svg
+                viewBox="0 0 12 12"
+                width="11"
+                height="11"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="2 4 6 8 10 4" />
+              </svg>
+            </div>
+          }
+        }
+
+      </div>
+
+      <div class="bco-meta">
+        <div class="bco-resultado" role="status" aria-live="polite">
+          <span class="int-filtros__result-num">{{ filtradas().length }}</span>
+          <span class="int-filtros__result-label">
+            {{ filtradas().length === 1 ? 'sitio' : 'sitios' }}
+          </span>
+        </div>
+        @if (hayFiltros()) {
+          <button type="button" class="int-clear-btn" (click)="limpiar()">✕ Limpiar</button>
+        }
+      </div>
+    </div>
+
+    <!-- Las opciones de una lista, con cuántos sitios traería cada una. La que está
+         elegida va sin número (cerrada, la lista dice «Danza» y no «Danza (13)»:
+         el total ya está en el contador). Una opción sin resultados queda apagada,
+         salvo la elegida, o la lista mentiría sobre lo que muestra. -->
+    <ng-template #opcion let-grupo="grupo" let-actual="actual">
+      @for (o of grupo.opciones; track o.valor) {
+        <option
+          [value]="o.valor"
+          [selected]="o.valor === actual"
+          [disabled]="o.conteo === 0 && o.valor !== actual"
+        >
+          {{ o.valor === actual ? o.etiqueta : o.etiqueta + ' (' + o.conteo + ')' }}
+        </option>
+      }
+    </ng-template>
+
+    @if (filtradas().length === 0) {
+      <div class="bco__empty">
+        <p>Ningún sitio coincide con esta búsqueda.</p>
+        <button type="button" class="bco__clear" (click)="limpiar()">Ver todos</button>
+      </div>
+    }
+
+    <!-- ══ Tarjetas ═══════════════════════════════════════════ -->
+    <!-- Una lista y no un montón de divs: el lector de pantalla anuncia «lista,
+         24 elementos», y quien navega con él sabe cuánto falta. -->
+    <ul class="bco__grid" #grilla>
+      @for (s of visibles(); track s.id) {
+        <li class="bco__item">
+          <!-- La franja, el fondo del logo y la etiqueta comparten el color de
+               la disciplina. Los sitios multidisciplinares usan el lila base. -->
+          <a
+            class="bco-card"
+            [href]="s.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            [style.--c]="colorTarjeta(s)"
+          >
+            <div class="bco-card__plato" [class.bco-card__plato--oscuro]="s.plato === 'oscuro'">
+              @if (s.logo) {
+                <img
+                  class="bco-card__logo"
+                  [src]="s.logo"
+                  [attr.width]="s.logoAncho || null"
+                  [attr.height]="s.logoAlto || null"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              } @else {
+                <span class="bco-card__inicial" aria-hidden="true">{{ s.inicial }}</span>
+              }
+            </div>
+
+            <div class="bco-card__cuerpo">
+              <div class="bco-card__etiquetas">
+                <span class="bco-card__disciplina">{{ etiquetaTarjeta(s) }}</span>
+                <span class="bco-card__tipo">{{ s.tipoEtiqueta }}</span>
+              </div>
+              <h3 class="bco-card__nombre">{{ s.nombre }}</h3>
+              <p class="bco-card__desc">{{ s.descripcion }}</p>
+            </div>
+
+            <div class="bco-card__pie">
+              <div class="bco-card__datos">
+                @if (s.pais) {
+                  <span class="bco-card__dato">{{ s.pais }}</span>
+                }
+                @if (s.idioma) {
+                  <span class="bco-card__dato">{{ s.idioma }}</span>
+                }
+                @if (s.enEspanol && s.idioma !== 'Español') {
+                  <span class="bco-card__es">También en español</span>
+                }
+              </div>
+              <svg
+                class="bco-card__ext"
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 17L17 7M9 7h8v8" />
+              </svg>
+              <span class="bco-sr">Se abre en una pestaña nueva</span>
+            </div>
+          </a>
+        </li>
+      }
+    </ul>
+
+    @if (restantes() > 0) {
+      <div class="bco__mas">
+        <button type="button" class="bco__mas-btn" (click)="verMas()">
+          Ver {{ siguienteTanda() }} más
+          <span class="bco__mas-resto">· {{ restantes() }} sin mostrar</span>
+        </button>
+      </div>
+    }
+
+    <p class="bco__nota">
+      Los logos y nombres pertenecen a cada sitio y se muestran solo para identificarlo y llevar
+      hasta él.
+    </p>
+  </div>
+</section>

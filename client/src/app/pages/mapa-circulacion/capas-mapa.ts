@@ -135,12 +135,13 @@ export interface EntradaRegion {
   rutas: Map<string, RutaLinea>
   /** Departamentos de la región (polígonos), o null si aún no cargan. */
   departamentos: FeatureCollection | null
-  /** Color de la familia activa: tiñe el sombreado y las rutas de esta vista. */
+  /** Color de la región seleccionada. Cada ruta usa el color de su circuito. */
   color: string
 }
 
 interface CircuitoConRuta {
   circuito: CircuitoPropuesto
+  color: string
   ruta: RutaLinea
   lineas: string[]
   anclas: [number, number][]
@@ -198,10 +199,11 @@ export class CapaRegion {
     for (const circuito of entrada.circuitos) {
       const ruta = entrada.rutas.get(circuito.id)
       if (!ruta || ruta.puntos.length < 2) continue
+      const colorCircuito = CIRCUITO_CONFIG[circuito.tipoCircuito]?.color ?? entrada.color
 
       // La línea que se ve: punteada, como el resto de rutas del mapa.
       const visible = L.polyline(ruta.puntos, {
-        color: entrada.color,
+        color: colorCircuito,
         weight: 2.6,
         opacity: 0.85,
         dashArray: '8 6',
@@ -213,7 +215,7 @@ export class CapaRegion {
       // Zona sensible, invisible y más ancha: una línea de 2-3 px es difícil
       // de tocar.
       const sensible = L.polyline(ruta.puntos, {
-        color: entrada.color,
+        color: colorCircuito,
         weight: 16,
         opacity: 0,
       }).addTo(grupo)
@@ -224,6 +226,7 @@ export class CapaRegion {
 
       this.conRuta.push({
         circuito,
+        color: colorCircuito,
         ruta,
         lineas: partirNombreRuta(circuito.nombre),
         anclas: FRACCIONES_ANCLA_RUTA.map(f => puntoEnRuta(ruta.puntos, f)),
@@ -275,7 +278,7 @@ export class CapaRegion {
       if (!posicion) return
       const abrir = () => this.alElegirCircuito(x.circuito)
       const marcador = L.marker(x.anclas[posicion.ancla], {
-        icon: iconoEtiquetaRuta(x.lineas, posicion.lado, posicion.aire),
+        icon: iconoEtiquetaRuta(x.lineas, posicion.lado, posicion.aire, x.color),
         title: `Ver ${x.circuito.nombre}`,
       }).addTo(this.map)
       marcador.on('click', abrir)

@@ -3,6 +3,7 @@
     python -m conecta_scraper diagnostico       # entorno y lectura del maestro
     python -m conecta_scraper fuentes-init      # genera fuentes/vigilancia.yaml
     python -m conecta_scraper fuentes-init --sondear
+    python -m conecta_scraper identidad         # logo y color de cada sitio del banco
     python -m conecta_scraper fuentes-front     # genera el catálogo del frontal
     python -m conecta_scraper scrape            # corrida completa
     python -m conecta_scraper scrape --nivel A --solo res-artis
@@ -35,6 +36,8 @@ def _cmd_diagnostico(_args: argparse.Namespace) -> int:
         "playwright", "pandas", "beautifulsoup4", "lxml", "requests",
         "pydantic", "tenacity", "openpyxl", "xlsxwriter",
         "dateparser", "feedparser", "rapidfuzz", "tldextract", "trafilatura",
+        # Solo para `identidad` (los logos del banco de conocimiento).
+        "Pillow", "numpy",
     ):
         try:
             print(f"  {paquete:18}{md.version(paquete)}")
@@ -311,12 +314,26 @@ def main(argv: list[str] | None = None) -> int:
 
     p_front = sub.add_parser(
         "fuentes-front",
-        help="Genera client/src/app/data/fuentes.ts para la grilla de fuentes",
+        help="Genera client/src/app/data/bancoConocimiento.ts (banco de conocimiento internacional)",
     )
     p_front.add_argument(
         "--salida", default="",
         help="Escribir el .ts en otra ruta (para probar sin tocar el cliente)",
     )
+
+    p_ident = sub.add_parser(
+        "identidad",
+        help="Trae el logo y el color de cada sitio del banco de conocimiento",
+    )
+    p_ident.add_argument("--solo", default="",
+                         help="Solo los dominios que contengan estos textos (separados por coma)")
+    p_ident.add_argument("--sin-red", action="store_true", dest="sin_red",
+                         help="No pedir nada: volver a decidir con lo ya descargado")
+    p_ident.add_argument("--rehacer", action="store_true",
+                         help="Volver a descargar también los sitios que ya se trajeron")
+    p_ident.add_argument("--workers", type=int, default=8, help="Sitios consultados a la vez")
+    p_ident.add_argument("--sin-navegador", action="store_true", dest="sin_navegador",
+                         help="No hacer la segunda vuelta con Chromium")
 
     p_scrape = sub.add_parser("scrape", help="Corrida completa: detecta y deja el Excel de cola")
     p_scrape.add_argument("--nivel", choices=["A", "B", "a", "b"], default="",
@@ -359,6 +376,13 @@ def main(argv: list[str] | None = None) -> int:
         except bloqueo.CorridaEnCurso as e:
             print(f"ERROR: {e}")
             return 2
+
+    if args.comando == "identidad":
+        # Import tardío: arrastra Pillow y numpy, y que falten no debe tumbar
+        # `scrape`, que es la tarea semanal.
+        from .identidad import cmd_identidad
+
+        return cmd_identidad(args)
 
     return {
         "diagnostico": _cmd_diagnostico,

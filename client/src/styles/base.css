@@ -6,21 +6,83 @@
   padding: 0;
 }
 
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/fonts/montserrat-variable.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Verdana';
+  src: url('/fonts/verdana.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Verdana';
+  src: url('/fonts/verdana-bold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Verdana';
+  src: url('/fonts/verdana-italic.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Verdana';
+  src: url('/fonts/verdana-bold-italic.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
-  font-family:
-    'Segoe UI',
-    system-ui,
-    -apple-system,
-    sans-serif;
+  --font-heading: 'Montserrat', Arial, sans-serif;
+  --font-body: 'Verdana', Geneva, sans-serif;
+  font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.5;
   color-scheme: light;
 
-  --min-morado: #512da8;
-  --min-morado-oscuro: #311b92;
-  --min-footer: #512da8;
-  --min-acento: #f7d000;
+  --cultura-lila: #4b3c89;
+  --cultura-cobalto: #2e3192;
+  --cultura-rosa: #ff8999;
+  --cultura-esperanza: #bfd2d8;
+  --min-morado: var(--cultura-lila);
+  --min-morado-oscuro: #352a71;
+  --min-footer: var(--cultura-lila);
+  --min-acento: var(--cultura-rosa);
   --gov-bar-bg: #0d0d2b;
+}
+
+/* Tipografía de la muestra de presentaciones del manual 2026. */
+body,
+button,
+input,
+select,
+textarea,
+.leaflet-container {
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--cultura-lila);
+  font-family: var(--font-heading);
 }
 
 html,
@@ -35,13 +97,6 @@ body {
 #root {
   min-height: 100vh;
   overflow-x: hidden;
-}
-
-/* ─── Banners institucionales (copia literal de producción) ─── */
-.cc-banner {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 /* ─── Layout ──────────────────────────────────────────────── */
@@ -161,8 +216,13 @@ body {
   padding: 0;
 }
 .hdr-main__min-logo {
-  height: 100px;
+  height: 90px;
   width: auto;
+}
+.hdr-main__logo:focus-visible {
+  outline: 2px solid var(--cultura-rosa);
+  outline-offset: 8px;
+  border-radius: 2px;
 }
 .hdr-main__search {
   flex: 1;
@@ -189,7 +249,7 @@ body {
   color: #aaa;
 }
 .hdr-main__search button {
-  background: #1a1a2e;
+  background: var(--cultura-cobalto);
   border: none;
   cursor: pointer;
   padding: 0;
@@ -205,7 +265,7 @@ body {
   flex-shrink: 0;
 }
 .hdr-main__search button:hover {
-  background: #000;
+  background: #23266f;
 }
 .hdr-main__search button svg {
   width: 18px;

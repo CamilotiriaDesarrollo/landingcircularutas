@@ -1,0 +1,149 @@
+<div class="agenda" [style.--agenda-accent]="colorActivo()" aria-label="Agenda de festivales de Colombia 2026">
+  <aside class="agenda__panel agenda__filters">
+    <div class="agenda__panel-head">
+      <span class="agenda__eyebrow">FESTIVALES EN COLOMBIA · 2026</span>
+      <h2>Explora el territorio</h2>
+      <p>Elige un tema, departamento, municipio y fecha. También puedes seleccionar las áreas directamente en el mapa.</p>
+    </div>
+    <div class="agenda__filter-content">
+      <div class="agenda__field-title">
+        <span>01 · Tema</span>
+        <button type="button" class="agenda__clear" (click)="limpiar()">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.4 6.1"/><path d="M3 4v7h7"/></svg>
+          Limpiar filtros
+        </button>
+      </div>
+      <div class="agenda__theme-picker">
+        <span class="agenda__theme-swatch" aria-hidden="true"></span>
+        <select aria-label="Tema del festival" [value]="categoria()" (change)="cambiarCategoria($any($event.target).value)">
+          <option value="Todas">Todos los temas</option>
+          @for (c of categorias(); track c) { <option [value]="c" [style.color]="color(c)">{{ c }}</option> }
+        </select>
+      </div>
+      <label class="agenda__field">
+        <span>02 · Departamento</span>
+        <select [value]="departamentoCodigo()" (change)="elegirDepartamento($any($event.target).value)">
+          <option value="Todos">Toda Colombia</option>
+          @for (d of departamentos(); track d.codigo) { <option [value]="d.codigo">{{ d.nombre }} ({{ d.total }})</option> }
+        </select>
+      </label>
+      <label class="agenda__field">
+        <span>03 · Municipio</span>
+        <select [value]="municipioCodigo()" [disabled]="departamentoCodigo() === 'Todos' || departamentoCodigo() === 'Nacional'" (change)="elegirMunicipio($any($event.target).value)">
+          <option value="Todos">{{ departamentoCodigo() === 'Todos' ? 'Primero elige un departamento' : 'Todos los municipios' }}</option>
+          @for (m of municipiosOpciones(); track m.codigo) { <option [value]="m.codigo">{{ m.nombre }} ({{ m.total }})</option> }
+        </select>
+      </label>
+      <label class="agenda__field">
+        <span>04 · Fecha</span>
+        <select [value]="mes()" (change)="cambiarMes(+$any($event.target).value)">
+          <option value="0">Todos los meses</option>
+          @for (nombre of MESES; track $index) { <option [value]="$index + 1">{{ nombre }}</option> }
+        </select>
+      </label>
+    </div>
+    <p class="agenda__filter-note">Las áreas resaltadas son límites territoriales. No indican la sede exacta de cada festival.</p>
+  </aside>
+
+  <section class="agenda__map-column" aria-label="Mapa territorial de festivales">
+    <div class="agenda__map-head">
+      <div>
+        <span class="agenda__eyebrow">MAPA DE FESTIVALES</span>
+        <h2>{{ departamentoCodigo() === 'Todos' ? 'Elige un departamento' : departamentoCodigo() === 'Nacional' ? 'Alcance nacional' : municipioCodigo() === 'Todos' ? 'Elige un municipio' : nombreMunicipio(municipioCodigo()) }}</h2>
+        <p>{{ departamentoCodigo() === 'Todos' ? 'Selecciona un departamento para ver sus municipios.' : departamentoCodigo() === 'Nacional' || municipioCodigo() === 'sin-municipio' ? 'Estos eventos no tienen un único polígono municipal.' : municipioCodigo() === 'Todos' ? 'Selecciona un municipio para abrir sus festivales.' : 'El contorno señala el municipio elegido.' }}</p>
+      </div>
+      @if (departamentoCodigo() === 'Nacional' || municipioCodigo() === 'sin-municipio') {
+        <div class="agenda__count agenda__count--text">Sin polígono</div>
+      } @else {
+        <div class="agenda__count"><strong>{{ conteoAreasVisibles() }}</strong><span>{{ departamentoCodigo() === 'Todos' ? 'departamentos' : 'municipios' }}</span></div>
+      }
+    </div>
+    <div class="agenda__map-toolbar">
+      @if (departamentoCodigo() !== 'Todos') {
+        <button type="button" (click)="volverPais()">← Colombia</button>
+        <span aria-hidden="true">/</span>
+        @if (municipioCodigo() !== 'Todos') {
+          <button type="button" (click)="volverDepartamento()">{{ nombreDepartamento(departamentoCodigo()) }}</button>
+          <span aria-hidden="true">/</span><strong>{{ nombreMunicipio(municipioCodigo()) }}</strong>
+        } @else { <strong>{{ nombreDepartamento(departamentoCodigo()) }}</strong> }
+      } @else { <strong>Colombia</strong> }
+    </div>
+    <div #mapaAgenda class="agenda__map"></div>
+    <div class="agenda__map-foot">
+      <span><i class="agenda__swatch" [style.background]="colorActivo()"></i> El tono indica dónde hay más festivales para los filtros elegidos.</span>
+      <span>Límites: MGN · DANE. Sin puntos de sede.</span>
+    </div>
+  </section>
+
+  <aside class="agenda__panel agenda__detail" aria-label="Resultados de la agenda">
+    <div class="agenda__detail-head">
+      <span class="agenda__eyebrow">RESULTADOS DE LA AGENDA</span>
+      <h2>{{ tituloResultados() }}</h2>
+      <div class="agenda__result-indicator" role="status" aria-live="polite" aria-atomic="true">
+        <strong class="agenda__result-number">{{ resultados().length }}</strong>
+        <span class="agenda__result-label">
+          <span>{{ resultados().length === 1 ? 'festival' : 'festivales' }}</span>
+          <small>{{ estadoTexto() }}</small>
+        </span>
+      </div>
+    </div>
+    <div class="agenda__time-tabs" role="tablist" aria-label="Estado de los festivales">
+      <button type="button" role="tab" aria-controls="agenda-lista-resultados" [attr.aria-selected]="estadoAgenda() === 'pasados'" [class.is-active]="estadoAgenda() === 'pasados'" (click)="cambiarEstadoAgenda('pasados')">Ya pasaron</button>
+      <button type="button" role="tab" aria-controls="agenda-lista-resultados" [attr.aria-selected]="estadoAgenda() === 'pendientes'" [class.is-active]="estadoAgenda() === 'pendientes'" (click)="cambiarEstadoAgenda('pendientes')">Pendientes</button>
+      <button type="button" role="tab" aria-controls="agenda-lista-resultados" [attr.aria-selected]="estadoAgenda() === 'todos'" [class.is-active]="estadoAgenda() === 'todos'" (click)="cambiarEstadoAgenda('todos')">Todos</button>
+    </div>
+    <div id="agenda-lista-resultados" class="agenda__detail-scroll" role="tabpanel" aria-live="polite">
+      @if (cargando()) { <p class="agenda__empty">Cargando territorios y festivales…</p> }
+      @else if (error()) { <p class="agenda__empty">No se pudo cargar la Agenda. Recarga la página para intentarlo de nuevo.</p> }
+      @else if (!resultados().length) {
+        <div class="agenda__empty-state"><span aria-hidden="true">◇</span><h3>Sin festivales para estos filtros</h3><p>Prueba otro tema o mes, o vuelve al departamento para explorar más municipios.</p></div>
+      } @else {
+        @for (e of resultadosVisibles(); track e.id) {
+          <article class="agenda__festival" [style.--agenda-color]="color(e.categoria)" [class.is-open]="eventoAbierto() === e.id">
+            <button type="button" class="agenda__festival-toggle" [attr.aria-expanded]="eventoAbierto() === e.id" (click)="alternarEvento(e.id)">
+              <span class="agenda__festival-calendar" [attr.aria-label]="textoFecha(e)">
+                <strong>{{ diaCard(e) }}</strong>
+                <span>{{ mesCard(e) }}</span>
+              </span>
+              <span class="agenda__festival-summary">
+                <span class="agenda__festival-kicker">{{ e.categoria }}</span>
+                <strong>{{ e.nombre }}</strong>
+              </span>
+              <span class="agenda__festival-chevron" aria-hidden="true">⌄</span>
+            </button>
+            @if (eventoAbierto() === e.id) {
+              <div class="agenda__festival-details">
+                <p class="agenda__full-date">{{ textoFecha(e) }}</p>
+                <div class="agenda__precision" [class.agenda__precision--estimated]="!esFechaPublicada(e)">
+                  <strong>{{ tipoFecha(e) }}</strong>
+                  <span>{{ e.estadoVerificacion || 'Consulta la fuente antes de asistir.' }}</span>
+                </div>
+                <dl class="agenda__facts">
+                  <div><dt>Lugar</dt><dd>{{ e.municipio }}, {{ e.departamento }}</dd></div>
+                  @if (e.sede) { <div><dt>Sede indicada</dt><dd>{{ e.sede }}</dd></div> }
+                  @if (e.subcategoria) { <div><dt>Enfoque</dt><dd>{{ e.subcategoria }}</dd></div> }
+                  @if (e.organizador) { <div><dt>Organiza</dt><dd>{{ e.organizador }}</dd></div> }
+                  @if (e.acceso) { <div><dt>Acceso</dt><dd>{{ e.acceso }}</dd></div> }
+                </dl>
+                @if (e.descripcion) { <p>{{ e.descripcion }}</p> }
+                @if (e.alertaAcceso) { <p class="agenda__notice">{{ e.alertaAcceso }}</p> }
+                @if (e.notas) { <p class="agenda__notes">{{ e.notas }}</p> }
+                <div class="agenda__sources">
+                  <span class="agenda__eyebrow">FUENTE DEL REGISTRO</span>
+                  <strong>{{ e.fuente || 'Fuente documental' }}</strong>
+                  @if (enlaceSeguro(e.urlFuente); as link) { <a [href]="link" target="_blank" rel="noopener noreferrer">Consultar fuente ↗</a> }
+                  @if (enlaceSeguro(e.sitio); as site) { <a [href]="site" target="_blank" rel="noopener noreferrer">Sitio del evento ↗</a> }
+                </div>
+              </div>
+            }
+          </article>
+        }
+        @if (resultados().length > resultadosVisibles().length) {
+          <button type="button" class="agenda__more" (click)="mostrarMas()">
+            Mostrar más festivales · {{ resultados().length - resultadosVisibles().length }} restantes
+          </button>
+        }
+      }
+    </div>
+  </aside>
+</div>

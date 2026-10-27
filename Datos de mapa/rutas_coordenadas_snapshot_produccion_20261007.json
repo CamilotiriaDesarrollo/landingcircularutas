@@ -1,0 +1,2852 @@
+[
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Amazonia",
+    "ruta": "Leticia - Puerto Nariño - Macedonia - Mocagua",
+    "divipola": 91001,
+    "municipio": "Leticia",
+    "lat": -4.2,
+    "lng": -69.94
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Amazonia",
+    "ruta": "Leticia - Puerto Nariño - Macedonia - Mocagua",
+    "divipola": 91540,
+    "municipio": "Puerto Nariño",
+    "lat": -3.78,
+    "lng": -70.37
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Amazonia",
+    "ruta": "San José - El Retorno - Calamar - Miraflores",
+    "divipola": 95001,
+    "municipio": "San José del Guaviare",
+    "lat": 2.57,
+    "lng": -72.64
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Amazonia",
+    "ruta": "San José - El Retorno - Calamar - Miraflores",
+    "divipola": 95025,
+    "municipio": "El Retorno",
+    "lat": 2.33,
+    "lng": -72.63
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Amazonia",
+    "ruta": "San José - El Retorno - Calamar - Miraflores",
+    "divipola": 95015,
+    "municipio": "Calamar",
+    "lat": 1.96,
+    "lng": -72.65
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Amazonia",
+    "ruta": "San José - El Retorno - Calamar - Miraflores",
+    "divipola": 95200,
+    "municipio": "Miraflores",
+    "lat": 1.33,
+    "lng": -71.95
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Amazonia",
+    "ruta": "Inírida - Barranco Minas - comunidades ribereñas",
+    "divipola": 94001,
+    "municipio": "Inírida",
+    "lat": 3.87,
+    "lng": -67.92
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Amazonia",
+    "ruta": "Inírida - Barranco Minas - comunidades ribereñas",
+    "divipola": 94343,
+    "municipio": "Barrancominas",
+    "lat": 3.49,
+    "lng": -69.82
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Amazonia",
+    "ruta": "Mitú - comunidades cercanas del río Vaupés",
+    "divipola": 97001,
+    "municipio": "Mitú",
+    "lat": 1.26,
+    "lng": -70.23
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Amazonia",
+    "ruta": "San Vicente - Puerto Rico - Doncello - Cartagena del Chairá",
+    "divipola": 18753,
+    "municipio": "San Vicente del Caguán",
+    "lat": 2.6,
+    "lng": -74.78
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Amazonia",
+    "ruta": "San Vicente - Puerto Rico - Doncello - Cartagena del Chairá",
+    "divipola": 18592,
+    "municipio": "Puerto Rico",
+    "lat": 1.91,
+    "lng": -75.16
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Amazonia",
+    "ruta": "San Vicente - Puerto Rico - Doncello - Cartagena del Chairá",
+    "divipola": 18247,
+    "municipio": "El Doncello",
+    "lat": 1.68,
+    "lng": -75.28
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Amazonia",
+    "ruta": "San Vicente - Puerto Rico - Doncello - Cartagena del Chairá",
+    "divipola": 18150,
+    "municipio": "Cartagena del Chairá",
+    "lat": 1.33,
+    "lng": -74.85
+  },
+  {
+    "tema": "Circuito escénico",
+    "tema_base": "escénico",
+    "region": "Amazonia",
+    "ruta": "Leticia",
+    "divipola": 91001,
+    "municipio": "Leticia",
+    "lat": -4.2,
+    "lng": -69.94
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Amazonia",
+    "ruta": "Leticia - Puerto Nariño - Macedonia - Mocagua",
+    "divipola": 91001,
+    "municipio": "Leticia",
+    "lat": -4.2,
+    "lng": -69.94
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Amazonia",
+    "ruta": "Leticia - Puerto Nariño - Macedonia - Mocagua",
+    "divipola": 91540,
+    "municipio": "Puerto Nariño",
+    "lat": -3.78,
+    "lng": -70.37
+  },
+  {
+    "tema": "Nodos mercados populares",
+    "tema_base": "nodos mercados populares",
+    "region": "Amazonia",
+    "ruta": "Leticia - Puerto Nariño - Macedonia - Mocagua",
+    "divipola": 91001,
+    "municipio": "Leticia",
+    "lat": -4.2,
+    "lng": -69.94
+  },
+  {
+    "tema": "Nodos mercados populares",
+    "tema_base": "nodos mercados populares",
+    "region": "Amazonia",
+    "ruta": "Leticia - Puerto Nariño - Macedonia - Mocagua",
+    "divipola": 91540,
+    "municipio": "Puerto Nariño",
+    "lat": -3.78,
+    "lng": -70.37
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Caribe",
+    "ruta": "El Carmen - San Jacinto - Ovejas - Sincelejo",
+    "divipola": 13244,
+    "municipio": "El Carmen de Bolívar",
+    "lat": 9.72,
+    "lng": -75.12
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Caribe",
+    "ruta": "El Carmen - San Jacinto - Ovejas - Sincelejo",
+    "divipola": 13654,
+    "municipio": "San Jacinto",
+    "lat": 9.83,
+    "lng": -75.12
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Caribe",
+    "ruta": "El Carmen - San Jacinto - Ovejas - Sincelejo",
+    "divipola": 70508,
+    "municipio": "Ovejas",
+    "lat": 9.62,
+    "lng": -75.29
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Caribe",
+    "ruta": "El Carmen - San Jacinto - Ovejas - Sincelejo",
+    "divipola": 70001,
+    "municipio": "Sincelejo",
+    "lat": 9.3,
+    "lng": -75.4
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Caribe",
+    "ruta": "Lorica - San Pelayo - Cereté - Ciénaga de Oro",
+    "divipola": 23417,
+    "municipio": "Lorica",
+    "lat": 9.23,
+    "lng": -75.82
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Caribe",
+    "ruta": "Lorica - San Pelayo - Cereté - Ciénaga de Oro",
+    "divipola": 23686,
+    "municipio": "San Pelayo",
+    "lat": 8.95,
+    "lng": -75.84
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Caribe",
+    "ruta": "Lorica - San Pelayo - Cereté - Ciénaga de Oro",
+    "divipola": 23162,
+    "municipio": "Cereté",
+    "lat": 8.95,
+    "lng": -75.74
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Caribe",
+    "ruta": "Lorica - San Pelayo - Cereté - Ciénaga de Oro",
+    "divipola": 23189,
+    "municipio": "Ciénaga de Oro",
+    "lat": 8.88,
+    "lng": -75.62
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Caribe",
+    "ruta": "Sincelejo - Sampués - Tuchín - San Andrés de Sotavento",
+    "divipola": 70001,
+    "municipio": "Sincelejo",
+    "lat": 9.3,
+    "lng": -75.4
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Caribe",
+    "ruta": "Sincelejo - Sampués - Tuchín - San Andrés de Sotavento",
+    "divipola": 70670,
+    "municipio": "Sampués",
+    "lat": 9.18,
+    "lng": -75.38
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Caribe",
+    "ruta": "Sincelejo - Sampués - Tuchín - San Andrés de Sotavento",
+    "divipola": 23815,
+    "municipio": "Tuchín",
+    "lat": 9.19,
+    "lng": -75.56
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Caribe",
+    "ruta": "Sincelejo - Sampués - Tuchín - San Andrés de Sotavento",
+    "divipola": 23670,
+    "municipio": "San Andrés de Sotavento",
+    "lat": 9.15,
+    "lng": -75.51
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Caribe",
+    "ruta": "Santa Marta - Ciénaga - Fundación - Aracataca",
+    "divipola": 47001,
+    "municipio": "Santa Marta",
+    "lat": 11.24,
+    "lng": -74.21
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Caribe",
+    "ruta": "Santa Marta - Ciénaga - Fundación - Aracataca",
+    "divipola": 47189,
+    "municipio": "Ciénaga",
+    "lat": 11.01,
+    "lng": -74.25
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Caribe",
+    "ruta": "Santa Marta - Ciénaga - Fundación - Aracataca",
+    "divipola": 47288,
+    "municipio": "Fundación",
+    "lat": 10.52,
+    "lng": -74.19
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Caribe",
+    "ruta": "Santa Marta - Ciénaga - Fundación - Aracataca",
+    "divipola": 47053,
+    "municipio": "Aracataca",
+    "lat": 10.59,
+    "lng": -74.19
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Caribe",
+    "ruta": "Riohacha - Manaure - Uribia - Maicao",
+    "divipola": 44001,
+    "municipio": "Riohacha",
+    "lat": 11.54,
+    "lng": -72.92
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Caribe",
+    "ruta": "Riohacha - Manaure - Uribia - Maicao",
+    "divipola": 44560,
+    "municipio": "Manaure",
+    "lat": 11.78,
+    "lng": -72.45
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Caribe",
+    "ruta": "Riohacha - Manaure - Uribia - Maicao",
+    "divipola": 44847,
+    "municipio": "Uribia",
+    "lat": 12.25,
+    "lng": -71.22
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Caribe",
+    "ruta": "Riohacha - Manaure - Uribia - Maicao",
+    "divipola": 44430,
+    "municipio": "Maicao",
+    "lat": 11.25,
+    "lng": -72.38
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Caribe",
+    "ruta": "Valledupar - La Paz - San Diego - Manaure Balcón del Cesar",
+    "divipola": 20001,
+    "municipio": "Valledupar",
+    "lat": 10.7,
+    "lng": -73.35
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Caribe",
+    "ruta": "Valledupar - La Paz - San Diego - Manaure Balcón del Cesar",
+    "divipola": 20621,
+    "municipio": "La Paz",
+    "lat": 10.42,
+    "lng": -73.15
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Caribe",
+    "ruta": "Valledupar - La Paz - San Diego - Manaure Balcón del Cesar",
+    "divipola": 20750,
+    "municipio": "San Diego",
+    "lat": 10.33,
+    "lng": -73.18
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Caribe",
+    "ruta": "Valledupar - La Paz - San Diego - Manaure Balcón del Cesar",
+    "divipola": 20443,
+    "municipio": "Manaure Balcón del Cesar",
+    "lat": 10.39,
+    "lng": -73.03
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Caribe",
+    "ruta": "Sincelejo - Sampués - San Jacinto - El Carmen de Bolívar",
+    "divipola": 70001,
+    "municipio": "Sincelejo",
+    "lat": 9.3,
+    "lng": -75.4
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Caribe",
+    "ruta": "Sincelejo - Sampués - San Jacinto - El Carmen de Bolívar",
+    "divipola": 70670,
+    "municipio": "Sampués",
+    "lat": 9.18,
+    "lng": -75.38
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Caribe",
+    "ruta": "Sincelejo - Sampués - San Jacinto - El Carmen de Bolívar",
+    "divipola": 13654,
+    "municipio": "San Jacinto",
+    "lat": 9.83,
+    "lng": -75.12
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Caribe",
+    "ruta": "Sincelejo - Sampués - San Jacinto - El Carmen de Bolívar",
+    "divipola": 13244,
+    "municipio": "El Carmen de Bolívar",
+    "lat": 9.72,
+    "lng": -75.12
+  },
+  {
+    "tema": "Circuito escénico",
+    "tema_base": "escénico",
+    "region": "Caribe",
+    "ruta": "Cartagena - Santa Marta - Barranquilla",
+    "divipola": 13001,
+    "municipio": "Cartagena de Indias",
+    "lat": 10.42,
+    "lng": -75.55
+  },
+  {
+    "tema": "Circuito escénico",
+    "tema_base": "escénico",
+    "region": "Caribe",
+    "ruta": "Cartagena - Santa Marta - Barranquilla",
+    "divipola": 47001,
+    "municipio": "Santa Marta",
+    "lat": 11.24,
+    "lng": -74.21
+  },
+  {
+    "tema": "Circuito patrimonio (Centros Históricos)",
+    "tema_base": "patrimonio",
+    "region": "Caribe",
+    "ruta": "Cartagena de Indias - Mompox - Santa Marta - Ciénaga",
+    "divipola": 13001,
+    "municipio": "Cartagena de Indias",
+    "lat": 10.42,
+    "lng": -75.55
+  },
+  {
+    "tema": "Circuito patrimonio (Centros Históricos)",
+    "tema_base": "patrimonio",
+    "region": "Caribe",
+    "ruta": "Cartagena de Indias - Mompox - Santa Marta - Ciénaga",
+    "divipola": 13468,
+    "municipio": "Santa Cruz de Mompox",
+    "lat": 9.24,
+    "lng": -74.42
+  },
+  {
+    "tema": "Circuito patrimonio (Centros Históricos)",
+    "tema_base": "patrimonio",
+    "region": "Caribe",
+    "ruta": "Cartagena de Indias - Mompox - Santa Marta - Ciénaga",
+    "divipola": 47001,
+    "municipio": "Santa Marta",
+    "lat": 11.24,
+    "lng": -74.21
+  },
+  {
+    "tema": "Circuito patrimonio (Centros Históricos)",
+    "tema_base": "patrimonio",
+    "region": "Caribe",
+    "ruta": "Cartagena de Indias - Mompox - Santa Marta - Ciénaga",
+    "divipola": 47189,
+    "municipio": "Ciénaga",
+    "lat": 11.01,
+    "lng": -74.25
+  },
+  {
+    "tema": "Nodos BICN",
+    "tema_base": "nodos bicn",
+    "region": "Caribe",
+    "ruta": "Cartagena de Indias - Mompox - Santa Marta - Ciénaga",
+    "divipola": 13001,
+    "municipio": "Cartagena de Indias",
+    "lat": 10.42,
+    "lng": -75.55
+  },
+  {
+    "tema": "Nodos BICN",
+    "tema_base": "nodos bicn",
+    "region": "Caribe",
+    "ruta": "Cartagena de Indias - Mompox - Santa Marta - Ciénaga",
+    "divipola": 13468,
+    "municipio": "Santa Cruz de Mompox",
+    "lat": 9.24,
+    "lng": -74.42
+  },
+  {
+    "tema": "Nodos BICN",
+    "tema_base": "nodos bicn",
+    "region": "Caribe",
+    "ruta": "Cartagena de Indias - Mompox - Santa Marta - Ciénaga",
+    "divipola": 47001,
+    "municipio": "Santa Marta",
+    "lat": 11.24,
+    "lng": -74.21
+  },
+  {
+    "tema": "Nodos BICN",
+    "tema_base": "nodos bicn",
+    "region": "Caribe",
+    "ruta": "Cartagena de Indias - Mompox - Santa Marta - Ciénaga",
+    "divipola": 47189,
+    "municipio": "Ciénaga",
+    "lat": 11.01,
+    "lng": -74.25
+  },
+  {
+    "tema": "Nodos mercados populares",
+    "tema_base": "nodos mercados populares",
+    "region": "Caribe",
+    "ruta": "Lorica - Sampués - Plato - Fonseca",
+    "divipola": 23417,
+    "municipio": "Lorica",
+    "lat": 9.23,
+    "lng": -75.82
+  },
+  {
+    "tema": "Nodos mercados populares",
+    "tema_base": "nodos mercados populares",
+    "region": "Caribe",
+    "ruta": "Lorica - Sampués - Plato - Fonseca",
+    "divipola": 70670,
+    "municipio": "Sampués",
+    "lat": 9.18,
+    "lng": -75.38
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Oriente",
+    "ruta": "Garagoa - Guateque - Sutatenza - Somondoco",
+    "divipola": 15299,
+    "municipio": "Garagoa",
+    "lat": 5.08,
+    "lng": -73.37
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Oriente",
+    "ruta": "Garagoa - Guateque - Sutatenza - Somondoco",
+    "divipola": 15322,
+    "municipio": "Guateque",
+    "lat": 5.0,
+    "lng": -73.47
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Oriente",
+    "ruta": "Garagoa - Guateque - Sutatenza - Somondoco",
+    "divipola": 15778,
+    "municipio": "Sutatenza",
+    "lat": 5.02,
+    "lng": -73.45
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Oriente",
+    "ruta": "Garagoa - Guateque - Sutatenza - Somondoco",
+    "divipola": 15761,
+    "municipio": "Somondoco",
+    "lat": 4.99,
+    "lng": -73.43
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Oriente",
+    "ruta": "Tunja - Paipa - Duitama - Sogamoso",
+    "divipola": 15001,
+    "municipio": "Tunja",
+    "lat": 5.54,
+    "lng": -73.37
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Oriente",
+    "ruta": "Tunja - Paipa - Duitama - Sogamoso",
+    "divipola": 15516,
+    "municipio": "Paipa",
+    "lat": 5.78,
+    "lng": -73.12
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Oriente",
+    "ruta": "Tunja - Paipa - Duitama - Sogamoso",
+    "divipola": 15238,
+    "municipio": "Duitama",
+    "lat": 5.82,
+    "lng": -73.03
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Oriente",
+    "ruta": "Tunja - Paipa - Duitama - Sogamoso",
+    "divipola": 15759,
+    "municipio": "Sogamoso",
+    "lat": 5.72,
+    "lng": -72.92
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Oriente",
+    "ruta": "Sogamoso - Nobsa - Monguí - Aquitania",
+    "divipola": 15759,
+    "municipio": "Sogamoso",
+    "lat": 5.72,
+    "lng": -72.92
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Oriente",
+    "ruta": "Sogamoso - Nobsa - Monguí - Aquitania",
+    "divipola": 15491,
+    "municipio": "Nobsa",
+    "lat": 5.77,
+    "lng": -72.94
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Oriente",
+    "ruta": "Sogamoso - Nobsa - Monguí - Aquitania",
+    "divipola": 15466,
+    "municipio": "Monguí",
+    "lat": 5.72,
+    "lng": -72.85
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Oriente",
+    "ruta": "Sogamoso - Nobsa - Monguí - Aquitania",
+    "divipola": 15047,
+    "municipio": "Aquitania",
+    "lat": 5.52,
+    "lng": -72.88
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Oriente",
+    "ruta": "Zipaquirá - Cajicá - Chía - Sopó",
+    "divipola": 25899,
+    "municipio": "Zipaquirá",
+    "lat": 5.02,
+    "lng": -74.0
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Oriente",
+    "ruta": "Zipaquirá - Cajicá - Chía - Sopó",
+    "divipola": 25126,
+    "municipio": "Cajicá",
+    "lat": 4.92,
+    "lng": -74.03
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Oriente",
+    "ruta": "Zipaquirá - Cajicá - Chía - Sopó",
+    "divipola": 25175,
+    "municipio": "Chía",
+    "lat": 4.88,
+    "lng": -74.07
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Oriente",
+    "ruta": "Zipaquirá - Cajicá - Chía - Sopó",
+    "divipola": 25758,
+    "municipio": "Sopó",
+    "lat": 4.91,
+    "lng": -73.94
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Oriente",
+    "ruta": "Fusagasugá - Arbeláez - Pandi - Silvania",
+    "divipola": 25290,
+    "municipio": "Fusagasugá",
+    "lat": 4.34,
+    "lng": -74.36
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Oriente",
+    "ruta": "Fusagasugá - Arbeláez - Pandi - Silvania",
+    "divipola": 25053,
+    "municipio": "Arbeláez",
+    "lat": 4.27,
+    "lng": -74.41
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Oriente",
+    "ruta": "Fusagasugá - Arbeláez - Pandi - Silvania",
+    "divipola": 25524,
+    "municipio": "Pandi",
+    "lat": 4.19,
+    "lng": -74.49
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Oriente",
+    "ruta": "Fusagasugá - Arbeláez - Pandi - Silvania",
+    "divipola": 25743,
+    "municipio": "Silvania",
+    "lat": 4.4,
+    "lng": -74.39
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Oriente",
+    "ruta": "Socorro - San Gil - Barichara - Charalá",
+    "divipola": 68755,
+    "municipio": "Socorro",
+    "lat": 6.47,
+    "lng": -73.26
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Oriente",
+    "ruta": "Socorro - San Gil - Barichara - Charalá",
+    "divipola": 68679,
+    "municipio": "San Gil",
+    "lat": 6.55,
+    "lng": -73.13
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Oriente",
+    "ruta": "Socorro - San Gil - Barichara - Charalá",
+    "divipola": 68079,
+    "municipio": "Barichara",
+    "lat": 6.63,
+    "lng": -73.22
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Oriente",
+    "ruta": "Socorro - San Gil - Barichara - Charalá",
+    "divipola": 68167,
+    "municipio": "Charalá",
+    "lat": 6.29,
+    "lng": -73.15
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Oriente",
+    "ruta": "Málaga - Capitanejo - Concepción - San José de Miranda",
+    "divipola": 68432,
+    "municipio": "Málaga",
+    "lat": 6.7,
+    "lng": -72.73
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Oriente",
+    "ruta": "Málaga - Capitanejo - Concepción - San José de Miranda",
+    "divipola": 68147,
+    "municipio": "Capitanejo",
+    "lat": 6.53,
+    "lng": -72.69
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Oriente",
+    "ruta": "Málaga - Capitanejo - Concepción - San José de Miranda",
+    "divipola": 68207,
+    "municipio": "Concepción",
+    "lat": 6.77,
+    "lng": -72.69
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Oriente",
+    "ruta": "Málaga - Capitanejo - Concepción - San José de Miranda",
+    "divipola": 68684,
+    "municipio": "San José de Miranda",
+    "lat": 6.66,
+    "lng": -72.73
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Centro Oriente",
+    "ruta": "Tunja - Paipa - Duitama - Sogamoso",
+    "divipola": 15001,
+    "municipio": "Tunja",
+    "lat": 5.54,
+    "lng": -73.37
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Centro Oriente",
+    "ruta": "Tunja - Paipa - Duitama - Sogamoso",
+    "divipola": 15516,
+    "municipio": "Paipa",
+    "lat": 5.78,
+    "lng": -73.12
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Centro Oriente",
+    "ruta": "Tunja - Paipa - Duitama - Sogamoso",
+    "divipola": 15238,
+    "municipio": "Duitama",
+    "lat": 5.82,
+    "lng": -73.03
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Centro Oriente",
+    "ruta": "Tunja - Paipa - Duitama - Sogamoso",
+    "divipola": 15759,
+    "municipio": "Sogamoso",
+    "lat": 5.72,
+    "lng": -72.92
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Centro Oriente",
+    "ruta": "Garagoa - Guateque - Sutatenza - Somondoco",
+    "divipola": 15299,
+    "municipio": "Garagoa",
+    "lat": 5.08,
+    "lng": -73.37
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Centro Oriente",
+    "ruta": "Garagoa - Guateque - Sutatenza - Somondoco",
+    "divipola": 15322,
+    "municipio": "Guateque",
+    "lat": 5.0,
+    "lng": -73.47
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Centro Oriente",
+    "ruta": "Garagoa - Guateque - Sutatenza - Somondoco",
+    "divipola": 15778,
+    "municipio": "Sutatenza",
+    "lat": 5.02,
+    "lng": -73.45
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Centro Oriente",
+    "ruta": "Garagoa - Guateque - Sutatenza - Somondoco",
+    "divipola": 15761,
+    "municipio": "Somondoco",
+    "lat": 4.99,
+    "lng": -73.43
+  },
+  {
+    "tema": "Circuito escénico",
+    "tema_base": "escénico",
+    "region": "Centro Oriente",
+    "ruta": "Bogotá - Bucaramanga",
+    "divipola": 11001,
+    "municipio": "Bogotá, D.C.",
+    "lat": 4.6,
+    "lng": -74.07
+  },
+  {
+    "tema": "Circuito patrimonio (Centros Históricos)",
+    "tema_base": "patrimonio",
+    "region": "Centro Oriente",
+    "ruta": "Tunja - Villa de Leyva - Ráquira",
+    "divipola": 15001,
+    "municipio": "Tunja",
+    "lat": 5.54,
+    "lng": -73.37
+  },
+  {
+    "tema": "Circuito patrimonio (Centros Históricos)",
+    "tema_base": "patrimonio",
+    "region": "Centro Oriente",
+    "ruta": "Tunja - Villa de Leyva - Ráquira",
+    "divipola": 15407,
+    "municipio": "Villa de Leyva",
+    "lat": 5.63,
+    "lng": -73.52
+  },
+  {
+    "tema": "Circuito patrimonio (Centros Históricos)",
+    "tema_base": "patrimonio",
+    "region": "Centro Oriente",
+    "ruta": "Tunja - Villa de Leyva - Ráquira",
+    "divipola": 15600,
+    "municipio": "Ráquira",
+    "lat": 5.54,
+    "lng": -73.63
+  },
+  {
+    "tema": "Circuito patrimonio (Centros Históricos)",
+    "tema_base": "patrimonio",
+    "region": "Centro Oriente",
+    "ruta": "Bogotá - Zipaquirá",
+    "divipola": 11001,
+    "municipio": "Bogotá, D.C.",
+    "lat": 4.6,
+    "lng": -74.07
+  },
+  {
+    "tema": "Circuito patrimonio (Centros Históricos)",
+    "tema_base": "patrimonio",
+    "region": "Centro Oriente",
+    "ruta": "Bogotá - Zipaquirá",
+    "divipola": 25899,
+    "municipio": "Zipaquirá",
+    "lat": 5.02,
+    "lng": -74.0
+  },
+  {
+    "tema": "Nodos BICN",
+    "tema_base": "nodos bicn",
+    "region": "Centro Oriente",
+    "ruta": "Tunja - Villa de Leyva - Sutamarchán",
+    "divipola": 15001,
+    "municipio": "Tunja",
+    "lat": 5.54,
+    "lng": -73.37
+  },
+  {
+    "tema": "Nodos BICN",
+    "tema_base": "nodos bicn",
+    "region": "Centro Oriente",
+    "ruta": "Tunja - Villa de Leyva - Sutamarchán",
+    "divipola": 15407,
+    "municipio": "Villa de Leyva",
+    "lat": 5.63,
+    "lng": -73.52
+  },
+  {
+    "tema": "Nodos BICN",
+    "tema_base": "nodos bicn",
+    "region": "Centro Oriente",
+    "ruta": "Tunja - Villa de Leyva - Sutamarchán",
+    "divipola": 15776,
+    "municipio": "Sutamarchán",
+    "lat": 5.68,
+    "lng": -73.59
+  },
+  {
+    "tema": "Nodos BICN",
+    "tema_base": "nodos bicn",
+    "region": "Centro Oriente",
+    "ruta": "Barichara - Socorro",
+    "divipola": 68079,
+    "municipio": "Barichara",
+    "lat": 6.63,
+    "lng": -73.22
+  },
+  {
+    "tema": "Nodos BICN",
+    "tema_base": "nodos bicn",
+    "region": "Centro Oriente",
+    "ruta": "Barichara - Socorro",
+    "divipola": 68755,
+    "municipio": "Socorro",
+    "lat": 6.47,
+    "lng": -73.26
+  },
+  {
+    "tema": "Nodos BICN",
+    "tema_base": "nodos bicn",
+    "region": "Centro Oriente",
+    "ruta": "Bogotá - Zipaquirá",
+    "divipola": 11001,
+    "municipio": "Bogotá, D.C.",
+    "lat": 4.6,
+    "lng": -74.07
+  },
+  {
+    "tema": "Nodos BICN",
+    "tema_base": "nodos bicn",
+    "region": "Centro Oriente",
+    "ruta": "Bogotá - Zipaquirá",
+    "divipola": 25899,
+    "municipio": "Zipaquirá",
+    "lat": 5.02,
+    "lng": -74.0
+  },
+  {
+    "tema": "Nodos mercados populares",
+    "tema_base": "nodos mercados populares",
+    "region": "Centro Oriente",
+    "ruta": "Ráquira - Villa de Leyva - Guateque - Chiquinquirá",
+    "divipola": 15600,
+    "municipio": "Ráquira",
+    "lat": 5.54,
+    "lng": -73.63
+  },
+  {
+    "tema": "Nodos mercados populares",
+    "tema_base": "nodos mercados populares",
+    "region": "Centro Oriente",
+    "ruta": "Ráquira - Villa de Leyva - Guateque - Chiquinquirá",
+    "divipola": 15407,
+    "municipio": "Villa de Leyva",
+    "lat": 5.63,
+    "lng": -73.52
+  },
+  {
+    "tema": "Nodos mercados populares",
+    "tema_base": "nodos mercados populares",
+    "region": "Centro Oriente",
+    "ruta": "Ráquira - Villa de Leyva - Guateque - Chiquinquirá",
+    "divipola": 15322,
+    "municipio": "Guateque",
+    "lat": 5.0,
+    "lng": -73.47
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Sur",
+    "ruta": "Honda - Mariquita - Armero Guayabal - Ambalema",
+    "divipola": 73349,
+    "municipio": "Honda",
+    "lat": 5.2,
+    "lng": -74.74
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Sur",
+    "ruta": "Honda - Mariquita - Armero Guayabal - Ambalema",
+    "divipola": 73443,
+    "municipio": "San Sebastián de Mariquita",
+    "lat": 5.19,
+    "lng": -74.9
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Sur",
+    "ruta": "Honda - Mariquita - Armero Guayabal - Ambalema",
+    "divipola": 73055,
+    "municipio": "Armero",
+    "lat": 5.03,
+    "lng": -74.88
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Sur",
+    "ruta": "Honda - Mariquita - Armero Guayabal - Ambalema",
+    "divipola": 73030,
+    "municipio": "Ambalema",
+    "lat": 4.78,
+    "lng": -74.77
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Sur",
+    "ruta": "Espinal - Guamo - Coyaima - Natagaima",
+    "divipola": 73268,
+    "municipio": "Espinal",
+    "lat": 4.15,
+    "lng": -74.88
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Sur",
+    "ruta": "Espinal - Guamo - Coyaima - Natagaima",
+    "divipola": 73319,
+    "municipio": "Guamo",
+    "lat": 4.03,
+    "lng": -74.97
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Sur",
+    "ruta": "Espinal - Guamo - Coyaima - Natagaima",
+    "divipola": 73217,
+    "municipio": "Coyaima",
+    "lat": 3.8,
+    "lng": -75.19
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Sur",
+    "ruta": "Espinal - Guamo - Coyaima - Natagaima",
+    "divipola": 73483,
+    "municipio": "Natagaima",
+    "lat": 3.62,
+    "lng": -75.09
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Sur",
+    "ruta": "Garzón - Gigante - El Agrado - Pital",
+    "divipola": 41298,
+    "municipio": "Garzón",
+    "lat": 2.2,
+    "lng": -75.63
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Sur",
+    "ruta": "Garzón - Gigante - El Agrado - Pital",
+    "divipola": 41306,
+    "municipio": "Gigante",
+    "lat": 2.39,
+    "lng": -75.54
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Sur",
+    "ruta": "Garzón - Gigante - El Agrado - Pital",
+    "divipola": 41013,
+    "municipio": "Agrado",
+    "lat": 2.26,
+    "lng": -75.77
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Sur",
+    "ruta": "Garzón - Gigante - El Agrado - Pital",
+    "divipola": 41548,
+    "municipio": "Pital",
+    "lat": 2.27,
+    "lng": -75.81
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Sur",
+    "ruta": "La Plata - La Argentina - Nátaga - Paicol",
+    "divipola": 41396,
+    "municipio": "La Plata",
+    "lat": 2.4,
+    "lng": -75.89
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Sur",
+    "ruta": "La Plata - La Argentina - Nátaga - Paicol",
+    "divipola": 41378,
+    "municipio": "La Argentina",
+    "lat": 2.2,
+    "lng": -75.98
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Sur",
+    "ruta": "La Plata - La Argentina - Nátaga - Paicol",
+    "divipola": 41483,
+    "municipio": "Nátaga",
+    "lat": 2.54,
+    "lng": -75.81
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Sur",
+    "ruta": "La Plata - La Argentina - Nátaga - Paicol",
+    "divipola": 41518,
+    "municipio": "Paicol",
+    "lat": 2.45,
+    "lng": -75.78
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Sur",
+    "ruta": "Florencia - Morelia - Belén de los Andaquíes - San José del Fragua",
+    "divipola": 18001,
+    "municipio": "Florencia",
+    "lat": 1.61,
+    "lng": -75.61
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Sur",
+    "ruta": "Florencia - Morelia - Belén de los Andaquíes - San José del Fragua",
+    "divipola": 18479,
+    "municipio": "Morelia",
+    "lat": 1.49,
+    "lng": -75.73
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Sur",
+    "ruta": "Florencia - Morelia - Belén de los Andaquíes - San José del Fragua",
+    "divipola": 18094,
+    "municipio": "Belén de los Andaquíes",
+    "lat": 1.42,
+    "lng": -75.87
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Sur",
+    "ruta": "Florencia - Morelia - Belén de los Andaquíes - San José del Fragua",
+    "divipola": 18610,
+    "municipio": "San José del Fragua",
+    "lat": 1.33,
+    "lng": -75.97
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Sur",
+    "ruta": "Mocoa - Villagarzón - Sibundoy - Colón",
+    "divipola": 86001,
+    "municipio": "Mocoa",
+    "lat": 1.02,
+    "lng": -76.54
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Sur",
+    "ruta": "Mocoa - Villagarzón - Sibundoy - Colón",
+    "divipola": 86885,
+    "municipio": "Villagarzón",
+    "lat": 1.03,
+    "lng": -76.62
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Sur",
+    "ruta": "Mocoa - Villagarzón - Sibundoy - Colón",
+    "divipola": 86749,
+    "municipio": "Sibundoy",
+    "lat": 1.2,
+    "lng": -76.92
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Centro Sur",
+    "ruta": "Mocoa - Villagarzón - Sibundoy - Colón",
+    "divipola": 86219,
+    "municipio": "Colón",
+    "lat": 1.19,
+    "lng": -76.97
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Centro Sur",
+    "ruta": "Ibagué - Espinal - Guamo - Purificación",
+    "divipola": 73001,
+    "municipio": "Ibagué",
+    "lat": 4.41,
+    "lng": -75.26
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Centro Sur",
+    "ruta": "Ibagué - Espinal - Guamo - Purificación",
+    "divipola": 73268,
+    "municipio": "Espinal",
+    "lat": 4.15,
+    "lng": -74.88
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Centro Sur",
+    "ruta": "Ibagué - Espinal - Guamo - Purificación",
+    "divipola": 73319,
+    "municipio": "Guamo",
+    "lat": 4.03,
+    "lng": -74.97
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Centro Sur",
+    "ruta": "Ibagué - Espinal - Guamo - Purificación",
+    "divipola": 73585,
+    "municipio": "Purificación",
+    "lat": 3.86,
+    "lng": -74.93
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Centro Sur",
+    "ruta": "Neiva - Garzón - Gigante - La Plata",
+    "divipola": 41001,
+    "municipio": "Neiva",
+    "lat": 2.97,
+    "lng": -75.29
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Centro Sur",
+    "ruta": "Neiva - Garzón - Gigante - La Plata",
+    "divipola": 41298,
+    "municipio": "Garzón",
+    "lat": 2.2,
+    "lng": -75.63
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Centro Sur",
+    "ruta": "Neiva - Garzón - Gigante - La Plata",
+    "divipola": 41306,
+    "municipio": "Gigante",
+    "lat": 2.39,
+    "lng": -75.54
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Centro Sur",
+    "ruta": "Neiva - Garzón - Gigante - La Plata",
+    "divipola": 41396,
+    "municipio": "La Plata",
+    "lat": 2.4,
+    "lng": -75.89
+  },
+  {
+    "tema": "Circuito escénico",
+    "tema_base": "escénico",
+    "region": "Centro Sur",
+    "ruta": "Ibagué - Neiva",
+    "divipola": 73001,
+    "municipio": "Ibagué",
+    "lat": 4.41,
+    "lng": -75.26
+  },
+  {
+    "tema": "Circuito escénico",
+    "tema_base": "escénico",
+    "region": "Centro Sur",
+    "ruta": "Ibagué - Neiva",
+    "divipola": 41001,
+    "municipio": "Neiva",
+    "lat": 2.97,
+    "lng": -75.29
+  },
+  {
+    "tema": "Circuito patrimonio (Centros Históricos)",
+    "tema_base": "patrimonio",
+    "region": "Centro Sur",
+    "ruta": "Honda - Ambalema - Mariquita",
+    "divipola": 73349,
+    "municipio": "Honda",
+    "lat": 5.2,
+    "lng": -74.74
+  },
+  {
+    "tema": "Circuito patrimonio (Centros Históricos)",
+    "tema_base": "patrimonio",
+    "region": "Centro Sur",
+    "ruta": "Honda - Ambalema - Mariquita",
+    "divipola": 73030,
+    "municipio": "Ambalema",
+    "lat": 4.78,
+    "lng": -74.77
+  },
+  {
+    "tema": "Circuito patrimonio (Centros Históricos)",
+    "tema_base": "patrimonio",
+    "region": "Centro Sur",
+    "ruta": "Honda - Ambalema - Mariquita",
+    "divipola": 73443,
+    "municipio": "San Sebastián de Mariquita",
+    "lat": 5.19,
+    "lng": -74.9
+  },
+  {
+    "tema": "Circuito patrimonio (Centros Históricos)",
+    "tema_base": "patrimonio",
+    "region": "Centro Sur",
+    "ruta": "Neiva - Garzón - La Plata",
+    "divipola": 41001,
+    "municipio": "Neiva",
+    "lat": 2.97,
+    "lng": -75.29
+  },
+  {
+    "tema": "Circuito patrimonio (Centros Históricos)",
+    "tema_base": "patrimonio",
+    "region": "Centro Sur",
+    "ruta": "Neiva - Garzón - La Plata",
+    "divipola": 41298,
+    "municipio": "Garzón",
+    "lat": 2.2,
+    "lng": -75.63
+  },
+  {
+    "tema": "Circuito patrimonio (Centros Históricos)",
+    "tema_base": "patrimonio",
+    "region": "Centro Sur",
+    "ruta": "Neiva - Garzón - La Plata",
+    "divipola": 41396,
+    "municipio": "La Plata",
+    "lat": 2.4,
+    "lng": -75.89
+  },
+  {
+    "tema": "Nodos BICN",
+    "tema_base": "nodos bicn",
+    "region": "Centro Sur",
+    "ruta": "Honda - Ambalema - Mariquita",
+    "divipola": 73349,
+    "municipio": "Honda",
+    "lat": 5.2,
+    "lng": -74.74
+  },
+  {
+    "tema": "Nodos BICN",
+    "tema_base": "nodos bicn",
+    "region": "Centro Sur",
+    "ruta": "Honda - Ambalema - Mariquita",
+    "divipola": 73030,
+    "municipio": "Ambalema",
+    "lat": 4.78,
+    "lng": -74.77
+  },
+  {
+    "tema": "Nodos BICN",
+    "tema_base": "nodos bicn",
+    "region": "Centro Sur",
+    "ruta": "Honda - Ambalema - Mariquita",
+    "divipola": 73443,
+    "municipio": "San Sebastián de Mariquita",
+    "lat": 5.19,
+    "lng": -74.9
+  },
+  {
+    "tema": "Nodos mercados populares",
+    "tema_base": "nodos mercados populares",
+    "region": "Centro Sur",
+    "ruta": "Ambalema - Purificación - Natagaima - Gigante",
+    "divipola": 73030,
+    "municipio": "Ambalema",
+    "lat": 4.78,
+    "lng": -74.77
+  },
+  {
+    "tema": "Nodos mercados populares",
+    "tema_base": "nodos mercados populares",
+    "region": "Centro Sur",
+    "ruta": "Ambalema - Purificación - Natagaima - Gigante",
+    "divipola": 73585,
+    "municipio": "Purificación",
+    "lat": 3.86,
+    "lng": -74.93
+  },
+  {
+    "tema": "Nodos mercados populares",
+    "tema_base": "nodos mercados populares",
+    "region": "Centro Sur",
+    "ruta": "Ambalema - Purificación - Natagaima - Gigante",
+    "divipola": 73483,
+    "municipio": "Natagaima",
+    "lat": 3.62,
+    "lng": -75.09
+  },
+  {
+    "tema": "Nodos mercados populares",
+    "tema_base": "nodos mercados populares",
+    "region": "Centro Sur",
+    "ruta": "Ambalema - Purificación - Natagaima - Gigante",
+    "divipola": 41306,
+    "municipio": "Gigante",
+    "lat": 2.39,
+    "lng": -75.54
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Eje Cafetero",
+    "ruta": "Salamina - Aguadas - Pácora - Aranzazu",
+    "divipola": 17653,
+    "municipio": "Salamina",
+    "lat": 5.4,
+    "lng": -75.49
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Eje Cafetero",
+    "ruta": "Salamina - Aguadas - Pácora - Aranzazu",
+    "divipola": 17013,
+    "municipio": "Aguadas",
+    "lat": 5.61,
+    "lng": -75.45
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Eje Cafetero",
+    "ruta": "Salamina - Aguadas - Pácora - Aranzazu",
+    "divipola": 17513,
+    "municipio": "Pácora",
+    "lat": 5.53,
+    "lng": -75.46
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Eje Cafetero",
+    "ruta": "Salamina - Aguadas - Pácora - Aranzazu",
+    "divipola": 17050,
+    "municipio": "Aranzazu",
+    "lat": 5.27,
+    "lng": -75.49
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Eje Cafetero",
+    "ruta": "Anserma - Belalcázar - Viterbo - Santuario",
+    "divipola": 17042,
+    "municipio": "Anserma",
+    "lat": 5.23,
+    "lng": -75.79
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Eje Cafetero",
+    "ruta": "Anserma - Belalcázar - Viterbo - Santuario",
+    "divipola": 17088,
+    "municipio": "Belalcázar",
+    "lat": 4.99,
+    "lng": -75.81
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Eje Cafetero",
+    "ruta": "Anserma - Belalcázar - Viterbo - Santuario",
+    "divipola": 17877,
+    "municipio": "Viterbo",
+    "lat": 5.06,
+    "lng": -75.87
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Eje Cafetero",
+    "ruta": "Anserma - Belalcázar - Viterbo - Santuario",
+    "divipola": 66687,
+    "municipio": "Santuario",
+    "lat": 5.07,
+    "lng": -75.96
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Eje Cafetero",
+    "ruta": "Pereira - Marsella - Santa Rosa de Cabal - Dosquebradas",
+    "divipola": 66001,
+    "municipio": "Pereira",
+    "lat": 4.82,
+    "lng": -75.7
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Eje Cafetero",
+    "ruta": "Pereira - Marsella - Santa Rosa de Cabal - Dosquebradas",
+    "divipola": 66440,
+    "municipio": "Marsella",
+    "lat": 4.93,
+    "lng": -75.74
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Eje Cafetero",
+    "ruta": "Pereira - Marsella - Santa Rosa de Cabal - Dosquebradas",
+    "divipola": 66682,
+    "municipio": "Santa Rosa de Cabal",
+    "lat": 4.87,
+    "lng": -75.62
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Eje Cafetero",
+    "ruta": "Pereira - Marsella - Santa Rosa de Cabal - Dosquebradas",
+    "divipola": 66170,
+    "municipio": "Dosquebradas",
+    "lat": 4.83,
+    "lng": -75.67
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Eje Cafetero",
+    "ruta": "Armenia - Calarcá - Circasia - Filandia",
+    "divipola": 63001,
+    "municipio": "Armenia",
+    "lat": 4.54,
+    "lng": -75.68
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Eje Cafetero",
+    "ruta": "Armenia - Calarcá - Circasia - Filandia",
+    "divipola": 63130,
+    "municipio": "Calarcá",
+    "lat": 4.43,
+    "lng": -75.72
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Eje Cafetero",
+    "ruta": "Armenia - Calarcá - Circasia - Filandia",
+    "divipola": 63190,
+    "municipio": "Circasia",
+    "lat": 4.62,
+    "lng": -75.63
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Eje Cafetero",
+    "ruta": "Armenia - Calarcá - Circasia - Filandia",
+    "divipola": 63272,
+    "municipio": "Filandia",
+    "lat": 4.67,
+    "lng": -75.66
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Eje Cafetero",
+    "ruta": "Jericó - Andes - Jardín - Támesis",
+    "divipola": 5368,
+    "municipio": "Jericó",
+    "lat": 5.79,
+    "lng": -75.79
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Eje Cafetero",
+    "ruta": "Jericó - Andes - Jardín - Támesis",
+    "divipola": 5034,
+    "municipio": "Andes",
+    "lat": 5.66,
+    "lng": -75.88
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Eje Cafetero",
+    "ruta": "Jericó - Andes - Jardín - Támesis",
+    "divipola": 5364,
+    "municipio": "Jardín",
+    "lat": 5.6,
+    "lng": -75.82
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Eje Cafetero",
+    "ruta": "Jericó - Andes - Jardín - Támesis",
+    "divipola": 5789,
+    "municipio": "Támesis",
+    "lat": 5.66,
+    "lng": -75.71
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Eje Cafetero",
+    "ruta": "Manizales - Salamina - Aguadas - Anserma",
+    "divipola": 17001,
+    "municipio": "Manizales",
+    "lat": 5.06,
+    "lng": -75.49
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Eje Cafetero",
+    "ruta": "Manizales - Salamina - Aguadas - Anserma",
+    "divipola": 17653,
+    "municipio": "Salamina",
+    "lat": 5.4,
+    "lng": -75.49
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Eje Cafetero",
+    "ruta": "Manizales - Salamina - Aguadas - Anserma",
+    "divipola": 17013,
+    "municipio": "Aguadas",
+    "lat": 5.61,
+    "lng": -75.45
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Eje Cafetero",
+    "ruta": "Manizales - Salamina - Aguadas - Anserma",
+    "divipola": 17042,
+    "municipio": "Anserma",
+    "lat": 5.23,
+    "lng": -75.79
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Eje Cafetero",
+    "ruta": "Armenia - Calarcá - Filandia - Pijao",
+    "divipola": 63001,
+    "municipio": "Armenia",
+    "lat": 4.54,
+    "lng": -75.68
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Eje Cafetero",
+    "ruta": "Armenia - Calarcá - Filandia - Pijao",
+    "divipola": 63130,
+    "municipio": "Calarcá",
+    "lat": 4.43,
+    "lng": -75.72
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Eje Cafetero",
+    "ruta": "Armenia - Calarcá - Filandia - Pijao",
+    "divipola": 63272,
+    "municipio": "Filandia",
+    "lat": 4.67,
+    "lng": -75.66
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Eje Cafetero",
+    "ruta": "Armenia - Calarcá - Filandia - Pijao",
+    "divipola": 63548,
+    "municipio": "Pijao",
+    "lat": 4.33,
+    "lng": -75.7
+  },
+  {
+    "tema": "Circuito escénico",
+    "tema_base": "escénico",
+    "region": "Eje Cafetero",
+    "ruta": "Pereira - Manizales",
+    "divipola": 66001,
+    "municipio": "Pereira",
+    "lat": 4.82,
+    "lng": -75.7
+  },
+  {
+    "tema": "Circuito escénico",
+    "tema_base": "escénico",
+    "region": "Eje Cafetero",
+    "ruta": "Pereira - Manizales",
+    "divipola": 17001,
+    "municipio": "Manizales",
+    "lat": 5.06,
+    "lng": -75.49
+  },
+  {
+    "tema": "Circuito patrimonio (Centros Históricos)",
+    "tema_base": "patrimonio",
+    "region": "Eje Cafetero",
+    "ruta": "Santa Fe de Antioquia - Jericó - Jardín",
+    "divipola": 5042,
+    "municipio": "Santa Fé de Antioquia",
+    "lat": 6.56,
+    "lng": -75.83
+  },
+  {
+    "tema": "Circuito patrimonio (Centros Históricos)",
+    "tema_base": "patrimonio",
+    "region": "Eje Cafetero",
+    "ruta": "Santa Fe de Antioquia - Jericó - Jardín",
+    "divipola": 5368,
+    "municipio": "Jericó",
+    "lat": 5.79,
+    "lng": -75.79
+  },
+  {
+    "tema": "Circuito patrimonio (Centros Históricos)",
+    "tema_base": "patrimonio",
+    "region": "Eje Cafetero",
+    "ruta": "Santa Fe de Antioquia - Jericó - Jardín",
+    "divipola": 5364,
+    "municipio": "Jardín",
+    "lat": 5.6,
+    "lng": -75.82
+  },
+  {
+    "tema": "Circuito patrimonio (Centros Históricos)",
+    "tema_base": "patrimonio",
+    "region": "Eje Cafetero",
+    "ruta": "Salamina - Aguadas - Filandia - Pijao",
+    "divipola": 17653,
+    "municipio": "Salamina",
+    "lat": 5.4,
+    "lng": -75.49
+  },
+  {
+    "tema": "Circuito patrimonio (Centros Históricos)",
+    "tema_base": "patrimonio",
+    "region": "Eje Cafetero",
+    "ruta": "Salamina - Aguadas - Filandia - Pijao",
+    "divipola": 17013,
+    "municipio": "Aguadas",
+    "lat": 5.61,
+    "lng": -75.45
+  },
+  {
+    "tema": "Circuito patrimonio (Centros Históricos)",
+    "tema_base": "patrimonio",
+    "region": "Eje Cafetero",
+    "ruta": "Salamina - Aguadas - Filandia - Pijao",
+    "divipola": 63272,
+    "municipio": "Filandia",
+    "lat": 4.67,
+    "lng": -75.66
+  },
+  {
+    "tema": "Circuito patrimonio (Centros Históricos)",
+    "tema_base": "patrimonio",
+    "region": "Eje Cafetero",
+    "ruta": "Salamina - Aguadas - Filandia - Pijao",
+    "divipola": 63548,
+    "municipio": "Pijao",
+    "lat": 4.33,
+    "lng": -75.7
+  },
+  {
+    "tema": "Nodos BICN",
+    "tema_base": "nodos bicn",
+    "region": "Eje Cafetero",
+    "ruta": "Santa Fe de Antioquia - Jericó - Jardín",
+    "divipola": 5042,
+    "municipio": "Santa Fé de Antioquia",
+    "lat": 6.56,
+    "lng": -75.83
+  },
+  {
+    "tema": "Nodos BICN",
+    "tema_base": "nodos bicn",
+    "region": "Eje Cafetero",
+    "ruta": "Santa Fe de Antioquia - Jericó - Jardín",
+    "divipola": 5368,
+    "municipio": "Jericó",
+    "lat": 5.79,
+    "lng": -75.79
+  },
+  {
+    "tema": "Nodos BICN",
+    "tema_base": "nodos bicn",
+    "region": "Eje Cafetero",
+    "ruta": "Santa Fe de Antioquia - Jericó - Jardín",
+    "divipola": 5364,
+    "municipio": "Jardín",
+    "lat": 5.6,
+    "lng": -75.82
+  },
+  {
+    "tema": "Nodos BICN",
+    "tema_base": "nodos bicn",
+    "region": "Eje Cafetero",
+    "ruta": "Salamina - Aguadas - Filandia",
+    "divipola": 17653,
+    "municipio": "Salamina",
+    "lat": 5.4,
+    "lng": -75.49
+  },
+  {
+    "tema": "Nodos BICN",
+    "tema_base": "nodos bicn",
+    "region": "Eje Cafetero",
+    "ruta": "Salamina - Aguadas - Filandia",
+    "divipola": 17013,
+    "municipio": "Aguadas",
+    "lat": 5.61,
+    "lng": -75.45
+  },
+  {
+    "tema": "Nodos BICN",
+    "tema_base": "nodos bicn",
+    "region": "Eje Cafetero",
+    "ruta": "Salamina - Aguadas - Filandia",
+    "divipola": 63272,
+    "municipio": "Filandia",
+    "lat": 4.67,
+    "lng": -75.66
+  },
+  {
+    "tema": "Nodos mercados populares",
+    "tema_base": "nodos mercados populares",
+    "region": "Eje Cafetero",
+    "ruta": "Salamina - Aguadas - Marsella - Pijao",
+    "divipola": 17653,
+    "municipio": "Salamina",
+    "lat": 5.4,
+    "lng": -75.49
+  },
+  {
+    "tema": "Nodos mercados populares",
+    "tema_base": "nodos mercados populares",
+    "region": "Eje Cafetero",
+    "ruta": "Salamina - Aguadas - Marsella - Pijao",
+    "divipola": 17013,
+    "municipio": "Aguadas",
+    "lat": 5.61,
+    "lng": -75.45
+  },
+  {
+    "tema": "Nodos mercados populares",
+    "tema_base": "nodos mercados populares",
+    "region": "Eje Cafetero",
+    "ruta": "Salamina - Aguadas - Marsella - Pijao",
+    "divipola": 66440,
+    "municipio": "Marsella",
+    "lat": 4.93,
+    "lng": -75.74
+  },
+  {
+    "tema": "Nodos mercados populares",
+    "tema_base": "nodos mercados populares",
+    "region": "Eje Cafetero",
+    "ruta": "Salamina - Aguadas - Marsella - Pijao",
+    "divipola": 63548,
+    "municipio": "Pijao",
+    "lat": 4.33,
+    "lng": -75.7
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Insular",
+    "ruta": "San Andrés - La Loma - San Luis - Providencia",
+    "divipola": 88001,
+    "municipio": "San Andrés",
+    "lat": 12.58,
+    "lng": -81.7
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Insular",
+    "ruta": "San Andrés - La Loma - San Luis - Providencia",
+    "divipola": 88564,
+    "municipio": "Providencia",
+    "lat": 13.37,
+    "lng": -81.37
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Insular",
+    "ruta": "San Andrés - Providencia",
+    "divipola": 88001,
+    "municipio": "San Andrés",
+    "lat": 12.58,
+    "lng": -81.7
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Insular",
+    "ruta": "San Andrés - Providencia",
+    "divipola": 88564,
+    "municipio": "Providencia",
+    "lat": 13.37,
+    "lng": -81.37
+  },
+  {
+    "tema": "Circuito escénico",
+    "tema_base": "escénico",
+    "region": "Insular",
+    "ruta": "San Andrés - Providencia",
+    "divipola": 88001,
+    "municipio": "San Andrés",
+    "lat": 12.58,
+    "lng": -81.7
+  },
+  {
+    "tema": "Circuito escénico",
+    "tema_base": "escénico",
+    "region": "Insular",
+    "ruta": "San Andrés - Providencia",
+    "divipola": 88564,
+    "municipio": "Providencia",
+    "lat": 13.37,
+    "lng": -81.37
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Llanos",
+    "ruta": "Yopal - Pore - Paz de Ariporo - Hato Corozal",
+    "divipola": 85001,
+    "municipio": "Yopal",
+    "lat": 5.31,
+    "lng": -72.4
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Llanos",
+    "ruta": "Yopal - Pore - Paz de Ariporo - Hato Corozal",
+    "divipola": 85263,
+    "municipio": "Pore",
+    "lat": 5.73,
+    "lng": -71.99
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Llanos",
+    "ruta": "Yopal - Pore - Paz de Ariporo - Hato Corozal",
+    "divipola": 85250,
+    "municipio": "Paz de Ariporo",
+    "lat": 5.88,
+    "lng": -71.89
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Llanos",
+    "ruta": "Yopal - Pore - Paz de Ariporo - Hato Corozal",
+    "divipola": 85125,
+    "municipio": "Hato Corozal",
+    "lat": 6.16,
+    "lng": -71.76
+  },
+  {
+    "tema": "Nodos mercados populares",
+    "tema_base": "nodos mercados populares",
+    "region": "Llanos",
+    "ruta": "Puerto López - Orocué - Paz de Ariporo - Cravo Norte",
+    "divipola": 50573,
+    "municipio": "Puerto López",
+    "lat": 4.09,
+    "lng": -72.96
+  },
+  {
+    "tema": "Nodos mercados populares",
+    "tema_base": "nodos mercados populares",
+    "region": "Llanos",
+    "ruta": "Puerto López - Orocué - Paz de Ariporo - Cravo Norte",
+    "divipola": 85250,
+    "municipio": "Paz de Ariporo",
+    "lat": 5.88,
+    "lng": -71.89
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Orinoquia",
+    "ruta": "Villavicencio - Acacías - Guamal - San Martín",
+    "divipola": 50001,
+    "municipio": "Villavicencio",
+    "lat": 4.15,
+    "lng": -73.64
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Orinoquia",
+    "ruta": "Villavicencio - Acacías - Guamal - San Martín",
+    "divipola": 50006,
+    "municipio": "Acacías",
+    "lat": 4.0,
+    "lng": -73.77
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Orinoquia",
+    "ruta": "Villavicencio - Acacías - Guamal - San Martín",
+    "divipola": 50318,
+    "municipio": "Guamal",
+    "lat": 3.88,
+    "lng": -73.77
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Orinoquia",
+    "ruta": "Villavicencio - Acacías - Guamal - San Martín",
+    "divipola": 50689,
+    "municipio": "San Martín",
+    "lat": 3.69,
+    "lng": -73.7
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Orinoquia",
+    "ruta": "Puerto López - Puerto Gaitán - Cabuyaro - Barranca de Upía",
+    "divipola": 50573,
+    "municipio": "Puerto López",
+    "lat": 4.09,
+    "lng": -72.96
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Orinoquia",
+    "ruta": "Puerto López - Puerto Gaitán - Cabuyaro - Barranca de Upía",
+    "divipola": 50568,
+    "municipio": "Puerto Gaitán",
+    "lat": 4.31,
+    "lng": -72.08
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Orinoquia",
+    "ruta": "Puerto López - Puerto Gaitán - Cabuyaro - Barranca de Upía",
+    "divipola": 50124,
+    "municipio": "Cabuyaro",
+    "lat": 4.29,
+    "lng": -72.79
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Orinoquia",
+    "ruta": "Puerto López - Puerto Gaitán - Cabuyaro - Barranca de Upía",
+    "divipola": 50110,
+    "municipio": "Barranca de Upía",
+    "lat": 4.57,
+    "lng": -72.96
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Orinoquia",
+    "ruta": "Yopal - Pore - Paz de Ariporo - Hato Corozal",
+    "divipola": 85001,
+    "municipio": "Yopal",
+    "lat": 5.31,
+    "lng": -72.4
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Orinoquia",
+    "ruta": "Yopal - Pore - Paz de Ariporo - Hato Corozal",
+    "divipola": 85263,
+    "municipio": "Pore",
+    "lat": 5.73,
+    "lng": -71.99
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Orinoquia",
+    "ruta": "Yopal - Pore - Paz de Ariporo - Hato Corozal",
+    "divipola": 85250,
+    "municipio": "Paz de Ariporo",
+    "lat": 5.88,
+    "lng": -71.89
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Orinoquia",
+    "ruta": "Yopal - Pore - Paz de Ariporo - Hato Corozal",
+    "divipola": 85125,
+    "municipio": "Hato Corozal",
+    "lat": 6.16,
+    "lng": -71.76
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Orinoquia",
+    "ruta": "Arauca - Arauquita - Tame - Saravena",
+    "divipola": 81001,
+    "municipio": "Arauca",
+    "lat": 7.08,
+    "lng": -70.75
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Orinoquia",
+    "ruta": "Arauca - Arauquita - Tame - Saravena",
+    "divipola": 81065,
+    "municipio": "Arauquita",
+    "lat": 7.03,
+    "lng": -71.43
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Orinoquia",
+    "ruta": "Arauca - Arauquita - Tame - Saravena",
+    "divipola": 81794,
+    "municipio": "Tame",
+    "lat": 6.45,
+    "lng": -71.74
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Orinoquia",
+    "ruta": "Arauca - Arauquita - Tame - Saravena",
+    "divipola": 81736,
+    "municipio": "Saravena",
+    "lat": 6.95,
+    "lng": -71.87
+  },
+  {
+    "tema": "Circuito escénico",
+    "tema_base": "escénico",
+    "region": "Orinoquia",
+    "ruta": "Villavicencio - Yopal",
+    "divipola": 50001,
+    "municipio": "Villavicencio",
+    "lat": 4.15,
+    "lng": -73.64
+  },
+  {
+    "tema": "Circuito escénico",
+    "tema_base": "escénico",
+    "region": "Orinoquia",
+    "ruta": "Villavicencio - Yopal",
+    "divipola": 85001,
+    "municipio": "Yopal",
+    "lat": 5.31,
+    "lng": -72.4
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Pacífico",
+    "ruta": "Santander de Quilichao - Puerto Tejada - Villa Rica - Caloto",
+    "divipola": 19698,
+    "municipio": "Santander de Quilichao",
+    "lat": 2.89,
+    "lng": -76.55
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Pacífico",
+    "ruta": "Santander de Quilichao - Puerto Tejada - Villa Rica - Caloto",
+    "divipola": 19573,
+    "municipio": "Puerto Tejada",
+    "lat": 3.23,
+    "lng": -76.41
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Pacífico",
+    "ruta": "Santander de Quilichao - Puerto Tejada - Villa Rica - Caloto",
+    "divipola": 19845,
+    "municipio": "Villa Rica",
+    "lat": 3.18,
+    "lng": -76.46
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Pacífico",
+    "ruta": "Santander de Quilichao - Puerto Tejada - Villa Rica - Caloto",
+    "divipola": 19142,
+    "municipio": "Caloto",
+    "lat": 3.04,
+    "lng": -76.41
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Pacífico",
+    "ruta": "Guapi - Timbiquí - López de Micay",
+    "divipola": 19318,
+    "municipio": "Guapi",
+    "lat": 2.57,
+    "lng": -77.89
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Pacífico",
+    "ruta": "Guapi - Timbiquí - López de Micay",
+    "divipola": 19809,
+    "municipio": "Timbiquí",
+    "lat": 2.77,
+    "lng": -77.66
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Pacífico",
+    "ruta": "Guapi - Timbiquí - López de Micay",
+    "divipola": 19418,
+    "municipio": "López de Micay",
+    "lat": 2.85,
+    "lng": -77.25
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Pacífico",
+    "ruta": "Cali - Palmira - Tuluá - Buga",
+    "divipola": 76001,
+    "municipio": "Santiago de Cali",
+    "lat": 3.41,
+    "lng": -76.52
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Pacífico",
+    "ruta": "Cali - Palmira - Tuluá - Buga",
+    "divipola": 76520,
+    "municipio": "Palmira",
+    "lat": 3.49,
+    "lng": -76.21
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Pacífico",
+    "ruta": "Cali - Palmira - Tuluá - Buga",
+    "divipola": 76834,
+    "municipio": "Tuluá",
+    "lat": 4.09,
+    "lng": -76.2
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Pacífico",
+    "ruta": "Cali - Palmira - Tuluá - Buga",
+    "divipola": 76111,
+    "municipio": "Guadalajara de Buga",
+    "lat": 3.88,
+    "lng": -76.19
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Pacífico",
+    "ruta": "Pasto - Túquerres - Ipiales - Sandoná",
+    "divipola": 52001,
+    "municipio": "Pasto",
+    "lat": 1.1,
+    "lng": -77.16
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Pacífico",
+    "ruta": "Pasto - Túquerres - Ipiales - Sandoná",
+    "divipola": 52838,
+    "municipio": "Túquerres",
+    "lat": 1.08,
+    "lng": -77.62
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Pacífico",
+    "ruta": "Pasto - Túquerres - Ipiales - Sandoná",
+    "divipola": 52356,
+    "municipio": "Ipiales",
+    "lat": 0.89,
+    "lng": -77.55
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Pacífico",
+    "ruta": "Pasto - Túquerres - Ipiales - Sandoná",
+    "divipola": 52683,
+    "municipio": "Sandoná",
+    "lat": 1.29,
+    "lng": -77.47
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Pacífico",
+    "ruta": "Tumaco - Francisco Pizarro - Mosquera - El Charco",
+    "divipola": 52835,
+    "municipio": "San Andrés de Tumaco",
+    "lat": 1.53,
+    "lng": -78.73
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Pacífico",
+    "ruta": "Tumaco - Francisco Pizarro - Mosquera - El Charco",
+    "divipola": 52520,
+    "municipio": "Francisco Pizarro",
+    "lat": 2.04,
+    "lng": -78.66
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Pacífico",
+    "ruta": "Tumaco - Francisco Pizarro - Mosquera - El Charco",
+    "divipola": 52473,
+    "municipio": "Mosquera",
+    "lat": 2.5,
+    "lng": -78.44
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Pacífico",
+    "ruta": "Tumaco - Francisco Pizarro - Mosquera - El Charco",
+    "divipola": 52250,
+    "municipio": "El Charco",
+    "lat": 2.48,
+    "lng": -78.11
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Pacífico",
+    "ruta": "Quibdó - Tutunendo - Istmina - Condoto",
+    "divipola": 27001,
+    "municipio": "Quibdó",
+    "lat": 5.69,
+    "lng": -76.66
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Pacífico",
+    "ruta": "Quibdó - Tutunendo - Istmina - Condoto",
+    "divipola": 27361,
+    "municipio": "Istmina",
+    "lat": 5.13,
+    "lng": -76.7
+  },
+  {
+    "tema": "Circuito libro",
+    "tema_base": "libro",
+    "region": "Pacífico",
+    "ruta": "Quibdó - Tutunendo - Istmina - Condoto",
+    "divipola": 27205,
+    "municipio": "Condoto",
+    "lat": 5.09,
+    "lng": -76.65
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Pacífico",
+    "ruta": "Santander de Quilichao - Puerto Tejada - Villa Rica - Caloto",
+    "divipola": 19698,
+    "municipio": "Santander de Quilichao",
+    "lat": 2.89,
+    "lng": -76.55
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Pacífico",
+    "ruta": "Santander de Quilichao - Puerto Tejada - Villa Rica - Caloto",
+    "divipola": 19573,
+    "municipio": "Puerto Tejada",
+    "lat": 3.23,
+    "lng": -76.41
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Pacífico",
+    "ruta": "Santander de Quilichao - Puerto Tejada - Villa Rica - Caloto",
+    "divipola": 19845,
+    "municipio": "Villa Rica",
+    "lat": 3.18,
+    "lng": -76.46
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Pacífico",
+    "ruta": "Santander de Quilichao - Puerto Tejada - Villa Rica - Caloto",
+    "divipola": 19142,
+    "municipio": "Caloto",
+    "lat": 3.04,
+    "lng": -76.41
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Pacífico",
+    "ruta": "Guapi - Timbiquí - López de Micay",
+    "divipola": 19318,
+    "municipio": "Guapi",
+    "lat": 2.57,
+    "lng": -77.89
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Pacífico",
+    "ruta": "Guapi - Timbiquí - López de Micay",
+    "divipola": 19809,
+    "municipio": "Timbiquí",
+    "lat": 2.77,
+    "lng": -77.66
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Pacífico",
+    "ruta": "Guapi - Timbiquí - López de Micay",
+    "divipola": 19418,
+    "municipio": "López de Micay",
+    "lat": 2.85,
+    "lng": -77.25
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Pacífico",
+    "ruta": "Santiago de Cali - Palmira - Buga - Tuluá",
+    "divipola": 76001,
+    "municipio": "Santiago de Cali",
+    "lat": 3.41,
+    "lng": -76.52
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Pacífico",
+    "ruta": "Santiago de Cali - Palmira - Buga - Tuluá",
+    "divipola": 76520,
+    "municipio": "Palmira",
+    "lat": 3.49,
+    "lng": -76.21
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Pacífico",
+    "ruta": "Santiago de Cali - Palmira - Buga - Tuluá",
+    "divipola": 76111,
+    "municipio": "Guadalajara de Buga",
+    "lat": 3.88,
+    "lng": -76.19
+  },
+  {
+    "tema": "Circuito sonoro",
+    "tema_base": "sonoro",
+    "region": "Pacífico",
+    "ruta": "Santiago de Cali - Palmira - Buga - Tuluá",
+    "divipola": 76834,
+    "municipio": "Tuluá",
+    "lat": 4.09,
+    "lng": -76.2
+  },
+  {
+    "tema": "Circuito escénico",
+    "tema_base": "escénico",
+    "region": "Pacífico",
+    "ruta": "Popayán - Cali - Buga - Pasto",
+    "divipola": 19001,
+    "municipio": "Popayán",
+    "lat": 2.44,
+    "lng": -76.6
+  },
+  {
+    "tema": "Circuito escénico",
+    "tema_base": "escénico",
+    "region": "Pacífico",
+    "ruta": "Popayán - Cali - Buga - Pasto",
+    "divipola": 76001,
+    "municipio": "Santiago de Cali",
+    "lat": 3.41,
+    "lng": -76.52
+  },
+  {
+    "tema": "Circuito escénico",
+    "tema_base": "escénico",
+    "region": "Pacífico",
+    "ruta": "Popayán - Cali - Buga - Pasto",
+    "divipola": 76111,
+    "municipio": "Guadalajara de Buga",
+    "lat": 3.88,
+    "lng": -76.19
+  },
+  {
+    "tema": "Circuito escénico",
+    "tema_base": "escénico",
+    "region": "Pacífico",
+    "ruta": "Popayán - Cali - Buga - Pasto",
+    "divipola": 52001,
+    "municipio": "Pasto",
+    "lat": 1.1,
+    "lng": -77.16
+  },
+  {
+    "tema": "Circuito patrimonio (Centros Históricos)",
+    "tema_base": "patrimonio",
+    "region": "Pacífico",
+    "ruta": "Popayán - Santiago de Cali - Buga",
+    "divipola": 19001,
+    "municipio": "Popayán",
+    "lat": 2.44,
+    "lng": -76.6
+  },
+  {
+    "tema": "Circuito patrimonio (Centros Históricos)",
+    "tema_base": "patrimonio",
+    "region": "Pacífico",
+    "ruta": "Popayán - Santiago de Cali - Buga",
+    "divipola": 76001,
+    "municipio": "Santiago de Cali",
+    "lat": 3.41,
+    "lng": -76.52
+  },
+  {
+    "tema": "Circuito patrimonio (Centros Históricos)",
+    "tema_base": "patrimonio",
+    "region": "Pacífico",
+    "ruta": "Popayán - Santiago de Cali - Buga",
+    "divipola": 76111,
+    "municipio": "Guadalajara de Buga",
+    "lat": 3.88,
+    "lng": -76.19
+  },
+  {
+    "tema": "Circuito patrimonio (Centros Históricos)",
+    "tema_base": "patrimonio",
+    "region": "Pacífico",
+    "ruta": "San Juan de Pasto - Ipiales",
+    "divipola": 52001,
+    "municipio": "Pasto",
+    "lat": 1.1,
+    "lng": -77.16
+  },
+  {
+    "tema": "Circuito patrimonio (Centros Históricos)",
+    "tema_base": "patrimonio",
+    "region": "Pacífico",
+    "ruta": "San Juan de Pasto - Ipiales",
+    "divipola": 52356,
+    "municipio": "Ipiales",
+    "lat": 0.89,
+    "lng": -77.55
+  },
+  {
+    "tema": "Nodos BICN",
+    "tema_base": "nodos bicn",
+    "region": "Pacífico",
+    "ruta": "Popayán - Cali - Guadalajara de Buga",
+    "divipola": 19001,
+    "municipio": "Popayán",
+    "lat": 2.44,
+    "lng": -76.6
+  },
+  {
+    "tema": "Nodos BICN",
+    "tema_base": "nodos bicn",
+    "region": "Pacífico",
+    "ruta": "Popayán - Cali - Guadalajara de Buga",
+    "divipola": 76001,
+    "municipio": "Santiago de Cali",
+    "lat": 3.41,
+    "lng": -76.52
+  },
+  {
+    "tema": "Nodos BICN",
+    "tema_base": "nodos bicn",
+    "region": "Pacífico",
+    "ruta": "Popayán - Cali - Guadalajara de Buga",
+    "divipola": 76111,
+    "municipio": "Guadalajara de Buga",
+    "lat": 3.88,
+    "lng": -76.19
+  },
+  {
+    "tema": "Nodos BICN",
+    "tema_base": "nodos bicn",
+    "region": "Pacífico",
+    "ruta": "San Juan de Pasto - Ipiales",
+    "divipola": 52001,
+    "municipio": "Pasto",
+    "lat": 1.1,
+    "lng": -77.16
+  },
+  {
+    "tema": "Nodos BICN",
+    "tema_base": "nodos bicn",
+    "region": "Pacífico",
+    "ruta": "San Juan de Pasto - Ipiales",
+    "divipola": 52356,
+    "municipio": "Ipiales",
+    "lat": 0.89,
+    "lng": -77.55
+  },
+  {
+    "tema": "Nodos mercados populares",
+    "tema_base": "nodos mercados populares",
+    "region": "Pacífico",
+    "ruta": "Guapi - Timbiquí - El Charco - Istmina",
+    "divipola": 19318,
+    "municipio": "Guapi",
+    "lat": 2.57,
+    "lng": -77.89
+  },
+  {
+    "tema": "Nodos mercados populares",
+    "tema_base": "nodos mercados populares",
+    "region": "Pacífico",
+    "ruta": "Guapi - Timbiquí - El Charco - Istmina",
+    "divipola": 19809,
+    "municipio": "Timbiquí",
+    "lat": 2.77,
+    "lng": -77.66
+  },
+  {
+    "tema": "Nodos mercados populares",
+    "tema_base": "nodos mercados populares",
+    "region": "Pacífico",
+    "ruta": "Guapi - Timbiquí - El Charco - Istmina",
+    "divipola": 52250,
+    "municipio": "El Charco",
+    "lat": 2.48,
+    "lng": -78.11
+  },
+  {
+    "tema": "Nodos mercados populares",
+    "tema_base": "nodos mercados populares",
+    "region": "Pacífico",
+    "ruta": "Guapi - Timbiquí - El Charco - Istmina",
+    "divipola": 27361,
+    "municipio": "Istmina",
+    "lat": 5.13,
+    "lng": -76.7
+  }
+]

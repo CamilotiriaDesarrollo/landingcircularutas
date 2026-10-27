@@ -3,6 +3,7 @@
   background: var(--min-footer);
   color: #fff;
   padding: 40px 0 36px;
+  border-top: 5px solid var(--cultura-rosa);
 }
 .footer-min__inner {
   max-width: 1440px;
@@ -22,6 +23,7 @@
   border-right: 1px solid rgba(255, 255, 255, 0.18);
   flex-shrink: 0;
 }
+.footer-min__brand-logo { width: 104px; height: auto; display: block; }
 .footer-min__logos-row {
   display: flex;
   align-items: center;

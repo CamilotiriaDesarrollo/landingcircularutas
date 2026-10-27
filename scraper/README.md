@@ -43,8 +43,16 @@ python -m conecta_scraper fuentes-init
 python -m conecta_scraper fuentes-init --sondear
 python -m conecta_scraper fuentes-init --sondear --resondear --limite 12
 
-# Regenera el catálogo que alimenta la grilla de fuentes del frontal
-# (client/src/app/data/fuentes.ts). Hay que correrlo tras cada `fuentes-init`.
+# Trae el logo y el color de cada sitio del banco de conocimiento (1 petición/s
+# por dominio; la primera vez tarda ~20 min). Solo hace falta al añadir sitios
+# o cuando un logo cambió.
+python -m conecta_scraper identidad
+python -m conecta_scraper identidad --solo aerowaves,baboro   # solo esos
+python -m conecta_scraper identidad --sin-red                 # rehace sin pedir nada
+
+# Regenera el catálogo del «Banco de conocimiento internacional»
+# (client/src/app/data/bancoConocimiento.ts) desde el registro, banco.yaml e
+# identidad.json. Hay que correrlo tras tocar cualquiera de los tres.
 python -m conecta_scraper fuentes-front
 
 # Publicar lo aprobado. SIEMPRE con --simulacro primero.
@@ -164,6 +172,58 @@ Dos ediciones de años distintos **no** son duplicados: son exactamente lo que
 el scraper viene a buscar. Por eso la comparación difusa de títulos se hace
 dentro del mismo año.
 
+## El banco de conocimiento internacional
+
+La cara pública de las fuentes. En la Ventana Internacional, al final de la
+página, cada sitio sale como una tarjeta con su **logo**, su **nombre**, una
+frase de **qué se puede consultar allí** y el color de su marca. Está pensado
+para quien crea (el «ciudadano artista»), no para quien opera el scraper: **nada
+de cómo se lee cada sitio** —acceso, estado, cifras de la corrida— llega a esa
+página. Eso vive en el Excel de la corrida y no se repite.
+
+Se genera juntando tres cosas, con una clave común: el **dominio**.
+
+| Archivo | Lo escribe | Contiene |
+|---|---|---|
+| `fuentes/agregadores.yaml` y `vigilancia.yaml` | el registro | qué sitios hay |
+| `fuentes/banco.yaml` | **una persona** | nombre, descripción (≤ 105 caracteres), tipo, disciplinas, país; correcciones y exclusiones |
+| `fuentes/identidad.json` | `identidad` | logo, color, idioma, si el sitio abre |
+
+El banco cuenta **sitios**, no fuentes: `aerowaves` (nivel A) y `aerowaves-org`
+(nivel B) son el mismo, y las 210 fuentes son 203 dominios.
+
+**Añadir un sitio**
+
+1. `fuentes-init` lo mete en el registro.
+2. `identidad --solo <dominio>` trae su logo y su color.
+3. Se escribe su ficha en `banco.yaml`. **Sin ficha no sale en la página**; la
+   descripción no se deriva de un dominio, y una inventada mandaría a alguien a
+   un sitio que no es lo que se le dijo. Se escribe con lo que el sitio dice de
+   sí mismo, no de memoria: al comprobar la primera tanda, tres descripciones
+   de memoria estaban mal.
+4. `fuentes-front` regenera el catálogo y dice qué falta y por qué.
+
+**Quién queda fuera**, y el comando lo cuenta aparte para que «falta su ficha»
+siga significando «hay trabajo»: páginas ajenas (un formulario de Typeform, un
+perfil de Instagram), sitios que no abren, y los **excluidos a propósito** (la
+sección `excluidos` de `banco.yaml`, siempre con su motivo).
+
+**Un dominio vencido que cae en manos de un tercero es el riesgo real de
+cualquier lista de enlaces.** `wenow.art`, que era un festival, hoy es un sitio de
+apuestas; `fidba.com.ar`, un blog de relleno. `identidad` lo detecta solo —
+apuestas, contenido para adultos, hosting suspendido, mantenimiento— y ese
+sitio sale del banco sin que nadie tenga que acordarse. Conviene correr
+`identidad` de vez en cuando por lo mismo que se corre el scraper: los sitios
+cambian.
+
+**Logos**: se copian a `client/public/logos/fuentes/` y se sirven desde el
+propio sitio, no se enlazan al original (cargarlos de allí le avisaría a cada
+sitio de que alguien abrió esta página). Cuando la máquina elige mal, `banco.yaml`
+lo corrige: `logo_url` (otro logo del mismo sitio), `logo_archivo` (uno puesto a
+mano), `sin_logo` (la tarjeta usa la inicial). Un logo blanco va sobre un plato
+oscuro; el color sale del logo y, si es de una sola tinta, del `theme-color` del
+sitio.
+
 ## Lo que el scraper nunca hace
 
 - **No modifica el Excel maestro** en la fase de detección. Tiene tablas con
@@ -182,6 +242,15 @@ dentro del mismo año.
 - **No ignora `robots.txt`**, va a 1 petición por segundo y por dominio, y se
   identifica con un User-Agent propio del Ministerio. Eso último importa: OEI
   y AECID bloquean por robots a los crawlers de IA pero permiten `*`.
+- **No insiste con los logos.** `identidad` pasa por el mismo cliente que el
+  resto (robots.txt, un segundo entre peticiones, User-Agent propio): si un
+  sitio o su CDN dice que no —robots.txt, 403, 412, 429—, ese sitio sale con su
+  inicial y no se busca otra vía. Tampoco usa servicios de terceros (el de
+  favicons de Google, por ejemplo): daría la lista de sitios que se consultan.
+- **No se fía de un SVG ajeno.** Antes de guardarlo se le quitan scripts,
+  manejadores `on*`, `<foreignObject>`, enlaces que no sean internos y todo
+  `url()` externo: abierto directamente en una pestaña, un SVG ejecuta su
+  JavaScript con el origen de nuestro dominio.
 - **No usa IA en tiempo de ejecución.** La extracción es determinista. El
   precio: va a proponer ruido, y por eso la cola de aprobación humana no es
   opcional, es el diseño.
@@ -207,5 +276,7 @@ dentro del mismo año.
 | Ruta | Git | Por qué |
 |---|---|---|
 | `decisiones.jsonl` | ✅ versionado | Es la memoria de lo aprobado y lo rechazado, y el registro de quién autorizó qué. Perderlo hace que la corrida siguiente proponga las 225 filas como nuevas. |
-| `datos/` | ❌ ignorado | Caché desechable: ETag, geocodificación, snapshots HTML, logs. Se regenera. |
+| `fuentes/banco.yaml` | ✅ versionado | Lo que se le cuenta al público de cada sitio: lo escribe una persona y nada lo reescribe. |
+| `fuentes/identidad.json` y `client/public/logos/fuentes/` | ✅ versionados | Logo y color de cada sitio. Se versionan para que el generador no necesite red y para que el despliegue lleve los logos. |
+| `datos/` | ❌ ignorado | Caché desechable: ETag, geocodificación, snapshots HTML, logs, y lo crudo de `identidad` (los logos tal como se descargaron). Se regenera. |
 | `salidas/` | ❌ ignorado | Una carpeta por corrida. El Excel aprobado ya quedó en el maestro. |

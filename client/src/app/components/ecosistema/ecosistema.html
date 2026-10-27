@@ -1,35 +1,43 @@
-<img src="/images/circulaturas/ecosistemas.png" alt="Ecosistema de Circulación" class="cc-banner" />
 <section class="eco" id="ecosistema" aria-labelledby="eco-title">
-  <span class="eco__watermark" aria-hidden="true">ECOSISTEMA</span>
-
-  <!-- ── Encabezado ─────────────────────────────────────────── -->
   <div class="eco__head">
-    <h2 id="eco-title" class="eco__titulo-central">Circulación</h2>
-  </div>
-
-  <!-- ── Buscador centrado bajo el título ───────────────────── -->
-  <div class="eco__search-row">
-    <div class="eco__search">
-      <svg
-        viewBox="0 0 24 24"
-        width="18"
-        height="18"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        aria-hidden="true"
-      >
-        <circle cx="11" cy="11" r="7" />
-        <line x1="21" y1="21" x2="16.65" y2="16.65" />
-      </svg>
-      <input
-        type="search"
-        [value]="query()"
-        (input)="buscar($any($event.target).value)"
-        placeholder="Buscar fuente, plataforma o dirección…"
-        aria-label="Buscar en el ecosistema de circulación"
-      />
+    <div class="eco__intro">
+      <span class="eco__eyebrow">Red de fuentes culturales</span>
+      <h2 id="eco-title" class="eco__titulo-central">Ecosistema de circulación</h2>
+      <p>Encuentra plataformas, agendas, redes y recursos para conectar tus proyectos.</p>
+    </div>
+    <div class="eco__head-aside">
+      <div class="eco__figures" aria-label="Cifras del directorio">
+        <div class="eco__figure">
+          <strong>{{ conteoTodos }}</strong>
+          <span>fuentes culturales</span>
+        </div>
+        <div class="eco__figure">
+          <strong>{{ chips.length }}</strong>
+          <span>temáticas para explorar</span>
+        </div>
+      </div>
+      <div class="eco__search">
+        <svg
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input
+          type="search"
+          [value]="query()"
+          (input)="buscar($any($event.target).value)"
+          placeholder="Buscar fuente o dirección…"
+          aria-label="Buscar en el ecosistema de circulación"
+        />
+      </div>
     </div>
   </div>
 
@@ -116,124 +124,112 @@
     </aside>
 
     <div class="eco__main">
-      <!-- ── Grid de tarjetas ───────────────────────────────────── -->
+      <div class="eco__results-bar">
+        <div>
+          <span class="eco__results-label">Directorio de fuentes</span>
+          <h3>{{ hayFiltros() ? 'Resultados encontrados' : 'Fuentes para explorar' }}</h3>
+        </div>
+        @if (totalPaginas() > 1) {
+          <div class="eco__pager">
+            <span>{{ paginaActual() + 1 }} / {{ totalPaginas() }}</span>
+            <button type="button" class="eco__nav" (click)="anterior()" [disabled]="paginaActual() === 0" aria-label="Página anterior">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
+            </button>
+            <button type="button" class="eco__nav" (click)="siguiente()" [disabled]="paginaActual() >= totalPaginas() - 1" aria-label="Página siguiente">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+            </button>
+          </div>
+        }
+      </div>
+
       @if (filtradas().length === 0) {
         <div class="eco__empty">
           <p>No hay fuentes con estos filtros.</p>
           <button class="eco__clear" (click)="limpiar()">Ver todas</button>
         </div>
       } @else {
-        <div class="eco__carousel">
-          <button
-            type="button"
-            class="eco__nav eco__nav--prev"
-            (click)="anterior()"
-            [disabled]="paginaActual() === 0"
-            aria-label="Página anterior"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              width="24"
-              height="24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+        <div class="eco__grid">
+          @for (t of tarjetas(); track t.clave) {
+            <article
+              class="eco-card"
+              [style.--card-color]="t.color"
+              [style.animation-delay]="t.retraso"
             >
-              <polyline points="15 18 9 12 15 6" />
-            </svg>
-          </button>
+              <h3 class="eco-card__title">{{ t.nombre }}</h3>
+              <span class="eco-card__tipo">{{ t.tipo }}</span>
+              <p class="eco-card__summary" [hidden]="detalleAbierto(t.id)">{{ t.resumen }}</p>
 
-          <div class="eco__grid">
-            @for (t of tarjetas(); track t.clave) {
-              <article
-                class="eco-card"
-                [style.--card-color]="t.color"
-                [style.animation-delay]="t.retraso"
+              <div
+                class="eco-card__details"
+                [id]="'eco-card-detalle-' + t.id"
+                [hidden]="!detalleAbierto(t.id)"
               >
-                <h3 class="eco-card__title">{{ t.nombre }}</h3>
-                <span class="eco-card__tipo">{{ t.tipo }}</span>
                 <p class="eco-card__desc">{{ t.descripcion }}</p>
-
+                <p class="eco-card__direction"><strong>Dirección:</strong> {{ t.direccion }}</p>
                 @if (t.nota) {
                   <p class="eco-card__nota">{{ t.nota }}</p>
                 }
-
-                <div class="eco-card__foot">
-                  @if (t.conEnlace) {
-                    <a
-                      class="eco-card__link"
-                      [href]="t.url"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      [attr.aria-label]="t.ariaVisitar"
-                    >
-                      Visitar fuente
-                      <svg
-                        viewBox="0 0 24 24"
-                        width="15"
-                        height="15"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2.2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
+                @if (t.extras.length > 0) {
+                  <div class="eco-card__extra" aria-label="Enlaces relacionados">
+                    @for (e of t.extras; track e.url) {
+                      <a
+                        [href]="e.url"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="eco-card__extra-link"
+                        [attr.aria-label]="e.aria"
                       >
-                        <path d="M7 17L17 7M9 7h8v8" />
-                      </svg>
-                    </a>
-                  } @else {
-                    <span class="eco-card__soon">Fuente en integración</span>
-                  }
+                        {{ e.label }} <span aria-hidden="true">↗</span>
+                      </a>
+                    }
+                  </div>
+                }
+              </div>
 
-                  @if (t.extras.length > 0) {
-                    <div class="eco-card__extra">
-                      @for (e of t.extras; track e.url) {
-                        <a
-                          [href]="e.url"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="eco-card__extra-link"
-                          [attr.aria-label]="e.aria"
-                        >
-                          {{ e.label }}
-                        </a>
-                      }
-                    </div>
-                  }
-                </div>
-              </article>
-            }
-          </div>
-
-          <button
-            type="button"
-            class="eco__nav eco__nav--next"
-            (click)="siguiente()"
-            [disabled]="paginaActual() >= totalPaginas() - 1"
-            aria-label="Página siguiente"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              width="24"
-              height="24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <polyline points="9 18 15 12 9 6" />
-            </svg>
-          </button>
+              <div class="eco-card__foot">
+                <button
+                  type="button"
+                  class="eco-card__more"
+                  (click)="alternarDetalle(t.id)"
+                  [attr.aria-expanded]="detalleAbierto(t.id)"
+                  [attr.aria-controls]="'eco-card-detalle-' + t.id"
+                >
+                  {{ detalleAbierto(t.id) ? 'Ver menos' : 'Ver más' }}
+                  <span aria-hidden="true">{{ detalleAbierto(t.id) ? '↑' : '→' }}</span>
+                </button>
+                @if (t.conEnlace) {
+                  <a
+                    class="eco-card__link"
+                    [href]="t.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    [attr.aria-label]="t.ariaVisitar"
+                  >
+                    Ir a la fuente
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="15"
+                      height="15"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M7 17L17 7M9 7h8v8" />
+                    </svg>
+                  </a>
+                } @else {
+                  <span class="eco-card__soon">Fuente en integración</span>
+                }
+              </div>
+            </article>
+          }
         </div>
 
         @if (totalPaginas() > 1) {
-          <div class="eco__dots" role="tablist" aria-label="Páginas de fuentes">
+          <div class="eco__dots" role="group" aria-label="Páginas de fuentes">
             @for (i of paginas(); track i) {
               <button
                 type="button"
@@ -244,7 +240,6 @@
                 [attr.aria-label]="'Página ' + (i + 1) + ' de ' + totalPaginas()"
               ></button>
             }
-            <span class="eco__dots-count">{{ paginaActual() + 1 }}/{{ totalPaginas() }}</span>
           </div>
         }
       }

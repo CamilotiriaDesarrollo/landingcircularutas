@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Capa_1" x="0px" y="0px" viewBox="0 0 677 185" style="enable-background:new 0 0 677 185;" xml:space="preserve" width="677" height="185">
+<style type="text/css">
+	.st0{clip-path:url(#SVGID_2_);}
+	.st1{fill:#EAFE51;}
+</style>
+<g>
+	<g>
+		<defs>
+			<rect id="SVGID_1_" x="0.2" y="0.1" width="676" height="184"/>
+		</defs>
+		<clipPath id="SVGID_2_">
+			<use xlink:href="#SVGID_1_" style="overflow:visible;"/>
+		</clipPath>
+		<g class="st0">
+			<path class="st1" d="M183.5,132.2c0,29.8-20.7,51.9-77,51.9H0.2V0.1h108.4c54.3,0,69.8,23.7,69.8,48.2c0,20.4-10.5,30-24.2,37     v3.3C172.6,97.3,183.5,110.6,183.5,132.2 M55,42.3v32h48.2c16.1,0,22.7-6.8,22.7-15.8s-6.6-16.2-22.7-16.2L55,42.3z M128.1,123.2     c0-9.6-7-17.5-23.1-17.5H55v36.1h50C121.1,141.8,128.1,132.6,128.1,123.2 M283.5,184.1h52.2V92.7h4.6l29,91.3h41.2l29-91.3h4.4     V184h52.4V0.1h-69.4l-35.1,113h-3.9l-35.1-113h-69.2L283.5,184.1z M512.9,184.1h163.4v-44.5H567.6v-29.1h102.8v-37H567.6V44.3     h108.6V0.1H512.9V184.1z M267.2,0.1h-74.4v86.5l30.2,97.5h14l30.2-97.3V0.1z"/>
+		</g>
+	</g>
+</g>
+</svg>

@@ -14,8 +14,11 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
-_URL = re.compile(r"https?://[^\s,;\]\)\"'<>]+", re.I)
+from .texto import colapsar
+
+_URL =re.compile(r"https?://[^\s,;\]\)\"'<>]+", re.I)
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+", re.I)
 # Dominio desnudo: 'agoracivica.cat', 'bfny.org'. Exige un TLD alfabético de
 # 2+ letras para no capturar números con punto ni nombres de archivo.
@@ -80,6 +83,33 @@ def es_no_vigilable(url: str) -> bool:
     """
     host = dominio_de(url)
     return any(host == d or host.endswith("." + d) for d in NO_VIGILABLES)
+
+
+# Parámetros de seguimiento que no aportan nada a un enlace que se va a abrir
+# a mano, y que a veces apuntan a una página de la tienda del sitio.
+_SEGUIMIENTO = {
+    "srsltid", "fbclid", "gclid", "mc_cid", "mc_eid",
+    "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
+}
+
+
+def limpiar_url(url: str) -> str:
+    """El enlace sin seguimiento ni fragmento de texto resaltado.
+
+    Solo para mostrar y abrir a mano. Quita lo que no cambia la página
+    —`srsltid`, `utm_*`, `#:~:text=`— y deja el resto de la consulta intacta.
+    Algo que no es http(s) se descarta: un enlace en una hoja de cálculo o en
+    una tarjeta pública se abre con un clic, y `file:` o `javascript:` no deben
+    llegar ahí.
+    """
+    url = colapsar(url)
+    p = urlparse(url)
+    if p.scheme not in ("http", "https") or not p.netloc:
+        return ""
+    consulta = [(k, v) for k, v in parse_qsl(p.query, keep_blank_values=True)
+                if k.lower() not in _SEGUIMIENTO]
+    fragmento = "" if p.fragment.startswith(":~:") else p.fragment
+    return urlunparse((p.scheme, p.netloc, p.path, p.params, urlencode(consulta), fragmento))
 
 
 def extraer(texto: object, hipervinculo: str | None = None) -> Enlaces:
