@@ -1,0 +1,148 @@
+# Corrida del scraper de convocatorias en la nube.
+#
+# Es el mismo CLI que corre la tarea semanal de Windows (scripts/correr_scraper.ps1)
+# y el botón en local (server/Services/ScraperService.cs). Existe porque en
+# producción el front de Vercel es estático: no hay un servidor propio donde
+# lanzar un proceso de una hora con Chromium. Vercel solo dispara esta corrida
+# y lee lo que deja (ver client/api/internacional/).
+#
+# Qué guarda y dónde:
+#   rama `corridas`  el Excel de cola y el reporte de cada corrida, `ultima.json`
+#                    (lo que ofrece la página) y la caché `estado.json`. Es una
+#                    rama aparte para no llenar `main` de binarios.
+#   rama `main`      solo `scraper/decisiones.jsonl`: la memoria de lo ya
+#                    propuesto. Sin subirla, la corrida siguiente —en la nube o
+#                    en el portátil— volvería a proponer lo mismo.
+#   artefacto        los snapshots HTML y el log, para auditar (DI-GSI-010).
+#
+# Nada se publica aquí: el Excel de cola lo aprueba una persona y `publicar`
+# sigue siendo un comando local.
+
+name: Corrida del scraper
+
+on:
+  workflow_dispatch:
+    inputs:
+      origen:
+        description: Quién la pidió (queda en decisiones.jsonl como usuario)
+        required: false
+        default: manual
+
+# Una sola a la vez: dos corridas simultáneas propondrían dos veces lo mismo.
+# La segunda espera en cola en vez de cancelar la primera.
+concurrency:
+  group: corrida-scraper
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  corrida:
+    runs-on: ubuntu-latest
+    # Una corrida completa tarda ~12 min en el portátil; el tope de la API
+    # local es de 2 h. Más que eso es un sitio colgado, no una corrida lenta.
+    timeout-minutes: 100
+    env:
+      PYTHONPATH: src
+      PYTHONIOENCODING: utf-8
+      PYTHONUTF8: '1'
+      PYTHONUNBUFFERED: '1'
+      # `getpass.getuser()` lee LOGNAME primero: así decisiones.jsonl dice que la
+      # propuesta salió de la nube, y no «runner».
+      LOGNAME: nube-${{ inputs.origen || 'manual' }}
+    steps:
+      - name: Traer el repositorio
+        uses: actions/checkout@v4
+
+      - name: Traer las corridas anteriores
+        run: |
+          if git ls-remote --exit-code --heads origin corridas > /dev/null; then
+            git fetch --depth=1 origin corridas:refs/remotes/origin/corridas
+            git worktree add -B corridas ../corridas origin/corridas
+          else
+            # Primera corrida en la nube: la rama nace vacía.
+            git worktree add --orphan -b corridas ../corridas
+          fi
+          mkdir -p scraper/salidas scraper/datos
+          # Los reportes anteriores sirven para saber si una caída es la
+          # primera o lleva semanas; la caché, para no volver a bajar lo que no
+          # cambió. Las dos son desechables: sin ellas la corrida igual sale.
+          if [ -d ../corridas/salidas ]; then cp -r ../corridas/salidas/. scraper/salidas/; fi
+          if [ -f ../corridas/estado/estado.json ]; then cp ../corridas/estado/estado.json scraper/datos/; fi
+          ls scraper/salidas > "$RUNNER_TEMP/salidas_antes.txt"
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scraper/requirements.txt
+
+      - name: Instalar dependencias
+        run: pip install -r scraper/requirements.txt
+
+      - name: Instalar el navegador
+        # Solo lo usan las fuentes que piden JavaScript, pero sin él esas
+        # fuentes fallan en vez de leerse.
+        run: python -m playwright install --with-deps chromium
+
+      - name: Consultar las fuentes
+        working-directory: scraper
+        run: python -m conecta_scraper scrape
+
+      - name: Publicar el Excel de la corrida
+        id: publicar
+        run: >
+          python scripts/ci/publicar_corrida.py
+          --salidas scraper/salidas
+          --antes "$RUNNER_TEMP/salidas_antes.txt"
+          --estado scraper/datos/estado.json
+          --rama ../corridas
+          --run-id "${{ github.run_id }}"
+          --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          --origen "${{ inputs.origen || 'manual' }}"
+
+      - name: Guardar la corrida en la rama corridas
+        working-directory: ../corridas
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "corrida ${{ steps.publicar.outputs.carpeta }} (run ${{ github.run_id }})"
+          git push origin corridas
+
+      - name: Guardar la memoria de propuestas en main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scraper/decisiones.jsonl
+          if git diff --cached --quiet; then
+            echo "Sin propuestas nuevas: main no cambia."
+            exit 0
+          fi
+          git commit -q -m "chore(scraper): registra las propuestas de la corrida ${{ steps.publicar.outputs.carpeta }} (nube)"
+          # Alguien pudo empujar a main mientras corría el scraper. El archivo
+          # es solo de añadir líneas y .gitattributes lo une con `merge=union`,
+          # así que el rebase no choca.
+          for intento in 1 2 3; do
+            if git pull -q --rebase origin main && git push -q origin HEAD:main; then
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            git fetch -q --unshallow origin main 2>/dev/null || true
+            sleep $((intento * 5))
+          done
+          echo "No se pudo subir decisiones.jsonl a main" >&2
+          exit 1
+
+      - name: Guardar snapshots y log para auditoría
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: auditoria-${{ github.run_id }}
+          path: |
+            scraper/datos/snapshots/
+            scraper/datos/logs/
+          if-no-files-found: ignore
+          retention-days: 30

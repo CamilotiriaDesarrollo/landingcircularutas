@@ -10,3 +10,9 @@
 *.ico binary
 *.woff binary
 *.woff2 binary
+*.xlsx binary
+
+# Memoria de propuestas del scraper: solo se le añaden líneas, desde el portátil
+# y desde la corrida en la nube. `union` junta las líneas de los dos lados en vez
+# de marcar conflicto cuando ambos añadieron al final.
+scraper/decisiones.jsonl merge=union
