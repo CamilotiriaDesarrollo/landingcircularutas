@@ -192,14 +192,20 @@ export class MapaCirculacion implements OnInit, OnDestroy {
     return tipo ? (TITULOS_TIPO[tipo] ?? tipo) : 'Circuitos propuestos'
   })
   protected readonly colorTipoPanel = computed(() => {
-    const tipo = this.tipoPanel()
-    return tipo ? (CIRCUITO_CONFIG[tipo]?.color ?? '#7c3aed') : '#7c3aed'
+    const tipo = this.tipoPanel() ??
+      (this.vista() === 'mapa' ? this.circuitoActivo()?.tipoCircuito : null)
+    return tipo
+      ? (CIRCUITO_CONFIG[tipo]?.color ?? '#7c3aed')
+      : this.vista() === 'mapa' ? '#ff8999' : '#7c3aed'
   })
-  protected readonly contrasteTipoPanel = computed(() =>
-    ['Circuito Libro', 'Nodos Mercados', 'Nodos BICN'].includes(this.tipoPanel() ?? '')
+  protected readonly contrasteTipoPanel = computed(() => {
+    const tipo = this.tipoPanel() ??
+      (this.vista() === 'mapa' ? this.circuitoActivo()?.tipoCircuito : null)
+    if (this.vista() === 'mapa' && !tipo) return '#4b3c89'
+    return ['Circuito Libro', 'Nodos Mercados', 'Nodos BICN'].includes(tipo ?? '')
       ? '#16103a'
       : '#fff'
-  )
+  })
   protected readonly temaPanel = computed(() =>
     this.vista() === 'grafico'
       ? (this.circuitoGrafoActivo()?.tipoCircuito ?? this.tipoGrafoActivo())

@@ -89,7 +89,8 @@
     class="mcirc__body"
     [class.mcirc__body--grafo]="vista() === 'grafico'"
     [class.mcirc__body--agenda]="vista() === 'agenda'"
-    [style.--circuito-color]="CIRCUITO_CONFIG[temaPanel() ?? '']?.color"
+    [class.mcirc__body--mapa-general]="vista() === 'mapa' && temaPanel() === null"
+    [style.--circuito-color]="CIRCUITO_CONFIG[temaPanel() ?? '']?.color ?? (vista() === 'mapa' ? '#ff8999' : null)"
   >
     <!-- ── SIDEBAR ──────────────────────────────────────────── -->
     @if (vista() !== 'agenda') {

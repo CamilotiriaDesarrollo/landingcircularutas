@@ -17,6 +17,7 @@ Fecha de cierre: 26 de octubre de 2026. Este documento reúne el trabajo de esta
 - El mapa conserva la identidad cromática de cada tipo de circuito. El panel izquierdo permite elegir tipo y región mediante pestañas y listas; el derecho explica el estado de selección y muestra la ficha del circuito. «Limpiar filtros» devuelve la vista general al elegir un tipo, una región o un circuito.
 - Las líneas de contorno, las conexiones y los símbolos del mapa responden al tipo elegido. Se ajustaron la continuidad entre pestaña y panel, la lectura de las instrucciones y el despliegue inicial de la ficha al seleccionar un circuito.
 - Se mantuvo la diferencia entre región territorial y categoría: una región puede reunir circuitos de varios colores. Los iconos del mapa representan la familia del circuito y no reutilizan indiscriminadamente el símbolo de libro.
+- **Ajuste del 27 de octubre:** en la vista general del mapa, las flechas del carrusel, los controles territoriales y la guía lateral usan rosa salmón con fondos y degradados suaves. Los iconos permanecen en violeta para conservar contraste. Al elegir un tipo o circuito vuelve su color propio; Constelación y Agenda mantienen su identidad independiente.
 
 ## 3. Constelación de circuitos
 
