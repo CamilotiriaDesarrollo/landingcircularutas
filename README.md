@@ -157,7 +157,7 @@ landingcircularutas/
 │           │   ├── header-mincultura/ · footer-mincultura/
 │           │   ├── accesibilidad-bar/
 │           │   ├── ecosistema/              # Carrusel paginado del ecosistema
-│           │   └── boton-buscar-convocatorias/  # Dispara el scraper (solo en dev)
+│           │   └── boton-buscar-convocatorias/  # Dispara el scraper (en prod, solo el equipo)
 │           ├── data/                # Datasets locales
 │           │   ├── sistemasDemo.ts · logos-inline.ts (generado)
 │           │   ├── eventosInternacionales.ts · iniciativas.ts · nodosCulturales.ts
@@ -231,7 +231,7 @@ API ASP.NET Core en `http://localhost:3000`. Cabeceras de seguridad en toda resp
 
 El JSON sale en camelCase (convención web de `System.Text.Json`), igual que lo devolvía el backend anterior, así que el cliente no necesitó cambios.
 
-Los dos endpoints de `/api/internacional` **no son desplegables tal como están**: la API escucha solo en loopback (`Program.cs`) y no tiene autenticación, y el endpoint lanza un proceso del sistema. Por eso el botón que los usa solo se renderiza en desarrollo, no aceptan ningún parámetro del cliente y admiten un único trabajo concurrente. Habilitarlos en producción exige antes LDAP/SSO y Ethical Hacking (DI-GSI-010). El disparador de producción, hoy, es la tarea semanal de Windows.
+Los endpoints de `/api/internacional` de la API .NET **no son desplegables tal como están**: la API escucha solo en loopback (`Program.cs`) y no tiene autenticación, y el endpoint lanza un proceso del sistema. Por eso no aceptan ningún parámetro del cliente y admiten un único trabajo concurrente. En producción esas mismas rutas las atienden las funciones de Vercel de `client/api/internacional/`, que corren el scraper en GitHub Actions y piden la clave del equipo (ver *Corrida del scraper en producción*, más abajo).
 
 Tipo `Sistema` (`client/src/types/index.ts`):
 
@@ -257,6 +257,24 @@ La configuración vive en `client/vercel.json`, no en la raíz: `framework: angu
 
 - **La salida de Angular no es `dist/`**, sino `dist/<nombre del proyecto>/browser`. El proyecto se llama `client` (en `angular.json` y `package.json`), de ahí `dist/client/browser`. Si se renombra el proyecto, hay que cambiar también el `outputDirectory`.
 - **El `vercel.json` no puede estar en la raíz del repo.** Con Root Directory ya puesto en `client`, un archivo en la raíz con rutas tipo `cd client && ...` hace que Vercel intente entrar a `client/client` y el build falla (ya pasó una vez, ver `f0d0859`).
+
+### Corrida del scraper en producción
+
+En Vercel no hay servidor propio donde lanzar una hora de Python con Chromium, así que el botón «Buscar convocatorias» funciona así en producción:
+
+```
+página (?equipo + clave)  →  client/api/internacional/*.mjs (Vercel)  →  GitHub Actions
+                                                                         .github/workflows/corrida-scraper.yml
+página ⭳ Excel  ←  función lee la rama `corridas`  ←  el workflow deja ahí el Excel y el reporte
+```
+
+- **Quién lo ve.** El ciudadano no: el botón aparece solo al abrir la página con `?equipo` (https://landingcircularutas.vercel.app/?equipo → «Explorar Ventana Internacional») y escribir la clave del equipo. El navegador la recuerda; «Salir» la borra.
+- **Mismo contrato que la API .NET**, así que el componente no distingue con cuál habla: `POST /scrape`, `GET /corridas/{id}`, `GET /ultima`, `GET /ultima/excel`, `GET /corridas/{id}/excel`.
+- **Variables de entorno en Vercel** (Project → Settings → Environment Variables, entorno *Production*), y luego *Redeploy*:
+  - `CLAVE_EQUIPO`: la clave que escribe el equipo en la página. Larga y aleatoria.
+  - `GITHUB_TOKEN_CORRIDAS`: token de grano fino de GitHub (Settings → Developer settings → Fine-grained tokens) limitado a este repositorio, con **Actions: Read and write** y **Contents: Read-only**. Tiene fecha de vencimiento: al vencer, la página lo dice y hay que crear otro.
+- **Qué deja cada corrida.** En la rama `corridas`: `ultima.json`, `indice.json`, `salidas/<corrida>/` (Excel de cola y reporte) y la caché `estado/estado.json`. En `main`: un commit con `scraper/decisiones.jsonl`, la memoria de lo ya propuesto; `.gitattributes` lo une con `merge=union`, así que un `git pull` no choca aunque el portátil también haya añadido líneas. Los snapshots HTML quedan 30 días como artefacto de la corrida.
+- **Límites que siguen en pie.** Es una clave compartida, no LDAP/SSO: no registra qué persona pidió la corrida (en `decisiones.jsonl` sale como `nube-web-<código>`, uno por corrida). Conviene sumar en Vercel una regla de *rate limit* del firewall para `/api/internacional/*`. DI-GSI-010 pide SSO y Ethical Hacking antes de producción; esto es un puente hasta que exista.
 
 **El backend .NET no corre en Vercel** (sus runtimes son Node, Python, Go y Ruby). Va en IIS con el ASP.NET Core Hosting Bundle, o en Azure App Service:
 

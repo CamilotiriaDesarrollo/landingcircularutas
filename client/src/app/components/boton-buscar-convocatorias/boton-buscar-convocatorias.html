@@ -1,23 +1,54 @@
 <div class="int-scraper">
-  <button
-    class="int-clear-btn"
-    (click)="buscar()"
-    [disabled]="corriendo()"
-    [attr.aria-busy]="corriendo()"
-  >
-    {{ corriendo() ? 'Buscando…' : '⟳ Buscar convocatorias' }}
-  </button>
+  @if (pideClave()) {
+    <!-- Solo en la nube: la API local no pide clave. -->
+    <form class="int-scraper__form" (submit)="entrar($event, campoClave)">
+      <input
+        #campoClave
+        class="int-scraper__clave"
+        type="password"
+        autocomplete="current-password"
+        placeholder="Clave del equipo"
+        aria-label="Clave del equipo para buscar convocatorias"
+        required
+      />
+      <button type="submit" class="int-clear-btn">Entrar</button>
+    </form>
+    @if (error()) {
+      <span class="int-scraper__nota int-scraper__nota--error" role="alert">{{ error() }}</span>
+    }
+  } @else {
+    <button
+      class="int-clear-btn"
+      (click)="buscar()"
+      [disabled]="corriendo() || iniciando()"
+      [attr.aria-busy]="corriendo() || iniciando()"
+    >
+      {{ corriendo() || iniciando() ? 'Buscando…' : '⟳ Buscar convocatorias' }}
+    </button>
 
-  @if (error()) {
-    <span class="int-scraper__nota int-scraper__nota--error" role="alert">{{ error() }}</span>
-  } @else if (corriendo()) {
-    <span class="int-scraper__nota" role="status" aria-live="polite">{{ nota() }}</span>
-  } @else if (descargable()) {
-    <!-- Solo la fecha de la última corrida y la descarga. El paso de
-         aprobación se explica en el title, que es donde se busca cuando hace
-         falta, sin ocupar la barra de filtros. -->
-    <a class="int-scraper__cola-link" [href]="urlExcel()" download [title]="tituloDescarga()">
-      ⭳ {{ fechaCorrida() }}
-    </a>
+    @if (error()) {
+      <span class="int-scraper__nota int-scraper__nota--error" role="alert">{{ error() }}</span>
+    } @else if (corriendo()) {
+      <span class="int-scraper__nota" role="status" aria-live="polite">{{ nota() }}</span>
+    } @else if (corrida()?.estado === 'fallida') {
+      <span class="int-scraper__nota int-scraper__nota--error" role="alert">{{ nota() }}</span>
+    }
+    @if (descargable() && !corriendo()) {
+      <!-- Solo la fecha de la última corrida y la descarga. El paso de
+           aprobación se explica en el title, que es donde se busca cuando hace
+           falta, sin ocupar la barra de filtros. -->
+      <button
+        type="button"
+        class="int-scraper__cola-link"
+        (click)="descargar()"
+        [disabled]="descargando()"
+        [title]="tituloDescarga()"
+      >
+        {{ descargando() ? 'Descargando…' : '⭳ ' + fechaCorrida() }}
+      </button>
+    }
+    @if (enProduccion && hayClave()) {
+      <button type="button" class="int-scraper__salir" (click)="salir()">Salir</button>
+    }
   }
 </div>

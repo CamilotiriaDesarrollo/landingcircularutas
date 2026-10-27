@@ -332,9 +332,8 @@
   cursor: progress;
 }
 
-/* Disparador del scraper de convocatorias. Solo se renderiza en desarrollo
-   (ver boton-buscar-convocatorias): en producción no hay backend al que
-   llamar, y el endpoint todavía no tiene autenticación. */
+/* Disparador del scraper de convocatorias. En local habla con la API .NET; en
+   producción solo lo ve el equipo y pide su clave (ver boton-buscar-convocatorias). */
 .int-scraper {
   display: flex;
   align-items: center;
@@ -353,9 +352,12 @@
   color: #b91c1c;
 }
 /* La cola de revisión es un enlace más de la barra, no un bloque aparte: es
-   herramienta de desarrollo y no debe competir con el contenido. El resumen
-   de la corrida y el paso de aprobación viven en su `title`. */
+   herramienta del equipo y no debe competir con el contenido. El resumen
+   de la corrida y el paso de aprobación viven en su `title`. Es un botón (la
+   descarga va con la clave en una cabecera), vestido de enlace. */
 .int-scraper__cola-link {
+  font-family: inherit;
+  cursor: pointer;
   font-size: 11px;
   font-weight: 700;
   color: #5b5570;
@@ -369,6 +371,46 @@
 .int-scraper__cola-link:hover {
   background: rgba(196, 181, 253, 0.3);
   color: #16103a;
+}
+.int-scraper__cola-link:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+.int-scraper__form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.int-scraper__clave {
+  height: 34px;
+  width: 170px;
+  padding: 0 14px;
+  border: 1.5px solid rgba(167, 139, 250, 0.35);
+  border-radius: 99px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 12.5px;
+  color: #16103a;
+}
+.int-scraper__clave::placeholder {
+  color: #766baa;
+}
+.int-scraper__clave:focus-visible,
+.int-scraper__salir:focus-visible,
+.int-scraper__cola-link:focus-visible {
+  outline: 2px solid #7c3aed;
+  outline-offset: 2px;
+}
+.int-scraper__salir {
+  border: none;
+  background: none;
+  padding: 4px 2px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  color: #5b5570;
+  text-decoration: underline;
+  cursor: pointer;
 }
 .int-filtros__result {
   display: flex;

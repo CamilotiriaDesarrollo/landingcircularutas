@@ -17,8 +17,16 @@
 #
 # Nada se publica aquí: el Excel de cola lo aprueba una persona y `publicar`
 # sigue siendo un comando local.
+#
+# Seguridad: ningún `${{ }}` que venga de fuera se pega en un `run:` (llega por
+# `env:` y se valida), y el token con permiso de escritura no queda guardado en
+# `.git/config` mientras el scraper lee 146 sitios ajenos con un navegador: solo
+# lo usan, por variables de entorno, los pasos que traen y suben ramas.
 
 name: Corrida del scraper
+# El título lleva el origen, que la función de Vercel usa para reconocer la
+# corrida que acaba de pedir entre las que haya en la lista.
+run-name: Corrida del scraper (${{ inputs.origen || 'manual' }})
 
 on:
   workflow_dispatch:
@@ -48,15 +56,29 @@ jobs:
       PYTHONIOENCODING: utf-8
       PYTHONUTF8: '1'
       PYTHONUNBUFFERED: '1'
+      ORIGEN: ${{ inputs.origen || 'manual' }}
       # `getpass.getuser()` lee LOGNAME primero: así decisiones.jsonl dice que la
       # propuesta salió de la nube, y no «runner».
       LOGNAME: nube-${{ inputs.origen || 'manual' }}
     steps:
+      - name: Revisar el origen
+        run: |
+          if ! [[ "$ORIGEN" =~ ^[A-Za-z0-9_-]{1,40}$ ]]; then
+            echo "origen inválido: solo letras, números, - y _ (máx. 40)" >&2
+            exit 1
+          fi
+
       - name: Traer el repositorio
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Traer las corridas anteriores
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.https://github.com/.extraheader"
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           if git ls-remote --exit-code --heads origin corridas > /dev/null; then
             git fetch --depth=1 origin corridas:refs/remotes/origin/corridas
             git worktree add -B corridas ../corridas origin/corridas
@@ -93,27 +115,40 @@ jobs:
 
       - name: Publicar el Excel de la corrida
         id: publicar
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: >
           python scripts/ci/publicar_corrida.py
           --salidas scraper/salidas
           --antes "$RUNNER_TEMP/salidas_antes.txt"
           --estado scraper/datos/estado.json
+          --decisiones scraper/decisiones.jsonl
           --rama ../corridas
-          --run-id "${{ github.run_id }}"
-          --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          --origen "${{ inputs.origen || 'manual' }}"
+          --run-id "$GITHUB_RUN_ID"
+          --run-url "$RUN_URL"
+          --origen "$ORIGEN"
 
       - name: Guardar la corrida en la rama corridas
         working-directory: ../corridas
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CARPETA: ${{ steps.publicar.outputs.carpeta }}
         run: |
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.https://github.com/.extraheader"
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -q -m "corrida ${{ steps.publicar.outputs.carpeta }} (run ${{ github.run_id }})"
-          git push origin corridas
+          git commit -q -m "corrida $CARPETA (run $GITHUB_RUN_ID)"
+          git push -q origin corridas
 
       - name: Guardar la memoria de propuestas en main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CARPETA: ${{ steps.publicar.outputs.carpeta }}
         run: |
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.https://github.com/.extraheader"
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add scraper/decisiones.jsonl
@@ -121,10 +156,11 @@ jobs:
             echo "Sin propuestas nuevas: main no cambia."
             exit 0
           fi
-          git commit -q -m "chore(scraper): registra las propuestas de la corrida ${{ steps.publicar.outputs.carpeta }} (nube)"
+          git commit -q -m "chore(scraper): registra las propuestas de la corrida $CARPETA (nube)"
           # Alguien pudo empujar a main mientras corría el scraper. El archivo
           # es solo de añadir líneas y .gitattributes lo une con `merge=union`,
-          # así que el rebase no choca.
+          # así que el rebase no choca. Si aun así no sube, la copia que quedó
+          # en la rama corridas (decisiones.jsonl) permite recuperarla a mano.
           for intento in 1 2 3; do
             if git pull -q --rebase origin main && git push -q origin HEAD:main; then
               exit 0

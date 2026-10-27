@@ -10,7 +10,10 @@ import {
   type AfterViewInit,
   type OnDestroy,
 } from '@angular/core'
-import { BotonBuscarConvocatorias } from '@/components/boton-buscar-convocatorias/boton-buscar-convocatorias'
+import {
+  BotonBuscarConvocatorias,
+  modoEquipo,
+} from '@/components/boton-buscar-convocatorias/boton-buscar-convocatorias'
 // En un @defer de la plantilla: su catálogo son 210 fichas y el mapa tiene
 // que pintar antes.
 import { BancoConocimiento } from '@/components/banco-conocimiento/banco-conocimiento'
@@ -123,8 +126,12 @@ interface GrupoRegion {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InternacionalizacionPage implements AfterViewInit, OnDestroy {
-  /** Equivale al `import.meta.env.DEV` que usa React para el mismo botón. */
-  protected readonly esDev = isDevMode()
+  /**
+   * El botón del scraper: siempre en local; en producción solo para el equipo
+   * (`?equipo` en la dirección o la clave ya guardada), porque allí corre en
+   * GitHub Actions y pide clave. Ver `boton-buscar-convocatorias`.
+   */
+  protected readonly verCorridas = isDevMode() || modoEquipo()
 
   private readonly contenedorMapa = viewChild.required<ElementRef<HTMLDivElement>>('mapa')
 

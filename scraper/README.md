@@ -17,7 +17,7 @@ Diseño completo: [`docs/PLAN-AUTOSCRAPER-CONVOCATORIAS.md`](../docs/PLAN-AUTOSC
 | F4 | Excel de cola + `reporte.md` / `reporte.json` | ✅ |
 | F5 | `publicar`: aprobadas → maestro → dataset de los dos frontales | ✅ |
 | F6 | Tarea semanal en Task Scheduler | ✅ lunes 06:00 (America/Bogota) |
-| F7 | Botón en la Ventana Internacional (solo en dev) | ✅ |
+| F7 | Botón en la Ventana Internacional (local con la API .NET; en producción con GitHub Actions) | ✅ |
 
 ## Uso
 
@@ -266,10 +266,17 @@ sitio.
   06:00, vía `scripts/correr_scraper.ps1`. Para verla o quitarla:
   `Get-ScheduledTask -TaskName "CONECTA - Scraper convocatorias internacionales"`,
   `Unregister-ScheduledTask -TaskName "..."`.
-- **Botón en la página**, solo en desarrollo: llama a
-  `POST /api/internacional/scrape` de la API .NET. No es desplegable todavía —
-  la API escucha solo en loopback y no tiene autenticación. Producción exige
-  antes LDAP/SSO y Ethical Hacking.
+- **Botón en la página, en local**: llama a `POST /api/internacional/scrape` de
+  la API .NET, que lanza el scraper en la misma máquina. Esa API escucha solo en
+  loopback y no tiene autenticación: no se despliega.
+- **Botón en la página, en producción** (`?equipo` + clave del equipo): las
+  funciones de Vercel (`client/api/internacional/`) disparan
+  `.github/workflows/corrida-scraper.yml`, que corre este mismo `scrape` en
+  GitHub Actions (~15 min). El Excel queda en la rama `corridas` y la página lo
+  ofrece desde ahí; las propuestas se suben a `main` en `decisiones.jsonl`.
+  Antes de correr la tarea semanal en el portátil conviene un `git pull`, para
+  no volver a proponer lo que ya propuso la nube. Configuración: README raíz,
+  «Corrida del scraper en producción».
 
 ## Qué se versiona y qué no
 
@@ -280,3 +287,4 @@ sitio.
 | `fuentes/identidad.json` y `client/public/logos/fuentes/` | ✅ versionados | Logo y color de cada sitio. Se versionan para que el generador no necesite red y para que el despliegue lleve los logos. |
 | `datos/` | ❌ ignorado | Caché desechable: ETag, geocodificación, snapshots HTML, logs, y lo crudo de `identidad` (los logos tal como se descargaron). Se regenera. |
 | `salidas/` | ❌ ignorado | Una carpeta por corrida. El Excel aprobado ya quedó en el maestro. |
+| rama `corridas` | ✅ rama aparte | Lo que dejan las corridas en la nube: Excel de cola, reporte y caché. Aparte para no llenar `main` de binarios; conserva las últimas 60. |

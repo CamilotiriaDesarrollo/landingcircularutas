@@ -1,20 +1,60 @@
-import { ChangeDetectionStrategy, Component, computed, signal, type OnDestroy } from '@angular/core'
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  isDevMode,
+  signal,
+  type OnDestroy,
+} from '@angular/core'
 
 /**
  * Dispara a demanda el scraper de convocatorias y muestra el progreso.
  *
- * Solo se renderiza en desarrollo (ver el `@if (esDev)` de quien lo usa). El
- * motivo no es estético: la API escucha solo en loopback y todavía no tiene
- * autenticación, así que en producción —donde el front es estático— no hay a
- * quién llamar. Habilitarlo en producción exige antes LDAP/SSO y Ethical
- * Hacking (DI-GSI-010).
+ * Habla con /api/internacional/, que tiene dos dueños con el mismo contrato:
+ * - En local, la API .NET (server/), que lanza el scraper en la misma máquina.
+ * - En Vercel, las funciones de client/api/internacional/, que lo lanzan en
+ *   GitHub Actions y exigen la clave del equipo (cabecera `X-Clave-Equipo`).
+ *
+ * En producción solo lo ve el equipo: quien abre la página con `?equipo` una
+ * vez, o ya dejó la clave guardada en ese navegador (ver `modoEquipo`). Al
+ * ciudadano artista no le sirve un botón que pide una clave.
  *
  * El botón NO publica nada: el scraper deja un Excel de cola que una persona
  * tiene que aprobar, y publicar es otro comando que no está expuesto por HTTP.
  */
 
-const INTERVALO_MS = 3000
+/** En la nube cada consulta son dos o tres llamadas a la API de GitHub: no hace falta ir tan seguido. */
+const INTERVALO_MS = isDevMode() ? 3000 : 10000
+/** Consultas fallidas seguidas antes de dar la corrida por perdida: un tropiezo de red no es eso. */
+const FALLOS_TOLERADOS = 3
 const ESTADOS_FINALES = ['terminada', 'fallida']
+const CLAVE_GUARDADA = 'circulaturas.claveEquipo'
+
+function leerClave(): string {
+  try {
+    return localStorage.getItem(CLAVE_GUARDADA) ?? ''
+  } catch {
+    return ''
+  }
+}
+
+function guardarClave(clave: string): void {
+  try {
+    if (clave) localStorage.setItem(CLAVE_GUARDADA, clave)
+    else localStorage.removeItem(CLAVE_GUARDADA)
+  } catch {
+    /* sin almacenamiento la clave dura lo que dure la pestaña */
+  }
+}
+
+/**
+ * ¿Se muestra la herramienta del equipo en producción? Con `?equipo` en la
+ * dirección (la primera vez) o con la clave ya guardada en este navegador.
+ */
+export function modoEquipo(): boolean {
+  if (typeof location === 'undefined') return false
+  return new URLSearchParams(location.search).has('equipo') || leerClave() !== ''
+}
 
 interface Corrida {
   id: string
@@ -26,6 +66,8 @@ interface Corrida {
   carpeta?: string | null
   totales?: Record<string, number> | null
   hayExcel?: boolean
+  /** Solo en la nube: la corrida en GitHub Actions, para ver el detalle si falla. */
+  enlace?: string
 }
 
 /** Lo que devuelve `GET /api/internacional/ultima`. */
@@ -44,7 +86,29 @@ export class BotonBuscarConvocatorias implements OnDestroy {
   protected readonly corrida = signal<Corrida | null>(null)
   protected readonly error = signal('')
 
+  /** Clave del equipo. En local la API .NET no la pide y se queda vacía. */
+  private readonly clave = signal(leerClave())
+  /**
+   * Hay que pedir la clave: en producción sin clave guardada, o cuando la API
+   * respondió 401 (la clave cambió).
+   */
+  protected readonly pideClave = signal(!isDevMode() && leerClave() === '')
+  protected readonly enProduccion = !isDevMode()
+  protected readonly hayClave = computed(() => this.clave() !== '')
+  protected readonly descargando = signal(false)
+  /** El POST está en vuelo: en la nube tarda unos segundos, y un doble clic pedía dos corridas. */
+  protected readonly iniciando = signal(false)
+
   private temporizador: ReturnType<typeof setTimeout> | null = null
+  private fallos = 0
+  /**
+   * Sube cada vez que se empieza o se abandona un seguimiento. Una consulta
+   * que vuelve de la red con otra generación ya no manda: sin esto, una
+   * respuesta en vuelo al salir de la página volvía a programar el temporizador
+   * y seguía consultando a GitHub durante toda la corrida.
+   */
+  private generacion = 0
+  private destruido = false
 
   protected readonly corriendo = computed(() => {
     const c = this.corrida()
@@ -168,17 +232,55 @@ export class BotonBuscarConvocatorias implements OnDestroy {
   })
 
   constructor() {
-    void this.cargarUltima()
+    if (!this.pideClave()) void this.cargarUltima()
   }
 
   ngOnDestroy(): void {
+    this.destruido = true
+    this.dejarDeSeguir()
+  }
+
+  private dejarDeSeguir(): void {
+    this.generacion++
     if (this.temporizador !== null) clearTimeout(this.temporizador)
+    this.temporizador = null
+  }
+
+  private pedir(ruta: string, init: RequestInit = {}): Promise<Response> {
+    const clave = this.clave()
+    return fetch(ruta, { ...init, headers: clave ? { 'X-Clave-Equipo': clave } : {} })
+  }
+
+  /**
+   * Lo que la API dice cuando no hace lo pedido. En la nube sus mensajes
+   * explican la causa (falta configurar Vercel, el token venció…), así que se
+   * muestran tal cual.
+   */
+  private async motivo(r: Response, porDefecto: string): Promise<string> {
+    if (r.status === 401) {
+      this.olvidarClave()
+      return 'Escribe la clave del equipo.'
+    }
+    try {
+      const datos = (await r.json()) as { mensaje?: string }
+      return datos.mensaje || porDefecto
+    } catch {
+      return porDefecto
+    }
   }
 
   /** Sin backend esto simplemente no encuentra nada; no es un error que mostrar. */
   private async cargarUltima(): Promise<void> {
     try {
-      const r = await fetch('/api/internacional/ultima')
+      const r = await this.pedir('/api/internacional/ultima')
+      if (r.status === 401) {
+        this.olvidarClave()
+        return
+      }
+      if (r.status === 503) {
+        this.error.set(await this.motivo(r, ''))
+        return
+      }
       if (!r.ok) return
       this.ultima.set((await r.json()) as UltimaCorrida)
     } catch {
@@ -186,38 +288,159 @@ export class BotonBuscarConvocatorias implements OnDestroy {
     }
   }
 
+  protected async entrar(evento: Event, campo: HTMLInputElement): Promise<void> {
+    evento.preventDefault()
+    const clave = campo.value.trim()
+    if (!clave) return
+    this.error.set('')
+    this.clave.set(clave)
+    const r = await this.pedir('/api/internacional/ultima').catch(() => null)
+    if (r === null) {
+      this.clave.set('')
+      this.error.set('No hay conexión con la página. Intenta de nuevo.')
+      return
+    }
+    if (r.status === 401) {
+      this.clave.set('')
+      this.error.set('Clave incorrecta.')
+      return
+    }
+    if (!r.ok && r.status !== 404) {
+      // 503 (falta configurar Vercel) o un fallo de GitHub: la clave ni se
+      // llegó a comprobar, así que no se guarda.
+      this.clave.set('')
+      this.error.set(await this.motivo(r, 'No se pudo comprobar la clave.'))
+      return
+    }
+    guardarClave(clave)
+    this.pideClave.set(false)
+    campo.value = ''
+    if (r.ok) this.ultima.set((await r.json().catch(() => null)) as UltimaCorrida | null)
+  }
+
+  private olvidarClave(): void {
+    this.clave.set('')
+    guardarClave('')
+    this.pideClave.set(true)
+  }
+
+  /** Quita la clave de este navegador. */
+  protected salir(): void {
+    this.dejarDeSeguir()
+    this.olvidarClave()
+    this.ultima.set(null)
+    this.corrida.set(null)
+    this.error.set('')
+  }
+
   protected async buscar(): Promise<void> {
+    if (this.iniciando() || this.corriendo()) return
+    this.iniciando.set(true)
     this.error.set('')
     try {
-      const r = await fetch('/api/internacional/scrape', { method: 'POST' })
+      const r = await this.pedir('/api/internacional/scrape', { method: 'POST' })
       if (r.status === 409) {
-        this.error.set('Ya hay una corrida en curso.')
+        // Ya hay una corriendo (la pidió otra persona, o es la programada): en
+        // vez de un error, se sigue esa.
+        const actual = (await r.json().catch(() => ({}))) as { id?: string }
+        if (!actual.id) {
+          this.error.set('Ya hay una corrida en curso.')
+          return
+        }
+        this.corrida.set({ id: actual.id, estado: 'pendiente' })
+        this.seguir(actual.id)
+        return
+      }
+      if (!r.ok) {
+        this.error.set(await this.motivo(r, 'No se pudo iniciar la corrida.'))
+        return
+      }
+      const datos = (await r.json()) as Corrida
+      this.corrida.set(datos)
+      this.seguir(datos.id)
+    } catch {
+      this.error.set(
+        this.enProduccion
+          ? 'No se pudo iniciar la corrida en la nube. Intenta de nuevo en un momento.'
+          : 'No se pudo iniciar la corrida. Levanta el backend (dotnet run en server/).'
+      )
+    } finally {
+      this.iniciando.set(false)
+    }
+  }
+
+  private seguir(id: string): void {
+    this.dejarDeSeguir()
+    this.fallos = 0
+    const gen = this.generacion
+    this.temporizador = setTimeout(() => void this.consultar(id, gen), INTERVALO_MS)
+  }
+
+  private async consultar(id: string, gen: number): Promise<void> {
+    const vigente = () => !this.destruido && gen === this.generacion
+    try {
+      const r = await this.pedir(`/api/internacional/corridas/${id}`)
+      if (!vigente()) return
+      if (r.status === 401) {
+        this.error.set(await this.motivo(r, ''))
+        this.corrida.set(null)
         return
       }
       if (!r.ok) throw new Error(`HTTP ${r.status}`)
       const datos = (await r.json()) as Corrida
-      this.corrida.set(datos)
-      this.temporizador = setTimeout(() => void this.consultar(datos.id), INTERVALO_MS)
-    } catch {
-      this.error.set('No se pudo iniciar la corrida. Levanta el backend (dotnet run en server/).')
-    }
-  }
-
-  private async consultar(id: string): Promise<void> {
-    try {
-      const r = await fetch(`/api/internacional/corridas/${id}`)
-      if (!r.ok) throw new Error(`HTTP ${r.status}`)
-      const datos = (await r.json()) as Corrida
+      if (!vigente()) return
+      this.fallos = 0
       this.corrida.set(datos)
       if (ESTADOS_FINALES.includes(datos.estado)) {
         // La corrida dejó una cola nueva: que el enlace apunte a esa.
         void this.cargarUltima()
       } else {
-        this.temporizador = setTimeout(() => void this.consultar(id), INTERVALO_MS)
+        this.temporizador = setTimeout(() => void this.consultar(id, gen), INTERVALO_MS)
       }
     } catch {
-      this.error.set('Se perdió el contacto con la API. ¿Sigue corriendo el backend?')
+      if (!vigente()) return
+      if (++this.fallos < FALLOS_TOLERADOS) {
+        this.temporizador = setTimeout(() => void this.consultar(id, gen), INTERVALO_MS)
+        return
+      }
+      this.error.set(
+        this.enProduccion
+          ? 'Se perdió el contacto con la corrida. Recarga la página para ver cómo terminó.'
+          : 'Se perdió el contacto con la API. ¿Sigue corriendo el backend?'
+      )
       this.corrida.set(null)
+    }
+  }
+
+  /**
+   * Descarga el Excel con `fetch` y no con un enlace: en la nube la ruta pide
+   * la clave en una cabecera, y un `<a href>` no puede mandarla.
+   */
+  protected async descargar(): Promise<void> {
+    if (this.descargando()) return
+    this.descargando.set(true)
+    this.error.set('')
+    try {
+      const r = await this.pedir(this.urlExcel())
+      if (!r.ok) {
+        this.error.set(await this.motivo(r, 'No se pudo descargar el Excel.'))
+        return
+      }
+      const nombre =
+        /filename="?([^";]+)"?/.exec(r.headers.get('Content-Disposition') ?? '')?.[1] ??
+        `Convocatorias_nuevas_${this.carpetaDescarga() || 'corrida'}.xlsx`
+      const url = URL.createObjectURL(await r.blob())
+      const a = document.createElement('a')
+      a.href = url
+      a.download = nombre
+      document.body.appendChild(a)
+      a.click()
+      a.remove()
+      setTimeout(() => URL.revokeObjectURL(url), 1000)
+    } catch {
+      this.error.set('No se pudo descargar el Excel. Intenta de nuevo.')
+    } finally {
+      this.descargando.set(false)
     }
   }
 }

@@ -156,9 +156,9 @@
           >resultado{{ eventosFiltrados().length !== 1 ? 's' : '' }}</span
         >
       </div>
-      <!-- A la derecha de los filtros, no debajo: es una herramienta de
-           desarrollo y no debe competir con el contenido. -->
-      @if (esDev) {
+      <!-- A la derecha de los filtros, no debajo: es una herramienta del
+           equipo y no debe competir con el contenido. -->
+      @if (verCorridas) {
         <app-boton-buscar-convocatorias />
       }
     </div>

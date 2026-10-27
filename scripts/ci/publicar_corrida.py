@@ -8,6 +8,8 @@ scraper. La rama tiene esta forma, y es lo que lee la función de Vercel
     indice.json                  las últimas corridas, de la más nueva a la más vieja
     salidas/<carpeta>/           el Excel de cola, reporte.json y reporte.md
     estado/estado.json           la caché del scraper (ETag, salud de cada fuente)
+    decisiones.jsonl             copia de la memoria de propuestas, por si no llegó a main
+    client/vercel.json           le dice a Vercel que no despliegue esta rama
 
 Solo usa la biblioteca estándar: no tiene por qué depender del paquete del scraper.
 """
@@ -28,6 +30,11 @@ ZONA = ZoneInfo("America/Bogota")
 # Cuántas corridas se conservan en la rama. Cada una pesa ~150 KB: 60 son
 # unos 9 MB y más de un año de corridas semanales.
 MAX_CORRIDAS = 60
+
+# Vercel despliega cada rama que recibe un push, y busca su configuración en
+# `client/` (el Root Directory del proyecto). Esta rama no tiene front: sin
+# este archivo, cada corrida dejaba un despliegue fallido en el panel.
+VERCEL_SIN_DESPLIEGUE = {"git": {"deploymentEnabled": False}, "ignoreCommand": "exit 0"}
 
 
 def _escribir_json(ruta: Path, datos: object) -> None:
@@ -56,6 +63,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--antes", type=Path, required=True,
                    help="Lista de las carpetas que había en salidas/ antes de correr")
     p.add_argument("--estado", type=Path, required=True)
+    p.add_argument("--decisiones", type=Path, help="decisiones.jsonl, para dejar una copia")
     p.add_argument("--rama", type=Path, required=True, help="Copia de trabajo de la rama corridas")
     p.add_argument("--run-id", required=True)
     p.add_argument("--run-url", default="")
@@ -105,6 +113,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.estado.exists():
         (args.rama / "estado").mkdir(exist_ok=True)
         shutil.copy2(args.estado, args.rama / "estado" / "estado.json")
+    if args.decisiones and args.decisiones.exists():
+        shutil.copy2(args.decisiones, args.rama / "decisiones.jsonl")
+    _escribir_json(args.rama / "client" / "vercel.json", VERCEL_SIN_DESPLIEGUE)
 
     # El paso siguiente del workflow usa la carpeta en el mensaje del commit.
     salida_gh = os.environ.get("GITHUB_OUTPUT")
