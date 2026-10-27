@@ -51,14 +51,25 @@ export function soloMetodo(req, res, metodo) {
 const resumen = valor => createHash('sha256').update(String(valor)).digest()
 
 /**
+ * Un valor tal como quedó en el panel de Vercel, sin lo que se cuela al
+ * pegarlo: espacios o saltos de línea en los extremos y un par de comillas
+ * alrededor. Con eso la clave buena se rechazaba sin que nada lo explicara.
+ */
+const limpio = valor =>
+  (valor ?? '')
+    .trim()
+    .replace(/^(["'])(.*)\1$/s, '$2')
+    .trim()
+
+/**
  * Comprueba la clave y devuelve el token de GitHub, o null si ya respondió.
  * La comparación es de tiempo constante (sobre el hash, para que las longitudes
  * coincidan), y un intento fallido tarda un poco más: no frena a nadie que
  * tenga la clave, y sí a quien pruebe claves en serie.
  */
 export async function autorizar(req, res) {
-  const clave = process.env.CLAVE_EQUIPO
-  const token = process.env.GITHUB_TOKEN_CORRIDAS
+  const clave = limpio(process.env.CLAVE_EQUIPO)
+  const token = limpio(process.env.GITHUB_TOKEN_CORRIDAS)
   if (!clave || !token) {
     responder(res, 503, {
       mensaje:
@@ -68,7 +79,7 @@ export async function autorizar(req, res) {
     return null
   }
   const enviada = req.headers['x-clave-equipo']
-  if (typeof enviada !== 'string' || !timingSafeEqual(resumen(enviada), resumen(clave))) {
+  if (typeof enviada !== 'string' || !timingSafeEqual(resumen(enviada.trim()), resumen(clave))) {
     await new Promise(r => setTimeout(r, 800))
     responder(res, 401, { mensaje: 'Clave del equipo incorrecta.' })
     return null
