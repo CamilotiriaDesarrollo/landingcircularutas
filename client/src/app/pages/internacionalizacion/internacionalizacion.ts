@@ -589,9 +589,10 @@ export class InternacionalizacionPage implements AfterViewInit, OnDestroy {
 
     if (evento && evento.lat !== null && evento.lng !== null) {
       const punto = this.posiciones.get(evento.id) ?? [evento.lat, evento.lng]
+      map.stop()
       map.setView(punto, 8, { animate: true, duration: 0.7 })
       map.closePopup()
-      L.popup({ className: 'int-popup-wrap', offset: [0, -6] })
+      L.popup({ className: 'int-popup-wrap', offset: [0, -6], autoPan: false })
         .setLatLng(punto)
         .setContent(this.contenidoPopup(evento))
         .openOn(map)
