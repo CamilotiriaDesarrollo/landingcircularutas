@@ -31,7 +31,7 @@ import openpyxl
 from . import config, decisiones, maestro
 from .normalizar import fechas, geo, vocabulario
 from .normalizar.texto import clave, colapsar
-from .salida.excel import COLUMNAS_CONTROL
+from .salida.excel import COLUMNAS_CONTROL, HOJA_NUEVAS
 
 HOJA_META = "_corrida"
 
@@ -169,23 +169,37 @@ def leer_cola(ruta: Path) -> tuple[dict[str, list[dict]], dict[str, str]]:
     # `_corrida`, así que cualquier hoja añadida al archivo de cola —la de
     # descartes, o una que pegue el revisor— entraba como si fuera cola. Si
     # además traía un `estado_revision` que dijera «aprobada», `publicar`
-    # terminaba haciendo `libro["Descartes"]` sobre el maestro. Solo las dos
-    # hojas del maestro son cola; lo demás es informe.
+    # terminaba haciendo `libro["Descartes"]` sobre el maestro. Solo NUEVAS es
+    # cola; lo demás es informe.
+    #
+    # Las colas anteriores a NUEVAS traían una hoja por hoja del maestro, y
+    # puede quedar alguna sin publicar: esas dos hojas se siguen leyendo.
     hojas_cola = {h[:31]: h for h in (config.HOJA_MOVILIDAD, config.HOJA_CIRCULACION)}
 
     por_hoja: dict[str, list[dict]] = {}
     for nombre in libro.sheetnames:
-        if nombre not in hojas_cola:
-            continue
-        _, filas = _filas_de_hoja(libro[nombre], 1)
-        por_hoja[nombre] = filas
+        if nombre == HOJA_NUEVAS:
+            _, filas = _filas_de_hoja(libro[nombre], 1)
+            # Cada fila dice a qué hoja va. Un valor que no es ninguna de las
+            # dos se queda tal cual y `cmd_publicar` lo rechaza si está
+            # aprobada: el destino nunca se adivina.
+            for fila in filas:
+                destino = _hoja_real(colapsar(fila.get("hoja_destino", "")))
+                por_hoja.setdefault(destino, []).append(fila)
+        elif nombre in hojas_cola:
+            _, filas = _filas_de_hoja(libro[nombre], 1)
+            por_hoja.setdefault(nombre, []).extend(filas)
     return por_hoja, meta
 
 
 def _hoja_real(nombre_corto: str) -> str:
-    """El Excel recorta los nombres de hoja a 31 caracteres."""
+    """El Excel recorta los nombres de hoja a 31 caracteres.
+
+    Por `clave`, para que un «movilidad internacional» escrito a mano en
+    `hoja_destino` llegue igual.
+    """
     for hoja in (config.HOJA_MOVILIDAD, config.HOJA_CIRCULACION):
-        if hoja[:31] == nombre_corto:
+        if clave(hoja[:31]) == clave(nombre_corto):
             return hoja
     return nombre_corto
 
@@ -357,6 +371,7 @@ def cmd_publicar(args) -> int:
 
     aprobadas: dict[str, list[dict]] = {}
     sin_revisor: list[str] = []
+    sin_destino: list[tuple[str, str]] = []
     rechazadas: list[dict] = []
     ya_publicadas: list[str] = []
     pendientes = 0
@@ -381,7 +396,11 @@ def cmd_publicar(args) -> int:
                 ):
                     sin_revisor.append(colapsar(fila.get("Nombre", ""))[:70])
                     continue
-                aprobadas.setdefault(_hoja_real(nombre_hoja), []).append(fila)
+                hoja = _hoja_real(nombre_hoja)
+                if hoja not in (config.HOJA_MOVILIDAD, config.HOJA_CIRCULACION):
+                    sin_destino.append((colapsar(fila.get("Nombre", ""))[:60], hoja or "(vacía)"))
+                    continue
+                aprobadas.setdefault(hoja, []).append(fila)
             elif estado_revision == "rechazada":
                 rechazadas.append(fila)
             else:
@@ -436,6 +455,14 @@ def cmd_publicar(args) -> int:
         print("  Completa esas dos columnas y vuelve a correr.")
         return 1
 
+    if sin_destino:
+        print(f"\nERROR: {len(sin_destino)} filas aprobadas sin una `hoja_destino` "
+              f"válida: no se sabe en qué hoja del maestro insertarlas.")
+        for nombre, valor in sin_destino[:10]:
+            print(f"    - {nombre}  [{valor}]")
+        print(f"  Valores válidos: {config.HOJA_MOVILIDAD}, {config.HOJA_CIRCULACION}")
+        return 1
+
     hash_actual = hash_archivo(ruta_maestro)
     if meta.get("hash_maestro") and meta["hash_maestro"] != hash_actual:
         print(f"\nADVERTENCIA: el maestro cambió desde la detección "
@@ -473,15 +500,18 @@ def cmd_publicar(args) -> int:
         destino = _ultima_fila_con_datos(ws, fila_enc) + 1
 
         for fila in filas:
+            # Por `clave` y no por el texto exacto: en NUEVAS las dos hojas
+            # comparten las columnas que se llaman casi igual, y la «Pagina
+            # Web» de Circulación llega como «Página Web».
+            por_clave = {clave(h): v for h, v in fila.items()}
             for encabezado, columna in indices.items():
                 if encabezado in (COL_FECHA_REGISTRO, COL_ORIGEN):
                     continue
                 if encabezado in COLUMNAS_CONTROL:
                     continue
-                if encabezado in fila:
-                    valor = fila[encabezado]
-                    if valor not in (None, ""):
-                        ws.cell(row=destino, column=columna, value=valor)
+                valor = por_clave.get(clave(encabezado))
+                if valor not in (None, ""):
+                    ws.cell(row=destino, column=columna, value=valor)
             ws.cell(row=destino, column=indices[COL_FECHA_REGISTRO], value=hoy)
             ws.cell(row=destino, column=indices[COL_ORIGEN], value="scraper")
             destino += 1

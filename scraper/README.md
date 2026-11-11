@@ -67,7 +67,10 @@ el Excel del equipo.
 
 ```
 scrape  ──►  salidas/<corrida>/Convocatorias_nuevas_<corrida>.xlsx
-                 │   mismas columnas del maestro + columnas de control
+                 │   NUEVAS   la cola: las columnas de las dos hojas del maestro
+                 │            + columnas de control (hoja_destino dice a cuál va)
+                 │   PASADAS  lo que volvió a salir pero ya se conocía, con su
+                 │            corrida y su decisión en decisiones.jsonl
                  │
                  ▼  una persona escribe estado_revision, revisor y fecha_decision
                  │

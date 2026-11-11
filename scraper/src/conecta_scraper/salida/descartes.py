@@ -74,6 +74,10 @@ def familia(motivo: str) -> str:
     """El motivo sin los datos variables, para poder agruparlo."""
     if motivo.startswith("duplicado de"):
         return "duplicado difuso"
+    # «ya está en el maestro (sin año para distinguir edición)»: sin esto se
+    # contaba como «no servía» y no salía entre las ya conocidas.
+    if motivo.startswith("ya está en el maestro"):
+        return "ya está en el maestro"
     return motivo
 
 

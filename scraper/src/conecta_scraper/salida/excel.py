@@ -2,9 +2,9 @@
 
 Dos decisiones de diseño que vienen del plan:
 
-- **Las mismas columnas del maestro, en el mismo orden**, leídas del propio
-  maestro en cada corrida. Si el equipo añade una columna allá, aquí aparece
-  sola. Aprobar una fila es copiarla y pegarla.
+- **Las columnas del maestro**, leídas del propio maestro en cada corrida. Si
+  el equipo añade una columna allá, aquí aparece sola. Las dos hojas del
+  maestro van juntas en NUEVAS, y `hoja_destino` dice a cuál va cada fila.
 - **El maestro no se toca.** Esto es un archivo nuevo por corrida. El maestro
   tiene tablas con rangos descuadrados, una validación `#REF!` rota y
   comentarios con tareas asignadas: escribir ahí en la fase de detección es
@@ -27,17 +27,25 @@ from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.worksheet.properties import PageSetupProperties
 
-from .. import config, maestro
+from .. import config, decisiones, maestro
 from ..modelo import Candidato
 from ..normalizar.texto import clave
 from . import cobertura as mod_cobertura
 from . import descartes as mod_descartes
 
+# La única hoja de cola: lo nuevo de esta corrida, vaya a la hoja del maestro
+# que vaya.
+HOJA_NUEVAS = "NUEVAS"
+
 # Las hojas de informe. Ninguna es hoja de cola: `publicar.leer_cola` solo lee
-# las dos hojas del maestro, así que nada de lo que se escriba aquí puede
-# acabar insertado en la base.
+# NUEVAS, así que nada de lo que se escriba aquí puede acabar insertado en la
+# base.
+HOJA_PASADAS = "PASADAS"
 HOJA_DESCARTES = "Por qué se descartó"
 HOJA_COBERTURA = "Fuentes"
+
+# Columnas del maestro que rellena `publicar` al insertar, no el revisor.
+_SOLO_MAESTRO = ("fecha_registro", "origen")
 
 # Columnas de control que el scraper añade al final. El revisor solo escribe
 # en las tres primeras.
@@ -123,7 +131,9 @@ def _control(c: Candidato, columna: str, corrida: str, hoy: date) -> object:
         "estado_revision": "pendiente",
         "revisor": "",
         "fecha_decision": "",
-        "hoja_destino": c.hoja_destino,
+        # `publicar` enruta cada fila por esta celda: vacía no iría a ninguna
+        # parte. Sin hoja, el candidato es de Movilidad, como siempre fue.
+        "hoja_destino": c.hoja_destino or config.HOJA_MOVILIDAD,
         "fuente": c.fuente,
         "fuente_url": c.url_origen,
         "fecha_deteccion": hoy,
@@ -145,12 +155,14 @@ def escribir(
     ruta_maestro: Path | None = None,
     descartes: list[tuple[str, str, str]] | None = None,
     cobertura: list | None = None,
+    ruta_decisiones: Path | None = None,
 ) -> Path:
     """`descartes` son (fuente, nombre, motivo): van a su propia hoja de informe.
 
     El revisor abre este archivo y ve 60 filas de 843 items. Sin el desglose
     al lado no tiene forma de saber si las otras 783 se perdieron o se
-    descartaron a conciencia, y es la primera pregunta que hace.
+    descartaron a conciencia, y es la primera pregunta que hace. Los que ya se
+    conocían van además en PASADAS, cruzados con `decisiones.jsonl`.
 
     `cobertura` son las `FilaFuente` de `salida.cobertura.construir()`: qué
     aportó cada fuente del catálogo. Contesta la segunda pregunta, que es de
@@ -162,63 +174,214 @@ def escribir(
     libro = Workbook()
     libro.remove(libro.active)
 
-    por_hoja: dict[str, list[Candidato]] = {}
-    for c in candidatos:
-        por_hoja.setdefault(c.hoja_destino or config.HOJA_MOVILIDAD, []).append(c)
+    cols, propias = _columnas_nuevas(ruta_maestro)
+    # Primero las de Movilidad y luego las de Circulación, como cuando cada
+    # una tenía su hoja: `sorted` es estable y respeta el orden de las fuentes.
+    orden = {config.HOJA_MOVILIDAD: 0, config.HOJA_CIRCULACION: 1}
+    filas = []
+    for c in sorted(candidatos,
+                    key=lambda c: orden.get(c.hoja_destino or config.HOJA_MOVILIDAD, 2)):
+        hoja = c.hoja_destino or config.HOJA_MOVILIDAD
+        suyas = propias.get(hoja, set())
+        filas.append((hoja, [
+            _control(c, col, corrida, hoy) if col in COLUMNAS_CONTROL
+            else _valor(c, col, hoy) if clave(col) in suyas
+            else None
+            for col in cols
+        ]))
+    _hoja_nuevas(libro, cols, propias, filas)
 
-    # Siempre las dos hojas, aunque una venga vacía: un archivo con una hoja
-    # menos parece un error de la herramienta y no "no hubo novedades aquí".
-    for hoja in (config.HOJA_MOVILIDAD, config.HOJA_CIRCULACION):
-        por_hoja.setdefault(hoja, [])
-
-    for hoja, filas in por_hoja.items():
-        cols = maestro.encabezados(hoja, ruta_maestro) + list(COLUMNAS_CONTROL)
-        # Excel no admite estos caracteres en el nombre de hoja (CirculaciónInt.
-        # termina en punto, que sí admite, pero el límite son 31 caracteres).
-        ws = libro.create_sheet(hoja[:31])
-        ws.append(cols)
-
-        for celda in ws[1]:
-            celda.font = Font(bold=True)
-            celda.alignment = Alignment(vertical="center", wrap_text=True)
-            celda.fill = PatternFill("solid", fgColor="E8E3F5")
-        ws.freeze_panes = "B2"
-
-        for c in filas:
-            ws.append(
-                [
-                    _control(c, col, corrida, hoy)
-                    if col in COLUMNAS_CONTROL
-                    else _valor(c, col, hoy)
-                    for col in cols
-                ]
-            )
-
-        i_estado = cols.index("estado_revision") + 1
-        validacion = DataValidation(
-            type="list",
-            formula1=f'"{ESTADOS_REVISION}"',
-            allow_blank=False,
-            showDropDown=False,
-            error="Solo: pendiente, aprobada o rechazada.",
-            errorTitle="Valor no permitido",
-            prompt="Marca aprobada o rechazada, y escribe tu nombre en «revisor».",
-            promptTitle="Decisión de revisión",
-        )
-        ws.add_data_validation(validacion)
-        letra = get_column_letter(i_estado)
-        validacion.add(f"{letra}2:{letra}{max(ws.max_row, 2) + 200}")
-
-        for i, col in enumerate(cols, start=1):
-            ancho = 46 if clave(col) in ("nombre", "descripcion (100 a 150 palabras)") else 18
-            ws.column_dimensions[get_column_letter(i)].width = ancho
-
+    _hoja_pasadas(libro, descartes or [], corrida, decisiones.leer(ruta_decisiones))
     _hoja_cobertura(libro, cobertura or [], corrida)
     _hoja_descartes(libro, descartes or [], corrida)
     _hoja_metadatos(libro, corrida, hoy, ruta_maestro)
 
     libro.save(destino)
     return destino
+
+
+def _columnas_nuevas(ruta_maestro: Path | None = None) -> tuple[list[str], dict[str, set[str]]]:
+    """Las columnas de NUEVAS y, por hoja del maestro, las `clave` que son suyas.
+
+    Las dos hojas del maestro en una sola tabla: primero las columnas de
+    Movilidad, en su orden, y luego las que solo tiene Circulación. Las que se
+    llaman igual sin contar tildes, mayúsculas ni espacios («Página Web» y
+    «Pagina Web») son una sola columna. `publicar` deshace el cruce con la
+    misma regla: busca cada encabezado del maestro por su `clave`.
+    """
+    columnas: list[str] = []
+    vistas: set[str] = set()
+    propias: dict[str, set[str]] = {}
+    for hoja in (config.HOJA_MOVILIDAD, config.HOJA_CIRCULACION):
+        propias[hoja] = set()
+        for encabezado in maestro.encabezados(hoja, ruta_maestro):
+            k = clave(encabezado)
+            if k in _SOLO_MAESTRO:
+                continue
+            propias[hoja].add(k)
+            if k not in vistas:
+                vistas.add(k)
+                columnas.append(encabezado)
+    return columnas + list(COLUMNAS_CONTROL), propias
+
+
+def _hoja_nuevas(
+    libro, cols: list[str], propias: dict[str, set[str]], filas: list[tuple[str, list]]
+) -> None:
+    """La cola: una fila por convocatoria nueva, con su hoja destino en `hoja_destino`.
+
+    Antes había una hoja por hoja del maestro, y la de Circulación salía casi
+    siempre con una o dos filas: una pestaña más que abrir para nada. `filas`
+    son (hoja destino, valores en el orden de `cols`).
+
+    Las celdas de una columna que no existe en la hoja destino de la fila van
+    en gris: ahí no hay nada que llenar y `publicar` no las lee.
+    """
+    ws = libro.create_sheet(HOJA_NUEVAS)
+    ws.sheet_properties.tabColor = "00843D"
+    ws.append(cols)
+
+    for celda in ws[1]:
+        celda.font = Font(bold=True)
+        celda.alignment = Alignment(vertical="center", wrap_text=True)
+        celda.fill = PatternFill("solid", fgColor="E8E3F5")
+    ws.freeze_panes = "B2"
+
+    gris = PatternFill("solid", fgColor="EDEDED")
+    ajenas = [i for i, col in enumerate(cols, start=1) if col not in COLUMNAS_CONTROL]
+    for hoja, valores in filas:
+        ws.append(valores)
+        suyas = propias.get(hoja, set())
+        for i in ajenas:
+            if clave(cols[i - 1]) not in suyas:
+                ws.cell(row=ws.max_row, column=i).fill = gris
+
+    i_estado = cols.index("estado_revision") + 1
+    validacion = DataValidation(
+        type="list",
+        formula1=f'"{ESTADOS_REVISION}"',
+        allow_blank=False,
+        showDropDown=False,
+        error="Solo: pendiente, aprobada o rechazada.",
+        errorTitle="Valor no permitido",
+        prompt="Marca aprobada o rechazada, y escribe tu nombre en «revisor».",
+        promptTitle="Decisión de revisión",
+    )
+    ws.add_data_validation(validacion)
+    letra = get_column_letter(i_estado)
+    validacion.add(f"{letra}2:{letra}{max(ws.max_row, 2) + 200}")
+
+    for i, col in enumerate(cols, start=1):
+        ancho = 46 if clave(col) in ("nombre", "descripcion (100 a 150 palabras)") else 18
+        ws.column_dimensions[get_column_letter(i)].width = ancho
+
+
+# Lo que dice `decisiones.jsonl` de cada una, en el vocabulario de la cola.
+# (fondo de la celda): el mismo tono suave de la hoja de fuentes.
+_DECISION_PASADA = {
+    decisiones.PROPUESTA: ("pendiente", "FFF2CC"),
+    decisiones.APROBADA: ("aprobada", "DDF1E4"),
+    decisiones.RECHAZADA: ("rechazada", "FFD5D5"),
+}
+
+
+def _hoja_pasadas(
+    libro, descartes: list[tuple[str, str, str]], corrida: str,
+    historial: list[decisiones.Decision],
+) -> None:
+    """Lo que volvió a aparecer en las fuentes pero ya se conocía.
+
+    Son las filas «ya se conocía» de «Por qué se descartó», con lo que esa hoja
+    no dice: en qué corrida se propuso cada una y qué se decidió. Una
+    «pendiente» se propuso y nadie la revisó; no va a volver a salir en NUEVAS,
+    así que hay que buscarla en el Excel de la corrida de «Propuesta en».
+
+    El cruce con el historial es por fuente y nombre: el descarte no lleva el
+    hash. En la corrida 2026-10-27_1205 cruzaron 345 de 346.
+    """
+    ws = libro.create_sheet(HOJA_PASADAS)
+    ws.sheet_properties.tabColor = "7F7F7F"
+
+    pasadas = [
+        (fuente, nombre, motivo) for fuente, nombre, motivo in descartes
+        if mod_descartes.familia(motivo) in mod_descartes.SIN_NOVEDAD
+    ]
+    if not pasadas:
+        ws["A1"] = f"Corrida {corrida}: no volvió a aparecer nada que ya se conociera."
+        ws["A1"].font = Font(bold=True, size=12)
+        ws.column_dimensions["A"].width = 60
+        return
+
+    # La primera línea de cada convocatoria es su propuesta; la última, lo que
+    # se decidió (el archivo es append-only).
+    primera: dict[tuple[str, str], decisiones.Decision] = {}
+    ultima: dict[tuple[str, str], decisiones.Decision] = {}
+    for d in historial:
+        k = (d.fuente, clave(d.nombre))
+        primera.setdefault(k, d)
+        ultima[k] = d
+
+    filas = []
+    for fuente, nombre, motivo in pasadas:
+        k = (fuente, clave(nombre))
+        propuesta, decision = primera.get(k), ultima.get(k)
+        if decision:
+            estado, fondo = _DECISION_PASADA.get(decision.decision, (decision.decision, None))
+        elif mod_descartes.familia(motivo) == "ya está en el maestro":
+            estado, fondo = "en la base", None
+        else:
+            estado, fondo = "", None
+        filas.append((
+            [
+                nombre,
+                fuente,
+                motivo,
+                propuesta.corrida if propuesta else "",
+                estado,
+                decision.revisor if decision else "",
+                (decision.url or propuesta.url) if decision else "",
+            ],
+            fondo,
+        ))
+
+    cuenta = {e: sum(1 for f, _ in filas if f[4] == e)
+              for e in ("pendiente", "aprobada", "rechazada")}
+    ws["A1"] = f"Pasadas · corrida {corrida} · {len(filas)} que ya se conocían"
+    ws["A1"].font = Font(bold=True, size=13)
+    ws["A2"] = (
+        f"Volvieron a aparecer en las fuentes, pero ya se habían propuesto en una "
+        f"corrida anterior, ya están en la base o son casi iguales a otra: no se "
+        f"proponen de nuevo. {cuenta['pendiente']} siguen pendientes (nadie las "
+        f"revisó: están en el Excel de la corrida de «Propuesta en»), "
+        f"{cuenta['aprobada']} se aprobaron y {cuenta['rechazada']} se rechazaron."
+    )
+    ws["A2"].alignment = Alignment(wrap_text=True, vertical="top")
+    ws.merge_cells("A2:G2")
+    ws.row_dimensions[2].height = 46
+
+    fila_enc = 4
+    columnas = (
+        ("Nombre", 60), ("Fuente", 28), ("Por qué ya se conocía", 46),
+        ("Propuesta en", 17), ("Decisión", 12), ("Revisor", 18), ("Enlace", 46),
+    )
+    for col, (encabezado, ancho) in enumerate(columnas, start=1):
+        c = ws.cell(row=fila_enc, column=col, value=encabezado)
+        c.font = Font(bold=True)
+        c.fill = PatternFill("solid", fgColor="E8E3F5")
+        ws.column_dimensions[get_column_letter(col)].width = ancho
+
+    enlace = Font(color="0563C1", underline="single")
+    for n, (valores, fondo) in enumerate(filas, start=fila_enc + 1):
+        for col, v in enumerate(valores, start=1):
+            ws.cell(row=n, column=col, value=v or None)
+        if fondo:
+            ws.cell(row=n, column=5).fill = PatternFill("solid", fgColor=fondo)
+        if valores[6]:
+            ws.cell(row=n, column=7).hyperlink = valores[6]
+            ws.cell(row=n, column=7).font = enlace
+
+    ws.freeze_panes = f"A{fila_enc + 1}"
+    ws.auto_filter.ref = f"A{fila_enc}:G{fila_enc + len(filas)}"
 
 
 def _ajustar(texto: str, ancho: int, max_lineas: int) -> tuple[str, int, bool]:

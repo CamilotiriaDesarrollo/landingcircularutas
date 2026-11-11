@@ -189,12 +189,12 @@ Tres barreras, en orden de costo:
 
 ### Excel de cola
 
-`scraper/salidas/<fecha>/Convocatorias_nuevas_<fecha>.xlsx`, una hoja por hoja destino, con **las mismas columnas del maestro en el mismo orden** (para que aprobar sea copiar y pegar, o que el publicador las inserte solo) más estas columnas de control al final:
+`scraper/salidas/<fecha>/Convocatorias_nuevas_<fecha>.xlsx`. La cola es una sola hoja, **NUEVAS**, con **las columnas de las dos hojas del maestro** (primero las de Movilidad en su orden, luego las que solo tiene Circulación; las que se llaman igual sin contar tildes ni mayúsculas son una sola, y las que no aplican a la hoja destino de la fila van en gris), para que el publicador las inserte solo. Al principio había una hoja por hoja destino, y la de Circulación salía casi siempre con una o dos filas. Al lado va **PASADAS**: lo que volvió a aparecer pero ya se conocía, con la corrida en que se propuso y lo que se decidió. NUEVAS lleva estas columnas de control al final:
 
 | Columna | Contenido |
 |---|---|
 | `estado_revision` | `pendiente` / `aprobada` / `rechazada` — con validación de lista desplegable |
-| `hoja_destino` | `Movilidad Internacional` / `CirculaciónInt.` |
+| `hoja_destino` | `Movilidad Internacional` / `CirculaciónInt.` — `publicar` inserta la fila en esa hoja; con otro valor, rechaza la fila aprobada |
 | `fuente` | nombre de la fuente del registro de YAML |
 | `fuente_url` | URL exacta de donde salió |
 | `fecha_deteccion` | fecha de la corrida |
