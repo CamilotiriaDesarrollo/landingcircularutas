@@ -1,0 +1,11 @@
+{
+  "origen": "verificacion-1",
+  "fecha": "2026-11-11T11:16:59-05:00",
+  "revisor": "Verificación Sistema",
+  "estado": "sin-cambios",
+  "mensaje": "Esas convocatorias ya las había decidido alguien más.",
+  "aprobadas": 0,
+  "rechazadas": 0,
+  "omitidas": 1,
+  "detalle": []
+}
