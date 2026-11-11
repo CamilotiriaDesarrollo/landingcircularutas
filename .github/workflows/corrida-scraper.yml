@@ -56,7 +56,10 @@ permissions:
 
 jobs:
   corrida:
-    runs-on: ubuntu-latest
+    # Fija, no `ubuntu-latest`: en noviembre de 2026 GitHub pasó `latest` a
+    # Ubuntu 26.04 y en esa imagen el runner no resolvía los repositorios de
+    # Ubuntu, así que el navegador no se instalaba y la corrida moría ahí.
+    runs-on: ubuntu-24.04
     # Una corrida completa tarda ~12 min en el portátil; el tope de la API
     # local es de 2 h. Más que eso es un sitio colgado, no una corrida lenta.
     timeout-minutes: 100
@@ -115,8 +118,18 @@ jobs:
 
       - name: Instalar el navegador
         # Solo lo usan las fuentes que piden JavaScript, pero sin él esas
-        # fuentes fallan en vez de leerse.
-        run: python -m playwright install --with-deps chromium
+        # fuentes fallan en vez de leerse. Ahora que la corrida es semanal y
+        # nadie la mira, un tropiezo de los repositorios de Ubuntu no puede
+        # tumbarla entera: se reintenta y, si aun así falla, la corrida sigue
+        # y solo esas fuentes salen con error en el reporte.
+        continue-on-error: true
+        run: |
+          for intento in 1 2 3; do
+            if python -m playwright install --with-deps chromium; then exit 0; fi
+            echo "Intento $intento fallido; se reintenta en $((intento * 20)) s" >&2
+            sleep $((intento * 20))
+          done
+          exit 1
 
       - name: Consultar las fuentes
         working-directory: scraper

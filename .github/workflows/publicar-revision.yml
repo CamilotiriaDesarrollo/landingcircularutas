@@ -44,7 +44,8 @@ permissions:
 
 jobs:
   publicar:
-    runs-on: ubuntu-latest
+    # La misma imagen fija que la corrida del scraper (ver corrida-scraper.yml).
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
       PYTHONPATH: src
