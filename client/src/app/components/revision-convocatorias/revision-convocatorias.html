@@ -1,0 +1,200 @@
+@if (cola(); as c) {
+  @if (total() > 0) {
+    <button
+      type="button"
+      class="int-scraper__cola-link int-revision__abrir"
+      (click)="abrir()"
+      [title]="'Aprobar o rechazar las convocatorias que encontró el sistema'"
+    >
+      ✓ Revisar ({{ total() }})
+    </button>
+  } @else {
+    <span class="int-scraper__nota">Revisión al día</span>
+  }
+
+  <dialog
+    #dialogo
+    class="int-revision"
+    aria-labelledby="int-revision-titulo"
+    (click)="clicEnDialogo($event)"
+  >
+    <div class="int-revision__panel">
+      <header class="int-revision__cab">
+        <div>
+          <h2 id="int-revision-titulo" class="int-revision__titulo">Convocatorias por revisar</h2>
+          <p class="int-revision__sub">
+            {{ total() }} pendientes. Primero las que cierran antes. Lo que apruebes aparece en la
+            Ventana unos minutos después de publicar.
+          </p>
+        </div>
+        <button type="button" class="int-revision__cerrar" (click)="cerrar()" aria-label="Cerrar">
+          ✕
+        </button>
+      </header>
+
+      <div class="int-revision__barra">
+        <label class="int-revision__campo">
+          <span>Quién revisa</span>
+          <input
+            type="text"
+            autocomplete="name"
+            maxlength="60"
+            placeholder="Tu nombre"
+            [value]="revisor()"
+            (input)="escribirRevisor($any($event.target).value)"
+          />
+        </label>
+        <label class="int-revision__campo int-revision__campo--buscar">
+          <span>Buscar</span>
+          <input
+            type="search"
+            placeholder="Nombre, país, región o fuente"
+            [value]="busqueda()"
+            (input)="buscar($any($event.target).value)"
+          />
+        </label>
+      </div>
+
+      <ul class="int-revision__lista">
+        @for (item of visibles(); track item.hash) {
+          @let d = decisionDe(item.hash);
+          <li
+            class="int-revision__item"
+            [class.int-revision__item--aprobada]="d?.decision === 'aprobada'"
+            [class.int-revision__item--rechazada]="d?.decision === 'rechazada'"
+          >
+            <div class="int-revision__datos">
+              @if (item.url) {
+                <a
+                  class="int-revision__nombre"
+                  [href]="item.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >{{ item.nombre }}</a
+                >
+              } @else {
+                <span class="int-revision__nombre">{{ item.nombre }}</span>
+              }
+              <p class="int-revision__meta">
+                <span class="int-revision__cierra">Cierra {{ fechaCorta(item.fecha_limite) }}</span>
+                · {{ item.tipo || hojaCorta(item.hoja) }} · {{ item.pais || 'Sin país' }} ·
+                <span [class.int-revision__falta]="!item.region">{{
+                  item.region || 'Sin región'
+                }}</span>
+              </p>
+              @if (item.descripcion && item.descripcion !== item.nombre) {
+                <p class="int-revision__desc">{{ item.descripcion }}</p>
+              }
+              <p class="int-revision__fuente">
+                {{ hojaCorta(item.hoja) }} · fuente {{ item.fuente }} · confianza
+                {{ item.confianza || '—' }}
+              </p>
+
+              @if (d?.decision === 'aprobada') {
+                <div class="int-revision__correcciones">
+                  <label class="int-revision__campo">
+                    <span>Región</span>
+                    <select
+                      [class.int-revision__select--falta]="!enCatalogo(c.regiones, d!.region)"
+                      (change)="corregir(item.hash, 'region', $any($event.target).value)"
+                    >
+                      @if (!enCatalogo(c.regiones, d!.region)) {
+                        <option value="" selected>Elige la región…</option>
+                      }
+                      @for (r of c.regiones; track r) {
+                        <option [value]="r" [selected]="r === d!.region">{{ r }}</option>
+                      }
+                    </select>
+                  </label>
+                  <label class="int-revision__campo">
+                    <span>País</span>
+                    <select (change)="corregir(item.hash, 'pais', $any($event.target).value)">
+                      @if (!enCatalogo(c.paises, d!.pais)) {
+                        <option value="" selected>{{ d!.pais || 'Sin país' }}</option>
+                      }
+                      @for (p of c.paises; track p) {
+                        <option [value]="p" [selected]="p === d!.pais">{{ p }}</option>
+                      }
+                    </select>
+                  </label>
+                </div>
+              }
+            </div>
+
+            <div
+              class="int-revision__acciones"
+              role="group"
+              [attr.aria-label]="'Decisión sobre ' + item.nombre"
+            >
+              <button
+                type="button"
+                class="int-revision__boton int-revision__boton--aprobar"
+                [attr.aria-pressed]="d?.decision === 'aprobada'"
+                [disabled]="publicando()"
+                (click)="marcar(item, 'aprobada')"
+              >
+                Aprobar
+              </button>
+              <button
+                type="button"
+                class="int-revision__boton int-revision__boton--rechazar"
+                [attr.aria-pressed]="d?.decision === 'rechazada'"
+                [disabled]="publicando()"
+                (click)="marcar(item, 'rechazada')"
+              >
+                Rechazar
+              </button>
+            </div>
+          </li>
+        } @empty {
+          <li class="int-revision__vacio">
+            {{ busqueda() ? 'Nada coincide con la búsqueda.' : 'No queda nada por revisar.' }}
+          </li>
+        }
+      </ul>
+      @if (filtrados().length > visibles().length) {
+        <button type="button" class="int-revision__mas" (click)="verMas()">
+          Ver más ({{ filtrados().length - visibles().length }} restantes)
+        </button>
+      }
+
+      <footer class="int-revision__pie">
+        <div class="int-revision__estado" role="status" aria-live="polite">
+          @if (publicacion(); as p) {
+            @if (p.estado === 'terminada') {
+              <span class="int-revision__ok">{{ p.mensaje || 'Publicado.' }}</span>
+            } @else if (p.estado === 'fallida') {
+              <span class="int-revision__mal">{{ p.mensaje || 'No se publicó.' }}</span>
+              @for (linea of p.detalle ?? []; track $index) {
+                <span class="int-revision__detalle">{{ linea }}</span>
+              }
+              @if (p.enlace) {
+                <a [href]="p.enlace" target="_blank" rel="noopener noreferrer">Ver en GitHub</a>
+              }
+            } @else {
+              <span>Publicando: {{ ultimaLinea(p) }}</span>
+            }
+          } @else if (error()) {
+            <span class="int-revision__mal" role="alert">{{ error() }}</span>
+          } @else {
+            <span>
+              {{ cuentas().aprobadas }} aprobada{{ cuentas().aprobadas !== 1 ? 's' : '' }} ·
+              {{ cuentas().rechazadas }} rechazada{{ cuentas().rechazadas !== 1 ? 's' : '' }}
+              @if (falta()) {
+                <span class="int-revision__falta-texto"> — {{ falta() }}</span>
+              }
+            </span>
+          }
+        </div>
+        <button
+          type="button"
+          class="int-revision__publicar"
+          [disabled]="!!falta() || publicando()"
+          (click)="publicar()"
+        >
+          {{ publicando() ? 'Publicando…' : 'Publicar decisiones' }}
+        </button>
+      </footer>
+    </div>
+  </dialog>
+}

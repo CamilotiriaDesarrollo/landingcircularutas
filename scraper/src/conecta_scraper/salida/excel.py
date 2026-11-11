@@ -174,7 +174,7 @@ def escribir(
     libro = Workbook()
     libro.remove(libro.active)
 
-    cols, propias = _columnas_nuevas(ruta_maestro)
+    cols, propias = columnas_nuevas(ruta_maestro)
     # Primero las de Movilidad y luego las de Circulación, como cuando cada
     # una tenía su hoja: `sorted` es estable y respeta el orden de las fuentes.
     orden = {config.HOJA_MOVILIDAD: 0, config.HOJA_CIRCULACION: 1}
@@ -189,7 +189,7 @@ def escribir(
             else None
             for col in cols
         ]))
-    _hoja_nuevas(libro, cols, propias, filas)
+    hoja_nuevas(libro, cols, propias, filas)
 
     _hoja_pasadas(libro, descartes or [], corrida, decisiones.leer(ruta_decisiones))
     _hoja_cobertura(libro, cobertura or [], corrida)
@@ -200,7 +200,7 @@ def escribir(
     return destino
 
 
-def _columnas_nuevas(ruta_maestro: Path | None = None) -> tuple[list[str], dict[str, set[str]]]:
+def columnas_nuevas(ruta_maestro: Path | None = None) -> tuple[list[str], dict[str, set[str]]]:
     """Las columnas de NUEVAS y, por hoja del maestro, las `clave` que son suyas.
 
     Las dos hojas del maestro en una sola tabla: primero las columnas de
@@ -225,7 +225,7 @@ def _columnas_nuevas(ruta_maestro: Path | None = None) -> tuple[list[str], dict[
     return columnas + list(COLUMNAS_CONTROL), propias
 
 
-def _hoja_nuevas(
+def hoja_nuevas(
     libro, cols: list[str], propias: dict[str, set[str]], filas: list[tuple[str, list]]
 ) -> None:
     """La cola: una fila por convocatoria nueva, con su hoja destino en `hoja_destino`.

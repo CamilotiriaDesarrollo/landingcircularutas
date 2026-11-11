@@ -19,7 +19,9 @@
  *   Actions: lectura y escritura, y Contents: lectura.
  * - Nada viene del cliente salvo el id numérico de una corrida: ni ramas, ni
  *   rutas, ni argumentos para el scraper. La ruta del Excel sale del índice
- *   que escribió el workflow, nunca de la petición.
+ *   que escribió el workflow, nunca de la petición. La única excepción son
+ *   las decisiones de la revisión (ver `revision.mjs`), que se validan aquí
+ *   y otra vez en Python antes de tocar nada.
  */
 
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto'
@@ -99,12 +101,15 @@ export async function autorizar(req, res) {
   return token
 }
 
-/** El id de corrida de la URL (`/corridas/123…`). Solo dígitos: es lo único que entra del cliente. */
-export function idDeCorrida(req) {
+/**
+ * El id de la URL (`/corridas/123…`, `/revision/123…`). Solo dígitos: es lo
+ * único que entra del cliente.
+ */
+export function idDeCorrida(req, segmento = 'corridas') {
   // Vercel lo da en `req.query.id` (la carpeta `[id]`); la URL es el respaldo.
   const delQuery = req.query?.id
   if (typeof delQuery === 'string') return /^\d{1,20}$/.test(delQuery) ? delQuery : null
-  const m = /\/corridas\/(\d{1,20})(?:\/|$|\?)/.exec(req.url || '')
+  const m = new RegExp(`/${segmento}/(\\d{1,20})(?:/|$|\\?)`).exec(req.url || '')
   return m ? m[1] : null
 }
 
@@ -140,7 +145,7 @@ async function archivoDeRama(token, ruta, binario = false) {
   return binario ? Buffer.from(await r.arrayBuffer()) : r.text()
 }
 
-async function jsonDeRama(token, ruta) {
+export async function jsonDeRama(token, ruta) {
   const texto = await archivoDeRama(token, ruta)
   if (texto === null) return null
   try {
@@ -179,10 +184,10 @@ export function enviarExcel(res, { bytes, nombre }) {
   res.end(bytes)
 }
 
-async function corridasRecientes(token, extra = '') {
-  const r = await gh(token, `/repos/${REPO}/actions/workflows/${WORKFLOW}/runs?per_page=10${extra}`)
+async function corridasRecientes(token, extra = '', workflow = WORKFLOW) {
+  const r = await gh(token, `/repos/${REPO}/actions/workflows/${workflow}/runs?per_page=10${extra}`)
   if (r.status === 404) {
-    throw new ErrorGitHub(404, `no existe el workflow ${WORKFLOW} en ${REPO}`)
+    throw new ErrorGitHub(404, `no existe el workflow ${workflow} en ${REPO}`)
   }
   return (await r.json()).workflow_runs ?? []
 }
@@ -195,17 +200,20 @@ export async function corridaActiva(token) {
  * Pide una corrida y devuelve su id. GitHub puede devolverlo en la misma
  * respuesta (`return_run_details`); si no, se busca la corrida que acaba de
  * aparecer, que tarda uno o dos segundos en listarse.
+ *
+ * Por defecto es la del scraper; la revisión pide la de publicar con sus
+ * propias entradas.
  */
-export async function disparar(token) {
+export async function disparar(token, { workflow = WORKFLOW, prefijo = 'web', inputs = {} } = {}) {
   // Un origen único por petición: el workflow lo pone en el título de la
   // corrida, y así se reconoce la propia aunque otra persona haya pedido una
   // en el mismo segundo.
-  const origen = `web-${randomBytes(4).toString('hex')}`
+  const origen = `${prefijo}-${randomBytes(4).toString('hex')}`
   const pedir = cuerpo =>
-    gh(token, `/repos/${REPO}/actions/workflows/${WORKFLOW}/dispatches`, {
+    gh(token, `/repos/${REPO}/actions/workflows/${workflow}/dispatches`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ref: 'main', inputs: { origen }, ...cuerpo }),
+      body: JSON.stringify({ ref: 'main', inputs: { ...inputs, origen }, ...cuerpo }),
     })
   let r
   try {
@@ -216,14 +224,14 @@ export async function disparar(token) {
     if (!(e instanceof ErrorGitHub && e.estado === 422)) throw e
     r = await pedir({})
   }
-  if (r.status === 404) throw new ErrorGitHub(404, `no existe el workflow ${WORKFLOW}`)
+  if (r.status === 404) throw new ErrorGitHub(404, `no existe el workflow ${workflow}`)
   if (r.status === 200) {
     const datos = await r.json().catch(() => ({}))
     if (datos.workflow_run_id) return String(datos.workflow_run_id)
   }
   for (let intento = 0; intento < 8; intento++) {
     await new Promise(res => setTimeout(res, 1500))
-    const nueva = (await corridasRecientes(token, '&event=workflow_dispatch')).find(c =>
+    const nueva = (await corridasRecientes(token, '&event=workflow_dispatch', workflow)).find(c =>
       (c.display_title || '').includes(origen)
     )
     if (nueva) return String(nueva.id)
@@ -233,16 +241,12 @@ export async function disparar(token) {
 
 const minutos = desde => Math.max(0, Math.round((Date.now() - Date.parse(desde)) / 60000))
 
-/**
- * El estado de una corrida con la forma de la API .NET: `pendiente`,
- * `corriendo`, `terminada` o `fallida`, y como «salida» los pasos del workflow
- * (la salida en vivo del proceso no se puede leer mientras corre).
- */
-export async function estadoDe(token, id) {
+/** Una ejecución de un workflow concreto y sus pasos, o null si no es de ese workflow. */
+export async function ejecucion(token, id, workflow) {
   const r = await gh(token, `/repos/${REPO}/actions/runs/${id}`)
   if (r.status === 404) return null
   const run = await r.json()
-  if (run.path && !run.path.endsWith(WORKFLOW)) return null
+  if (run.path && !run.path.endsWith(workflow)) return null
 
   const trabajos = await gh(token, `/repos/${REPO}/actions/runs/${id}/jobs`)
   const pasos = trabajos.ok ? ((await trabajos.json()).jobs?.[0]?.steps ?? []) : []
@@ -253,6 +257,18 @@ export async function estadoDe(token, id) {
       salida.push(`${p.name}… (${minutos(p.started_at ?? run.run_started_at)} min)`)
     }
   }
+  return { run, pasos, salida }
+}
+
+/**
+ * El estado de una corrida con la forma de la API .NET: `pendiente`,
+ * `corriendo`, `terminada` o `fallida`, y como «salida» los pasos del workflow
+ * (la salida en vivo del proceso no se puede leer mientras corre).
+ */
+export async function estadoDe(token, id) {
+  const ej = await ejecucion(token, id, WORKFLOW)
+  if (!ej) return null
+  const { run, pasos, salida } = ej
 
   const corrida = {
     id: String(run.id),

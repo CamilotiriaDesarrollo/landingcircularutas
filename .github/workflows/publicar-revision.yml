@@ -1,0 +1,189 @@
+# Publica lo que el equipo decidió en la página (Ventana Internacional → Revisar).
+#
+# Lo dispara la función de Vercel `client/api/internacional/revision.mjs` con
+# las decisiones en JSON. Hace lo mismo que `publicar` en un portátil, que
+# hasta ahora era el único camino y por eso nadie revisaba nada:
+#
+#   1. convierte las decisiones en un Excel de cola y lo pasa por `publicar`
+#      (mismas guardias: revisor, región del catálogo, ya publicadas);
+#   2. sube a `main` el maestro, el dataset del front y decisiones.jsonl:
+#      Vercel despliega solo y la página muestra lo aprobado en unos minutos;
+#   3. deja en la rama `corridas` la cola sin lo decidido, el Excel publicado
+#      (para auditar) y `cola/ultima-revision.json`, que la página lee para
+#      contar cómo terminó.
+#
+# Seguridad: igual que corrida-scraper.yml. Nada que venga de fuera se pega en
+# un `run:` (llega por `env:`), y lo valida `revision.py` aunque Vercel ya lo
+# haya validado. El token con escritura solo lo usan los pasos que suben ramas.
+
+name: Publicar revisión
+run-name: Publicar revisión (${{ inputs.origen || 'manual' }})
+
+on:
+  workflow_dispatch:
+    inputs:
+      origen:
+        description: Código de la petición (la página lo usa para reconocer su resultado)
+        required: false
+        default: manual
+      revisor:
+        description: Quién decidió
+        required: true
+      decisiones:
+        description: 'JSON: [{"hash", "decision": "aprobada"|"rechazada", "region"?, "pais"?}]'
+        required: true
+
+# El mismo grupo que la corrida del scraper: las dos escriben decisiones.jsonl
+# y la rama corridas, y no deben pisarse. La que llega segunda espera.
+concurrency:
+  group: corrida-scraper
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: src
+      PYTHONIOENCODING: utf-8
+      PYTHONUTF8: '1'
+      PYTHONUNBUFFERED: '1'
+      ORIGEN: ${{ inputs.origen || 'manual' }}
+      LOGNAME: nube-revision
+    steps:
+      - name: Revisar el origen
+        run: |
+          if ! [[ "$ORIGEN" =~ ^[A-Za-z0-9_-]{1,40}$ ]]; then
+            echo "origen inválido: solo letras, números, - y _ (máx. 40)" >&2
+            exit 1
+          fi
+
+      - name: Traer el repositorio
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Traer la rama corridas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.https://github.com/.extraheader"
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git fetch --depth=1 origin corridas:refs/remotes/origin/corridas
+          git worktree add -B corridas ../corridas origin/corridas
+          # La caché de coordenadas: sin ella, cada publicación volvería a
+          # geocodificar todo lo publicado desde la web.
+          mkdir -p scraper/datos
+          if [ -f ../corridas/estado/geocache.json ]; then
+            cp ../corridas/estado/geocache.json scraper/datos/geocache.json
+          fi
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scraper/requirements.txt
+
+      - name: Instalar dependencias
+        run: pip install -r scraper/requirements.txt
+
+      - name: Aplicar las decisiones
+        id: revision
+        working-directory: scraper
+        env:
+          REVISOR: ${{ inputs.revisor }}
+          DECISIONES: ${{ inputs.decisiones }}
+        run: |
+          sello=$(TZ=America/Bogota date +%Y-%m-%d_%H%M%S)
+          set +e
+          python -m conecta_scraper revision-web \
+            --archivo ../../corridas/cola/pendientes.json \
+            --revisor "$REVISOR" \
+            --decisiones "$DECISIONES" \
+            --origen "$ORIGEN" \
+            --salida "../../corridas/revisiones/revision_${sello}.xlsx" \
+            --resultado ../../corridas/cola/ultima-revision.json
+          codigo=$?
+          set -e
+          echo "codigo=$codigo" >> "$GITHUB_OUTPUT"
+          if [ -f datos/geocache.json ]; then
+            mkdir -p ../../corridas/estado
+            cp datos/geocache.json ../../corridas/estado/geocache.json
+          fi
+
+      - name: Subir lo publicado a main
+        id: main
+        if: steps.revision.outputs.codigo == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVISOR: ${{ inputs.revisor }}
+        run: |
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.https://github.com/.extraheader"
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "Ventana internacional" client/public/data/eventosInternacionales.json scraper/decisiones.jsonl
+          if git diff --cached --quiet; then
+            echo "Nada que subir a main."
+            exit 0
+          fi
+          git commit -q -m "chore(ventana): publica la revisión de $REVISOR desde la página"
+          # decisiones.jsonl se une con merge=union; el maestro es binario y no
+          # se puede unir: si alguien lo cambió mientras tanto, esto falla y lo
+          # dice, en vez de pisar su cambio.
+          for intento in 1 2 3; do
+            if git pull -q --rebase origin main && git push -q origin HEAD:main; then
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            git fetch -q --unshallow origin main 2>/dev/null || true
+            sleep $((intento * 5))
+          done
+          echo "No se pudo subir la publicación a main" >&2
+          exit 1
+
+      - name: Guardar la cola en la rama corridas
+        if: always() && steps.revision.outputs.codigo != ''
+        working-directory: ../corridas
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAIN: ${{ steps.main.outcome }}
+        run: |
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.https://github.com/.extraheader"
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "$MAIN" = "failure" ]; then
+            # Lo publicado no llegó a main: la cola vuelve a como estaba, para
+            # que esas convocatorias se puedan decidir otra vez, y el resultado
+            # dice que no se publicó.
+            git checkout -- cola/pendientes.json 2>/dev/null || true
+            python - <<'PY'
+          import json, pathlib
+          ruta = pathlib.Path("cola/ultima-revision.json")
+          r = json.loads(ruta.read_text(encoding="utf-8"))
+          r.update(estado="error", mensaje="No se publicó: no se pudo guardar en el repositorio. Intenta de nuevo en unos minutos.")
+          ruta.write_text(json.dumps(r, ensure_ascii=False, indent=2), encoding="utf-8")
+          PY
+          fi
+          git add -A
+          git commit -q -m "revisión desde la página ($ORIGEN)"
+          for intento in 1 2 3; do
+            if git pull -q --rebase origin corridas && git push -q origin HEAD:corridas; then
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((intento * 5))
+          done
+          echo "No se pudo subir la cola a la rama corridas" >&2
+          exit 1
+
+      - name: Avisar si no se publicó
+        if: always() && steps.revision.outputs.codigo != '0'
+        run: |
+          echo "No se publicó nada. El motivo está en el paso «Aplicar las decisiones»." >&2
+          exit 1

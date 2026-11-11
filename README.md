@@ -270,6 +270,8 @@ página ⭳ Excel  ←  función lee la rama `corridas`  ←  el workflow deja a
 
 - **Quién lo ve.** El ciudadano no: el botón aparece solo al abrir la página con `?equipo` (https://landingcircularutas.vercel.app/?equipo → «Explorar Ventana Internacional») y escribir la clave del equipo. El navegador la recuerda; «Salir» la borra.
 - **Mismo contrato que la API .NET**, así que el componente no distingue con cuál habla: `POST /scrape`, `GET /corridas/{id}`, `GET /ultima`, `GET /ultima/excel`, `GET /corridas/{id}/excel`.
+- **Corrida semanal.** El mismo workflow corre solo cada lunes a las 06:00 de Bogotá (`schedule`), sin que nadie apriete el botón.
+- **Revisión en la página («✓ Revisar (N)»).** Junto al botón, con la misma clave: la lista de lo que falta decidir de todas las corridas, primero lo que cierra antes. Se marca Aprobar o Rechazar, se corrige región y país si hace falta, se escribe quién revisa y se publica. `POST /revision` dispara `.github/workflows/publicar-revision.yml`, que corre el `publicar` de siempre y sube a `main` el maestro, el dataset y `decisiones.jsonl`; Vercel despliega y lo aprobado aparece en unos minutos. `GET /pendientes` y `GET /revision/{id}` alimentan la lista y el progreso. Solo existe en producción: la API .NET no tiene esas rutas.
 - **Variables de entorno en Vercel** (Project → Settings → Environment Variables, entorno *Production*), y luego *Redeploy*:
   - `CLAVE_EQUIPO`: la clave que escribe el equipo en la página. Larga y aleatoria.
   - `GITHUB_TOKEN_CORRIDAS`: token de grano fino de GitHub (Settings → Developer settings → Fine-grained tokens) limitado a este repositorio, con **Actions: Read and write** y **Contents: Read-only**. Tiene fecha de vencimiento: al vencer, la página lo dice y hay que crear otro.

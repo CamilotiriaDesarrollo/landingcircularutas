@@ -6,6 +6,7 @@ import {
   signal,
   type OnDestroy,
 } from '@angular/core'
+import { RevisionConvocatorias } from '../revision-convocatorias/revision-convocatorias'
 
 /**
  * Dispara a demanda el scraper de convocatorias y muestra el progreso.
@@ -19,8 +20,9 @@ import {
  * vez, o ya dejó la clave guardada en ese navegador (ver `modoEquipo`). Al
  * ciudadano artista no le sirve un botón que pide una clave.
  *
- * El botón NO publica nada: el scraper deja un Excel de cola que una persona
- * tiene que aprobar, y publicar es otro comando que no está expuesto por HTTP.
+ * El botón NO publica nada: el scraper deja una cola que una persona tiene
+ * que aprobar. En producción eso se hace al lado, en «Revisar»
+ * (`revision-convocatorias`); en local, con el comando `publicar`.
  */
 
 /** En la nube cada consulta son dos o tres llamadas a la API de GitHub: no hace falta ir tan seguido. */
@@ -79,6 +81,7 @@ interface UltimaCorrida {
 
 @Component({
   selector: 'app-boton-buscar-convocatorias',
+  imports: [RevisionConvocatorias],
   templateUrl: './boton-buscar-convocatorias.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -87,7 +90,7 @@ export class BotonBuscarConvocatorias implements OnDestroy {
   protected readonly error = signal('')
 
   /** Clave del equipo. En local la API .NET no la pide y se queda vacía. */
-  private readonly clave = signal(leerClave())
+  protected readonly clave = signal(leerClave())
   /**
    * Hay que pedir la clave: en producción sin clave guardada, o cuando la API
    * respondió 401 (la clave cambió).
@@ -222,13 +225,12 @@ export class BotonBuscarConvocatorias implements OnDestroy {
   protected readonly tituloDescarga = computed(() => {
     const r = this.resumen()
     const d = this.desgloseDescartes()
-    return (
-      (r ? `${r}\n` : '') +
-      (d ? `${d}\n\n` : r ? '\n' : '') +
-      'Descarga el Excel de la cola. Marca cada fila como aprobada o rechazada en ' +
-      'estado_revision, completa revisor y fecha_decision, y publica con:\n' +
-      'python -m conecta_scraper publicar --entrada <archivo>'
-    )
+    const aprobar = this.enProduccion
+      ? 'Descarga el Excel de la cola. Para aprobar o rechazar no hace falta: usa «Revisar».'
+      : 'Descarga el Excel de la cola. Marca cada fila como aprobada o rechazada en ' +
+        'estado_revision, completa revisor y fecha_decision, y publica con:\n' +
+        'python -m conecta_scraper publicar --entrada <archivo>'
+    return (r ? `${r}\n` : '') + (d ? `${d}\n\n` : r ? '\n' : '') + aprobar
   })
 
   constructor() {
@@ -318,7 +320,7 @@ export class BotonBuscarConvocatorias implements OnDestroy {
     if (r.ok) this.ultima.set((await r.json().catch(() => null)) as UltimaCorrida | null)
   }
 
-  private olvidarClave(): void {
+  protected olvidarClave(): void {
     this.clave.set('')
     guardarClave('')
     this.pideClave.set(true)

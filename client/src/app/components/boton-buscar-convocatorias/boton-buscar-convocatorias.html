@@ -47,6 +47,7 @@
         {{ descargando() ? 'Descargando…' : '⭳ ' + fechaCorrida() }}
       </button>
     }
+    <app-revision-convocatorias [clave]="clave()" (claveRechazada)="olvidarClave()" />
     @if (enProduccion && hayClave()) {
       <button type="button" class="int-scraper__salir" (click)="salir()">Salir</button>
     }

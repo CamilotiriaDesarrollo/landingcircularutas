@@ -8,6 +8,8 @@
     python -m conecta_scraper scrape            # corrida completa
     python -m conecta_scraper scrape --nivel A --solo res-artis
     python -m conecta_scraper publicar --entrada <xlsx> [--simulacro]
+    python -m conecta_scraper pendientes --archivo <json> [--cola <xlsx>]
+    python -m conecta_scraper revision-web --archivo <json> --revisor <nombre> --decisiones <json>
 """
 
 from __future__ import annotations
@@ -362,17 +364,38 @@ def main(argv: list[str] | None = None) -> int:
     p_pub.add_argument("--sin-geo", action="store_true", dest="sin_geo",
                        help="No geocodificar (más rápido; deja sin coordenadas lo nuevo)")
 
+    p_pend = sub.add_parser("pendientes",
+                            help="Actualiza la cola que la página ofrece para revisar")
+    p_pend.add_argument("--archivo", required=True, help="pendientes.json (rama corridas)")
+    p_pend.add_argument("--cola", action="append",
+                        help="Excel de cola cuyas filas sin decidir se suman (repetible)")
+
+    p_rev = sub.add_parser("revision-web",
+                           help="Publica lo que el equipo decidió en la página")
+    p_rev.add_argument("--archivo", required=True, help="pendientes.json (rama corridas)")
+    p_rev.add_argument("--revisor", required=True, help="Quién decidió")
+    p_rev.add_argument("--decisiones", required=True,
+                       help='JSON: [{"hash", "decision", "region"?, "pais"?}]')
+    p_rev.add_argument("--salida", required=True,
+                       help="Dónde dejar el Excel de cola que se publica, para auditar")
+    p_rev.add_argument("--resultado", required=True,
+                       help="JSON con el resultado, que lee la página")
+    p_rev.add_argument("--origen", default="manual", help="Quién lo pidió")
+    p_rev.add_argument("--sin-geo", action="store_true", dest="sin_geo")
+
     args = parser.parse_args(argv)
 
-    if args.comando in ("scrape", "publicar"):
+    if args.comando in ("scrape", "publicar", "revision-web"):
         from .publicar import cmd_publicar
+        from .revision import cmd_revision_web
 
         try:
             with bloqueo.tomar():
-                return (
-                    _cmd_scrape(args) if args.comando == "scrape"
-                    else cmd_publicar(args)
-                )
+                return {
+                    "scrape": _cmd_scrape,
+                    "publicar": cmd_publicar,
+                    "revision-web": cmd_revision_web,
+                }[args.comando](args)
         except bloqueo.CorridaEnCurso as e:
             print(f"ERROR: {e}")
             return 2
@@ -383,6 +406,11 @@ def main(argv: list[str] | None = None) -> int:
         from .identidad import cmd_identidad
 
         return cmd_identidad(args)
+
+    if args.comando == "pendientes":
+        from .revision import cmd_pendientes
+
+        return cmd_pendientes(args)
 
     return {
         "diagnostico": _cmd_diagnostico,

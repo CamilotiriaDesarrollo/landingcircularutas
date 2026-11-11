@@ -1,22 +1,27 @@
 # Corrida del scraper de convocatorias en la nube.
 #
-# Es el mismo CLI que corre la tarea semanal de Windows (scripts/correr_scraper.ps1)
-# y el botón en local (server/Services/ScraperService.cs). Existe porque en
-# producción el front de Vercel es estático: no hay un servidor propio donde
-# lanzar un proceso de una hora con Chromium. Vercel solo dispara esta corrida
-# y lee lo que deja (ver client/api/internacional/).
+# Es el mismo CLI que corre el botón en local (server/Services/ScraperService.cs).
+# Existe porque en producción el front de Vercel es estático: no hay un servidor
+# propio donde lanzar un proceso de una hora con Chromium. Vercel solo dispara
+# esta corrida y lee lo que deja (ver client/api/internacional/).
+#
+# Corre sola cada lunes a las 06:00 de Bogotá, y además cuando el equipo
+# aprieta «Buscar convocatorias». La tarea de Windows que hacía la corrida
+# semanal (scripts/correr_scraper.ps1) dependía de que un portátil estuviera
+# encendido y con Python: dejó de correr sin que nadie se enterara.
 #
 # Qué guarda y dónde:
 #   rama `corridas`  el Excel de cola y el reporte de cada corrida, `ultima.json`
-#                    (lo que ofrece la página) y la caché `estado.json`. Es una
-#                    rama aparte para no llenar `main` de binarios.
+#                    (lo que ofrece la página), la caché `estado.json` y
+#                    `cola/pendientes.json`, lo que la página ofrece para revisar.
+#                    Es una rama aparte para no llenar `main` de binarios.
 #   rama `main`      solo `scraper/decisiones.jsonl`: la memoria de lo ya
 #                    propuesto. Sin subirla, la corrida siguiente —en la nube o
 #                    en el portátil— volvería a proponer lo mismo.
 #   artefacto        los snapshots HTML y el log, para auditar (DI-GSI-010).
 #
-# Nada se publica aquí: el Excel de cola lo aprueba una persona y `publicar`
-# sigue siendo un comando local.
+# Nada se publica aquí: lo aprueba una persona en la página, y eso lo publica
+# otro workflow (publicar-revision.yml).
 #
 # Seguridad: ningún `${{ }}` que venga de fuera se pega en un `run:` (llega por
 # `env:` y se valida), y el token con permiso de escritura no queda guardado en
@@ -26,9 +31,13 @@
 name: Corrida del scraper
 # El título lleva el origen, que la función de Vercel usa para reconocer la
 # corrida que acaba de pedir entre las que haya en la lista.
-run-name: Corrida del scraper (${{ inputs.origen || 'manual' }})
+run-name: Corrida del scraper (${{ inputs.origen || (github.event_name == 'schedule' && 'semanal') || 'manual' }})
 
 on:
+  schedule:
+    # Lunes 06:00 en Bogotá, que no tiene horario de verano: 11:00 UTC. GitHub
+    # puede arrancarla con algunos minutos de retraso cuando hay mucha carga.
+    - cron: '0 11 * * 1'
   workflow_dispatch:
     inputs:
       origen:
@@ -56,10 +65,10 @@ jobs:
       PYTHONIOENCODING: utf-8
       PYTHONUTF8: '1'
       PYTHONUNBUFFERED: '1'
-      ORIGEN: ${{ inputs.origen || 'manual' }}
+      ORIGEN: ${{ inputs.origen || (github.event_name == 'schedule' && 'semanal') || 'manual' }}
       # `getpass.getuser()` lee LOGNAME primero: así decisiones.jsonl dice que la
       # propuesta salió de la nube, y no «runner».
-      LOGNAME: nube-${{ inputs.origen || 'manual' }}
+      LOGNAME: nube-${{ inputs.origen || (github.event_name == 'schedule' && 'semanal') || 'manual' }}
     steps:
       - name: Revisar el origen
         run: |
@@ -127,6 +136,17 @@ jobs:
           --run-id "$GITHUB_RUN_ID"
           --run-url "$RUN_URL"
           --origen "$ORIGEN"
+
+      - name: Sumar lo nuevo a la cola de revisión
+        # Lo que la página ofrece para aprobar o rechazar. Se le quita, de paso,
+        # lo que ya se decidió y lo que venció.
+        working-directory: scraper
+        env:
+          CARPETA: ${{ steps.publicar.outputs.carpeta }}
+        run: >
+          python -m conecta_scraper pendientes
+          --archivo ../../corridas/cola/pendientes.json
+          --cola "salidas/$CARPETA/Convocatorias_nuevas_$CARPETA.xlsx"
 
       - name: Guardar la corrida en la rama corridas
         working-directory: ../corridas

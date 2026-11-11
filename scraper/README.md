@@ -16,8 +16,9 @@ Diseño completo: [`docs/PLAN-AUTOSCRAPER-CONVOCATORIAS.md`](../docs/PLAN-AUTOSC
 | F3 | Cascada de extracción (feed → WP REST/API → JSON-LD → HTML → Playwright) + Nivel A | ✅ |
 | F4 | Excel de cola + `reporte.md` / `reporte.json` | ✅ |
 | F5 | `publicar`: aprobadas → maestro → dataset de los dos frontales | ✅ |
-| F6 | Tarea semanal en Task Scheduler | ✅ lunes 06:00 (America/Bogota) |
+| F6 | Corrida semanal | ✅ lunes 06:00 (America/Bogota), en GitHub Actions desde nov. 2026 |
 | F7 | Botón en la Ventana Internacional (local con la API .NET; en producción con GitHub Actions) | ✅ |
+| F8 | Revisión desde la página: aprobar o rechazar sin Python, y la nube publica | ✅ |
 
 ## Uso
 
@@ -72,14 +73,23 @@ scrape  ──►  salidas/<corrida>/Convocatorias_nuevas_<corrida>.xlsx
                  │   PASADAS  lo que volvió a salir pero ya se conocía, con su
                  │            corrida y su decisión en decisiones.jsonl
                  │
-                 ▼  una persona escribe estado_revision, revisor y fecha_decision
+pendientes ─►  cola/pendientes.json (rama corridas): lo que falta decidir,
+                 │   de todas las corridas, sin lo decidido ni lo vencido
+                 │
+                 ▼  una persona aprueba o rechaza: en la página («Revisar»),
+                 │  o en el Excel (estado_revision, revisor, fecha_decision)
                  │
 publicar ──►  respalda el maestro  ──►  inserta solo las `aprobada`
                  │                       (+ fecha_registro y origen=scraper)
                  ├──►  client/public/data/eventosInternacionales.json
                  └──►  decisiones.jsonl  (quién aprobó qué y cuándo)
-                       el commit y el despliegue los decide una persona
 ```
+
+Desde la página, `revision-web` convierte lo decidido en un Excel de cola y lo
+pasa por este mismo `publicar` en GitHub Actions
+(`.github/workflows/publicar-revision.yml`), que sube el resultado a `main`:
+Vercel despliega solo. Desde el Excel, `publicar` corre en un portátil y el
+commit lo hace una persona.
 
 ## Dos niveles de fuente
 
@@ -265,10 +275,11 @@ sitio.
 
 ## Disparadores
 
-- **Tarea semanal** (`CONECTA - Scraper convocatorias internacionales`): lunes
-  06:00, vía `scripts/correr_scraper.ps1`. Para verla o quitarla:
-  `Get-ScheduledTask -TaskName "CONECTA - Scraper convocatorias internacionales"`,
-  `Unregister-ScheduledTask -TaskName "..."`.
+- **Corrida semanal**: lunes 06:00 de Bogotá, en GitHub Actions (el `schedule`
+  de `.github/workflows/corrida-scraper.yml`). Hasta noviembre de 2026 era una
+  tarea de Windows en un portátil (`scripts/correr_scraper.ps1`); dejó de
+  correr cuando el proyecto cambió de carpeta y nadie lo notó. El script sigue
+  sirviendo para correr a mano en local.
 - **Botón en la página, en local**: llama a `POST /api/internacional/scrape` de
   la API .NET, que lanza el scraper en la misma máquina. Esa API escucha solo en
   loopback y no tiene autenticación: no se despliega.
@@ -277,9 +288,13 @@ sitio.
   `.github/workflows/corrida-scraper.yml`, que corre este mismo `scrape` en
   GitHub Actions (~15 min). El Excel queda en la rama `corridas` y la página lo
   ofrece desde ahí; las propuestas se suben a `main` en `decisiones.jsonl`.
-  Antes de correr la tarea semanal en el portátil conviene un `git pull`, para
+  Antes de correr el scraper en el portátil conviene un `git pull`, para
   no volver a proponer lo que ya propuso la nube. Configuración: README raíz,
   «Corrida del scraper en producción».
+- **«Revisar» en la página, en producción**: lista `cola/pendientes.json` y
+  manda lo decidido a `.github/workflows/publicar-revision.yml`. Las corridas
+  hechas en un portátil no entran a esa cola solas; se suman con
+  `python -m conecta_scraper pendientes --archivo <cola> --cola <Excel>`.
 
 ## Qué se versiona y qué no
 
@@ -290,4 +305,4 @@ sitio.
 | `fuentes/identidad.json` y `client/public/logos/fuentes/` | ✅ versionados | Logo y color de cada sitio. Se versionan para que el generador no necesite red y para que el despliegue lleve los logos. |
 | `datos/` | ❌ ignorado | Caché desechable: ETag, geocodificación, snapshots HTML, logs, y lo crudo de `identidad` (los logos tal como se descargaron). Se regenera. |
 | `salidas/` | ❌ ignorado | Una carpeta por corrida. El Excel aprobado ya quedó en el maestro. |
-| rama `corridas` | ✅ rama aparte | Lo que dejan las corridas en la nube: Excel de cola, reporte y caché. Aparte para no llenar `main` de binarios; conserva las últimas 60. |
+| rama `corridas` | ✅ rama aparte | Lo que dejan las corridas en la nube: Excel de cola, reporte y caché; la cola de revisión (`cola/`), los Excel publicados desde la página (`revisiones/`) y la caché de coordenadas (`estado/geocache.json`). Aparte para no llenar `main` de binarios; conserva las últimas 60 corridas. |
