@@ -1,18 +1,18 @@
 {
-  "run_id": "43058897308",
-  "run_url": "https://github.com/CamilotiriaDesarrollo/landingcircularutas/actions/runs/43058897308",
-  "carpeta": "2026-11-11_1156",
-  "fecha": "2026-11-11T12:15:00-05:00",
-  "origen": "verificacion-2",
+  "run_id": "43952517036",
+  "run_url": "https://github.com/CamilotiriaDesarrollo/landingcircularutas/actions/runs/43952517036",
+  "carpeta": "2026-11-16_1543",
+  "fecha": "2026-11-16T15:52:10-05:00",
+  "origen": "semanal",
   "totales": {
     "fuentes_consultadas": 146,
-    "items_encontrados": 1767,
-    "nuevos": 109,
-    "descartados": 1658,
-    "con_error": 9,
-    "sin_cambios": 21,
-    "descartados_sin_novedad": 335,
-    "descartados_no_servian": 1323
+    "items_encontrados": 1650,
+    "nuevos": 59,
+    "descartados": 1591,
+    "con_error": 7,
+    "sin_cambios": 35,
+    "descartados_sin_novedad": 370,
+    "descartados_no_servian": 1221
   },
-  "excel": "salidas/2026-11-11_1156/Convocatorias_nuevas_2026-11-11_1156.xlsx"
+  "excel": "salidas/2026-11-16_1543/Convocatorias_nuevas_2026-11-16_1543.xlsx"
 }
