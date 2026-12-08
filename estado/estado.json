@@ -1,71 +1,71 @@
 {
   "version": 1,
-  "ultima_corrida": "2026-12-04T19:57:17-05:00",
+  "ultima_corrida": "2026-12-07T19:16:07-05:00",
   "fuentes": {
     "res-artis-open-calls": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:46:53-05:00",
+      "ultima_corrida": "2026-12-07T19:07:16-05:00",
       "items_ultima_corrida": 300,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "2ccf0ea240f58595",
+      "hash_contenido": "7bdeefa8b2842e72",
       "urls_vistas": []
     },
     "on-the-move-deadlines": {
-      "etag": "\"1796430661\"",
-      "last_modified": "Sat, 05 Dec 2026 00:31:01 GMT",
-      "ultima_corrida": "2026-12-04T19:46:54-05:00",
-      "items_ultima_corrida": 63,
+      "etag": "\"1796683063\"",
+      "last_modified": "Mon, 07 Dec 2026 22:37:43 GMT",
+      "ultima_corrida": "2026-12-07T19:07:17-05:00",
+      "items_ultima_corrida": 64,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "61b8c29168f32c8f",
+      "hash_contenido": "7eee8465cc0be7dc",
       "urls_vistas": []
     },
     "arteinformado-premios": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:46:56-05:00",
+      "ultima_corrida": "2026-12-07T19:07:19-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "1b7f60a040d8d226",
+      "hash_contenido": "05222842bf9b80d8",
       "urls_vistas": []
     },
     "arteinformado-becas": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:46:56-05:00",
+      "ultima_corrida": "2026-12-07T19:07:19-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "50f9b36cfa26e1c0",
+      "hash_contenido": "2c0214fbc73b71e9",
       "urls_vistas": []
     },
     "culture360-opportunities": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:47:00-05:00",
+      "ultima_corrida": "2026-12-07T19:07:23-05:00",
       "items_ultima_corrida": 48,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "9f07d3c8d3fc7a13",
+      "hash_contenido": "9623100927f98788",
       "urls_vistas": []
     },
     "artist-communities-open-calls": {
-      "etag": "\"1796413836-gzip\"",
-      "last_modified": "Fri, 04 Dec 2026 19:50:36 GMT",
-      "ultima_corrida": "2026-12-04T19:47:00-05:00",
+      "etag": "\"1796677848-gzip\"",
+      "last_modified": "Mon, 07 Dec 2026 21:10:48 GMT",
+      "ultima_corrida": "2026-12-07T19:07:23-05:00",
       "items_ultima_corrida": 0,
-      "corridas_sin_resultados": 7,
+      "corridas_sin_resultados": 8,
       "ultimo_error": "",
-      "hash_contenido": "f3906c4da1408c47",
+      "hash_contenido": "bc4ba25a6e9927e5",
       "urls_vistas": []
     },
     "ibermusicas": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:47:03-05:00",
+      "ultima_corrida": "2026-12-07T19:07:24-05:00",
       "items_ultima_corrida": 30,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -73,29 +73,29 @@
       "urls_vistas": []
     },
     "ibercultura-viva-editais": {
-      "etag": "\"5fd8409f1cc57b047085439c4f048dd6-gzip\"",
-      "last_modified": "Thu, 03 Dec 2026 08:43:15 GMT",
-      "ultima_corrida": "2026-12-04T19:47:05-05:00",
+      "etag": "\"7368cd3bbb0b4cb62170c9f2c3db30af-gzip\"",
+      "last_modified": "Mon, 07 Dec 2026 18:06:29 GMT",
+      "ultima_corrida": "2026-12-07T19:07:27-05:00",
       "items_ultima_corrida": 12,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "6d709ddb99d6f8eb",
+      "hash_contenido": "40916ad706b3aee3",
       "urls_vistas": []
     },
     "ibermuseos": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:47:05-05:00",
+      "ultima_corrida": "2026-12-07T19:07:27-05:00",
       "items_ultima_corrida": 0,
-      "corridas_sin_resultados": 7,
+      "corridas_sin_resultados": 8,
       "ultimo_error": "HTTP 403",
       "hash_contenido": "",
       "urls_vistas": []
     },
     "segib": {
       "etag": "",
-      "last_modified": "Fri, 04 Dec 2026 11:23:46 GMT",
-      "ultima_corrida": "2026-12-04T19:47:06-05:00",
+      "last_modified": "Mon, 07 Dec 2026 12:04:17 GMT",
+      "ultima_corrida": "2026-12-07T19:07:28-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -103,19 +103,19 @@
       "urls_vistas": []
     },
     "casa-america": {
-      "etag": "\"1796431627-gzip\"",
-      "last_modified": "Sat, 05 Dec 2026 00:47:07 GMT",
-      "ultima_corrida": "2026-12-04T19:47:08-05:00",
+      "etag": "\"1796688450-gzip\"",
+      "last_modified": "Tue, 08 Dec 2026 00:07:30 GMT",
+      "ultima_corrida": "2026-12-07T19:07:31-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "2a0e409bb5a857e7",
+      "hash_contenido": "918fcff0c3eaab64",
       "urls_vistas": []
     },
     "fundacion-carolina": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:47:10-05:00",
+      "ultima_corrida": "2026-12-07T19:07:34-05:00",
       "items_ultima_corrida": 30,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -125,7 +125,7 @@
     "fundacion-botin": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:47:14-05:00",
+      "ultima_corrida": "2026-12-07T19:07:38-05:00",
       "items_ultima_corrida": 30,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -135,17 +135,17 @@
     "fulbright-colombia": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:47:16-05:00",
+      "ultima_corrida": "2026-12-07T19:07:40-05:00",
       "items_ultima_corrida": 30,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "2d39c3943b4b4529",
+      "hash_contenido": "dfb5ec20163528dd",
       "urls_vistas": []
     },
     "icom-noticias": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:47:18-05:00",
+      "ultima_corrida": "2026-12-07T19:07:42-05:00",
       "items_ultima_corrida": 30,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -155,7 +155,7 @@
     "assitej": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:47:21-05:00",
+      "ultima_corrida": "2026-12-07T19:07:46-05:00",
       "items_ultima_corrida": 30,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -163,9 +163,9 @@
       "urls_vistas": []
     },
     "aerowaves": {
-      "etag": "\"ac964acac343be3ef6a59ab7d4ed1678\"",
-      "last_modified": "Wed, 02 Dec 2026 16:54:15 GMT",
-      "ultima_corrida": "2026-12-04T19:47:21-05:00",
+      "etag": "\"a46672d886e7222c1ad21a33b306319b\"",
+      "last_modified": "Sun, 06 Dec 2026 16:29:38 GMT",
+      "ultima_corrida": "2026-12-07T19:07:46-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -175,7 +175,7 @@
     "30diasenbici-com": {
       "etag": "\"eb0023a5745b0aa02f74442e90a06bbf\"",
       "last_modified": "Sat, 21 Nov 2026 20:52:34 GMT",
-      "ultima_corrida": "2026-12-04T19:47:23-05:00",
+      "ultima_corrida": "2026-12-07T19:07:47-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -184,18 +184,18 @@
     },
     "a2imindieweek-org": {
       "etag": "",
-      "last_modified": "Sat, 05 Dec 2026 00:47:24 GMT",
-      "ultima_corrida": "2026-12-04T19:47:24-05:00",
+      "last_modified": "Tue, 08 Dec 2026 00:07:49 GMT",
+      "ultima_corrida": "2026-12-07T19:07:49-05:00",
       "items_ultima_corrida": 5,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "46353275605f5b91",
+      "hash_contenido": "3276929570dbcc20",
       "urls_vistas": []
     },
     "ace-iafor-org": {
       "etag": "\"59c8a0e2f7e5c12470dcc435eb3a037d\"",
       "last_modified": "Thu, 19 Nov 2026 12:14:52 GMT",
-      "ultima_corrida": "2026-12-04T19:47:24-05:00",
+      "ultima_corrida": "2026-12-07T19:07:50-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -203,9 +203,9 @@
       "urls_vistas": []
     },
     "aerowaves-org": {
-      "etag": "\"ac964acac343be3ef6a59ab7d4ed1678\"",
-      "last_modified": "Wed, 02 Dec 2026 16:54:15 GMT",
-      "ultima_corrida": "2026-12-04T19:47:25-05:00",
+      "etag": "\"a46672d886e7222c1ad21a33b306319b\"",
+      "last_modified": "Sun, 06 Dec 2026 16:29:38 GMT",
+      "ultima_corrida": "2026-12-07T19:07:50-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -215,9 +215,9 @@
     "annecyfestival-com": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:47:25-05:00",
+      "ultima_corrida": "2026-12-07T19:07:51-05:00",
       "items_ultima_corrida": 0,
-      "corridas_sin_resultados": 7,
+      "corridas_sin_resultados": 8,
       "ultimo_error": "",
       "hash_contenido": "04033fe985dfbd74",
       "urls_vistas": []
@@ -225,9 +225,9 @@
     "apap365-org": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:47:26-05:00",
+      "ultima_corrida": "2026-12-07T19:07:52-05:00",
       "items_ultima_corrida": 0,
-      "corridas_sin_resultados": 7,
+      "corridas_sin_resultados": 8,
       "ultimo_error": "HTTP 403",
       "hash_contenido": "",
       "urls_vistas": []
@@ -235,7 +235,7 @@
     "arte-asoc-es": {
       "etag": "\"b4da8c7c437ddfcaa72fde46cbf3d2ae-gzip\"",
       "last_modified": "Wed, 25 Nov 2026 10:32:52 GMT",
-      "ultima_corrida": "2026-12-04T19:47:27-05:00",
+      "ultima_corrida": "2026-12-07T19:07:54-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -245,7 +245,7 @@
     "artelagunaprize-com": {
       "etag": "\"bb11a06e54948a09e6d18966b96d7d8a\"",
       "last_modified": "Fri, 04 Dec 2026 09:53:26 GMT",
-      "ultima_corrida": "2026-12-04T19:47:28-05:00",
+      "ultima_corrida": "2026-12-07T19:07:54-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -253,19 +253,19 @@
       "urls_vistas": []
     },
     "assitej-international-org": {
-      "etag": "W/\"d04267279d59b3fe19e9e7d936e08dad\"",
-      "last_modified": "Thu, 03 Dec 2026 17:39:30 GMT",
-      "ultima_corrida": "2026-12-04T19:47:29-05:00",
+      "etag": "W/\"f3193dcdb7fe59eb9f7fc5da6a590a30\"",
+      "last_modified": "Sun, 06 Dec 2026 14:46:29 GMT",
+      "ultima_corrida": "2026-12-07T19:07:55-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "8d7e9650b637a7ac",
+      "hash_contenido": "82c52c90202f33f1",
       "urls_vistas": []
     },
     "ateliersolar-org": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:47:30-05:00",
+      "ultima_corrida": "2026-12-07T19:07:57-05:00",
       "items_ultima_corrida": 5,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -275,8 +275,8 @@
     "aucegypt-edu": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:48:00-05:00",
-      "items_ultima_corrida": 25,
+      "ultima_corrida": "2026-12-07T19:08:03-05:00",
+      "items_ultima_corrida": 1,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
       "hash_contenido": "dad4e1c79e03173a",
@@ -455,13 +455,14 @@
         "dc6687b4e2cd",
         "e2cdcc98d8cf",
         "f496952a394d",
-        "feb610bbcc83"
+        "feb610bbcc83",
+        "51e7121519b9"
       ]
     },
     "baboro-ie": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:48:06-05:00",
+      "ultima_corrida": "2026-12-07T19:08:10-05:00",
       "items_ultima_corrida": 1,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -479,7 +480,7 @@
     "balmoral-de": {
       "etag": "\"57e1f677a3b3bf53e2b0027712b1c504\"",
       "last_modified": "Thu, 03 Dec 2026 11:06:09 GMT",
-      "ultima_corrida": "2026-12-04T19:48:07-05:00",
+      "ultima_corrida": "2026-12-07T19:08:11-05:00",
       "items_ultima_corrida": 1,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -489,7 +490,7 @@
     "barcelona-amc-iafor-org": {
       "etag": "\"e314334cfa5cf248f09b21f9259ce003\"",
       "last_modified": "Wed, 25 Nov 2026 07:12:19 GMT",
-      "ultima_corrida": "2026-12-04T19:48:08-05:00",
+      "ultima_corrida": "2026-12-07T19:08:12-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -499,7 +500,7 @@
     "belfastinternationalartsfestival-com": {
       "etag": "\"bd8606a58d4d0577325dc74e0db182a3\"",
       "last_modified": "Thu, 05 Nov 2026 21:39:39 GMT",
-      "ultima_corrida": "2026-12-04T19:48:10-05:00",
+      "ultima_corrida": "2026-12-07T19:08:14-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -509,7 +510,7 @@
     "bienaldelchaco-org": {
       "etag": "\"59a5c948d0d0b4c6fccc6edde943e755\"",
       "last_modified": "Thu, 26 Nov 2026 23:32:38 GMT",
-      "ultima_corrida": "2026-12-04T19:48:11-05:00",
+      "ultima_corrida": "2026-12-07T19:08:17-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -519,17 +520,17 @@
     "bigci-org": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:48:12-05:00",
+      "ultima_corrida": "2026-12-07T19:08:18-05:00",
       "items_ultima_corrida": 5,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "5123206211f5b4a1",
+      "hash_contenido": "3f1ef4ca0b17ad2f",
       "urls_vistas": []
     },
     "bionicfestival-com": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:48:13-05:00",
+      "ultima_corrida": "2026-12-07T19:08:20-05:00",
       "items_ultima_corrida": 5,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -539,7 +540,7 @@
     "boustany-foundation-org": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:48:22-05:00",
+      "ultima_corrida": "2026-12-07T19:08:31-05:00",
       "items_ultima_corrida": 3,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -555,9 +556,9 @@
       ]
     },
     "buchmesse-de": {
-      "etag": "\"1796430609\"",
-      "last_modified": "Sat, 05 Dec 2026 00:30:09 GMT",
-      "ultima_corrida": "2026-12-04T19:48:31-05:00",
+      "etag": "\"1796657606\"",
+      "last_modified": "Mon, 07 Dec 2026 15:33:26 GMT",
+      "ultima_corrida": "2026-12-07T19:08:37-05:00",
       "items_ultima_corrida": 2,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -624,7 +625,7 @@
     "cairdefestival-com": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:48:31-05:00",
+      "ultima_corrida": "2026-12-07T19:08:38-05:00",
       "items_ultima_corrida": 5,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -640,21 +641,21 @@
     "campuschina-org": {
       "etag": "\"54cc9020db83dd1:0\"",
       "last_modified": "Fri, 04 Dec 2026 10:35:05 GMT",
-      "ultima_corrida": "2026-12-04T19:48:56-05:00",
+      "ultima_corrida": "2026-12-07T19:09:02-05:00",
       "items_ultima_corrida": 0,
-      "corridas_sin_resultados": 7,
+      "corridas_sin_resultados": 8,
       "ultimo_error": "el sitemap abrió, pero ninguna de las 21 páginas contestó",
       "hash_contenido": "",
       "urls_vistas": []
     },
     "campusfrance-org": {
-      "etag": "W/\"1796364021\"",
-      "last_modified": "Fri, 04 Dec 2026 06:00:21 GMT",
-      "ultima_corrida": "2026-12-04T19:49:04-05:00",
-      "items_ultima_corrida": 2,
+      "etag": "W/\"1796634024\"",
+      "last_modified": "Mon, 07 Dec 2026 09:00:24 GMT",
+      "ultima_corrida": "2026-12-07T19:09:10-05:00",
+      "items_ultima_corrida": 1,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "e2425aed8b91eb60",
+      "hash_contenido": "abfb488e56e34397",
       "urls_vistas": [
         "6cd40ea410b8",
         "9218653a8c49",
@@ -706,13 +707,14 @@
         "afde9014d3c0",
         "f4694dcd0cac",
         "681e498321d0",
-        "72a4cd5f06ee"
+        "72a4cd5f06ee",
+        "dadad5875cb6"
       ]
     },
     "caramiatheatre-org": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:49:06-05:00",
+      "ultima_corrida": "2026-12-07T19:09:11-05:00",
       "items_ultima_corrida": 5,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -722,7 +724,7 @@
     "chinesescholarshipcouncil-com": {
       "etag": "",
       "last_modified": "Fri, 04 Dec 2026 08:57:36 GMT",
-      "ultima_corrida": "2026-12-04T19:49:06-05:00",
+      "ultima_corrida": "2026-12-07T19:09:12-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -732,7 +734,7 @@
     "choicemusicprize-ie": {
       "etag": "\"575475b4076f74eda7d506a4c37a00c7\"",
       "last_modified": "Sat, 28 Nov 2026 15:34:29 GMT",
-      "ultima_corrida": "2026-12-04T19:49:12-05:00",
+      "ultima_corrida": "2026-12-07T19:09:20-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -742,9 +744,9 @@
     "cinars-org": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:49:19-05:00",
+      "ultima_corrida": "2026-12-07T19:09:27-05:00",
       "items_ultima_corrida": 0,
-      "corridas_sin_resultados": 7,
+      "corridas_sin_resultados": 8,
       "ultimo_error": "el sitemap abrió, pero ninguna de las 7 páginas contestó",
       "hash_contenido": "",
       "urls_vistas": []
@@ -752,7 +754,7 @@
     "classicalnext-com": {
       "etag": "W/\"0302b5a92da6d02c20a0dbc374d39501\"",
       "last_modified": "Fri, 04 Dec 2026 15:20:57 GMT",
-      "ultima_corrida": "2026-12-04T19:49:21-05:00",
+      "ultima_corrida": "2026-12-07T19:09:29-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -762,7 +764,7 @@
     "cmf-fmc-ca": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:49:22-05:00",
+      "ultima_corrida": "2026-12-07T19:09:30-05:00",
       "items_ultima_corrida": 12,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -772,7 +774,7 @@
     "congreso-redlgc-com": {
       "etag": "\"cff086f99ac9a68f1be481670211d997\"",
       "last_modified": "Wed, 23 Sep 2026 18:19:32 GMT",
-      "ultima_corrida": "2026-12-04T19:49:26-05:00",
+      "ultima_corrida": "2026-12-07T19:09:34-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -782,7 +784,7 @@
     "congresoiberoamericanodecultura-org": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:49:29-05:00",
+      "ultima_corrida": "2026-12-07T19:09:38-05:00",
       "items_ultima_corrida": 5,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -792,7 +794,7 @@
     "congresoip-uptc-com": {
       "etag": "\"eeef3cee273a187bea5d4b744ea817c0\"",
       "last_modified": "Fri, 07 Nov 2025 01:49:46 GMT",
-      "ultima_corrida": "2026-12-04T19:49:30-05:00",
+      "ultima_corrida": "2026-12-07T19:09:39-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -802,9 +804,9 @@
     "congresomundialinfancia-com": {
       "etag": "W/\"103-jO1TKYiLoWyYbDC7qlRBRaBPXNo\"",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:49:33-05:00",
+      "ultima_corrida": "2026-12-07T19:09:40-05:00",
       "items_ultima_corrida": 0,
-      "corridas_sin_resultados": 7,
+      "corridas_sin_resultados": 8,
       "ultimo_error": "",
       "hash_contenido": "8ced5329888ba16c",
       "urls_vistas": []
@@ -812,7 +814,7 @@
     "copperleg-rae-ee": {
       "etag": "\"6b8312fea39361487ae61031852415f7\"",
       "last_modified": "Wed, 25 Nov 2026 12:14:23 GMT",
-      "ultima_corrida": "2026-12-04T19:49:34-05:00",
+      "ultima_corrida": "2026-12-07T19:09:41-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -822,7 +824,7 @@
     "coquetelmolotov-com-br": {
       "etag": "W/\"9c48fbca7cf22cbf49c38520902163f2\"",
       "last_modified": "Wed, 02 Dec 2026 00:08:24 GMT",
-      "ultima_corrida": "2026-12-04T19:49:34-05:00",
+      "ultima_corrida": "2026-12-07T19:09:42-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -830,9 +832,9 @@
       "urls_vistas": []
     },
     "corkfilmfest-org": {
-      "etag": "\"d19e8e1eb627330c18a6acf9c23db14c-gzip\"",
-      "last_modified": "Fri, 04 Dec 2026 21:50:45 GMT",
-      "ultima_corrida": "2026-12-04T19:49:36-05:00",
+      "etag": "\"567d2a42fd7d91afed3d5032e36f6b95-gzip\"",
+      "last_modified": "Mon, 07 Dec 2026 21:50:48 GMT",
+      "ultima_corrida": "2026-12-07T19:09:45-05:00",
       "items_ultima_corrida": 9,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -842,7 +844,7 @@
     "corkmidsummer-com": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:49:38-05:00",
+      "ultima_corrida": "2026-12-07T19:09:48-05:00",
       "items_ultima_corrida": 3,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -856,9 +858,9 @@
     "creativedebuts-co-uk": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:49:38-05:00",
+      "ultima_corrida": "2026-12-07T19:09:49-05:00",
       "items_ultima_corrida": 0,
-      "corridas_sin_resultados": 7,
+      "corridas_sin_resultados": 8,
       "ultimo_error": "",
       "hash_contenido": "1632cfd0d3bad294",
       "urls_vistas": []
@@ -866,7 +868,7 @@
     "cultura-comune-salerno-it": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:49:40-05:00",
+      "ultima_corrida": "2026-12-07T19:09:51-05:00",
       "items_ultima_corrida": 5,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -876,10 +878,10 @@
     "daad-co": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:49:40-05:00",
+      "ultima_corrida": "2026-12-07T19:09:53-05:00",
       "items_ultima_corrida": 0,
-      "corridas_sin_resultados": 1,
-      "ultimo_error": "bloqueada_por_robots",
+      "corridas_sin_resultados": 2,
+      "ultimo_error": "",
       "hash_contenido": "4f9e72669a5d39cf",
       "urls_vistas": [
         "07409b005f48",
@@ -959,7 +961,7 @@
     "diaphonique-org": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:49:41-05:00",
+      "ultima_corrida": "2026-12-07T19:09:54-05:00",
       "items_ultima_corrida": 3,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -972,48 +974,48 @@
     },
     "diff-ie": {
       "etag": "",
-      "last_modified": "Fri, 04 Dec 2026 15:40:15 GMT",
-      "ultima_corrida": "2026-12-04T19:49:41-05:00",
+      "last_modified": "Mon, 07 Dec 2026 18:18:06 GMT",
+      "ultima_corrida": "2026-12-07T19:09:54-05:00",
       "items_ultima_corrida": 20,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "b2208fa913c559f6",
+      "hash_contenido": "aed07f2859994abd",
       "urls_vistas": []
     },
     "dublinbookfestival-com": {
       "etag": "",
-      "last_modified": "Thu, 03 Dec 2026 18:31:13 GMT",
-      "ultima_corrida": "2026-12-04T19:49:42-05:00",
+      "last_modified": "Mon, 07 Dec 2026 12:29:45 GMT",
+      "ultima_corrida": "2026-12-07T19:09:55-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "184566e5dd58e74e",
+      "hash_contenido": "7b3170c4f53d5202",
       "urls_vistas": []
     },
     "dublindancefestival-ie": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:49:45-05:00",
+      "ultima_corrida": "2026-12-07T19:09:57-05:00",
       "items_ultima_corrida": 0,
-      "corridas_sin_resultados": 7,
+      "corridas_sin_resultados": 8,
       "ultimo_error": "",
-      "hash_contenido": "3e7495338f3830b0",
+      "hash_contenido": "97f31140deb42560",
       "urls_vistas": []
     },
     "dublingalleryweekend-ie": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:49:46-05:00",
+      "ultima_corrida": "2026-12-07T19:09:59-05:00",
       "items_ultima_corrida": 5,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "6f94b3bfecb59889",
+      "hash_contenido": "0f809d5bbeb31d28",
       "urls_vistas": []
     },
     "dublintheatrefestival-ie": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:49:47-05:00",
+      "ultima_corrida": "2026-12-07T19:10:00-05:00",
       "items_ultima_corrida": 5,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1022,28 +1024,28 @@
     },
     "esraro-com": {
       "etag": "",
-      "last_modified": "Fri, 04 Dec 2026 07:09:51 GMT",
-      "ultima_corrida": "2026-12-04T19:49:47-05:00",
+      "last_modified": "Tue, 08 Dec 2026 00:10:00 GMT",
+      "ultima_corrida": "2026-12-07T19:10:01-05:00",
       "items_ultima_corrida": 20,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "d1f29ee7f292debb",
+      "hash_contenido": "b48a932f6eb47342",
       "urls_vistas": []
     },
     "eventos-unad-edu-co": {
       "etag": "",
-      "last_modified": "Sat, 05 Dec 2026 00:49:51 GMT",
-      "ultima_corrida": "2026-12-04T19:49:51-05:00",
+      "last_modified": "Tue, 08 Dec 2026 00:10:03 GMT",
+      "ultima_corrida": "2026-12-07T19:10:03-05:00",
       "items_ultima_corrida": 50,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "a95a5573ee8eb7a5",
+      "hash_contenido": "aa7b0c930152d0d1",
       "urls_vistas": []
     },
     "faa-illinois-edu": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:49:52-05:00",
+      "ultima_corrida": "2026-12-07T19:10:03-05:00",
       "items_ultima_corrida": 5,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1109,7 +1111,7 @@
     "farmstudio-cz": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:49:55-05:00",
+      "ultima_corrida": "2026-12-07T19:10:07-05:00",
       "items_ultima_corrida": 2,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1124,7 +1126,7 @@
     "feiranacionaldeartesanato-com-br": {
       "etag": "\"db05b28b5974db46466833b23464bf25-gzip\"",
       "last_modified": "Mon, 30 Nov 2026 21:01:43 GMT",
-      "ultima_corrida": "2026-12-04T19:49:56-05:00",
+      "ultima_corrida": "2026-12-07T19:10:09-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1134,7 +1136,7 @@
     "festicinehuelva-com": {
       "etag": "\"9731581a2e6a27ea4eb65f4699c87d01-gzip\"",
       "last_modified": "Fri, 04 Dec 2026 08:47:25 GMT",
-      "ultima_corrida": "2026-12-04T19:50:01-05:00",
+      "ultima_corrida": "2026-12-07T19:10:14-05:00",
       "items_ultima_corrida": 9,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1144,17 +1146,17 @@
     "festivaldeinvernochapada-com-br": {
       "etag": "\"ef6b49a39b0d69cf58f2fc3b95692598-gzip\"",
       "last_modified": "Wed, 05 Aug 2026 14:37:39 GMT",
-      "ultima_corrida": "2026-12-04T19:50:07-05:00",
+      "ultima_corrida": "2026-12-07T19:10:17-05:00",
       "items_ultima_corrida": 0,
-      "corridas_sin_resultados": 1,
-      "ultimo_error": "SSLError: HTTPSConnectionPool(host='www.festivaldeinvernochapada.com.br', port=443): Max retries exceeded with url: /feed/ (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.festivaldeinvernochapada.com.br'. (_ssl.c:1011)\"))) · el navegador tampoco: navegador: ERR_CERT_COMMON_NAME_INVALID",
+      "corridas_sin_resultados": 2,
+      "ultimo_error": "HTTP 404",
       "hash_contenido": "49008ff4cd8f0a69",
       "urls_vistas": []
     },
     "festivalpanoramic-cat": {
       "etag": "\"c963dff7ffd8d6ffe58ce6daf6e33f06-gzip\"",
       "last_modified": "Fri, 04 Dec 2026 11:22:22 GMT",
-      "ultima_corrida": "2026-12-04T19:50:12-05:00",
+      "ultima_corrida": "2026-12-07T19:10:21-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1164,7 +1166,7 @@
     "ficfusa-com": {
       "etag": "\"88ede0b7fe706ddacf7bbf1679fdbaba\"",
       "last_modified": "Wed, 02 Dec 2026 03:58:36 GMT",
-      "ultima_corrida": "2026-12-04T19:50:13-05:00",
+      "ultima_corrida": "2026-12-07T19:10:22-05:00",
       "items_ultima_corrida": 9,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1174,9 +1176,9 @@
     "ficmafest-org": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:50:15-05:00",
+      "ultima_corrida": "2026-12-07T19:10:23-05:00",
       "items_ultima_corrida": 0,
-      "corridas_sin_resultados": 5,
+      "corridas_sin_resultados": 6,
       "ultimo_error": "HTTP 404",
       "hash_contenido": "2bfa1c39df344997",
       "urls_vistas": []
@@ -1184,9 +1186,9 @@
     "fidba-com-ar": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:50:19-05:00",
+      "ultima_corrida": "2026-12-07T19:10:27-05:00",
       "items_ultima_corrida": 0,
-      "corridas_sin_resultados": 7,
+      "corridas_sin_resultados": 8,
       "ultimo_error": "",
       "hash_contenido": "dc3faea16ac3ea33",
       "urls_vistas": []
@@ -1194,9 +1196,9 @@
     "fiestadelaartesania-tur-ar": {
       "etag": "\"7397cee3aca47f2843cf2c2a6f959e2f-gzip\"",
       "last_modified": "Wed, 09 Sep 2026 11:52:47 GMT",
-      "ultima_corrida": "2026-12-04T19:50:21-05:00",
+      "ultima_corrida": "2026-12-07T19:10:29-05:00",
       "items_ultima_corrida": 0,
-      "corridas_sin_resultados": 5,
+      "corridas_sin_resultados": 6,
       "ultimo_error": "HTTP 500",
       "hash_contenido": "871950070623112e",
       "urls_vistas": []
@@ -1204,17 +1206,17 @@
     "filmmakers-festhome-com": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:50:22-05:00",
+      "ultima_corrida": "2026-12-07T19:10:31-05:00",
       "items_ultima_corrida": 0,
-      "corridas_sin_resultados": 7,
+      "corridas_sin_resultados": 8,
       "ultimo_error": "",
-      "hash_contenido": "1cf2dff25681a08d",
+      "hash_contenido": "419c027c97755e35",
       "urls_vistas": []
     },
     "folk-org": {
       "etag": "",
-      "last_modified": "Fri, 04 Dec 2026 21:41:50 GMT",
-      "ultima_corrida": "2026-12-04T19:50:23-05:00",
+      "last_modified": "Mon, 07 Dec 2026 22:46:24 GMT",
+      "ultima_corrida": "2026-12-07T19:10:31-05:00",
       "items_ultima_corrida": 1,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1263,7 +1265,7 @@
     "fotofestiwal-com": {
       "etag": "\"425ea88732c9b606cc13813beca89b15\"",
       "last_modified": "Mon, 18 Mar 2024 09:39:56 GMT",
-      "ultima_corrida": "2026-12-04T19:50:25-05:00",
+      "ultima_corrida": "2026-12-07T19:10:34-05:00",
       "items_ultima_corrida": 33,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1271,19 +1273,19 @@
       "urls_vistas": []
     },
     "fringefest-com": {
-      "etag": "\"1796082730\"",
-      "last_modified": "Mon, 30 Nov 2026 23:52:10 GMT",
-      "ultima_corrida": "2026-12-04T19:51:13-05:00",
-      "items_ultima_corrida": 0,
-      "corridas_sin_resultados": 1,
-      "ultimo_error": "SSLError: HTTPSConnectionPool(host='fringefest.com', port=443): Max retries exceeded with url: /rss.xml (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1011)'))) · el navegador tampoco: navegador: TimeoutError: Page.goto: Timeout 25000ms exceeded.\nCall log:\n  - navigating to \"https://fringefest.com/rss.xml\", waiting until \"domcon",
+      "etag": "\"1796688637\"",
+      "last_modified": "Tue, 08 Dec 2026 00:10:37 GMT",
+      "ultima_corrida": "2026-12-07T19:10:38-05:00",
+      "items_ultima_corrida": 2,
+      "corridas_sin_resultados": 0,
+      "ultimo_error": "",
       "hash_contenido": "9d84317f856a0870",
       "urls_vistas": []
     },
     "fulbrightscholars-org": {
-      "etag": "\"1796430503\"",
-      "last_modified": "Sat, 05 Dec 2026 00:28:23 GMT",
-      "ultima_corrida": "2026-12-04T19:51:14-05:00",
+      "etag": "\"1796687034\"",
+      "last_modified": "Mon, 07 Dec 2026 23:43:54 GMT",
+      "ultima_corrida": "2026-12-07T19:10:38-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1293,7 +1295,7 @@
     "fundacionbotin-org": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:51:16-05:00",
+      "ultima_corrida": "2026-12-07T19:10:41-05:00",
       "items_ultima_corrida": 5,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1303,7 +1305,7 @@
     "galwayfilmfleadh-com": {
       "etag": "W/\"f1f8bdcf972dca8238a9391c1ceb2b75\"",
       "last_modified": "Tue, 24 Nov 2026 17:26:16 GMT",
-      "ultima_corrida": "2026-12-04T19:51:17-05:00",
+      "ultima_corrida": "2026-12-07T19:10:42-05:00",
       "items_ultima_corrida": 50,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1313,9 +1315,9 @@
     "gijon-es": {
       "etag": "W/\"6abbc3f1-1982\"",
       "last_modified": "Tue, 29 Sep 2026 13:58:09 GMT",
-      "ultima_corrida": "2026-12-04T19:51:39-05:00",
+      "ultima_corrida": "2026-12-07T19:10:44-05:00",
       "items_ultima_corrida": 0,
-      "corridas_sin_resultados": 7,
+      "corridas_sin_resultados": 8,
       "ultimo_error": "",
       "hash_contenido": "6c33903b3d10edf5",
       "urls_vistas": []
@@ -1323,7 +1325,7 @@
     "globalfundforwomen-org": {
       "etag": "W/\"fec572bcf0b639ead42cb44a1813b95d\"",
       "last_modified": "Thu, 03 Dec 2026 21:00:32 GMT",
-      "ultima_corrida": "2026-12-04T19:51:40-05:00",
+      "ultima_corrida": "2026-12-07T19:10:46-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1333,7 +1335,7 @@
     "gmsmediaconference-com": {
       "etag": "W/\"fe-/XTJ0GR3W26T3bptEj1wTIEJmy4\"",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:51:43-05:00",
+      "ultima_corrida": "2026-12-07T19:10:47-05:00",
       "items_ultima_corrida": 1,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1345,10 +1347,10 @@
     "goethe-de": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:51:48-05:00",
+      "ultima_corrida": "2026-12-07T19:10:59-05:00",
       "items_ultima_corrida": 0,
-      "corridas_sin_resultados": 5,
-      "ultimo_error": "",
+      "corridas_sin_resultados": 6,
+      "ultimo_error": "el sitemap abrió, pero ninguna de las 1 páginas contestó",
       "hash_contenido": "64e3a50f56dc6252",
       "urls_vistas": [
         "03551d0738af",
@@ -1359,18 +1361,18 @@
     },
     "graphichistorycompany-com": {
       "etag": "",
-      "last_modified": "Thu, 03 Dec 2026 16:23:55 GMT",
-      "ultima_corrida": "2026-12-04T19:51:49-05:00",
+      "last_modified": "Mon, 07 Dec 2026 06:05:04 GMT",
+      "ultima_corrida": "2026-12-07T19:10:59-05:00",
       "items_ultima_corrida": 1,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "4753641b24951d96",
+      "hash_contenido": "1d57fdc362a7f276",
       "urls_vistas": []
     },
     "greatescapefestival-com": {
       "etag": "W/\"c15b3bdc606facb516730c393262aadd\"",
       "last_modified": "Wed, 02 Dec 2026 15:23:16 GMT",
-      "ultima_corrida": "2026-12-04T19:51:50-05:00",
+      "ultima_corrida": "2026-12-07T19:11:00-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1380,7 +1382,7 @@
     "hcmf-co-uk": {
       "etag": "\"0a8598f3aed0315aeac4e0b37f9f700c\"",
       "last_modified": "Wed, 25 Nov 2026 15:44:49 GMT",
-      "ultima_corrida": "2026-12-04T19:51:52-05:00",
+      "ultima_corrida": "2026-12-07T19:11:05-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1390,7 +1392,7 @@
     "horowitz-foundation-org": {
       "etag": "W/\"ff-Vl7FE8TQMfkXBSP5ScPk2ydCH6U\"",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:51:56-05:00",
+      "ultima_corrida": "2026-12-07T19:11:06-05:00",
       "items_ultima_corrida": 2,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1407,7 +1409,7 @@
     "iaa-fadu-uba-ar": {
       "etag": "W/\"d952a33cc3abfb7dd2e007b0490e036f\"",
       "last_modified": "Thu, 03 Dec 2026 17:10:09 GMT",
-      "ultima_corrida": "2026-12-04T19:51:59-05:00",
+      "ultima_corrida": "2026-12-07T19:11:07-05:00",
       "items_ultima_corrida": 15,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1416,8 +1418,8 @@
     },
     "ibermusicas-org": {
       "etag": "",
-      "last_modified": "Fri, 04 Dec 2026 21:40:14 GMT",
-      "ultima_corrida": "2026-12-04T19:52:00-05:00",
+      "last_modified": "Mon, 07 Dec 2026 19:37:39 GMT",
+      "ultima_corrida": "2026-12-07T19:11:09-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1427,7 +1429,7 @@
     "icom-museum": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:52:01-05:00",
+      "ultima_corrida": "2026-12-07T19:11:10-05:00",
       "items_ultima_corrida": 5,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1437,9 +1439,9 @@
     "ifcolombie-fr": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:52:02-05:00",
+      "ultima_corrida": "2026-12-07T19:11:12-05:00",
       "items_ultima_corrida": 0,
-      "corridas_sin_resultados": 5,
+      "corridas_sin_resultados": 6,
       "ultimo_error": "",
       "hash_contenido": "63f82140ecacb02a",
       "urls_vistas": []
@@ -1447,7 +1449,7 @@
     "iff-rocks": {
       "etag": "\"18ec0dcc7682eb9e50b6e13479be09bd\"",
       "last_modified": "Mon, 09 Nov 2026 13:25:52 GMT",
-      "ultima_corrida": "2026-12-04T19:52:04-05:00",
+      "ultima_corrida": "2026-12-07T19:11:13-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1455,9 +1457,9 @@
       "urls_vistas": []
     },
     "integrative-gmu-edu": {
-      "etag": "W/\"cfae66006773499466a598ebc7f732f0\"",
+      "etag": "W/\"21d2312e97287bef699c53a645ced258\"",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:52:04-05:00",
+      "ultima_corrida": "2026-12-07T19:11:14-05:00",
       "items_ultima_corrida": 20,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1467,27 +1469,27 @@
     "irelandmusicweek-com": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:54:30-05:00",
+      "ultima_corrida": "2026-12-07T19:13:41-05:00",
       "items_ultima_corrida": 0,
-      "corridas_sin_resultados": 7,
-      "ultimo_error": "ConnectTimeout: HTTPSConnectionPool(host='irelandmusicweek.com', port=443): Max retries exceeded with url: /sitemap.xml (Caused by ConnectTimeoutError(<HTTPSConnection(host='irelandmusicweek.com', port=443) at 0x7fdae221f680>, 'Connection to irelandmusicweek.com timed out. (connect timeout=20)')) · el navegador tampoco: navegador: TimeoutError: Page.goto: Timeout 25000ms exceeded.\nCall log:\n  - navigating to \"https://irelandmusicweek.com/sitemap.xml\", waiting unt",
+      "corridas_sin_resultados": 8,
+      "ultimo_error": "ConnectTimeout: HTTPSConnectionPool(host='irelandmusicweek.com', port=443): Max retries exceeded with url: /sitemap.xml (Caused by ConnectTimeoutError(<HTTPSConnection(host='irelandmusicweek.com', port=443) at 0x7fa8c7dc5e20>, 'Connection to irelandmusicweek.com timed out. (connect timeout=20)')) · el navegador tampoco: navegador: TimeoutError: Page.goto: Timeout 25000ms exceeded.\nCall log:\n  - navigating to \"https://irelandmusicweek.com/sitemap.xml\", waiting unt",
       "hash_contenido": "8f39143fab41cc3d",
       "urls_vistas": []
     },
     "itsliquid-com": {
-      "etag": "\"ea09e7fa3421d5c3d721b9e4d5579aac\"",
-      "last_modified": "Fri, 04 Dec 2026 15:39:00 GMT",
-      "ultima_corrida": "2026-12-04T19:54:31-05:00",
+      "etag": "\"8e7b48db0515bde142ae0de319c61cf8\"",
+      "last_modified": "Mon, 07 Dec 2026 14:23:13 GMT",
+      "ultima_corrida": "2026-12-07T19:13:42-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "8defb750b90ee682",
+      "hash_contenido": "8164d78981961958",
       "urls_vistas": []
     },
     "iwp-uiowa-edu": {
-      "etag": "W/\"1796429179\"",
-      "last_modified": "Sat, 05 Dec 2026 00:06:19 GMT",
-      "ultima_corrida": "2026-12-04T19:54:37-05:00",
+      "etag": "W/\"1796688413\"",
+      "last_modified": "Tue, 08 Dec 2026 00:06:53 GMT",
+      "ultima_corrida": "2026-12-07T19:13:44-05:00",
       "items_ultima_corrida": 4,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1510,29 +1512,29 @@
       ]
     },
     "jazzahead-de": {
-      "etag": "\"35649ea221d9fc453f9c1bafd7ee113d\"",
-      "last_modified": "Thu, 03 Dec 2026 07:21:43 GMT",
-      "ultima_corrida": "2026-12-04T19:54:41-05:00",
+      "etag": "\"7680af64501e9b2b3182ca0f3b61c50b\"",
+      "last_modified": "Mon, 07 Dec 2026 15:57:43 GMT",
+      "ultima_corrida": "2026-12-07T19:13:48-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "bbfc4281f044262c",
+      "hash_contenido": "a42362a38f6c9762",
       "urls_vistas": []
     },
     "labiennale-org": {
-      "etag": "\"1796429515-0-gzip\"",
-      "last_modified": "Sat, 05 Dec 2026 00:11:55 GMT",
-      "ultima_corrida": "2026-12-04T19:54:43-05:00",
+      "etag": "\"1796688670-0-gzip\"",
+      "last_modified": "Tue, 08 Dec 2026 00:11:10 GMT",
+      "ultima_corrida": "2026-12-07T19:13:53-05:00",
       "items_ultima_corrida": 50,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "c5b84c2730be520f",
+      "hash_contenido": "f7949e4125d75db4",
       "urls_vistas": []
     },
     "labiennaledelyon-com": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:55:08-05:00",
+      "ultima_corrida": "2026-12-07T19:13:55-05:00",
       "items_ultima_corrida": 1,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1647,7 +1649,7 @@
     "latingrammyculturalfoundation-org": {
       "etag": "W/\"552fb40c8a5154369d72b7de5f882c12\"",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:55:09-05:00",
+      "ultima_corrida": "2026-12-07T19:13:56-05:00",
       "items_ultima_corrida": 24,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1782,7 +1784,7 @@
     "latirfestival-org": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:55:12-05:00",
+      "ultima_corrida": "2026-12-07T19:13:59-05:00",
       "items_ultima_corrida": 4,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1792,7 +1794,7 @@
     "leakeyfoundation-org": {
       "etag": "\"bcc3c631ca76085a74b5657c4d87a445\"",
       "last_modified": "Thu, 03 Dec 2026 22:04:04 GMT",
-      "ultima_corrida": "2026-12-04T19:55:13-05:00",
+      "ultima_corrida": "2026-12-07T19:14:00-05:00",
       "items_ultima_corrida": 20,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1800,9 +1802,9 @@
       "urls_vistas": []
     },
     "londonbookfair-co-uk": {
-      "etag": "W/\"171-661d87214b0f2-gzip\"",
-      "last_modified": "Sat, 05 Dec 2026 00:55:15 GMT",
-      "ultima_corrida": "2026-12-04T19:55:17-05:00",
+      "etag": "\"171-661ce814594d9-gzip\"",
+      "last_modified": "Fri, 04 Dec 2026 13:03:40 GMT",
+      "ultima_corrida": "2026-12-07T19:14:04-05:00",
       "items_ultima_corrida": 2,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1848,7 +1850,7 @@
     "loop-barcelona-com": {
       "etag": "\"cf0ce836b9bcca061a3d87faf5819bb8-gzip\"",
       "last_modified": "Mon, 30 Nov 2026 11:22:48 GMT",
-      "ultima_corrida": "2026-12-04T19:55:19-05:00",
+      "ultima_corrida": "2026-12-07T19:14:06-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1858,7 +1860,7 @@
     "nationalcelticfestival-com": {
       "etag": "W/\"1bf-sfc/2VZ1YWQyL8YbkIWIz5lnBG8\"",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:55:22-05:00",
+      "ultima_corrida": "2026-12-07T19:14:07-05:00",
       "items_ultima_corrida": 1,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1871,21 +1873,21 @@
       ]
     },
     "newmusicdublin-ie": {
-      "etag": "W/\"261-/pvUGp7pGsXN+m/lQx76d7xbqxA\"",
+      "etag": "W/\"315-oqwP1rk9CIOSSJnz0m4luD0mHd0\"",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:55:24-05:00",
+      "ultima_corrida": "2026-12-07T19:14:09-05:00",
       "items_ultima_corrida": 0,
-      "corridas_sin_resultados": 7,
+      "corridas_sin_resultados": 8,
       "ultimo_error": "",
-      "hash_contenido": "fe9bd41a9ee91ac5",
+      "hash_contenido": "a2ac0fd6b93d0883",
       "urls_vistas": []
     },
     "oas-org": {
       "etag": "W/\"0c0861fbccc1:0\"",
       "last_modified": "Fri, 06 May 2011 16:32:00 GMT",
-      "ultima_corrida": "2026-12-04T19:55:24-05:00",
+      "ultima_corrida": "2026-12-07T19:14:10-05:00",
       "items_ultima_corrida": 0,
-      "corridas_sin_resultados": 3,
+      "corridas_sin_resultados": 4,
       "ultimo_error": "",
       "hash_contenido": "ebb85cd4c4221fb4",
       "urls_vistas": [
@@ -1896,8 +1898,8 @@
     },
     "offf-barcelona": {
       "etag": "",
-      "last_modified": "Mon, 30 Nov 2026 23:53:49 GMT",
-      "ultima_corrida": "2026-12-04T19:55:24-05:00",
+      "last_modified": "Fri, 04 Dec 2026 07:52:59 GMT",
+      "ultima_corrida": "2026-12-07T19:14:11-05:00",
       "items_ultima_corrida": 20,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1905,19 +1907,19 @@
       "urls_vistas": []
     },
     "ojodepescado": {
-      "etag": "W/\"4583ae98ce38bff141faca311ab061f9\"",
-      "last_modified": "Thu, 19 Nov 2026 22:20:26 GMT",
-      "ultima_corrida": "2026-12-04T19:55:28-05:00",
+      "etag": "W/\"a49f4e061bf4ec287aaa073b3c89911f\"",
+      "last_modified": "Tue, 08 Dec 2026 00:02:15 GMT",
+      "ultima_corrida": "2026-12-07T19:14:15-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "401646180b1136cd",
+      "hash_contenido": "edb5b82bd8dc2cf5",
       "urls_vistas": []
     },
     "panoramaducinemacolombien-com": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:55:32-05:00",
+      "ultima_corrida": "2026-12-07T19:14:19-05:00",
       "items_ultima_corrida": 5,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1927,7 +1929,7 @@
     "penumbrafoundation-org": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:55:33-05:00",
+      "ultima_corrida": "2026-12-07T19:14:20-05:00",
       "items_ultima_corrida": 1,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1944,7 +1946,7 @@
     "peointernational-org": {
       "etag": "W/\"840ff79fd74ca3718c12df7a509bc91d\"",
       "last_modified": "Wed, 18 Nov 2026 20:22:49 GMT",
-      "ultima_corrida": "2026-12-04T19:55:33-05:00",
+      "ultima_corrida": "2026-12-07T19:14:21-05:00",
       "items_ultima_corrida": 1,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1954,7 +1956,7 @@
     "poetry-festival-co-uk": {
       "etag": "W/\"be18f5cdfbed459b7c2aef5d9399714f\"",
       "last_modified": "Fri, 06 Nov 2026 12:04:31 GMT",
-      "ultima_corrida": "2026-12-04T19:55:34-05:00",
+      "ultima_corrida": "2026-12-07T19:14:22-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1964,7 +1966,7 @@
     "pop-kultur-berlin": {
       "etag": "\"0bb4f0bb2ec0b0e7df9270b02182fa63\"",
       "last_modified": "Thu, 26 Nov 2026 13:27:15 GMT",
-      "ultima_corrida": "2026-12-04T19:55:34-05:00",
+      "ultima_corrida": "2026-12-07T19:14:22-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1973,18 +1975,18 @@
     },
     "primaverasound-com": {
       "etag": "",
-      "last_modified": "Sat, 05 Dec 2026 00:55:35 GMT",
-      "ultima_corrida": "2026-12-04T19:55:36-05:00",
+      "last_modified": "Tue, 08 Dec 2026 00:14:24 GMT",
+      "ultima_corrida": "2026-12-07T19:14:25-05:00",
       "items_ultima_corrida": 100,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "a72dda8c0b3e4cb0",
+      "hash_contenido": "47164af43a2d4e60",
       "urls_vistas": []
     },
     "rezidence-idu-cz": {
       "etag": "W/\"42ec86866c429f3c0b7306856426490c\"",
       "last_modified": "Thu, 26 Nov 2026 09:29:21 GMT",
-      "ultima_corrida": "2026-12-04T19:55:38-05:00",
+      "ultima_corrida": "2026-12-07T19:14:28-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -1994,11 +1996,11 @@
     "rmit-edu-au": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:56:09-05:00",
+      "ultima_corrida": "2026-12-07T19:14:56-05:00",
       "items_ultima_corrida": 25,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "e744b7d289fd87c2",
+      "hash_contenido": "0d8bcbb7630c20f8",
       "urls_vistas": [
         "115733bd1dc9",
         "12e1005ba761",
@@ -2174,45 +2176,70 @@
         "d17950af68af",
         "d2f66233d2da",
         "e6d2680276f4",
-        "fa7734d4b13c"
+        "fa7734d4b13c",
+        "19bf9ed4745b",
+        "1d54d3270893",
+        "26c42314c4bb",
+        "2e82c300b0da",
+        "33ecedf08cb3",
+        "59fc59f12814",
+        "5d2234bdee9f",
+        "62715ce54777",
+        "7bfd1a6a91e2",
+        "83f10751773d",
+        "92a992a22ee5",
+        "9a44299b790f",
+        "9cd5198d8aa7",
+        "a4fddea82d76",
+        "ac122625662d",
+        "c0f07e52cd67",
+        "c7b4906fb140",
+        "cd469cbec7bd",
+        "cf3a55cfb881",
+        "d380306eb985",
+        "d3ea0d413676",
+        "dd98740fc6b1",
+        "f04a28deaed5",
+        "f4316d2d3576",
+        "f6634c6e3a4a"
       ]
     },
     "rosalux-de": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:56:10-05:00",
+      "ultima_corrida": "2026-12-07T19:14:58-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "2ae6e0fb32df575e",
+      "hash_contenido": "d4f4ca4795e5e2a4",
       "urls_vistas": []
     },
     "schoolhouseconnection-org": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:56:11-05:00",
+      "ultima_corrida": "2026-12-07T19:14:59-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "9dd6fce1c6656123",
+      "hash_contenido": "cac56f4ef12f17be",
       "urls_vistas": []
     },
     "seriesmania-com": {
       "etag": "",
-      "last_modified": "Fri, 04 Dec 2026 11:04:28 GMT",
-      "ultima_corrida": "2026-12-04T19:56:13-05:00",
+      "last_modified": "Mon, 07 Dec 2026 13:35:52 GMT",
+      "ultima_corrida": "2026-12-07T19:15:01-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "e51a1d48a8bfa8d9",
+      "hash_contenido": "077783d329fe961e",
       "urls_vistas": []
     },
     "servicescape-com": {
       "etag": "\"661fdba42f78dd1:0\"",
       "last_modified": "Thu, 19 Nov 2026 14:09:51 GMT",
-      "ultima_corrida": "2026-12-04T19:56:13-05:00",
+      "ultima_corrida": "2026-12-07T19:15:01-05:00",
       "items_ultima_corrida": 0,
-      "corridas_sin_resultados": 2,
+      "corridas_sin_resultados": 3,
       "ultimo_error": "bloqueada_por_robots",
       "hash_contenido": "a7f3dff25404aa20",
       "urls_vistas": [
@@ -2250,7 +2277,7 @@
     "showcasescotlandexpo-com": {
       "etag": "\"f056aab0eb5c30220600ba61831cf7a0\"",
       "last_modified": "Thu, 08 Oct 2026 13:37:25 GMT",
-      "ultima_corrida": "2026-12-04T19:56:18-05:00",
+      "ultima_corrida": "2026-12-07T19:15:02-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -2259,18 +2286,18 @@
     },
     "showingroots-com": {
       "etag": "",
-      "last_modified": "Thu, 03 Dec 2026 21:42:39 GMT",
-      "ultima_corrida": "2026-12-04T19:56:19-05:00",
+      "last_modified": "Tue, 08 Dec 2026 00:15:02 GMT",
+      "ultima_corrida": "2026-12-07T19:15:02-05:00",
       "items_ultima_corrida": 4,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "4c0674312dcda026",
+      "hash_contenido": "26cf1ebfe03190d9",
       "urls_vistas": []
     },
     "smithfund-org": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:56:19-05:00",
+      "ultima_corrida": "2026-12-07T19:15:03-05:00",
       "items_ultima_corrida": 4,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -2285,7 +2312,7 @@
     "somos-arts-org": {
       "etag": "",
       "last_modified": "Fri, 04 Dec 2026 00:38:05 GMT",
-      "ultima_corrida": "2026-12-04T19:56:21-05:00",
+      "ultima_corrida": "2026-12-07T19:15:04-05:00",
       "items_ultima_corrida": 25,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -2293,9 +2320,9 @@
       "urls_vistas": []
     },
     "studyinnl-org": {
-      "etag": "\"1796431501\"",
-      "last_modified": "Sat, 05 Dec 2026 00:45:01 GMT",
-      "ultima_corrida": "2026-12-04T19:56:23-05:00",
+      "etag": "\"1796688901\"",
+      "last_modified": "Tue, 08 Dec 2026 00:15:01 GMT",
+      "ultima_corrida": "2026-12-07T19:15:06-05:00",
       "items_ultima_corrida": 1,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -2329,7 +2356,7 @@
     "sunnysideofthedoc-com": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:56:42-05:00",
+      "ultima_corrida": "2026-12-07T19:15:29-05:00",
       "items_ultima_corrida": 1,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -2342,37 +2369,37 @@
     "superbooth-com": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:56:44-05:00",
+      "ultima_corrida": "2026-12-07T19:15:32-05:00",
       "items_ultima_corrida": 0,
-      "corridas_sin_resultados": 7,
+      "corridas_sin_resultados": 8,
       "ultimo_error": "",
       "hash_contenido": "5c1626fbec151227",
       "urls_vistas": []
     },
     "sxsw-com": {
-      "etag": "W/\"b468dfcc12e625066e1e85cb3fc3d75a\"",
-      "last_modified": "Fri, 04 Dec 2026 16:43:57 GMT",
-      "ultima_corrida": "2026-12-04T19:56:44-05:00",
+      "etag": "W/\"c937897a8c67b7293de4854719851dda\"",
+      "last_modified": "Mon, 07 Dec 2026 23:35:39 GMT",
+      "ultima_corrida": "2026-12-07T19:15:33-05:00",
       "items_ultima_corrida": 9,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "de07b5cb54cb6bf5",
+      "hash_contenido": "2dbb25df8c384c77",
       "urls_vistas": []
     },
     "tabakalera-eus": {
       "etag": "",
-      "last_modified": "Fri, 04 Dec 2026 23:16:30 GMT",
-      "ultima_corrida": "2026-12-04T19:56:45-05:00",
+      "last_modified": "Mon, 07 Dec 2026 23:16:34 GMT",
+      "ultima_corrida": "2026-12-07T19:15:36-05:00",
       "items_ultima_corrida": 0,
-      "corridas_sin_resultados": 7,
+      "corridas_sin_resultados": 8,
       "ultimo_error": "",
-      "hash_contenido": "fef073199b6d8b54",
+      "hash_contenido": "4ca1bceb09a2eca2",
       "urls_vistas": []
     },
     "taiarts-com": {
       "etag": "",
-      "last_modified": "Thu, 03 Dec 2026 17:17:43 GMT",
-      "ultima_corrida": "2026-12-04T19:56:51-05:00",
+      "last_modified": "Sun, 06 Dec 2026 18:25:11 GMT",
+      "ultima_corrida": "2026-12-07T19:15:41-05:00",
       "items_ultima_corrida": 100,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -2382,7 +2409,7 @@
     "tangoba-org": {
       "etag": "\"7bfd01b9c4221551d579139171aeb193\"",
       "last_modified": "Thu, 03 Dec 2026 12:10:51 GMT",
-      "ultima_corrida": "2026-12-04T19:56:51-05:00",
+      "ultima_corrida": "2026-12-07T19:15:42-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -2390,11 +2417,11 @@
       "urls_vistas": []
     },
     "tanzplattform2026-de": {
-      "etag": "\"myra-21877c51\"",
+      "etag": "\"myra-1b7f0c89\"",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:56:53-05:00",
+      "ultima_corrida": "2026-12-07T19:15:44-05:00",
       "items_ultima_corrida": 0,
-      "corridas_sin_resultados": 5,
+      "corridas_sin_resultados": 6,
       "ultimo_error": "",
       "hash_contenido": "5e60d0c1eae6149d",
       "urls_vistas": [
@@ -2403,8 +2430,8 @@
     },
     "teatroamil": {
       "etag": "",
-      "last_modified": "Fri, 04 Dec 2026 17:37:17 GMT",
-      "ultima_corrida": "2026-12-04T19:56:56-05:00",
+      "last_modified": "Mon, 07 Dec 2026 18:40:57 GMT",
+      "ultima_corrida": "2026-12-07T19:15:44-05:00",
       "items_ultima_corrida": 1,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -2414,19 +2441,19 @@
       ]
     },
     "tenmoirgallery-com": {
-      "etag": "W/\"6e70fbed0753873a09cede5bfc5450e0\"",
+      "etag": "W/\"e421c373a89dad906a6762f143a5c04b\"",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:56:56-05:00",
+      "ultima_corrida": "2026-12-07T19:15:45-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "f2875e7423ae9ad4",
+      "hash_contenido": "d85aa543b34b6522",
       "urls_vistas": []
     },
     "theatre-chaillot-fr": {
       "etag": "",
       "last_modified": "",
-      "ultima_corrida": "2026-12-04T19:56:58-05:00",
+      "ultima_corrida": "2026-12-07T19:15:47-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -2434,9 +2461,9 @@
       "urls_vistas": []
     },
     "tradfest-com": {
-      "etag": "\"3da7d45d240b061743202ea92218ad73\"",
-      "last_modified": "Thu, 03 Dec 2026 12:17:13 GMT",
-      "ultima_corrida": "2026-12-04T19:56:59-05:00",
+      "etag": "\"0786b7dcd6fae5979645affbc5ee56c1\"",
+      "last_modified": "Mon, 07 Dec 2026 16:16:28 GMT",
+      "ultima_corrida": "2026-12-07T19:15:50-05:00",
       "items_ultima_corrida": 1,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -2446,9 +2473,9 @@
     "uca-ac-uk": {
       "etag": "",
       "last_modified": "Mon, 19 Oct 2026 03:17:37 GMT",
-      "ultima_corrida": "2026-12-04T19:57:01-05:00",
+      "ultima_corrida": "2026-12-07T19:15:52-05:00",
       "items_ultima_corrida": 0,
-      "corridas_sin_resultados": 7,
+      "corridas_sin_resultados": 8,
       "ultimo_error": "",
       "hash_contenido": "6e0fddd1eb860a99",
       "urls_vistas": []
@@ -2456,7 +2483,7 @@
     "universidadabierta-org": {
       "etag": "\"29a281d0bf0771ae7cb6060ee7d23ead\"",
       "last_modified": "Wed, 02 Dec 2026 19:34:12 GMT",
-      "ultima_corrida": "2026-12-04T19:57:06-05:00",
+      "ultima_corrida": "2026-12-07T19:15:56-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -2466,7 +2493,7 @@
     "ventanasur-com": {
       "etag": "\"23947865ec5fd6d0f161f812c63596ec-gzip\"",
       "last_modified": "Tue, 23 Jun 2026 03:05:30 GMT",
-      "ultima_corrida": "2026-12-04T19:57:07-05:00",
+      "ultima_corrida": "2026-12-07T19:15:57-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
@@ -2475,32 +2502,32 @@
     },
     "visionsdureel-ch": {
       "etag": "",
-      "last_modified": "Fri, 04 Dec 2026 14:48:33 GMT",
-      "ultima_corrida": "2026-12-04T19:57:11-05:00",
+      "last_modified": "Mon, 07 Dec 2026 12:49:42 GMT",
+      "ultima_corrida": "2026-12-07T19:16:02-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "77b27c86841f1c9f",
+      "hash_contenido": "07de8caf3c749f5e",
       "urls_vistas": []
     },
     "worldconedu-org": {
       "etag": "\"283e0cd8a0a678be00252d93b28597c9\"",
-      "last_modified": "Wed, 21 Oct 2026 11:03:38 GMT",
-      "ultima_corrida": "2026-12-04T19:57:15-05:00",
+      "last_modified": "",
+      "ultima_corrida": "2026-12-07T19:16:05-05:00",
       "items_ultima_corrida": 7,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "8889a7aa313075b7",
+      "hash_contenido": "d0025fb3806d4df7",
       "urls_vistas": []
     },
     "youngatart-co-uk": {
       "etag": "",
-      "last_modified": "Mon, 30 Nov 2026 12:46:28 GMT",
-      "ultima_corrida": "2026-12-04T19:57:16-05:00",
+      "last_modified": "Mon, 07 Dec 2026 13:56:49 GMT",
+      "ultima_corrida": "2026-12-07T19:16:06-05:00",
       "items_ultima_corrida": 10,
       "corridas_sin_resultados": 0,
       "ultimo_error": "",
-      "hash_contenido": "3ba97a88fce7046b",
+      "hash_contenido": "3ad4182fa5ae38c0",
       "urls_vistas": []
     }
   }
