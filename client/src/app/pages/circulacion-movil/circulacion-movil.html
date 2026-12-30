@@ -1,0 +1,405 @@
+<div class="cm">
+  <div class="cm__cabecera">
+    <h2 class="cm__titulo">Mapa de circulación cultural</h2>
+  </div>
+
+  <!-- Las tres ventanas de escritorio, con los mismos nombres y colores. -->
+  <div class="cm__vistas" role="tablist" aria-label="Vistas del módulo de circulación">
+    <button
+      type="button"
+      role="tab"
+      id="cm-tab-mapa"
+      class="mcirc__view-btn cm__vista"
+      [class.mcirc__view-btn--active]="vista() === 'mapa'"
+      [attr.aria-selected]="vista() === 'mapa'"
+      aria-controls="cm-panel"
+      (click)="elegirVista('mapa')"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 21s7-6.1 7-11.5a7 7 0 0 0-14 0C5 14.9 12 21 12 21Z" />
+        <circle cx="12" cy="9.5" r="2.3" />
+      </svg>
+      <span>Circuitos</span>
+    </button>
+    <button
+      type="button"
+      role="tab"
+      id="cm-tab-grafico"
+      class="mcirc__view-btn cm__vista"
+      [class.mcirc__view-btn--active]="vista() === 'grafico'"
+      [attr.aria-selected]="vista() === 'grafico'"
+      aria-controls="cm-panel"
+      (click)="elegirVista('grafico')"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m5 7 6.5-3L19 8l-3 10-9 1-2-12Zm6.5-3L16 18M5 7l14 1" />
+        <circle cx="5" cy="7" r="1.5" fill="currentColor" stroke="none" />
+        <circle cx="11.5" cy="4" r="1.5" fill="currentColor" stroke="none" />
+        <circle cx="19" cy="8" r="1.5" fill="currentColor" stroke="none" />
+        <circle cx="16" cy="18" r="1.5" fill="currentColor" stroke="none" />
+        <circle cx="7" cy="19" r="1.5" fill="currentColor" stroke="none" />
+      </svg>
+      <span>Constelación</span>
+    </button>
+    <button
+      type="button"
+      role="tab"
+      id="cm-tab-agenda"
+      class="mcirc__view-btn cm__vista"
+      [class.mcirc__view-btn--active]="vista() === 'agenda'"
+      [attr.aria-selected]="vista() === 'agenda'"
+      aria-controls="cm-panel"
+      (click)="elegirVista('agenda')"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <rect x="3" y="5" width="18" height="16" rx="2" />
+        <path d="M7 3v4M17 3v4M3 10h18m-13 6 2.2 2.2L16 12.5" />
+      </svg>
+      <span>Agenda</span>
+    </button>
+  </div>
+
+  <div
+    #inicioPanel
+    id="cm-panel"
+    class="cm__panel"
+    role="tabpanel"
+    [attr.aria-labelledby]="'cm-tab-' + vista()"
+  >
+    @switch (vista()) {
+      @case ('mapa') {
+        <!-- ══ CIRCUITOS: región → circuitos → ficha ════════════════ -->
+        @switch (nivel()) {
+          @case ('regiones') {
+            <div class="cm-nivel">
+              <span class="cm-kicker">CIRCUITOS PROPUESTOS</span>
+              <h3 #tituloNivel class="cm-nivel__titulo" tabindex="-1">Explora por región</h3>
+              <p class="cm-nivel__ayuda">
+                Elige una región para ver sus circuitos. En cada circuito encontrarás su recorrido
+                parada por parada, con distancias y tiempos cuando hay vía terrestre.
+              </p>
+
+              <dl class="cm-cifras">
+                <div>
+                  <dt>circuitos</dt>
+                  <dd>{{ totales.circuitos }}</dd>
+                </div>
+                <div>
+                  <dt>regiones</dt>
+                  <dd>{{ totales.regiones }}</dd>
+                </div>
+                <div>
+                  <dt>municipios</dt>
+                  <dd>{{ totales.municipios }}</dd>
+                </div>
+              </dl>
+
+              <ul class="cm-regiones">
+                @for (r of regiones; track r.nombre) {
+                  <li>
+                    <button type="button" class="cm-region" (click)="elegirRegion(r.nombre)">
+                      <span class="cm-region__texto">
+                        <strong class="cm-region__nombre">{{ r.nombre }}</strong>
+                        <span class="cm-region__dato">
+                          {{ r.municipios }} municipios ·
+                          {{ r.tipos.length === 1 ? '1 tipo' : r.tipos.length + ' tipos' }}
+                        </span>
+                        <span class="cm-region__barra" aria-hidden="true">
+                          @for (t of r.tipos; track t.key) {
+                            <span [style.flex-grow]="t.n" [style.background]="t.color"></span>
+                          }
+                        </span>
+                      </span>
+                      <span class="cm-region__cuenta">
+                        <strong>{{ r.circuitos.length }}</strong>
+                        <small>{{ r.circuitos.length === 1 ? 'circuito' : 'circuitos' }}</small>
+                      </span>
+                      <span class="cm-flecha" aria-hidden="true">›</span>
+                    </button>
+                  </li>
+                }
+              </ul>
+
+              <div class="cm-leyenda">
+                <span class="cm-kicker">TIPOS DE CIRCUITO</span>
+                <ul>
+                  @for (t of leyenda; track t.key) {
+                    <li [style.--c]="t.color">
+                      <app-icono-tipo [tipo]="t.key" />
+                      {{ t.label }} <span>({{ t.n }})</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+            </div>
+          }
+
+          @case ('circuitos') {
+            <div class="cm-nivel">
+              <button type="button" class="cm-volver" (click)="volverARegiones()">
+                <span aria-hidden="true">‹</span> Todas las regiones
+              </button>
+              <span class="cm-kicker">REGIÓN</span>
+              <h3 #tituloNivel class="cm-nivel__titulo" tabindex="-1">{{ region() }}</h3>
+              <p class="cm-nivel__ayuda">
+                {{ circuitosRegion().length }}
+                {{ circuitosRegion().length === 1 ? 'circuito' : 'circuitos' }}. Filtra por tipo y
+                toca un circuito para ver su recorrido.
+              </p>
+
+              <div class="cm-filtro" role="group" aria-label="Filtrar por tipo de circuito">
+                <button
+                  type="button"
+                  class="cm-chip"
+                  [class.cm-chip--activo]="tipo() === null"
+                  [attr.aria-pressed]="tipo() === null"
+                  (click)="elegirTipo(null)"
+                >
+                  Todos <span>{{ circuitosRegion().length }}</span>
+                </button>
+                @for (t of tiposRegion(); track t.key) {
+                  <button
+                    type="button"
+                    class="cm-chip"
+                    [style.--c]="t.color"
+                    [class.cm-chip--activo]="tipo() === t.key"
+                    [attr.aria-pressed]="tipo() === t.key"
+                    [disabled]="t.n === 0"
+                    (click)="elegirTipo(t.key)"
+                  >
+                    <app-icono-tipo [tipo]="t.key" />
+                    {{ t.label }} <span>{{ t.n }}</span>
+                  </button>
+                }
+              </div>
+
+              <p class="cm-sr" role="status">
+                {{ circuitosFiltrados().length }}
+                {{ circuitosFiltrados().length === 1 ? 'circuito' : 'circuitos' }} en la lista
+              </p>
+              <ul class="cm-circuitos">
+                @for (c of circuitosFiltrados(); track c.id) {
+                  <li>
+                    <button
+                      type="button"
+                      class="cm-circuito"
+                      [style.--c]="colorDe(c.tipoCircuito)"
+                      (click)="elegirCircuito(c)"
+                    >
+                      <span class="cm-circuito__tipo">
+                        <app-icono-tipo [tipo]="c.tipoCircuito" />
+                        {{ etiquetaDe(c.tipoCircuito) }}
+                      </span>
+                      <strong class="cm-circuito__nombre">{{ c.nombre }}</strong>
+                      <span class="cm-circuito__sub">
+                        {{ c.subregion }} ·
+                        {{
+                          c.municipios.length === 1 ? '1 parada' : c.municipios.length + ' paradas'
+                        }}
+                      </span>
+                      <span class="cm-circuito__recorrido">{{ c.recorridoTexto }}</span>
+                      <span class="cm-flecha" aria-hidden="true">›</span>
+                    </button>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+
+          @case ('detalle') {
+            @if (circuito(); as c) {
+              <article class="cm-nivel cm-detalle" [style.--c]="colorDe(c.tipoCircuito)">
+                <button type="button" class="cm-volver" (click)="volverACircuitos()">
+                  <span aria-hidden="true">‹</span> Circuitos de {{ c.region }}
+                </button>
+                <span class="cm-detalle__tipo">
+                  <app-icono-tipo [tipo]="c.tipoCircuito" />
+                  {{ c.tipoCircuito }}
+                </span>
+                <h3 #tituloNivel class="cm-nivel__titulo cm-detalle__nombre" tabindex="-1">
+                  {{ c.nombre }}
+                </h3>
+
+                <dl class="cm-datos">
+                  <div>
+                    <dt>Región</dt>
+                    <dd>{{ c.region }} · {{ c.subregion }}</dd>
+                  </div>
+                  <div>
+                    <dt>Nodo principal</dt>
+                    <dd>{{ nodoPrincipal(c) }}</dd>
+                  </div>
+                  <div>
+                    <dt>Paradas</dt>
+                    <dd>
+                      {{
+                        c.municipios.length === 1
+                          ? '1 municipio'
+                          : c.municipios.length + ' municipios'
+                      }}
+                    </dd>
+                  </div>
+                  @if (totalesRuta(); as t) {
+                    <div>
+                      <dt>Distancia y tiempo en carro</dt>
+                      <dd class="cm-datos__total">{{ t.km }} km · {{ t.min }} min</dd>
+                    </div>
+                  }
+                  <!-- 48 de los 88 circuitos no traen librería: la fila solo aparece si hay dato. -->
+                  @if (c.libreriaIndependiente.trim()) {
+                    <div>
+                      <dt>Librería independiente</dt>
+                      @if (esPendiente(c.libreriaIndependiente)) {
+                        <dd class="cm-datos__pendiente">Por verificar</dd>
+                      } @else {
+                        <dd>{{ c.libreriaIndependiente }}</dd>
+                      }
+                    </div>
+                  }
+                </dl>
+
+                <h4 class="cm-detalle__seccion">Recorrido</h4>
+                @if (c.municipios.length > 1) {
+                  @if (estadoRutas() === 'cargando' || estadoRutas() === 'sin-pedir') {
+                    <p class="cm-nota" role="status">
+                      Cargando distancias y tiempos de los tramos…
+                    </p>
+                  } @else if (estadoRutas() === 'error') {
+                    <p class="cm-nota cm-nota--error" role="alert">
+                      No se pudieron cargar las distancias de los tramos. Revisa tu conexión y
+                      vuelve a cargar la página. El orden de las paradas sí está completo.
+                    </p>
+                  } @else if (sinVia()) {
+                    <!-- Hay ruta (el orden de paradas es real), pero sin carretera que
+                         las conecte: no se inventan ni distancia ni tiempo en carro. -->
+                    <p class="cm-nota">
+                      Sin conexión vial detectada entre estos municipios: el acceso real es fluvial
+                      o aéreo. Por eso los tramos no llevan distancia ni tiempo.
+                    </p>
+                  } @else if (!ruta()) {
+                    <p class="cm-nota">
+                      Aún no hay ruta vial real calculada para este recorrido: se muestra el orden
+                      de paradas únicamente.
+                    </p>
+                  }
+                }
+
+                <ol class="cm-recorrido">
+                  @for (p of paradas(); track $index; let i = $index, ultimo = $last) {
+                    <li class="cm-parada" [class.cm-parada--principal]="p.principal">
+                      <span class="cm-parada__num" aria-hidden="true">{{ i + 1 }}</span>
+                      <div class="cm-parada__cuerpo">
+                        <span class="cm-parada__nombre">
+                          {{ p.nombre }}
+                          @if (p.principal) {
+                            <span class="cm-parada__badge">Nodo principal</span>
+                          }
+                        </span>
+                        @if (!ultimo) {
+                          @if (p.tramo; as t) {
+                            <span class="cm-tramo">
+                              <span class="cm-sr">Tramo hasta {{ t.destino }}:</span>
+                              <strong
+                                >{{ t.distancia_km }} km ·
+                                {{ Math.round(t.duracion_min) }} min</strong
+                              >
+                              <small>
+                                {{ t.tipo_via }}{{ t.via_principal ? ' · ' + t.via_principal : '' }}
+                              </small>
+                            </span>
+                          } @else if (sinVia()) {
+                            <span class="cm-tramo cm-tramo--sin-via">Sin conexión vial</span>
+                          }
+                        }
+                      </div>
+                    </li>
+                  }
+                </ol>
+
+                @if (tramosSueltos().length) {
+                  <ul class="cm-tramos-sueltos">
+                    @for (t of tramosSueltos(); track $index) {
+                      <li>
+                        <strong>{{ t.origen }} → {{ t.destino }}</strong>
+                        <span
+                          >{{ t.distancia_km }} km · {{ Math.round(t.duracion_min) }} min ·
+                          {{ t.tipo_via }}</span
+                        >
+                      </li>
+                    }
+                  </ul>
+                }
+
+                <h4 class="cm-detalle__seccion">Conexiones con otros circuitos</h4>
+                @if (conexiones().length) {
+                  <p class="cm-nivel__ayuda">
+                    Comparte municipios con {{ conexiones().length }}
+                    {{ conexiones().length === 1 ? 'circuito' : 'circuitos' }}.
+                  </p>
+                  <ul class="cm-conexiones">
+                    @for (x of conexiones(); track x.circuito.id) {
+                      <li>
+                        <button
+                          type="button"
+                          class="cm-conexion"
+                          [style.--c]="colorDe(x.circuito.tipoCircuito)"
+                          (click)="abrirCircuito(x.circuito)"
+                        >
+                          <span class="cm-conexion__tipo"
+                            >{{ etiquetaDe(x.circuito.tipoCircuito) }} ·
+                            {{ x.circuito.region }}</span
+                          >
+                          <strong>{{ x.circuito.nombre }}</strong>
+                          <small>Coinciden en {{ x.municipiosTexto }}</small>
+                          <span class="cm-flecha" aria-hidden="true">›</span>
+                        </button>
+                      </li>
+                    }
+                  </ul>
+                } @else {
+                  <p class="cm-nivel__ayuda">
+                    Este circuito no tiene cruces documentados con otros.
+                  </p>
+                }
+              </article>
+            }
+          }
+        }
+      }
+
+      @case ('grafico') {
+        <!-- ══ CONSTELACIÓN: lista de municipios compartidos ══════════ -->
+        <app-constelacion-movil (abrirCircuito)="abrirCircuito($event)" />
+      }
+
+      @case ('agenda') {
+        <!-- ══ AGENDA: tarjetas en una columna, filtros en hoja inferior ═ -->
+        <app-agenda-movil />
+      }
+    }
+  </div>
+</div>

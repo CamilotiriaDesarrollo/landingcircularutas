@@ -15,7 +15,13 @@
 @import './styles/agendaFestivales.css';
 @import './styles/internacionalizacion.css';
 @import './styles/bancoConocimiento.css';
+/* Teléfono (≤ 767 px): ajustes del marco y las vistas sin mapa. Va al final
+   para ganar por orden; todo lo que cambia el escritorio está dentro de
+   `@media (max-width: 767px)` o usa clases que solo existen en el teléfono. */
+@import './styles/movil.css';
 
-/* El CSS de Leaflet se carga antes que este archivo, desde `styles` en
-   angular.json, para que los overrides de arriba (.mcirc__leaflet .leaflet-*,
-   .int-leaflet .leaflet-*) ganen por orden además de por especificidad. */
+/* El CSS de Leaflet ya no va en este paquete: angular.json lo emite aparte
+   (`leaflet.css`, sin inyectar) y el servicio EstilosLeaflet lo inserta ANTES
+   de esta hoja, solo en escritorio. Así los overrides de arriba
+   (.mcirc__leaflet .leaflet-*, .int-leaflet .leaflet-*) siguen ganando por
+   orden además de por especificidad, y el teléfono no lo descarga. */

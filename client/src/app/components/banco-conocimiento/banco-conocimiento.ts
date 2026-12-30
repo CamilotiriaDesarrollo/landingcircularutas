@@ -20,6 +20,7 @@ import {
   type SitioBanco,
   type Disciplina,
 } from '@/data/bancoConocimiento'
+import { Pantalla } from '@/services/pantalla'
 
 /**
  * Banco de conocimiento internacional: los sitios de referencia del mundo para
@@ -204,6 +205,14 @@ export class BancoConocimiento {
   protected readonly disciplinaAbierta = signal(false)
   protected readonly pais = signal('')
   protected readonly idioma = signal('')
+
+  /** Teléfono: la palabra clave queda a la vista y las listas se pliegan
+   *  bajo un botón «Filtros». En escritorio la barra no cambia. */
+  protected readonly esMovil = inject(Pantalla).esMovil
+  protected readonly listasAbiertas = signal(false)
+  protected readonly listasActivas = computed(
+    () => [this.tipo(), this.disciplina(), this.pais(), this.idioma()].filter(Boolean).length
+  )
 
   /** Tandas pintadas; el tamaño de cada una sale de las columnas que caben. */
   private readonly tandas = signal(1)

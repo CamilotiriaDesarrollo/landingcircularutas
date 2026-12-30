@@ -1,0 +1,84 @@
+<div class="cm-nivel cc">
+  <span class="cm-kicker">RED DE CONEXIONES</span>
+  <h3 class="cm-nivel__titulo">Municipios que unen circuitos</h3>
+  <p class="cm-nivel__ayuda">
+    Dos circuitos se conectan cuando comparten un municipio. Estos son los puntos de encuentro de la
+    red, de los que más circuitos reúnen a los que menos. Toca un circuito para ver su recorrido.
+  </p>
+
+  <dl class="cm-cifras">
+    <div>
+      <dt>municipios compartidos</dt>
+      <dd>{{ cifras.municipios }}</dd>
+    </div>
+    <div>
+      <dt>conexiones</dt>
+      <dd>{{ cifras.conexiones }}</dd>
+    </div>
+    <div>
+      <dt>de {{ cifras.circuitos }} circuitos conectados</dt>
+      <dd>{{ cifras.conectados }}</dd>
+    </div>
+  </dl>
+
+  <label class="cm-campo">
+    <span>Región</span>
+    <select [value]="region()" (change)="cambiarRegion($any($event.target).value)">
+      <option value="">Todas las regiones</option>
+      @for (r of regiones; track r) {
+        <option [value]="r">{{ r }}</option>
+      }
+    </select>
+  </label>
+
+  <p class="cm-sr" role="status">
+    {{ filtrados().length }} {{ filtrados().length === 1 ? 'municipio' : 'municipios' }} en la lista
+  </p>
+
+  <ol class="cc-nodos">
+    @for (m of visibles(); track m.divipola) {
+      <li class="cc-nodo">
+        <div class="cc-nodo__cabecera">
+          <div>
+            <strong class="cc-nodo__nombre">{{ m.nombre }}</strong>
+            <span class="cc-nodo__region">{{ m.regiones.join(' · ') }}</span>
+          </div>
+          <span class="cc-nodo__cuenta">
+            <strong>{{ m.circuitos.length }}</strong>
+            <small>circuitos</small>
+          </span>
+        </div>
+        <ul class="cc-nodo__circuitos" [attr.aria-label]="'Circuitos que pasan por ' + m.nombre">
+          @for (c of m.circuitos; track c.id) {
+            <li>
+              <button
+                type="button"
+                class="cc-circuito"
+                [style.--c]="colorDe(c.tipoCircuito)"
+                (click)="abrirCircuito.emit(c)"
+              >
+                <span class="cc-circuito__punto" aria-hidden="true"></span>
+                <span class="cc-circuito__texto">
+                  <strong>{{ c.nombre }}</strong>
+                  <small>{{ etiquetaDe(c.tipoCircuito) }} · {{ c.region }}</small>
+                </span>
+                <span class="cm-flecha" aria-hidden="true">›</span>
+              </button>
+            </li>
+          }
+        </ul>
+      </li>
+    }
+  </ol>
+
+  @if (restantes() > 0) {
+    <button type="button" class="cm-mas" (click)="verMas()">
+      Mostrar más municipios <span>· {{ restantes() }} restantes</span>
+    </button>
+  }
+
+  <p class="cm-nota">
+    {{ cifras.circuitos - cifras.conectados }} circuitos no comparten municipios con otros y no
+    aparecen en esta lista; siguen disponibles en «Circuitos».
+  </p>
+</div>

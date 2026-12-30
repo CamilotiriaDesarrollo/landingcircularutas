@@ -82,9 +82,27 @@
   </section>
 
   <!-- ══ MAPA INTERACTIVO ═══════════════════════════════════════ -->
-  <section class="lp-mapa" id="mapa" aria-label="Mapa interactivo de circulación">
-    <app-mapa-circulacion />
-  </section>
+  @if (esMovil()) {
+    <!-- Teléfono: sin mapa interactivo. Lista navegable de regiones y
+         circuitos, constelación en lista y agenda en tarjetas. -->
+    <section class="lp-mapa" id="mapa" aria-label="Circuitos, constelación y agenda de circulación">
+      @defer (on idle) {
+        <app-circulacion-movil />
+      } @placeholder {
+        <div class="cm-reserva">Cargando circuitos de circulación…</div>
+      }
+    </section>
+  } @else {
+    <section class="lp-mapa" id="mapa" aria-label="Mapa interactivo de circulación">
+      <!-- Diferido para sacar Leaflet del paquete inicial; se pide de
+           inmediato y se pinta en cuanto su hoja de estilos está lista. -->
+      @defer (when estilosLeafletListos(); prefetch on immediate) {
+        <app-mapa-circulacion />
+      } @placeholder {
+        <div class="mcirc-reserva" aria-hidden="true"></div>
+      }
+    </section>
+  }
 
   <!-- ══ ECOSISTEMA DE CIRCULACIÓN ══════════════════════════════ -->
   <app-ecosistema />

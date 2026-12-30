@@ -59,6 +59,135 @@
           Sitio
         </a>
       </div>
+
+      <!-- Teléfono: accesibilidad y menú quedan a la mano en el encabezado
+           (que se queda fijo arriba al desplazarse). No existen en escritorio. -->
+      @if (esMovil()) {
+        <div class="hdr-movil__acciones">
+          <button
+            #botonAcc
+            type="button"
+            class="hdr-movil__btn"
+            [class.hdr-movil__btn--activo]="panel() === 'accesibilidad'"
+            [attr.aria-expanded]="panel() === 'accesibilidad'"
+            aria-controls="hdr-panel-movil"
+            aria-label="Herramientas de accesibilidad"
+            (click)="alternarPanel('accesibilidad')"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="4.5" r="1.8" fill="currentColor" stroke="none" />
+              <path d="M5 8.5c2.3.7 4.6 1 7 1s4.7-.3 7-1M12 9.5V14m0 0-3 6.5M12 14l3 6.5" />
+            </svg>
+          </button>
+          <button
+            #botonMenu
+            type="button"
+            class="hdr-main__burger hdr-movil__btn"
+            [class.hdr-main__burger--open]="panel() === 'menu'"
+            [attr.aria-expanded]="panel() === 'menu'"
+            aria-controls="hdr-panel-movil"
+            [attr.aria-label]="panel() === 'menu' ? 'Cerrar menú' : 'Abrir menú'"
+            (click)="alternarPanel('menu')"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      }
     </div>
   </div>
+
+  @if (esMovil() && panel(); as abierto) {
+    <div class="hdr-movil__fondo" aria-hidden="true" (click)="cerrarPanel()"></div>
+    <div #panelMovil id="hdr-panel-movil" class="hdr-movil__panel">
+      @if (abierto === 'menu') {
+        <nav aria-label="Menú principal">
+          @for (g of menu; track g.grupo) {
+            <p class="hdr-movil__grupo">{{ g.grupo }}</p>
+            <ul class="hdr-movil__lista">
+              @for (e of g.entradas; track e.id) {
+                <li>
+                  <button type="button" class="hdr-movil__item" (click)="irA(e.id)">
+                    <span class="hdr-movil__item-texto">
+                      <strong>{{ e.etiqueta }}</strong>
+                      <small>{{ e.detalle }}</small>
+                    </span>
+                    <span class="hdr-movil__item-flecha" aria-hidden="true">›</span>
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+        </nav>
+      } @else {
+        <div role="group" aria-labelledby="hdr-acc-titulo">
+          <p id="hdr-acc-titulo" class="hdr-movil__grupo">Accesibilidad</p>
+          <div class="hdr-movil__acc">
+            <button
+              type="button"
+              class="hdr-movil__acc-btn"
+              [class.hdr-movil__acc-btn--activo]="accesibilidad.altoContraste()"
+              [attr.aria-pressed]="accesibilidad.altoContraste()"
+              (click)="accesibilidad.alternarContraste()"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3a9 9 0 1 0 0 18A9 9 0 0 0 12 3zm0 16V5a7 7 0 0 1 0 14z" />
+              </svg>
+              Alto contraste
+            </button>
+            <button
+              type="button"
+              class="hdr-movil__acc-btn"
+              [disabled]="accesibilidad.tamanoTexto() >= 2"
+              (click)="accesibilidad.cambiarTexto(1)"
+            >
+              <span class="hdr-movil__acc-letra" aria-hidden="true">A<sup>+</sup></span>
+              Aumentar texto
+            </button>
+            <button
+              type="button"
+              class="hdr-movil__acc-btn"
+              [disabled]="accesibilidad.tamanoTexto() <= -1"
+              (click)="accesibilidad.cambiarTexto(-1)"
+            >
+              <span class="hdr-movil__acc-letra hdr-movil__acc-letra--sm" aria-hidden="true"
+                >A<sup>−</sup></span
+              >
+              Reducir texto
+            </button>
+            <button
+              type="button"
+              class="hdr-movil__acc-btn"
+              [disabled]="accesibilidad.tamanoTexto() === 0"
+              (click)="accesibilidad.cambiarTexto(0)"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 3C7 3 3 7 3 12s4 9 9 9 9-4 9-9-4-9-9-9zm1 14h-2v-2h2v2zm0-4h-2V7h2v6z"
+                />
+              </svg>
+              Restablecer texto
+            </button>
+          </div>
+          <p class="hdr-movil__acc-estado" role="status">
+            Tamaño del texto:
+            <strong>{{
+              ['Pequeño', 'Normal', 'Grande', 'Muy grande'][accesibilidad.tamanoTexto() + 1]
+            }}</strong>
+            · Alto contraste:
+            <strong>{{ accesibilidad.altoContraste() ? 'activo' : 'inactivo' }}</strong>
+          </p>
+        </div>
+      }
+    </div>
+  }
 </header>

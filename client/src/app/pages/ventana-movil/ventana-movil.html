@@ -1,0 +1,338 @@
+<div class="int-page vm">
+  <!-- ── Cabecera y cifras: las mismas de escritorio ── -->
+  <div class="int-header">
+    <div class="int-header__inner">
+      <div class="int-header__left">
+        <span class="int-header__eyebrow">Ventana Internacional</span>
+        <h1 class="int-header__title">Internacionalización</h1>
+        <p class="int-header__desc">
+          Festivales, ferias, congresos y oportunidades para la circulación de la cultura colombiana
+          en escenarios y mercados del mundo.
+        </p>
+      </div>
+      <div class="int-header__stats">
+        <div class="int-stat">
+          <span class="int-stat__num">{{ eventosFiltrados().length }}</span>
+          <span class="int-stat__label">Eventos</span>
+        </div>
+        <div class="int-stat__div" aria-hidden="true"></div>
+        <div class="int-stat">
+          <span class="int-stat__num">{{ numPaises() }}</span>
+          <span class="int-stat__label">Países</span>
+        </div>
+        <div class="int-stat__div" aria-hidden="true"></div>
+        <div class="int-stat">
+          <span class="int-stat__num">{{ numRegiones() }}</span>
+          <span class="int-stat__label">Regiones</span>
+        </div>
+        <div class="int-stat__div" aria-hidden="true"></div>
+        <div class="int-stat">
+          <span class="int-stat__num">{{ numProximos() }}</span>
+          <span class="int-stat__label">Próximos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Abiertas / Cerradas ── -->
+  <div class="int-solapas vm-solapas" role="tablist" aria-label="Estado de las convocatorias">
+    <button
+      type="button"
+      class="int-solapa"
+      [class.int-solapa--activa]="solapa() === 'abiertas'"
+      role="tab"
+      id="vm-tab-abiertas"
+      aria-controls="vm-lista"
+      [attr.aria-selected]="solapa() === 'abiertas'"
+      (click)="elegirSolapa('abiertas')"
+    >
+      Abiertas
+      <span class="int-solapa__num">{{ numAbiertas() }}</span>
+    </button>
+    <button
+      type="button"
+      class="int-solapa"
+      [class.int-solapa--activa]="solapa() === 'cerradas'"
+      role="tab"
+      id="vm-tab-cerradas"
+      aria-controls="vm-lista"
+      [attr.aria-selected]="solapa() === 'cerradas'"
+      (click)="elegirSolapa('cerradas')"
+    >
+      Cerrados
+      <span class="int-solapa__num">{{ numCerradas() }}</span>
+    </button>
+  </div>
+  @if (solapa() === 'cerradas') {
+    <p class="vm-nota">
+      Convocatorias cuyo plazo ya pasó. Se conservan como referencia: muchas vuelven a abrir en la
+      edición siguiente.
+    </p>
+  }
+
+  <!-- ── Filtros plegables ── -->
+  <div class="vm-filtros">
+    <div class="vm-filtros__barra">
+      <button
+        type="button"
+        class="vm-filtros__toggle"
+        [class.vm-filtros__toggle--abierto]="filtrosAbiertos()"
+        [attr.aria-expanded]="filtrosAbiertos()"
+        aria-controls="vm-filtros-panel"
+        (click)="filtrosAbiertos.set(!filtrosAbiertos())"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 6h16M7 12h10M10 18h4" />
+        </svg>
+        Filtros
+        @if (numFiltros()) {
+          <span class="vm-filtros__badge">{{ numFiltros() }}</span>
+        }
+        <span class="vm-filtros__chevron" aria-hidden="true">⌄</span>
+      </button>
+      <p class="vm-filtros__resultado" role="status" aria-live="polite">
+        <strong>{{ eventosFiltrados().length }}</strong>
+        resultado{{ eventosFiltrados().length !== 1 ? 's' : '' }}
+      </p>
+    </div>
+    @if (filtrosAbiertos()) {
+      <div id="vm-filtros-panel" class="vm-filtros__panel">
+        <label class="cm-campo">
+          <span>País</span>
+          <select [value]="filtroPais()" (change)="cambiarFiltro('pais', $event)">
+            <option value="">Todos los países</option>
+            @for (p of paises(); track p) {
+              <option [value]="p">{{ p }}</option>
+            }
+          </select>
+        </label>
+        <label class="cm-campo">
+          <span>Tipo de evento</span>
+          <select [value]="filtroTipo()" (change)="cambiarFiltro('tipo', $event)">
+            <option value="">Todos los tipos</option>
+            @for (t of tiposEvento; track t) {
+              <option [value]="t">{{ t }}</option>
+            }
+          </select>
+        </label>
+        <label class="cm-campo">
+          <span>Estado</span>
+          <select [value]="filtroEstado()" (change)="cambiarFiltro('estado', $event)">
+            <option value="">Todos los estados</option>
+            @for (e of estadosDisponibles(); track e) {
+              <option [value]="e">{{ e }}</option>
+            }
+          </select>
+        </label>
+        <label class="cm-campo">
+          <span>Modalidad</span>
+          <select [value]="filtroModalidad()" (change)="cambiarFiltro('modalidad', $event)">
+            <option value="">Todas las modalidades</option>
+            @for (m of modalidades; track m) {
+              <option [value]="m">{{ m }}</option>
+            }
+          </select>
+        </label>
+        @if (numFiltros()) {
+          <button type="button" class="cm-boton cm-boton--secundario" (click)="limpiarFiltros()">
+            Limpiar filtros
+          </button>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- ── Convocatorias por región ── -->
+  <div id="vm-lista" class="vm-lista" role="tabpanel" [attr.aria-labelledby]="'vm-tab-' + solapa()">
+    @if (eventosFiltrados().length === 0) {
+      <div class="vm-vacio">
+        <p>Sin eventos con estos filtros</p>
+        <button type="button" class="cm-boton cm-boton--secundario" (click)="limpiarFiltros()">
+          Ver todos
+        </button>
+      </div>
+    } @else {
+      @for (g of gruposRegion(); track g.region) {
+        <section class="vm-region" [style.--reg-color]="g.color">
+          <h2 class="vm-region__titulo">
+            <button
+              type="button"
+              class="vm-region__boton"
+              [attr.aria-expanded]="regionAbierta() === g.region"
+              [attr.aria-controls]="'vm-region-' + $index"
+              (click)="alternarRegion(g.region)"
+            >
+              <span class="vm-region__nombre">{{ g.region }}</span>
+              <span class="vm-region__cuenta">
+                {{ g.evs.length }} evento{{ g.evs.length !== 1 ? 's' : '' }}
+              </span>
+              <span class="vm-region__chevron" aria-hidden="true">⌄</span>
+            </button>
+          </h2>
+          @if (regionAbierta() === g.region) {
+            <ul class="vm-cards" [id]="'vm-region-' + $index">
+              @for (ev of g.evs; track ev.id) {
+                <li>
+                  <button
+                    type="button"
+                    class="vm-card"
+                    [style.--card-color]="colorEvento(ev)"
+                    [attr.aria-label]="'Ver ficha: ' + ev.nombre"
+                    (click)="abrirFicha(ev)"
+                  >
+                    <span class="vm-card__top">
+                      @if (ev.estado) {
+                        <span
+                          class="int-badge"
+                          [class.int-badge--proximo]="ev.estado === 'Próximo'"
+                          [class.int-badge--finalizado]="ev.estado !== 'Próximo'"
+                          >{{ ev.estado }}</span
+                        >
+                      }
+                      <span class="vm-card__tipo">{{ ev.tipo || 'Evento cultural' }}</span>
+                    </span>
+                    <strong class="vm-card__titulo">{{ ev.nombre }}</strong>
+                    <span class="vm-card__lugar">
+                      <span class="vm-card__punto" aria-hidden="true"></span>
+                      {{ ubicacionEvento(ev) }}
+                    </span>
+                    <span class="vm-card__fecha">{{ fechaEvento(ev) }}</span>
+                    <span class="vm-card__resumen">{{ resumenEvento(ev) }}</span>
+                    <span class="vm-card__accion" aria-hidden="true">Ver ficha ›</span>
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+        </section>
+      }
+    }
+  </div>
+
+  <!-- ── Banco de conocimiento internacional ── -->
+  <div id="banco-movil" class="vm-banco">
+    @defer (on viewport) {
+      <app-banco-conocimiento />
+    } @placeholder {
+      <div class="bco-reserva"></div>
+    }
+  </div>
+
+  <!-- ── Ficha de la convocatoria ── -->
+  <app-hoja-inferior
+    [abierta]="seleccion() !== null"
+    [titulo]="seleccion()?.nombre ?? ''"
+    (cerrar)="cerrarFicha()"
+  >
+    @if (seleccion(); as ev) {
+      <div class="vm-ficha" [style.--card-color]="colorEvento(ev)">
+        <div class="vm-ficha__etiquetas">
+          @if (ev.estado) {
+            <span
+              class="int-badge"
+              [class.int-badge--proximo]="ev.estado === 'Próximo'"
+              [class.int-badge--finalizado]="ev.estado !== 'Próximo'"
+              >{{ ev.estado }}</span
+            >
+          }
+          @if (ev.tipo) {
+            <span class="vm-ficha__tipo">{{ ev.tipo }}</span>
+          }
+          @if (ev.modalidad) {
+            <span [class]="claseModalidad(ev)">{{ ev.modalidad }}</span>
+          }
+        </div>
+        <p class="vm-ficha__resumen">{{ resumenEvento(ev) }}</p>
+        <dl class="vm-ficha__datos">
+          <div>
+            <dt>Lugar</dt>
+            <dd>{{ ubicacionEvento(ev) }}</dd>
+          </div>
+          <div>
+            <dt>Región</dt>
+            <dd>
+              <span
+                class="vm-card__punto"
+                [style.background]="colorRegion(ev.region)"
+                aria-hidden="true"
+              ></span>
+              {{ ev.region || 'Sin región asignada' }}
+            </dd>
+          </div>
+          @if (rangoEvento(ev)) {
+            <div>
+              <dt>Fecha del evento</dt>
+              <dd>{{ rangoEvento(ev) }}</dd>
+            </div>
+          }
+          @if (ev.fechaLimite) {
+            <div>
+              <dt>Cierre de la convocatoria</dt>
+              <dd>{{ ev.fechaLimite }}</dd>
+            </div>
+          }
+          @if (ev.frecuencia) {
+            <div>
+              <dt>Frecuencia</dt>
+              <dd>{{ ev.frecuencia }}</dd>
+            </div>
+          }
+          @if (ev.edicion) {
+            <div>
+              <dt>Edición</dt>
+              <dd>{{ ev.edicion }}</dd>
+            </div>
+          }
+          @if (ev.sector) {
+            <div>
+              <dt>Sector</dt>
+              <dd>{{ ev.sector }}</dd>
+            </div>
+          }
+          @if (ev.disciplina) {
+            <div>
+              <dt>Disciplina</dt>
+              <dd>{{ ev.disciplina }}</dd>
+            </div>
+          }
+          @if (ev.organizador) {
+            <div>
+              <dt>Organiza</dt>
+              <dd>{{ ev.organizador }}</dd>
+            </div>
+          }
+        </dl>
+      </div>
+    }
+    <div hojaPie class="vm-ficha__acciones">
+      @if (seleccion(); as ev) {
+        @if (enlacePrincipal(ev); as url) {
+          <a class="cm-boton" [href]="url" target="_blank" rel="noopener noreferrer">
+            Ir al sitio ↗<span class="cm-sr"> (se abre en una pestaña nueva)</span>
+          </a>
+        } @else {
+          <span class="vm-ficha__sin-enlace">Sin enlace publicado</span>
+        }
+        @if (enlaceInscripcion(ev); as inscripcion) {
+          <a
+            class="cm-boton cm-boton--secundario"
+            [href]="inscripcion"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Inscripción ↗<span class="cm-sr"> (se abre en una pestaña nueva)</span>
+          </a>
+        }
+      }
+    </div>
+  </app-hoja-inferior>
+</div>

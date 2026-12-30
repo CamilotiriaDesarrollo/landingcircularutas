@@ -1,6 +1,12 @@
-import { ChangeDetectionStrategy, Component, output, signal } from '@angular/core'
+import { ChangeDetectionStrategy, Component, inject, output, signal } from '@angular/core'
+// Las dos vistas del módulo de circulación van en bloques @defer separados:
+// el escritorio trae Leaflet (y, al abrir la constelación, cytoscape y
+// d3-force); el teléfono nunca los pide.
 import { MapaCirculacion } from '@/pages/mapa-circulacion/mapa-circulacion'
+import { CirculacionMovil } from '@/pages/circulacion-movil/circulacion-movil'
 import { Ecosistema } from '@/components/ecosistema/ecosistema'
+import { Pantalla } from '@/services/pantalla'
+import { EstilosLeaflet } from '@/services/estilos-leaflet'
 
 interface MarcoItem {
   year: string
@@ -88,13 +94,17 @@ const SNC_CARDS: SncCard[] = [
 
 @Component({
   selector: 'app-home-landing',
-  imports: [MapaCirculacion, Ecosistema],
+  imports: [MapaCirculacion, CirculacionMovil, Ecosistema],
   templateUrl: './home-landing.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeLanding {
   /** Equivale a la prop `onOpenInternacional` de React. */
   readonly abrirInternacional = output<void>()
+
+  protected readonly esMovil = inject(Pantalla).esMovil
+  /** El mapa de escritorio espera su hoja de estilos antes de crearse. */
+  protected readonly estilosLeafletListos = inject(EstilosLeaflet).listos
 
   protected readonly marcoItems = MARCO_ITEMS
   protected readonly sncCards = SNC_CARDS

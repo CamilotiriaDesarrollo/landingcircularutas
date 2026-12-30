@@ -57,6 +57,23 @@
 
         <span class="bco-barra__sep" aria-hidden="true"></span>
 
+        @if (esMovil()) {
+          <button
+            type="button"
+            class="bco-plegar"
+            [class.bco-plegar--abierto]="listasAbiertas()"
+            [attr.aria-expanded]="listasAbiertas()"
+            (click)="listasAbiertas.set(!listasAbiertas())"
+          >
+            Filtros
+            @if (listasActivas()) {
+              <span class="bco-plegar__badge">{{ listasActivas() }}</span>
+            }
+            <span class="bco-plegar__chevron" aria-hidden="true">⌄</span>
+          </button>
+        }
+
+        @if (!esMovil() || listasAbiertas()) {
         @for (s of selectores(); track s.dim) {
           @if (s.dim === 'disciplina') {
             <div
@@ -143,6 +160,7 @@
               </svg>
             </div>
           }
+        }
         }
 
       </div>

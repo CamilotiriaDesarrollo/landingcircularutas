@@ -5,33 +5,14 @@ import {
 import * as L from 'leaflet'
 import type { Feature, FeatureCollection, MultiPolygon, Polygon } from 'geojson'
 import { COLOMBIA_BOUNDS } from '../mapa-circulacion.logica'
+// Tipos, colores, filtros de fecha y textos de tarjeta: compartidos con la
+// Agenda de teléfono (que no tiene mapa) para que ambas cuenten igual.
+import {
+  MESES, RUTA_FESTIVALES, coincideEstado, coincideMes, colorCategoria, diaCard, enlaceSeguro,
+  esFechaPublicada, escapar, fechaLocal, mesCard, ordenarEventos, textoFecha, tipoFecha,
+  type EstadoAgenda, type Festival,
+} from './agenda-festivales.modelo'
 
-interface Festival {
-  id: string
-  nombre: string
-  descripcion: string | null
-  categoria: string
-  subcategoria: string | null
-  departamento: string
-  municipio: string
-  departamentoCodigo: string | null
-  municipioCodigo: string | null
-  region: string
-  fechaInicio: string | null
-  fechaFin: string | null
-  mesReferencia: number | null
-  precision: string
-  estadoVerificacion: string | null
-  periodicidad: string | null
-  sede: string | null
-  organizador: string | null
-  acceso: string | null
-  sitio: string | null
-  fuente: string | null
-  urlFuente: string | null
-  notas: string | null
-  alertaAcceso: string | null
-}
 interface AreaProps {
   codigo: string
   nombre: string
@@ -41,61 +22,6 @@ interface AreaProps {
 type AreaFeature = Feature<Polygon | MultiPolygon, AreaProps>
 type Areas = FeatureCollection<Polygon | MultiPolygon, AreaProps>
 interface AreaResultado { codigo: string; nombre: string; total: number }
-type EstadoAgenda = 'todos' | 'pendientes' | 'pasados'
-
-const MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre']
-const COLORES: Record<string, string> = {
-  'Tradición y folclor': '#c65b16',
-  'Festival cultural y comunitario': '#7443e7',
-  'Música': '#e02c79',
-  'Literatura y libro': '#099fe5',
-  'Cine y audiovisual': '#6554d7',
-  'Feria y exposición': '#d18d00',
-  'Gastronomía': '#cf6b26',
-  'Religioso y patronal': '#746596',
-  'Festividades y saberes indígenas': '#008d80',
-  'Danza': '#b2389a',
-  'Teatro y artes escénicas': '#7b45e2',
-  'Artes visuales y artesanías': '#00918b',
-}
-
-function fechaLegible(iso: string): string {
-  const [anio, mes, dia] = iso.split('-').map(Number)
-  return `${dia} de ${MESES[mes - 1].toLowerCase()} de ${anio}`
-}
-function fechaLocal(): string {
-  const hoy = new Date()
-  return `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`
-}
-function coincideEstado(e: Festival, estado: EstadoAgenda, hoy: string): boolean {
-  if (estado === 'todos') return true
-  if (e.fechaInicio) {
-    const pasado = (e.fechaFin ?? e.fechaInicio) < hoy
-    return estado === (pasado ? 'pasados' : 'pendientes')
-  }
-  if (!e.mesReferencia) return false
-  const mesActual = Number(hoy.slice(5, 7))
-  const anioActual = Number(hoy.slice(0, 4))
-  const pasado = anioActual > 2026 || (anioActual === 2026 && e.mesReferencia < mesActual)
-  return estado === (pasado ? 'pasados' : 'pendientes')
-}
-function coincideMes(e: Festival, mes: number): boolean {
-  if (!mes) return true
-  if (e.fechaInicio) {
-    const inicio = `2026-${String(mes).padStart(2, '0')}-01`
-    const fin = `2026-${String(mes).padStart(2, '0')}-${new Date(2026, mes, 0).getDate()}`
-    return e.fechaInicio <= fin && (e.fechaFin ?? e.fechaInicio) >= inicio
-  }
-  return e.mesReferencia === mes
-}
-function ordenarEventos(a: Festival, b: Festival): number {
-  const ma = a.fechaInicio ? Number(a.fechaInicio.slice(5, 7)) : (a.mesReferencia ?? 13)
-  const mb = b.fechaInicio ? Number(b.fechaInicio.slice(5, 7)) : (b.mesReferencia ?? 13)
-  return ma - mb || (a.fechaInicio ?? '').localeCompare(b.fechaInicio ?? '') || a.nombre.localeCompare(b.nombre, 'es')
-}
-function escapar(value: string): string {
-  return value.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] ?? c)
-}
 
 @Component({
   selector: 'app-agenda-festivales',
@@ -116,7 +42,7 @@ export class AgendaFestivales implements OnInit, AfterViewInit, OnDestroy {
   protected readonly eventoAbierto = signal<string | null>(null)
   protected readonly limiteResultados = signal(40)
   protected readonly MESES = MESES
-  protected readonly color = (categoria: string) => COLORES[categoria] ?? '#7443e7'
+  protected readonly color = colorCategoria
   private readonly mapaEl = viewChild<ElementRef<HTMLDivElement>>('mapaAgenda')
   private mapa?: L.Map
   private capaAreas?: L.GeoJSON
@@ -216,7 +142,7 @@ export class AgendaFestivales implements OnInit, AfterViewInit, OnDestroy {
   async ngOnInit(): Promise<void> {
     try {
       const [eventos, departamentos, municipios] = await Promise.all([
-        this.cargar<{ eventos: Festival[] }>('/data/festivales2026.json'),
+        this.cargar<{ eventos: Festival[] }>(RUTA_FESTIVALES),
         this.cargar<Areas>('/data/agenda_departamentos.geojson'),
         this.cargar<Areas>('/data/agenda_municipios.geojson'),
       ])
@@ -363,23 +289,10 @@ export class AgendaFestivales implements OnInit, AfterViewInit, OnDestroy {
     this.mapa.flyToBounds(L.geoJSON(feature).getBounds(), { padding: [35, 35], maxZoom, duration: .5 })
   }
 
-  protected textoFecha(e: Festival): string {
-    if (e.precision === 'Día ritual calculado' && e.fechaInicio) return `${fechaLegible(e.fechaInicio)} · cálculo ritual, verificar con la comunidad`
-    if (e.fechaInicio) return e.fechaFin && e.fechaFin !== e.fechaInicio ? `${fechaLegible(e.fechaInicio)} – ${fechaLegible(e.fechaFin)}` : fechaLegible(e.fechaInicio)
-    if (e.mesReferencia) return `${MESES[e.mesReferencia - 1]} de 2026 · mes de referencia, día por confirmar`
-    return 'Fecha de 2026 por precisar'
-  }
-  protected diaCard(e: Festival): string {
-    return e.fechaInicio ? String(Number(e.fechaInicio.slice(8, 10))) : '—'
-  }
-  protected mesCard(e: Festival): string {
-    const mes = e.fechaInicio ? Number(e.fechaInicio.slice(5, 7)) : e.mesReferencia
-    return mes ? MESES[mes - 1].slice(0, 3).toLocaleUpperCase('es-CO') : '2026'
-  }
-  protected tipoFecha(e: Festival): string { return e.precision === 'Día ritual calculado' ? 'Día ritual calculado' : e.fechaInicio ? 'Fecha publicada' : e.mesReferencia ? 'Mes estimado' : 'Sin fecha precisa' }
-  protected esFechaPublicada(e: Festival): boolean { return e.precision === 'Día/intervalo publicado' }
-  protected enlaceSeguro(url: string | null): string | null {
-    if (!url) return null
-    try { const parsed = new URL(url); return ['http:', 'https:'].includes(parsed.protocol) ? parsed.href : null } catch { return null }
-  }
+  protected readonly textoFecha = textoFecha
+  protected readonly diaCard = diaCard
+  protected readonly mesCard = mesCard
+  protected readonly tipoFecha = tipoFecha
+  protected readonly esFechaPublicada = esFechaPublicada
+  protected readonly enlaceSeguro = enlaceSeguro
 }

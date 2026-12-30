@@ -22,19 +22,26 @@ import {
   COLOR_REGION_DESCONOCIDA,
   COUNTRY_CENTERS,
   REGION_COLORS,
-  REGIONES,
   TIPOS_EVENTO,
   eventosInternacionales,
   type EventoInternacional,
 } from '@/data/eventosInternacionales'
 import { distributeEventPositions, type CountryOutlines } from './puntos-mapa'
-
-/** Dataset publicado por el scraper tras la aprobación humana.
- *
- *  Es el MISMO archivo que consume el front de React: publicar en uno y no en
- *  el otro es como se desincronizan los datasets. El array embebido en
- *  `@/data` queda como respaldo si el JSON todavía no está publicado. */
-const RUTA_DATASET = '/data/eventosInternacionales.json'
+// Dataset, agrupación por región y textos de tarjeta: compartidos con la
+// Ventana de teléfono, que muestra la misma lista sin el mapa.
+import {
+  agruparPorRegion,
+  cargarDatasetPublicado,
+  claseModalidad,
+  colorEvento,
+  enlacePrincipal,
+  fechaEvento,
+  filtrarEventos,
+  resumenEvento,
+  separarPorSolapa,
+  ubicacionEvento,
+  type GrupoRegion,
+} from './internacionalizacion.modelo'
 
 const WORLD_BOUNDS: L.LatLngBoundsLiteral = [
   [-60, -170],
@@ -89,13 +96,6 @@ const COUNTRY_MAX_ZOOM: Record<string, number> = {
 
 const RUTA_POLIGONOS = '/data/poligonos_paises_ventana.json'
 
-const RESUMENES_SIN_AREA: Record<string, string> = {
-  'ei-059': 'Cine realizado por mujeres',
-  'ei-068': 'Teatro ecológico para jóvenes',
-  'ei-069': 'Formación en artes escénicas',
-  'ei-070': 'Ciudades y representaciones culturales',
-}
-
 function iconoEvento(color: string, seleccionado: boolean): L.DivIcon {
   return L.divIcon({
     className: `int-event-marker${seleccionado ? ' int-event-marker--selected' : ''}`,
@@ -110,13 +110,6 @@ function iconoEvento(color: string, seleccionado: boolean): L.DivIcon {
     iconAnchor: [10, 24],
     popupAnchor: [0, -24],
   })
-}
-
-/** Agrupación de la lista filtrada por región, para el acordeón horizontal. */
-interface GrupoRegion {
-  region: string
-  color: string
-  evs: EventoInternacional[]
 }
 
 @Component({
@@ -166,11 +159,7 @@ export class InternacionalizacionPage implements AfterViewInit, OnDestroy {
    */
   protected readonly solapa = signal<'abiertas' | 'cerradas'>('abiertas')
 
-  private readonly porSolapa = computed(() => {
-    const cerradas = this.eventos().filter(e => e.estado === 'Finalizado')
-    const abiertas = this.eventos().filter(e => e.estado !== 'Finalizado')
-    return { abiertas, cerradas }
-  })
+  private readonly porSolapa = computed(() => separarPorSolapa(this.eventos()))
 
   protected readonly numAbiertas = computed(() => this.porSolapa().abiertas.length)
   protected readonly numCerradas = computed(() => this.porSolapa().cerradas.length)
@@ -187,20 +176,14 @@ export class InternacionalizacionPage implements AfterViewInit, OnDestroy {
     Array.from(new Set(this.porSolapa()[this.solapa()].map(e => e.estado).filter(Boolean))).sort()
   )
 
-  protected readonly eventosFiltrados = computed(() => {
-    const filtroTipo = this.filtroTipo()
-    const filtroEstado = this.filtroEstado()
-    const filtroModalidad = this.filtroModalidad()
-    const filtroPais = this.filtroPais()
-    const base = this.porSolapa()[this.solapa()]
-    return base.filter(e => {
-      if (filtroTipo && e.tipo !== filtroTipo) return false
-      if (filtroEstado && e.estado !== filtroEstado) return false
-      if (filtroModalidad && e.modalidad !== filtroModalidad) return false
-      if (filtroPais && e.pais !== filtroPais) return false
-      return true
+  protected readonly eventosFiltrados = computed(() =>
+    filtrarEventos(this.porSolapa()[this.solapa()], {
+      tipo: this.filtroTipo(),
+      estado: this.filtroEstado(),
+      modalidad: this.filtroModalidad(),
+      pais: this.filtroPais(),
     })
-  })
+  )
 
   protected readonly numPaises = computed(
     () => new Set(this.eventosFiltrados().map(e => e.pais)).size
@@ -217,41 +200,11 @@ export class InternacionalizacionPage implements AfterViewInit, OnDestroy {
       !!(this.filtroTipo() || this.filtroEstado() || this.filtroModalidad() || this.filtroPais())
   )
 
-  /**
-   * Los eventos agrupados por región, en el orden del catálogo.
-   *
-   * DIVERGENCIA INTENCIONAL respecto a React: allí el JSX hacía
-   * `REGIONES.map(...)`, así que un evento con una región fuera del catálogo
-   * —o vacía— no caía en ningún grupo y **desaparecía de la lista sin
-   * rastro**, aunque su pin sí saliera en el mapa. Pasó de verdad: las 3
-   * primeras convocatorias publicadas por el scraper llegaron con `region: ''`
-   * y la cabecera contaba 70 mientras la lista mostraba 67.
-   *
-   * Aquí los sobrantes van a un grupo visible al final. La página no debe
-   * esconder datos que recibió: si el dato viene mal, que se vea que viene mal.
-   */
-  protected readonly gruposRegion = computed<GrupoRegion[]>(() => {
-    const eventos = this.eventosFiltrados()
-    const grupos: GrupoRegion[] = []
-    const agrupados = new Set<EventoInternacional>()
-
-    for (const region of REGIONES) {
-      const evs = eventos.filter(e => e.region === region)
-      if (evs.length === 0) continue
-      evs.forEach(e => agrupados.add(e))
-      grupos.push({ region, color: REGION_COLORS[region] ?? COLOR_REGION_DESCONOCIDA, evs })
-    }
-
-    const sueltos = eventos.filter(e => !agrupados.has(e))
-    if (sueltos.length > 0) {
-      grupos.push({
-        region: 'Sin región asignada',
-        color: COLOR_REGION_DESCONOCIDA,
-        evs: sueltos,
-      })
-    }
-    return grupos
-  })
+  /** Los eventos agrupados por región (ver `agruparPorRegion`: los que no
+   *  tienen región conocida van a un grupo visible al final). */
+  protected readonly gruposRegion = computed<GrupoRegion[]>(() =>
+    agruparPorRegion(this.eventosFiltrados())
+  )
 
   /* ── Mapa (react-leaflet → API imperativa de Leaflet) ── */
   private map: L.Map | null = null
@@ -404,68 +357,21 @@ export class InternacionalizacionPage implements AfterViewInit, OnDestroy {
     return this.selectedEvento()?.id === ev.id
   }
 
-  protected colorEvento(ev: EventoInternacional): string {
-    return REGION_COLORS[ev.region] ?? COLOR_REGION_DESCONOCIDA
-  }
-
-  /** `int-mod-badge--${ev.modalidad.toLowerCase().replace('í','i')}` del JSX. */
-  protected claseModalidad(ev: EventoInternacional): string {
-    return `int-mod-badge int-mod-badge--${ev.modalidad.toLowerCase().replace('í', 'i')}`
-  }
-
-  protected ubicacionEvento(ev: EventoInternacional): string {
-    const ciudad = ev.ciudad?.trim()
-    const pais = ev.pais?.trim()
-    return ciudad && ciudad !== pais ? `${ciudad}, ${pais}` : pais || 'Ubicación no publicada'
-  }
-
-  protected fechaEvento(ev: EventoInternacional): string {
-    if (ev.fechaInicio) {
-      return ev.fechaFin && ev.fechaFin !== ev.fechaInicio
-        ? `Evento: ${ev.fechaInicio} → ${ev.fechaFin}`
-        : `Evento: ${ev.fechaInicio}`
-    }
-    return ev.fechaLimite ? `Cierre: ${ev.fechaLimite}` : 'Fecha no publicada'
-  }
-
-  /** El catálogo no trae descripciones. La línea temática se construye solo
-   * con campos publicados, sin atribuir al evento información inventada. */
-  protected resumenEvento(ev: EventoInternacional): string {
-    const area = RESUMENES_SIN_AREA[ev.id] || ev.sector?.trim() || ev.disciplina?.trim()
-    const tema = area?.split(/\s*[/;,]\s*/)[0]?.trim()
-    return tema ? `Enfoque: ${tema}` : 'Encuentro cultural internacional'
-  }
-
-  /** Algunas fuentes guardan «www.» sin protocolo o varios enlaces en un campo. */
-  protected enlacePrincipal(ev: EventoInternacional): string {
-    for (const fuente of [ev.web, ev.inscripcion]) {
-      const encontrado = fuente?.match(/https?:\/\/[^\s]+|www\.[^\s]+/i)?.[0]
-      if (!encontrado) continue
-      const candidato = encontrado.replace(/[),.;]+$/, '')
-      try {
-        const url = new URL(/^www\./i.test(candidato) ? `https://${candidato}` : candidato)
-        if (url.protocol === 'http:' || url.protocol === 'https:') return url.href
-      } catch {
-        // Una fuente sin URL válida no se convierte en un enlace roto.
-      }
-    }
-    return ''
-  }
+  protected readonly colorEvento = colorEvento
+  protected readonly claseModalidad = claseModalidad
+  protected readonly ubicacionEvento = ubicacionEvento
+  protected readonly fechaEvento = fechaEvento
+  protected readonly resumenEvento = resumenEvento
+  protected readonly enlacePrincipal = enlacePrincipal
 
   /* ── Mapa: marcadores ── */
   /** Trae el JSON publicado; si no está, se queda con el array embebido. */
   private async cargarDataset(): Promise<void> {
-    try {
-      const respuesta = await fetch(RUTA_DATASET)
-      if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`)
-      const datos = (await respuesta.json()) as EventoInternacional[]
-      if (Array.isArray(datos) && datos.length > 0) {
-        this.posiciones = distributeEventPositions(datos, this.poligonos)
-        this.eventos.set(datos)
-      }
-    } catch {
-      // Sin JSON publicado la página sigue funcionando con los datos embebidos.
-    }
+    // Sin JSON publicado la página sigue funcionando con los datos embebidos.
+    const datos = await cargarDatasetPublicado()
+    if (!datos) return
+    this.posiciones = distributeEventPositions(datos, this.poligonos)
+    this.eventos.set(datos)
   }
 
   private async cargarPoligonos(): Promise<void> {

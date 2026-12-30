@@ -1,0 +1,288 @@
+<section class="ag" aria-label="Agenda de festivales de Colombia 2026">
+  <div class="cm-nivel">
+    <span class="cm-kicker">FESTIVALES EN COLOMBIA · 2026</span>
+    <h3 class="cm-nivel__titulo">Agenda de festivales</h3>
+    <p class="cm-nivel__ayuda">
+      Abre «Filtros» para elegir tema, departamento, municipio y mes. Con las pestañas de abajo
+      cambias entre los festivales pendientes, los que ya pasaron y todos.
+    </p>
+
+    <div class="ag-resumen" role="status" aria-live="polite" aria-atomic="true">
+      <strong class="ag-resumen__num">{{ resultados().length }}</strong>
+      <span class="ag-resumen__texto">
+        <span>{{ resultados().length === 1 ? 'festival' : 'festivales' }}</span>
+        <small>{{ estadoTexto() }}</small>
+      </span>
+    </div>
+    <h4 class="ag-titulo">{{ tituloResultados() }}</h4>
+
+    @if (filtrosActivos().length) {
+      <ul class="ag-activos" aria-label="Filtros activos">
+        @for (f of filtrosActivos(); track f.clave) {
+          <li>
+            <button
+              type="button"
+              class="ag-activo"
+              [attr.aria-label]="'Quitar filtro ' + f.texto"
+              (click)="quitarFiltro(f.clave)"
+            >
+              {{ f.texto }} <span aria-hidden="true">✕</span>
+            </button>
+          </li>
+        }
+      </ul>
+    }
+
+    <div
+      id="ag-lista"
+      class="ag-cuerpo"
+      role="tabpanel"
+      [attr.aria-labelledby]="'ag-tab-' + estadoAgenda()"
+    >
+      @if (cargando()) {
+        <p class="cm-nota" role="status">Cargando festivales…</p>
+      } @else if (error()) {
+        <p class="cm-nota cm-nota--error" role="alert">
+          No se pudo cargar la Agenda. Recarga la página para intentarlo de nuevo.
+        </p>
+      } @else if (!resultados().length) {
+        <div class="ag-vacio">
+          <span aria-hidden="true">◇</span>
+          <strong>Sin festivales para estos filtros</strong>
+          <p>Prueba otro tema o mes, o vuelve a «Todos» en la barra de abajo.</p>
+          <button type="button" class="cm-mas" (click)="limpiar()">Limpiar filtros</button>
+        </div>
+      } @else {
+        <ul class="ag-lista">
+          @for (e of visibles(); track e.id) {
+            <li
+              class="ag-fest"
+              [style.--ag-color]="color(e.categoria)"
+              [class.ag-fest--abierto]="eventoAbierto() === e.id"
+            >
+              <button
+                type="button"
+                class="ag-fest__toggle"
+                [attr.aria-expanded]="eventoAbierto() === e.id"
+                (click)="alternarEvento(e.id)"
+              >
+                <span class="ag-fest__fecha" aria-hidden="true">
+                  <strong>{{ diaCard(e) }}</strong>
+                  <span>{{ mesCard(e) }}</span>
+                </span>
+                <span class="ag-fest__resumen">
+                  <span class="ag-fest__tema">{{ e.categoria }}</span>
+                  <strong class="ag-fest__nombre">{{ e.nombre }}</strong>
+                  <span class="ag-fest__lugar">{{ e.municipio }}, {{ e.departamento }}</span>
+                  <span class="cm-sr">{{ textoFecha(e) }}</span>
+                </span>
+                <span class="ag-fest__chevron" aria-hidden="true">⌄</span>
+              </button>
+              @if (eventoAbierto() === e.id) {
+                <div class="ag-fest__detalle">
+                  <p class="ag-fest__fecha-larga">{{ textoFecha(e) }}</p>
+                  <div class="ag-precision" [class.ag-precision--estimada]="!esFechaPublicada(e)">
+                    <strong>{{ tipoFecha(e) }}</strong>
+                    <span>{{
+                      e.estadoVerificacion || 'Consulta la fuente antes de asistir.'
+                    }}</span>
+                  </div>
+                  <dl class="ag-datos">
+                    <div>
+                      <dt>Lugar</dt>
+                      <dd>{{ e.municipio }}, {{ e.departamento }}</dd>
+                    </div>
+                    @if (e.sede) {
+                      <div>
+                        <dt>Sede indicada</dt>
+                        <dd>{{ e.sede }}</dd>
+                      </div>
+                    }
+                    @if (e.subcategoria) {
+                      <div>
+                        <dt>Enfoque</dt>
+                        <dd>{{ e.subcategoria }}</dd>
+                      </div>
+                    }
+                    @if (e.organizador) {
+                      <div>
+                        <dt>Organiza</dt>
+                        <dd>{{ e.organizador }}</dd>
+                      </div>
+                    }
+                    @if (e.acceso) {
+                      <div>
+                        <dt>Acceso</dt>
+                        <dd>{{ e.acceso }}</dd>
+                      </div>
+                    }
+                  </dl>
+                  @if (e.descripcion) {
+                    <p class="ag-fest__texto">{{ e.descripcion }}</p>
+                  }
+                  @if (e.alertaAcceso) {
+                    <p class="ag-aviso">{{ e.alertaAcceso }}</p>
+                  }
+                  @if (e.notas) {
+                    <p class="ag-fest__notas">{{ e.notas }}</p>
+                  }
+                  <div class="ag-fuente">
+                    <span class="cm-kicker">FUENTE DEL REGISTRO</span>
+                    <strong>{{ e.fuente || 'Fuente documental' }}</strong>
+                    <div class="ag-fuente__enlaces">
+                      @if (enlaceSeguro(e.urlFuente); as link) {
+                        <a [href]="link" target="_blank" rel="noopener noreferrer"
+                          >Consultar fuente ↗</a
+                        >
+                      }
+                      @if (enlaceSeguro(e.sitio); as sitio) {
+                        <a [href]="sitio" target="_blank" rel="noopener noreferrer"
+                          >Sitio del evento ↗</a
+                        >
+                      }
+                    </div>
+                  </div>
+                </div>
+              }
+            </li>
+          }
+        </ul>
+        @if (resultados().length > visibles().length) {
+          <button type="button" class="cm-mas" (click)="verMas()">
+            Mostrar más festivales
+            <span>· {{ resultados().length - visibles().length }} restantes</span>
+          </button>
+        }
+      }
+    </div>
+  </div>
+
+  <!-- Barra al alcance del pulgar: queda pegada abajo mientras se recorre la
+       agenda y vuelve a su sitio al final de la lista (no tapa la última tarjeta). -->
+  <div class="ag-barra">
+    <button
+      type="button"
+      class="ag-barra__filtros"
+      [attr.aria-expanded]="filtrosAbiertos()"
+      [attr.aria-label]="
+        filtrosActivos().length ? 'Filtros, ' + filtrosActivos().length + ' activos' : 'Filtros'
+      "
+      (click)="filtrosAbiertos.set(true)"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        width="20"
+        height="20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M4 6h16M7 12h10M10 18h4" />
+      </svg>
+      <span class="ag-barra__etiqueta">Filtros</span>
+      @if (filtrosActivos().length) {
+        <span class="ag-barra__badge" aria-hidden="true">{{ filtrosActivos().length }}</span>
+      }
+    </button>
+    <div class="ag-barra__tabs" role="tablist" aria-label="Estado de los festivales">
+      @for (
+        t of [
+          { v: 'pasados', l: 'Ya pasaron' },
+          { v: 'pendientes', l: 'Pendientes' },
+          { v: 'todos', l: 'Todos' },
+        ];
+        track t.v
+      ) {
+        <button
+          type="button"
+          role="tab"
+          [id]="'ag-tab-' + t.v"
+          aria-controls="ag-lista"
+          [attr.aria-selected]="estadoAgenda() === t.v"
+          [class.ag-barra__tab--activa]="estadoAgenda() === t.v"
+          class="ag-barra__tab"
+          (click)="cambiarEstado($any(t.v))"
+        >
+          {{ t.l }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <app-hoja-inferior
+    [abierta]="filtrosAbiertos()"
+    titulo="Filtrar festivales"
+    (cerrar)="filtrosAbiertos.set(false)"
+  >
+    <div class="ag-filtros">
+      <label class="cm-campo">
+        <span>01 · Tema</span>
+        <select [value]="categoria()" (change)="cambiarCategoria($any($event.target).value)">
+          <option value="Todas">Todos los temas</option>
+          @for (c of categorias(); track c) {
+            <option [value]="c">{{ c }}</option>
+          }
+        </select>
+      </label>
+      <label class="cm-campo">
+        <span>02 · Departamento</span>
+        <select
+          [value]="departamentoCodigo()"
+          (change)="cambiarDepartamento($any($event.target).value)"
+        >
+          <option value="Todos">Toda Colombia</option>
+          @for (d of departamentos(); track d.codigo) {
+            <option [value]="d.codigo">{{ d.nombre }} ({{ d.total }})</option>
+          }
+        </select>
+      </label>
+      <label class="cm-campo">
+        <span>03 · Municipio</span>
+        <select
+          [value]="municipioCodigo()"
+          [disabled]="departamentoCodigo() === 'Todos' || departamentoCodigo() === 'Nacional'"
+          (change)="cambiarMunicipio($any($event.target).value)"
+        >
+          <option value="Todos">
+            {{
+              departamentoCodigo() === 'Todos'
+                ? 'Primero elige un departamento'
+                : 'Todos los municipios'
+            }}
+          </option>
+          @for (m of municipios(); track m.codigo) {
+            <option [value]="m.codigo">{{ m.nombre }} ({{ m.total }})</option>
+          }
+        </select>
+      </label>
+      <label class="cm-campo">
+        <span>04 · Mes</span>
+        <select [value]="mes()" (change)="cambiarMes(+$any($event.target).value)">
+          <option value="0">Todos los meses</option>
+          @for (nombre of MESES; track $index) {
+            <option [value]="$index + 1">{{ nombre }}</option>
+          }
+        </select>
+      </label>
+      <p class="cm-nota">
+        Departamento y municipio son el territorio registrado de cada festival; no indican la sede
+        exacta.
+      </p>
+    </div>
+    <div hojaPie class="ag-filtros__pie">
+      <button
+        type="button"
+        class="cm-boton cm-boton--secundario"
+        aria-label="Limpiar filtros"
+        (click)="limpiar()"
+      >
+        Limpiar
+      </button>
+      <button type="button" class="cm-boton" (click)="filtrosAbiertos.set(false)">
+        Ver {{ resultados().length }} {{ resultados().length === 1 ? 'festival' : 'festivales' }}
+      </button>
+    </div>
+  </app-hoja-inferior>
+</section>

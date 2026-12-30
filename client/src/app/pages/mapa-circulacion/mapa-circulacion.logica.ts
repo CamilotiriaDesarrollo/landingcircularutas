@@ -8,6 +8,7 @@
 import * as L from 'leaflet'
 import type { TipoEntidad, EntidadCultural } from '@/data/nodosCulturales'
 import type { CircuitoPropuesto } from '@/data/circuitosPropuestos'
+import { CIRCUITO_CONFIG } from './circuitos.comun'
 
 // Bounds de Colombia para el centrado automático
 export const COLOMBIA_BOUNDS: [[number, number], [number, number]] = [
@@ -37,55 +38,18 @@ export function resolverDept(rawName: string, deptsSinDatos: Set<string>): strin
 }
 
 export type CapaActiva = TipoEntidad | 'general'
-export type VistaActiva = 'mapa' | 'grafico' | 'agenda'
 
-// ── Circuitos reales (Espacios_Capas_con_ruta.xlsx + tabla_circuitos.xlsx) ──
-export interface EspacioCircuito {
-  id: string
-  nombre: string
-  tipo_lugar: string
-  descripcion: string | null
-  direccion: string | null
-  departamento: string
-  municipio: string
-  divipola: number
-  circuito: string
-  region: string
-  ruta: string | null
-  ruta_detalle: string
-  fuente: string | null
-  lat: number
-  lng: number
-}
-
-// Lineas de ruta (snapshot de coordenadas por municipio tomado de la lista
-// publica 'Rutas' de produccion, ver Datos de mapa/rutas_coordenadas_snapshot_produccion_20261007.json)
-export interface Tramo {
-  origen: string
-  destino: string
-  distancia_km: number
-  duracion_min: number
-  velocidad_kmh: number
-  tipo_via: string
-  via_principal: string | null
-  // Índices [i0..i1] de este tramo dentro de `puntos` (la polilínea de la
-  // ruta) -- permiten resaltar exactamente el tramo sin adivinar por cercanía.
-  i0?: number
-  i1?: number
-}
-
-export interface RutaLinea {
-  circuito: string
-  region: string
-  ruta: string
-  paradas: string[]
-  orden_completo: boolean
-  geometria_fuente: 'osrm (red OpenStreetMap)' | 'recta (sin ruta vial)'
-  distancia_km: number | null
-  duracion_min: number | null
-  tramos: Tramo[] | null
-  puntos: [number, number][] // [lat, lng]
-}
+// Tipos, colores por familia y totales de ruta viven en `circuitos.comun.ts`
+// (sin Leaflet, para la versión de teléfono). Se reexportan aquí con los
+// mismos nombres: los imports del código de escritorio no cambian.
+export {
+  CIRCUITO_CONFIG,
+  totalesDeRuta,
+  type EspacioCircuito,
+  type RutaLinea,
+  type Tramo,
+  type VistaActiva,
+} from './circuitos.comun'
 
 // Los tramos no traen su propia geometría (solo origen/destino/distancia/
 // tipo de vía) -- para resaltar SOLO un tramo en el mapa, se recorta el
@@ -107,32 +71,6 @@ export function indicePuntoMasCercano(
     }
   })
   return mejorIndice
-}
-
-// Total que se muestra de una ruta: la suma de sus tramos tal como se ven listados
-// (km con un decimal, minutos enteros), para que las cuentas cuadren a simple vista --
-// el total crudo de OSRM puede diferir en 0,1 km o 1 min solo por redondeo.
-export function totalesDeRuta(ruta: RutaLinea | null): { km: number; min: number } | null {
-  if (!ruta) return null
-  const tramos = ruta.tramos
-  if (!tramos || tramos.length === 0) {
-    // Ruta recta sin carretera: no hay distancia ni tiempo en carro que mostrar.
-    if (ruta.distancia_km == null || ruta.duracion_min == null) return null
-    return { km: ruta.distancia_km, min: Math.round(ruta.duracion_min) }
-  }
-  return {
-    km: Math.round(tramos.reduce((suma, t) => suma + t.distancia_km, 0) * 10) / 10,
-    min: tramos.reduce((suma, t) => suma + Math.round(t.duracion_min), 0),
-  }
-}
-
-export const CIRCUITO_CONFIG: Record<string, { color: string; label: string }> = {
-  'Circuito Patrimonio': { color: '#B45309', label: 'Patrimonio' },
-  'Circuito Libro': { color: '#0EA5E9', label: 'Libro' },
-  'Circuito Sonoro': { color: '#DB2777', label: 'Sonoro' },
-  'Circuito Escénico': { color: '#7C3AED', label: 'Escénico' },
-  'Nodos Mercados': { color: '#CA8A04', label: 'Mercados' },
-  'Nodos BICN': { color: '#0D9488', label: 'Nodos BICN' },
 }
 
 export const DEFAULT_CIRCUITO_PATH: L.PathOptions = {

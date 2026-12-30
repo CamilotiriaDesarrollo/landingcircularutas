@@ -1,5 +1,9 @@
 <div class="page-layout">
-  <app-accesibilidad-bar />
+  <!-- En el teléfono la barra flotante tapaba contenido y botones: allí sus
+       herramientas viven en un panel del encabezado (mismo estado). -->
+  @if (!esMovil()) {
+    <app-accesibilidad-bar />
+  }
   <app-header-mincultura />
 
   <main class="page-main">
@@ -28,13 +32,23 @@
           <span class="internacional-view__crumb">Ventana Internacional</span>
         </div>
         <!-- Equivale al React.lazy + Suspense del original: difiere el código
-             de la página y su dataset de eventos fuera del bundle inicial. -->
-        @defer {
-          <app-internacionalizacion-page />
-        } @placeholder {
-          <div style="padding: 80px 24px; text-align: center; color: #7a6faa">
-            Cargando ventana internacional…
-          </div>
+             de la página y su dataset de eventos fuera del bundle inicial.
+             Dos bloques y no uno: cada @defer es un paquete aparte, así el
+             teléfono no descarga el mapa mundial (Leaflet) de escritorio. -->
+        @if (esMovil()) {
+          @defer {
+            <app-ventana-movil />
+          } @placeholder {
+            <div class="vm-cargando">Cargando ventana internacional…</div>
+          }
+        } @else {
+          @defer {
+            <app-internacionalizacion-page />
+          } @placeholder {
+            <div style="padding: 80px 24px; text-align: center; color: #7a6faa">
+              Cargando ventana internacional…
+            </div>
+          }
         }
       </div>
     }
