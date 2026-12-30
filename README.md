@@ -32,6 +32,7 @@ Portal de entrada (landing) a los sistemas de información del **Ministerio de l
 - **Ecosistema de circulación** — carrusel paginado de iniciativas/nodos culturales.
 - **Ventana internacional** (`InternacionalizacionPage`) — sección de eventos internacionales **cargada bajo demanda** (bloque `@defer`) para aligerar el bundle inicial. Los datos salen de `client/public/data/eventosInternacionales.json`, que genera el scraper tras la aprobación humana; el array embebido en `src/app/data/` queda como respaldo si el JSON no está.
 - **Auto-scraper de convocatorias** (`scraper/`) — detecta convocatorias internacionales nuevas una vez por semana y las deja en un Excel de cola. **Nada se publica sin que una persona lo apruebe.** Extracción determinista, sin IA en tiempo de ejecución. Ver [el plan](docs/PLAN-AUTOSCRAPER-CONVOCATORIAS.md) y [el README del scraper](scraper/README.md).
+- **Versión para celular**: en pantallas de 767 px o menos los mapas y la red se reemplazan por listas, fichas y paneles inferiores. El escritorio no cambia. Ver [las notas técnicas](docs/NOTAS-TECNICAS-VERSION-CELULAR.md).
 - **Accesibilidad** — barra de accesibilidad flotante y semántica orientada a grado AA (NTC 5854).
 
 ---
@@ -40,7 +41,7 @@ Portal de entrada (landing) a los sistemas de información del **Ministerio de l
 
 | Capa | Tecnología |
 |------|------------|
-| Lenguaje | TypeScript 5 |
+| Lenguaje | TypeScript 6 |
 | UI | Angular 22 (standalone + signals, zoneless) |
 | Build / dev server | Angular CLI (`@angular/build`) |
 | Mapas | Leaflet 1.9 (API imperativa, sin wrapper) |
@@ -56,7 +57,7 @@ Sin librerías de UI externas (sin Tailwind, Bootstrap ni Material UI): el siste
 
 ## Requisitos previos
 
-- **Node.js 18 o superior** (recomendado 20 LTS) y **npm 9+** — para el frontend.
+- **Node.js 24, desde la versión 24.15**, para el frontend, con el npm que trae incluido. Es lo que exige Angular 22. También sirven la 22, desde la 22.22.3, y la 26 en adelante.
 - **.NET SDK 10 (LTS)** — para el backend. `winget install Microsoft.DotNet.SDK.10`
 - Git.
 
@@ -72,15 +73,25 @@ git clone https://github.com/CamilotiriaDesarrollo/landingcircularutas.git
 cd landingcircularutas
 ```
 
-### Frontend (puerto 5173)
+### Frontend (puerto 4200)
 
 ```bash
 cd client
-npm install
-npm run dev
+npm ci
+npm start
 ```
 
-Abrir en el navegador: <http://localhost:5173>
+Abrir en el navegador: <http://localhost:4200>
+
+Para generar la versión de producción:
+
+```bash
+cd client
+npm ci
+npm run build
+```
+
+El resultado queda en `client/dist/client/browser`.
 
 ### Backend (puerto 3000) — opcional
 
@@ -142,7 +153,7 @@ landingcircularutas/
 │   ├── tsconfig.json                # strict + alias @/* → src/app/*
 │   ├── scripts/generar-logos-inline.mjs  # Sustituye al `?raw` de Vite (npm run logos)
 │   ├── public/                      # Servido en la raíz
-│   │   ├── data/                    # GeoJSON del mapa: circuitos, rutas_lineas, municipios_circuitos (DANE)
+│   │   ├── data/                    # Datos: circuitos, rutas y municipios (GeoJSON), agenda, festivales y convocatorias
 │   │   ├── images/ · logos/         # bailarines.jpg, banners, SVG de los sistemas
 │   └── src/
 │       ├── styles.css               # Orquesta los parciales de styles/ vía @import
@@ -157,6 +168,8 @@ landingcircularutas/
 │           │   ├── header-mincultura/ · footer-mincultura/
 │           │   ├── accesibilidad-bar/
 │           │   ├── ecosistema/              # Carrusel paginado del ecosistema
+│           │   ├── banco-conocimiento/      # Sitios de referencia de la Ventana internacional
+│           │   ├── hoja-inferior/           # Panel inferior de la versión para celular
 │           │   └── boton-buscar-convocatorias/  # Dispara el scraper (en prod, solo el equipo)
 │           ├── data/                # Datasets locales
 │           │   ├── sistemasDemo.ts · logos-inline.ts (generado)
@@ -166,12 +179,14 @@ landingcircularutas/
 │           ├── pages/
 │           │   ├── home-landing/            # Vista principal
 │           │   ├── internacionalizacion/    # Ventana internacional (@defer)
+│           │   ├── circulacion-movil/ · ventana-movil/  # Vistas de la versión para celular
 │           │   └── mapa-circulacion/
 │           │       ├── mapa-circulacion.ts/.html  # Paneles, ficha y orquestación
 │           │       ├── mapa-circulacion.logica.ts # Geometría pura portada verbatim
 │           │       ├── capa-circuito.ts           # Polígonos, nodos, banderines, ruta
 │           │       ├── capas-mapa.ts              # Región, puntos, rutas, control de paneo
-│           │       └── ficha-desplegable/ · tipo-tabs-carrusel/
+│           │       └── ficha-desplegable/ · tipo-tabs/ · grafo-circuitos/ · agenda-festivales/
+│           ├── services/            # Pantalla, navegación, accesibilidad y estilos de Leaflet
 │           └── types/index.ts       # Tipos de dominio (Sistema, Usuario)
 │
 ├── server/                          # Backend (ASP.NET Core 10 + C#)
@@ -211,7 +226,7 @@ landingcircularutas/
 - **Composición de la vista.** `app.ts` compone barra de accesibilidad, header, `HomeLanding`, `TirillaF` y footer, y conmuta entre la vista *landing* y la *ventana internacional* con una señal local — sin router, para que el botón «atrás» del navegador siga comportándose igual que antes. La ventana internacional va en un bloque `@defer`, que la saca del bundle inicial junto con su dataset.
 - **Alias de imports.** `@` apunta a `client/src/app` (en `tsconfig.json`), p. ej. `import { TirillaF } from '@/components/tirilla-f/tirilla-f'`.
 - **Logos SVG inline.** Los logos se importan como texto crudo (`?raw`) y se inyectan en el DOM, heredando color vía `currentColor`. Ver `data/sistemasDemo.ts`.
-- **Estilos.** `index.css` solo orquesta, vía `@import`, los parciales de `src/styles/` divididos por sección; el CSS compilado es equivalente al monolito previo.
+- **Estilos.** `styles.css` solo orquesta, vía `@import`, los parciales de `src/styles/` divididos por sección; el CSS compilado es equivalente al monolito previo.
 - **Code-splitting.** El `@defer` de la ventana internacional la deja en un chunk aparte (~203 kB) que no se descarga hasta abrirla.
 - **Circuitos del mapa.** `data/circuitosPropuestos.ts` define cada circuito (recorrido, nodo principal y sus municipios) — 88 circuitos en 6 familias: Circuito Libro (40), Circuito Sonoro (13), Circuito Patrimonio (9), Circuito Escénico (9), Nodos Mercados populares (7) y Nodos BICN (10). Cada familia es una entrada de `CIRCUITO_CONFIG` en `mapa-circulacion.logica.ts` (color, etiqueta de la pestaña «tipo de circuito»); sumar una familia nueva no pide más cambio de código que esa entrada, siempre que sus circuitos sigan el mismo modelo Región → Subregión → Circuito → Nodo → Recorrido. Cada municipio se ancla a **un** espacio cultural real de `public/data/circuitos.geojson` mediante `espacioId` (biblioteca, casa de la cultura, teatro...), y de ese mismo espacio salen el marcador, la parada de la ruta, la tarjeta y la lista «Puntos del circuito»: primero se busca un espacio del tipo propio de la familia en ese municipio; si no hay, el mejor espacio real de cualquier tipo que exista en ese mismo municipio; nunca se usa un espacio de otro municipio. Para los municipios sin ningún espacio cultural en el dataset (8 casos: Barranquilla, Bucaramanga, Medellín, Plato, Chiquinquirá, Orocué, Cravo Norte, Fonseca), el ancla es un punto sintético en el centroide real de su polígono municipal del DANE, con `circuito: 'Centroide municipal'` y una `fuente` que lo deja explícito — nunca se inventa un edificio. Las rutas (`rutas_lineas.geojson`) usan geometría de carretera calculada con OSRM sobre OpenStreetMap, enlazadas por el texto del recorrido (donde no hay vía real, la geometría es una línea recta entre paradas, sin distancia/tiempo inventados — `geometria_fuente: 'recta (sin ruta vial)'`); los polígonos de municipio (`municipios_circuitos.geojson`, 171 en total) son del DANE (MGN 2021). Un circuito puede tener de 1 a 4 paradas (los de un solo nodo, como Vaupés o Medellín-Escénico, no tienen ruta que dibujar). En desarrollo, `verificarAnclas()` avisa por consola si algún `espacioId` dejó de coincidir con su espacio (p. ej. al regenerar `circuitos.geojson`).
 - **Selección de región y de tipo.** En «Circuitos propuestos» cada región se elige tocando su cabecera: el mapa se acerca a ella, marca sus departamentos y muestra **solo** las rutas de sus circuitos, cada una con el nombre del circuito (al tocar una ruta o su nombre se abre ese circuito); sin región elegida se ve el mapa completo. Las pestañas «Tipo de circuito» (una por familia de `CIRCUITO_CONFIG`) filtran además por familia. Para sumar una región nueva, además de sus circuitos en `circuitosPropuestos.ts`, agrega sus departamentos (`DEPARTAMENTOS_REGION`, códigos DANE de 2 dígitos) y, si quieres un encuadre propio, `LIMITES_REGION` (si no, el mapa se ajusta solo a los municipios de sus circuitos). Una misma región de la app puede listar más de un departamento ya usado por otra región (p. ej. Casanare aparece en Orinoquia y en Llanos) cuando el Word clasifica esa misma geografía en familias de circuito distintas — es intencional, está comentado en el código donde ocurre.
@@ -233,7 +248,7 @@ El JSON sale en camelCase (convención web de `System.Text.Json`), igual que lo 
 
 Los endpoints de `/api/internacional` de la API .NET **no son desplegables tal como están**: la API escucha solo en loopback (`Program.cs`) y no tiene autenticación, y el endpoint lanza un proceso del sistema. Por eso no aceptan ningún parámetro del cliente y admiten un único trabajo concurrente. En producción esas mismas rutas las atienden las funciones de Vercel de `client/api/internacional/`, que corren el scraper en GitHub Actions y piden la clave del equipo (ver *Corrida del scraper en producción*, más abajo).
 
-Tipo `Sistema` (`client/src/types/index.ts`):
+Tipo `Sistema` (`client/src/app/types/index.ts`):
 
 ```ts
 interface Sistema {
@@ -287,15 +302,19 @@ dotnet publish -c Release -o publish
 
 El contenido de `server/publish/` es lo que se copia al servidor. En IIS hay que tener instalado el **ASP.NET Core Hosting Bundle 10** en la máquina destino.
 
-Para infraestructura propia del Ministerio (IIS / Nginx / Apache), basta servir el contenido estático de `client/dist` tras `npm run build`, con el backend publicado detrás del servidor de aplicación correspondiente. Todo intercambio debe ir sobre SSL/TLS.
+Para infraestructura propia del Ministerio (IIS / Nginx / Apache), basta servir el contenido estático de `client/dist/client/browser` tras `npm run build`. Todo intercambio debe ir sobre SSL/TLS. Tres cosas que importan:
+
+- **Va en la raíz de un dominio o subdominio.** Las rutas de los archivos empiezan en `/`, y en una subcarpeta la página queda en blanco.
+- **El servidor debe reconocer `.geojson` (`application/geo+json`) y `.webp` (`image/webp`).** IIS no entrega los tipos que no tiene registrados: sin `.geojson`, el mapa sale sin espacios ni rutas.
+- **El backend no se publica todavía.** Primero necesita el ingreso con Directorio Activo y un límite de solicitudes.
 
 ---
 
 ## Calidad de código
 
-- **ESLint 9** (flat config) con `typescript-eslint` en el servidor; el cliente Angular usa el chequeo estricto de plantillas de `ng build`.
+- El cliente usa el chequeo estricto de plantillas de `ng build`.
 - **Prettier** + **EditorConfig** + `.gitattributes` (finales de línea LF) para estilo consistente.
-- Antes de subir cambios: en `client/`, `npm run lint` y `npm run format:check` deben pasar en verde; en `server/`, `dotnet build` (sin advertencias, el proyecto las trata como errores) y `dotnet format --verify-no-changes`.
+- Antes de subir cambios: en `client/`, `npm run build` debe terminar sin errores ni avisos; en `server/`, `dotnet build` (sin advertencias, el proyecto las trata como errores) y `dotnet format --verify-no-changes`.
 
 ---
 
@@ -312,7 +331,7 @@ Para infraestructura propia del Ministerio (IIS / Nginx / Apache), basta servir 
 ## Documentación adicional
 
 - [Historial de cambios de Circulaturas — octubre de 2026](docs/HISTORIAL-CAMBIOS-CIRCULATURAS-2026-10.md) — resumen de identidad, mapa, constelación, agenda, Ventana Internacional y datos
-- [Documentación técnica del componente TirillaF](client/src/components/TIRILLA_F_README.md)
+- [Notas técnicas de la versión para celular](docs/NOTAS-TECNICAS-VERSION-CELULAR.md): componentes creados y modificados, mediciones y límites conocidos
 - [Contexto institucional y lineamientos del Ministerio](docs/CONTEXTO-INSTITUCIONAL.md)
 - [Plan del auto-scraper de convocatorias](docs/PLAN-AUTOSCRAPER-CONVOCATORIAS.md) — diseño, las fuentes Nivel A validadas con peticiones reales, y los riesgos con su arreglo
 - [README del scraper](scraper/README.md) — comandos, el ciclo detectar → aprobar → publicar, y lo que el scraper nunca hace
